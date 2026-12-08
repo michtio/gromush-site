@@ -32,16 +32,18 @@ Fonts are self-hosted in `src/static/fonts/` (OFL, licence files beside them): l
 
 ## Header, footer and promo
 
-`src/data/nav.json` holds the primary navigation (`main`: five items, dropdown children; `{"from": "varieties"}` and `{"from": "towns"}` fill a list from data), the CTA and the footer columns. The build refuses more than six items, a CTA other than "Gratis ProefBox" to `/proefbox/`, and any "ChefBox" label (R5, R6). `partials/header.html` and `partials/footer.html` render it on every page; `src/static/js/site.js` adds the mobile menu, the dropdown buttons, the header scroll state and the promo. The promo copy, delay (8 s), scroll share (40 %) and the pages it never shows on (`never_on`) are in `site.json` under `promo`; its only state is the sessionStorage key `gromush-promo`.
+`src/data/nav.json` holds the primary navigation (`main`: seven items in v2 R1 order, Zwammen · Voor wie · Inspiratie · Bestel · Kwekerij · Verkooppunten · Contact, dropdown children; `{"from": "varieties"}` and `{"from": "towns"}` fill a list from data), the CTA and the footer columns. The build refuses more than seven items, a CTA other than "Gratis ProefBox" to `/proefbox/`, and any "ChefBox" label (R5, R6, v2 R1). A nav path may carry a query and fragment: Bestel points at `/contact/?reden=bestelling-thuis#formulier` until v2 S9 builds `/bestel/`. Seven items and the CTA fit one row from 1280 px; between 1024 and 1279 px the header CTA is hidden (v2 AD26) and the same link sits in the Bestel submenu; below 1024 px the mobile menu takes over (`site.css` and the `wide` media query in `site.js`). `partials/header.html` and `partials/footer.html` render it on every page; `src/static/js/site.js` adds the mobile menu, the dropdown buttons, the header scroll state and the promo. The promo copy, delay (8 s), scroll share (40 %) and the pages it never shows on (`never_on`) are in `site.json` under `promo`; its only state is the sessionStorage key `gromush-promo`.
 
 Components: `src/templates/partials/` holds the shared components of `final.html`; `/_dev/componenten/` shows them all (noindex, never in nav or sitemap).
 
 ## Homepage (template A)
 
-`pages/index.html` is the scroll story of the approved `final.html` in PRD R11's order: opening, delivery region, the range, growing, the four audiences, the grower, the ProefBox form. Each scene carries `data-scene`. Its own styles are in `css/home.css`, its script in `js/home.js` (vanilla: requestAnimationFrame and IntersectionObserver); the page is complete without the script and with reduced motion.
+`pages/index.html` is the scroll story of the approved `final.html` in PRD R11's order: opening, delivery region, the range, "Wist je dat" (v2 S5), growing (binnenkweek and the planned buitenkweek, each a four-polaroid series), the four audiences, the grower, the ProefBox form. Each scene carries `data-scene`. Its own styles are in `css/home.css`, its script in `js/home.js` (vanilla: requestAnimationFrame and IntersectionObserver); the page is complete without the script and with reduced motion.
 
 - **Opening, radial (from 68.75em, 1100 px at the default text size; R10, R10a):** the title block in the centre, the varieties in the range as medallions with curved names, and the hyphae network of `src/gen/hyphae.py`, generated at build time from a seeded generator (the approved round-4 generator, moved here) and written into the page fully grown. The network routes around obstacles measured from the layout (`src/gen/hyphae_obs/obs-<width>.json`). Each medallion links to its product page by its plain name, and its "Vraag aan" pill opens `/proefbox/?soort=<slug>#formulier`.
 - **Opening, list (below 68.75em; R10b):** the trunk-and-twig list, same links.
+- **Network on load (v2 R18, P8):** `home.js` grows the radial network once when the page loads (mains to the medallions, then the web), fully drawn about 2.5 s after navigation, never driven by scroll and without a pin. Reduced motion, no JS and keyboard focus in the opening show it whole. Check: `python3 -I tools/check.py <url>/ 1440 "$(cat tools/ringgrow.js)"` prints `"scrollY":0` and `fullAt` at or under 3000 (with `REDUCED_MOTION=1`, full at the first sample).
+- **"Wist je dat" (v2 S5, R16):** the meat comparison is plain numbers per 100 g raw with its source line (USDA FoodData Central, FDC ids in the page); no nutrition or health claim beside it. Change a value only together with its source.
 - **Delivery (variant 1):** the map and the electric van of `src/gen/levering.py` (seeded engraving, the route through the towns of `towns.json`, `map` per town). The build fails when a town's map point is off the drawn route.
 - **A variety out of the range** leaves every scene; the network is regenerated without its medallion (deterministic, but no longer the approved drawing: run the checks below).
 
@@ -61,14 +63,16 @@ python3 -I tools/tabwalk.py <url>/ 1440                                   # real
 
 `layouts/audience.html` serves the four `/voor-wie/<slug>/` pages (S12; PRD R18). It finds its audience in `src/data/audiences.json` by the page path and renders problem, offer and the audience's own primary action(s), in the hero and again in the closing band, from that entry's `primary_actions` and `page` (`hero`, `problem`, `offer`, `closing`). A new audience page adds its `page` data and a page file with title, description and its own sections in `{% block sections %}` (also `intro`, `problem`, `offer`); the layout itself does not change. `card` in the same entry feeds the four cards of `/voor-wie/` and the homepage (`partials/audience_grid.html`). Check AC18: `python3 -I tools/check_sections.py docs/voor-wie/chefs/index.html --template audience --primary-action /proefbox/` prints `1 ok`.
 
-## Inspiratie (template G)
+## In de keuken (template G)
 
-`pages/inspiratie.html` (S18; PRD R26, R27) shows every recipe in `src/data/recipes.json`, in file order, with no fixed count. `partials/recipe.html` renders each recipe twice: a card (`view: "card"`) and the full `<article id="recept-<id>">` (ingredients, steps, servings, the varieties it names linked to their product page, tip). Without JS the card links to the article, which reads in place; `js/recipes.js` moves each article into a native `<dialog>` and turns the card link into a button (Escape, the close button and the backdrop close it; focus returns to the card; `/inspiratie/#recept-<id>` opens it on load). Styles in `css/inspiratie.css`. Add a recipe: add an object to `recipes.json` (an `image` from `images.json`), rebuild. Check AC24: `python3 -I tools/check.py <url>/inspiratie/ 390 "$(cat tools/dialog.js)"` prints `open focus-inside esc-closed focus-returned`; `nojs.py` reports `"recipes": {"articles": N, "readable": N}`.
+`pages/in-de-keuken.html` (S18; PRD R26, R27; moved from `/inspiratie/` in v2 S3, R3) shows every recipe in `src/data/recipes.json`, in file order, with no fixed count. `partials/recipe.html` renders each recipe twice: a card (`view: "card"`) and the full `<article id="recept-<id>">` (ingredients, steps, servings, the varieties it names linked to their product page, tip). Without JS the card links to the article, which reads in place; `js/recipes.js` moves each article into a native `<dialog>` and turns the card link into a button (Escape, the close button and the backdrop close it; focus returns to the card; `/in-de-keuken/#recept-<id>` opens it on load). Styles in `css/inspiratie.css`. Add a recipe: add an object to `recipes.json` (an `image` from `images.json`), rebuild. Check AC24: `python3 -I tools/check.py <url>/in-de-keuken/ 390 "$(cat tools/dialog.js)"` prints `open focus-inside esc-closed focus-returned`; `nojs.py` reports `"recipes": {"articles": N, "readable": N}`.
 
-## Leveringsregio: hub and town pages (templates H-lite and H)
+## Verkooppunten: hub and town pages (templates H-lite and H)
 
-- **Town pages (S19; R28, R30):** `src/templates/towns/gemeente.html` is rendered by the build at `/leveringsregio/<slug>/` for every town in `src/data/towns.json` (like the product pages). All copy is the town's `page` entry: `title`, `description`, `image` (hero), `subtitle` (second half of the H1), `tagline`, `intro`, `region`, `audiences`, `route`, `delivery` (`line`, `text`, optional `areas`, else `sub_areas`) and `proefbox`; the build fails when one is missing. Only Westkapelle is named as where GroMush grows: `tools/lint_rules.json` rule `R30-town` flags "kwekerij / gevestigd / kweken in <town>" and "vanuit <town>" on the hub and the town pages.
-- **Hub (S20; R29):** `pages/leveringsregio/index.html` draws the homepage's delivery map (`levering_map()`) in its static state and loads `css/home.css` for it; its labels link to the town pages (for pointer users; the register beside it carries the same links for keyboard and screen readers). Below 17.5em of width (a phone at 200 % text) the map keeps its size and scrolls sideways in its own frame.
+Moved from `/leveringsregio/` in v2 S3; the hub keeps its v1 delivery-region content until v2 S13 rewrites it.
+
+- **Town pages (S19; R28, R30):** `src/templates/towns/gemeente.html` is rendered by the build at `/verkooppunten/<slug>/` for every town in `src/data/towns.json` (like the product pages). All copy is the town's `page` entry: `title`, `description`, `image` (hero), `subtitle` (second half of the H1), `tagline`, `intro`, `region`, `audiences`, `route`, `delivery` (`line`, `text`, optional `areas`, else `sub_areas`) and `proefbox`; the build fails when one is missing. Only Westkapelle is named as where GroMush grows: `tools/lint_rules.json` rule `R30-town` flags "kwekerij / gevestigd / kweken in <town>" and "vanuit <town>" on the hub and the town pages.
+- **Hub (S20; R29):** `pages/verkooppunten/index.html` draws the homepage's delivery map (`levering_map()`) in its static state and loads `css/home.css` for it; its labels link to the town pages (for pointer users; the register beside it carries the same links for keyboard and screen readers). Below 17.5em of width (a phone at 200 % text) the map keeps its size and scrolls sideways in its own frame.
 - `tools/check_seo.py` also fails on an indexable page without an `<h1>` or with the same `<h1>` as another page (AC26).
 
 ## Titles, metadata and SEO
@@ -89,6 +93,7 @@ The build fails when a page has no title or description, when a title does not c
 - **Noindex:** `{% block robots %}<meta name="robots" content="noindex">{% endblock %}`. Noindex pages, `404.html` and `/_dev/` get no Open Graph and stay out of the sitemap.
 - **`sitemap.xml` and `robots.txt`** are written at the base with every indexable page. Under `/gromush-site/` the `robots.txt` is not at the host root, so crawlers ignore it until the site runs at the domain root (`--base /`); it is generated now so it is right at launch.
 - **Removed varieties (AD17, R17):** a variety with `in_range: false` gets a forward page at `/zwammen/<slug>/` (`layouts/forward.html`): noindex, a meta refresh and a canonical to `/zwammen/`, not in the sitemap. The build fails if a page template still renders that path.
+- **Moved URLs (v2 R2, AD25):** every entry of `src/data/redirects.json` (`from`, `to`, `label`) gets the same kind of forward page at `from`, to its v2 page `to`. The build fails when a page template still renders `from` or when `to` is not a built page. `src/gen/tests/v1_urls.txt` lists the v1 sitemap; `test_every_v1_url_lands_on_a_v2_page` checks each lands on a v2 page.
 
 Check a build: `python3 -I tools/check_seo.py docs --base /gromush-site/` prints `0 problems` (also a step of `tools/qa.sh`).
 
@@ -107,8 +112,8 @@ python3 -I -m unittest discover -s src/gen/tests
 python3 -I -m unittest discover -s tools/tests
 tools/qa.sh / /_dev/componenten/                       # the standard gate
 python3 -I tools/check_links.py docs --base /gromush-site/ --pending tools/pending_pages.txt --same-chrome
-python3 -I tools/check_depth.py docs --base /gromush-site/   # R7: every sitemap page within 2 clicks
-python3 -I tools/crawl.py docs --base /gromush-site/         # AC9 in the plan's words: '29/29 within 2 clicks' (alias of check_depth)
+python3 -I tools/check_depth.py docs --base /gromush-site/ --sitemap docs/sitemap.xml   # R7: every sitemap page within 2 clicks
+python3 -I tools/crawl.py docs --base /gromush-site/ --sitemap docs/sitemap.xml         # AC9 in the plan's words: '29/29 within 2 clicks' (alias of check_depth)
 python3 -I tools/check_seo.py docs --base /gromush-site/     # R40: titles, descriptions, OG, canonical, sitemap, JSON-LD
 python3 -I tools/check_sections.py docs/zwammen/*/index.html --order hero,intro,smaak,tijdlijn,kweker,keuken,voor-wie,product,bewaren,andere,slot   # AC16: '6 ok'
 python3 -I tools/check.py <url> 390 "$(cat tools/nav-a11y.js)"   # header keyboard/disclosure check: ok
@@ -134,7 +139,8 @@ For gromush.be later: build with `--base /` (and set `origin` in `src/data/site.
 | `src/data/varieties.json` | The six oyster varieties: name, Latin name, three taste words, taste sentence (PRD Q10), accent, images, pips, `in_range`, `nav_order`, and `page`: the product-page copy (S11; a missing optional field hides its block). |
 | `src/data/towns.json` | Delivery towns: sub-areas, map coordinates, hero image. |
 | `src/data/audiences.json` | The four audiences and their primary actions (R18). |
-| `src/data/recipes.json` | Recipes for Inspiratie; the page shows however many there are. |
+| `src/data/recipes.json` | Recipes for In de keuken; the page shows however many there are. |
+| `src/data/redirects.json` | Moved v1 URLs and their v2 pages (forward pages, v2 R2). |
 | `src/data/future_species.json` | The 8 "binnenkort" species of Buitenkweek (R45). |
 | `src/data/forms.json` | Form fields, contact reasons and modes. |
 | `src/data/nav.json` | Primary navigation, CTA and footer columns (S4). |

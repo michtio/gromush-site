@@ -52,6 +52,19 @@ class Overview(unittest.TestCase):
         self.assertNotIn("/zwammen/grijze-oesterzwam/", main)
         self.assertEqual(len(re.findall(r'data-card="', main)), sum(1 for v in vs if v["in_range"]))
 
+    def test_november_blocks_link_to_built_pages_and_never_claim_local_growing(self):  # v2 S5: R22, R16c, R23, AC16
+        main = self.render()
+        for heading in ("Ambachtelijk gekweekt. Met respect voor de natuur.", "Vers van dichtbij. Rechtstreeks van de kweker.",
+                        "Hoe kook je met oesterzwammen?", "Elk seizoen z’n eigen paddenstoel."):
+            self.assertIn(heading, main)
+        for path in ("kwekerij/binnenkweek", "kwekerij/buitenkweek", "verkooppunten", "in-de-keuken"):
+            self.assertIn(f'href="/gromush-site/{path}/"', main)
+            self.assertTrue((self.tmp / "out" / path / "index.html").exists(), path)
+        self.assertNotIn("lokaal gekweekt", main.lower())  # R16c: until A13 says which varieties GroMush grows
+        self.assertIn("gepland voor 2027", main)  # R23: outdoor growing is a plan
+        for held in ("€", "pre-order", "formule", "Classic"):  # Phase 2 blocks (S10, S11)
+            self.assertNotIn(held, main)
+
 
 if __name__ == "__main__":
     unittest.main()

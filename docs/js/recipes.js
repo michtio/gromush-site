@@ -1,4 +1,4 @@
-/* Recipe dialogs for /inspiratie/ (S18; PRD R26, AC24; plan AD14). Vanilla, no dependencies.
+/* Recipe dialogs for /in-de-keuken/ (S18; PRD R26, AC24; plan AD14). Vanilla, no dependencies.
    The page ships every recipe as a full <article> in .rc-book, and every card's title as a link to that article,
    so without this script the recipes read in place. This script:
    - moves each article into its own native <dialog> (showModal: focus moves inside, the rest of the page is inert),

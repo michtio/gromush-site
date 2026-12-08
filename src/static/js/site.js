@@ -13,7 +13,7 @@
   var header = document.querySelector('.site-header');
   var nav = document.getElementById('main-nav');
   var menuBtn = document.querySelector('.menu-btn');
-  var wide = window.matchMedia('(min-width: 900px)');
+  var wide = window.matchMedia('(min-width: 1024px)'); /* the header's mobile-menu breakpoint (site.css, v2 AD26) */
   var hover = window.matchMedia('(hover: hover)');
 
   /* ---------- 1. mobile menu ---------- */

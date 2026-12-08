@@ -1,15 +1,19 @@
 {% extends "layouts/audience.html" %}
-{# /voor-wie/chefs/ (S12, template D; PRD R2a, R4, R5, R18). Hero, problem, offer and closing come from audiences.json
-   ("chefs": page, primary_actions); the sections below are the Chefs page's own. Copy: Anthony's Chefpagina brief
-   (content-inventory 2.3), factual only (R2a: no health or superfood language). No prices, volumes or discounts (R3, Q4);
-   "ChefBox" names only the paid order (R5) and never shares a sentence with the free ProefBox. Varieties, their taste
-   words and taste sentences come from varieties.json (R4); towns from towns.json. #}
+{# /voor-wie/chefs/ (v1 S12, template D; v2 S4: Anthony's November "Chef pagina", v2 R22). Hero, the checklist note,
+   the offer (02 · Wat maakt jullie paddenstoelen bijzonder?) and the closing come from audiences.json ("chefs"); the
+   sections below answer the other questions of the note, one section per question, in the note's order. Each note
+   question links to its section by id, so the pen strike (v2 R17) follows the copy.
+   Held back until their slices land (v2 R22, edits-anthony.md "Nog niet op de site"): the seasonal offer with prices
+   and the Classic/Select/Exclusive price ranges (S10), the monthly pre-order block "Wanneer kan ik deze paddenstoelen
+   bestellen?" and its Maandelijks and Pre-order CTAs (S9, S12). Until then 01 shows the six varieties of
+   varieties.json without prices (v1 R4) and 04 sends the chef to the contact form; no price is shown (lint R3-price).
+   "Lokaal gekweekt" becomes "Lokaal geleverd" (v2 R16c fallback). No health language (v1 R2a). #}
 {% block title %}Voor chefs: verse oesterzwammen uit Knokke-Heist · {{ site.name }}{% endblock %}
 {% block description %}Zes oesterzwammen met karakter, ambachtelijk gekweekt in {{ site.locality }} en persoonlijk geleverd aan restaurants in de regio. Vraag een gratis ProefBox aan.{% endblock %}
 {% block sections %}
 <section class="section aud-soorten" id="soorten" data-section="soorten" aria-labelledby="soorten-title">
   <div class="wrap">
-{% include "partials/section_head.html" with {"id": "soorten-title", "title": "Onze soorten", "lede": "Ontdek paddenstoelen met verschillende smaken, texturen, kleuren en culinaire mogelijkheden."} %}
+{% include "partials/section_head.html" with {"id": "soorten-title", "title": "Welke paddenstoelen bieden jullie aan?", "lede": "Bij GroMush ontdek je een gevarieerd aanbod van ambachtelijk gekweekte paddenstoelen. Van klassieke oesterzwammen tot bijzondere gastronomische soorten. We bieden verschillende kleuren, smaken en texturen die jouw keuken nieuwe mogelijkheden geven."} %}
     <ul class="aud-varieties">
 {% for v in varieties %}
       <li class="aud-variety" style="--accent:var({{ v.accent }})">
@@ -22,65 +26,61 @@
       </li>
 {% endfor %}
     </ul>
-    <p class="aud-more">{% include "partials/button.html" with {"label": "Bekijk alle soorten", "path": "/zwammen/", "kind": "link"} %}{% include "partials/button.html" with {"label": "Meer inspiratie", "path": "/inspiratie/", "kind": "link"} %}</p>
+    <p class="aud-more">{% include "partials/button.html" with {"label": "Bekijk alle soorten", "path": "/zwammen/", "kind": "link"} %}</p>
   </div>
 </section>
-<section class="section aud-proces grid-paper" id="kweekproces" data-section="kweekproces" aria-labelledby="kweekproces-title">
-  <div class="wrap">
-{% include "partials/section_head.html" with {"id": "kweekproces-title", "title": "Rechtstreeks uit onze kwekerij naar jouw keuken.", "lede": "Wij oogsten wanneer de paddenstoelen op hun best zijn, zodat we maximale versheid, smaak en houdbaarheid kunnen bieden.", "knip": False} %}
-    <ol class="aud-steps">
-      <li><span class="aud-step-num" aria-hidden="true">01</span><h3>Kwekerij</h3><p>Ambachtelijk gekweekt met respect voor natuur en grondstoffen.</p></li>
-      <li><span class="aud-step-num" aria-hidden="true">02</span><h3>Oogst</h3><p>Dagverse oogst op het juiste moment voor optimale kwaliteit.</p></li>
-      <li><span class="aud-step-num" aria-hidden="true">03</span><h3>Verpakking</h3><p>Zorgvuldig verpakt om de versheid te behouden.</p></li>
-      <li><span class="aud-step-num" aria-hidden="true">04</span><h3>Levering</h3><p>Gekoeld en op tijd geleverd, op de dag die jij kiest.</p></li>
-      <li><span class="aud-step-num" aria-hidden="true">05</span><h3>Jouw keuken</h3><p>Van kweker naar chef, voor uitzonderlijke gerechten.</p></li>
-    </ol>
-    <p class="aud-more">{% include "partials/button.html" with {"label": "Ontdek ons kweekproces", "path": "/ons-verhaal/kweekproces/", "kind": "link"} %}</p>
-  </div>
-</section>
-<section class="section aud-chefbox" id="chefbox" data-section="chefbox" aria-labelledby="chefbox-title">
-  <div class="wrap">
-    <div class="aud-chefbox-grid">
-      <div class="aud-chefbox-text">
-{% include "partials/section_head.html" with {"id": "chefbox-title", "title": "ChefBox-abonnementen", "lede": "Kies het abonnement dat past bij jouw keuken."} %}
-      <p class="statement">Alle abonnementen zijn flexibel en aanpasbaar aan jouw behoefte.</p>
-      <p class="aud-more">{% include "partials/button.html" with {"label": "Start een ChefBox", "path": "/contact/?reden=chef-restaurant#formulier", "kind": "second"} %}</p>
-      </div>
-    <div class="aud-boxes">
-      <article class="aud-box">
-        <h3>ChefBox Flexibel</h3>
-        <p class="aud-box-lead">Bestel wanneer je het nodig hebt.</p>
-        <ul>
-          <li>Eén of meerdere soorten</li>
-          <li>Wekelijks geleverd</li>
-        </ul>
-      </article>
-      <article class="aud-box">
-        <h3>ChefBox Vaste levering</h3>
-        <p class="aud-box-lead">Bij wekelijkse levering.</p>
-        <ul>
-          <li>Mix van soorten</li>
-          <li>Wekelijks geleverd</li>
-          <li>Flexibel aanpassen</li>
-        </ul>
-      </article>
+<section class="section aud-answer grid-paper" id="beschikbaar" data-section="beschikbaar" aria-labelledby="beschikbaar-title">
+  <div class="wrap aud-answer-grid">
+    <div class="aud-answer-text">
+      <h2 id="beschikbaar-title">Zijn ze beschikbaar wanneer ik ze nodig heb?</h2>
+      <p>Ons aanbod wordt afgestemd op de teelt en de beschikbare oogst. Door op vraag te kweken, proberen we productie en bestelling zo goed mogelijk op elkaar af te stemmen. Contacteer de kweker persoonlijk.</p>
+{% if flags.phone_published %}
+      <p class="aud-more"><a class="btn-second" href="{{ site.whatsapp }}" rel="noopener">Stuur Anthony een WhatsApp</a></p>
+{% else %}
+      <p class="aud-more"><a class="btn-second" href="mailto:{{ site.email }}">Mail Anthony</a></p>
+{% endif %}
     </div>
+  </div>
+</section>
+<section class="section aud-answer" id="bestellen" data-section="bestellen" aria-labelledby="bestellen-title">
+  <div class="wrap aud-answer-grid">
+    <div class="aud-answer-text">
+      <h2 id="bestellen-title">Wat kosten ze en hoe kan ik bestellen?</h2>
+      <p>Bij GroMush werken we met duidelijke prijzen per soort; je krijgt ze op aanvraag. Bestellen gaat rechtstreeks bij de kweker: je geeft je soorten en gewenste hoeveelheden door, en Anthony bevestigt je bestelling persoonlijk.</p>
+      <p class="aud-more">{% include "partials/button.html" with {"label": "Vraag prijzen en bestel", "path": "/contact/?reden=chef-restaurant#formulier", "kind": "second"} %}</p>
     </div>
   </div>
 </section>
 <section class="section lv1 aud-levering" id="levering" data-section="levering" aria-labelledby="levering-title">
   <div class="wrap">
-    <h2 id="levering-title">Lokaal geleverd, vers van hier.</h2>
-    <p class="lede aud-levering-lede">Wij leveren persoonlijk in de regio. Korte keten, maximale versheid zonder groothandel.</p>
+    <h2 id="levering-title">Kan ik rekenen op een betrouwbare levering?</h2>
+    <p class="lede aud-levering-lede">Een goede samenwerking begint bij duidelijke afspraken. We stemmen bestellingen, hoeveelheden en levermomenten zorgvuldig op elkaar af. Zo bouwen we aan een betrouwbare bevoorrading en een samenwerking waarop jouw keuken kan rekenen. We werken graag met Lekker van Hier, onze lokale distributeur.</p>
     <ul class="lv1-stops">
 {% for town in sorted(data.towns.towns, key=lambda t: t.nav_order) %}
 {% include "partials/town_card.html" with {"town": town} %}
 {% endfor %}
     </ul>
-    <div class="aud-levering-cta">
-      <p><strong>Zit jouw restaurant in onze regio?</strong> Neem contact op en ontdek wat we voor jouw keuken kunnen betekenen.</p>
-{% include "partials/button.html" with {"label": "Bespreek jouw levering", "path": "/contact/?reden=chef-restaurant#formulier", "kind": "second"} %}
+  </div>
+</section>
+<section class="section aud-answer" id="vers" data-section="vers" aria-labelledby="vers-title">
+  <div class="wrap aud-answer-grid">
+    <div class="aud-answer-text">
+      <h2 id="vers-title">Hoe lang blijven ze vers?</h2>
+      <p>Verse paddenstoelen vragen om een correcte behandeling en bewaring. Daarom besteden we aandacht aan het juiste oogstmoment, een zorgvuldige verwerking en een geschikte verpakking. Zo behouden onze paddenstoelen hun smaak, structuur en kwaliteit zo lang mogelijk.</p>
     </div>
+  </div>
+</section>
+<section class="section aud-answer grid-paper" id="keuken" data-section="keuken" aria-labelledby="keuken-title">
+  <div class="wrap aud-answer-grid aud-answer-grid--photo">
+    <div class="aud-answer-text">
+      <h2 id="keuken-title">Hoe haal ik het beste uit deze paddenstoelen?</h2>
+      <p>Oesterzwammen zijn bijzonder veelzijdig in de keuken. Je kunt ze scheuren, snijden, bakken, grillen of verwerken in grotere bereidingen. Elke soort heeft een eigen karakter. We delen graag inspiratie, bereidingswijzen en praktische tips om het beste uit ieder product te halen.</p>
+      <p class="aud-more">{% include "partials/button.html" with {"label": "Naar In de keuken", "path": "/in-de-keuken/", "kind": "second"} %}</p>
+    </div>
+    <figure class="aud-photo aud-answer-photo">
+      <span class="tape tape--r" aria-hidden="true"></span>
+      {{ picture("chef-gebakken", sizes="(min-width: 900px) 34vw, calc(100vw - 2.5rem)") }}
+    </figure>
   </div>
 </section>
 {% endblock %}

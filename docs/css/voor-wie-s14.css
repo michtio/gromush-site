@@ -71,7 +71,7 @@
 .th-small a{color:var(--ink);font-weight:600;display:inline-block;padding-block:.6rem;margin-block:-.6rem}
 @media (max-width:899px){.th-mushlove-grid{grid-template-columns:minmax(0,1fr)}.th-mushlove-photo{max-width:22rem}}
 
-/* Thuis: adopt a bucket (R24: no price, no log sets; the page itself is /ons-verhaal/adopteer/) */
+/* Thuis: adopt a bucket (R24: no price, no log sets; the page itself is /kwekerij/adopteer/) */
 .th-adopteer-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(2.5rem,5vw,5rem);align-items:center}
 .th-adopteer .lede{margin-bottom:1.6rem}
 .th-benefits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 2rem;border-top:1px solid var(--ink);padding-top:1.2rem}

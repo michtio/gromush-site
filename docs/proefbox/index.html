@@ -87,18 +87,50 @@
           </ul>
         </li>
         <li class="nav-item has-sub">
-          <a class="nav-link" href="/gromush-site/ons-verhaal/">Ons verhaal</a>
-          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-3" aria-label="Submenu Ons verhaal" hidden>
+          <a class="nav-link" href="/gromush-site/in-de-keuken/">Inspiratie</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-3" aria-label="Submenu Inspiratie" hidden>
             <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
           </button>
           <ul class="sub" id="sub-3">
-            <li><a href="/gromush-site/ons-verhaal/">Over Anthony</a></li>
-            <li><a href="/gromush-site/ons-verhaal/kweekproces/">Kweekproces</a></li>
-            <li><a href="/gromush-site/ons-verhaal/buitenkweek/">Buitenkweek</a></li>
-            <li><a href="/gromush-site/leveringsregio/">Leveringsregio</a></li>
+            <li><a href="/gromush-site/in-de-keuken/">In de keuken</a></li>
           </ul>
         </li>
-        <li class="nav-item"><a class="nav-link" href="/gromush-site/inspiratie/">Inspiratie</a></li>
+        <li class="nav-item has-sub">
+          <a class="nav-link" href="/gromush-site/contact/?reden=bestelling-thuis#formulier">Bestel</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-4" aria-label="Submenu Bestel" hidden>
+            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </button>
+          <ul class="sub" id="sub-4">
+            <li><a href="/gromush-site/contact/?reden=bestelling-thuis#formulier">Bestelling aanvragen</a></li>
+            <li><a href="/gromush-site/proefbox/" aria-current="page">Gratis ProefBox</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-sub">
+          <a class="nav-link" href="/gromush-site/kwekerij/">Kwekerij</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-5" aria-label="Submenu Kwekerij" hidden>
+            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </button>
+          <ul class="sub" id="sub-5">
+            <li><a href="/gromush-site/kwekerij/">De kweker</a></li>
+            <li><a href="/gromush-site/kwekerij/binnenkweek/">Binnenkweek</a></li>
+            <li><a href="/gromush-site/kwekerij/buitenkweek/">Buitenkweek</a></li>
+            <li><a href="/gromush-site/kwekerij/adopteer/">Adopteer</a></li>
+          </ul>
+        </li>
+        <li class="nav-item has-sub">
+          <a class="nav-link" href="/gromush-site/verkooppunten/">Verkooppunten</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-6" aria-label="Submenu Verkooppunten" hidden>
+            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </button>
+          <ul class="sub" id="sub-6">
+            <li><a href="/gromush-site/verkooppunten/">Alle verkooppunten</a></li>
+            <li><a href="/gromush-site/verkooppunten/knokke-heist/">Knokke-Heist</a></li>
+            <li><a href="/gromush-site/verkooppunten/damme/">Damme</a></li>
+            <li><a href="/gromush-site/verkooppunten/sluis/">Sluis</a></li>
+            <li><a href="/gromush-site/verkooppunten/brugge/">Brugge</a></li>
+            <li><a href="/gromush-site/verkooppunten/blankenberge/">Blankenberge</a></li>
+          </ul>
+        </li>
         <li class="nav-item"><a class="nav-link" href="/gromush-site/contact/">Contact</a></li>
       </ul>
     </nav>
@@ -165,38 +197,83 @@
       <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" data-error="Vul een geldig telefoonnummer in, of laat dit veld leeg.">
       <p class="err" id="err-tel"></p>
     </div>
-    <fieldset class="soorten field-wide" id="f-soorten" tabindex="-1" data-field="soorten" data-label="Soorten" data-prefill="soort">
-      <legend>Welke soorten wil je proeven?</legend>
-      <div class="chips">
-<label class="chip" style="--tint:var(--tint-gele)">
-  <input type="checkbox" name="soorten" value="Gele oesterzwam" data-key="gele" data-slug="gele-oesterzwam" id="chk-gele">
-  <span class="chip-face"><span class="chip-letter" aria-hidden="true">A</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Gele oesterzwam</span>
-</label>
-<label class="chip" style="--tint:var(--tint-roze)">
-  <input type="checkbox" name="soorten" value="Roze oesterzwam" data-key="roze" data-slug="roze-oesterzwam" id="chk-roze">
-  <span class="chip-face"><span class="chip-letter" aria-hidden="true">B</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Roze oesterzwam</span>
-</label>
-<label class="chip" style="--tint:var(--tint-witte)">
-  <input type="checkbox" name="soorten" value="Witte oesterzwam" data-key="witte" data-slug="witte-oesterzwam" id="chk-witte">
-  <span class="chip-face"><span class="chip-letter" aria-hidden="true">C</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Witte oesterzwam</span>
-</label>
-<label class="chip" style="--tint:var(--tint-blauwe)">
-  <input type="checkbox" name="soorten" value="Blauwe oesterzwam" data-key="blauwe" data-slug="blauwe-oesterzwam" id="chk-blauwe">
-  <span class="chip-face"><span class="chip-letter" aria-hidden="true">D</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Blauwe oesterzwam</span>
-</label>
-<label class="chip" style="--tint:var(--tint-grijze)">
-  <input type="checkbox" name="soorten" value="Grijze oesterzwam" data-key="grijze" data-slug="grijze-oesterzwam" id="chk-grijze">
-  <span class="chip-face"><span class="chip-letter" aria-hidden="true">E</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Grijze oesterzwam</span>
-</label>
-<label class="chip" style="--tint:var(--tint-italiaanse)">
-  <input type="checkbox" name="soorten" value="Italiaanse oesterzwam" data-key="italiaanse" data-slug="italiaanse-oesterzwam" id="chk-italiaanse">
-  <span class="chip-face"><span class="chip-letter" aria-hidden="true">F</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Italiaanse oesterzwam</span>
-</label>
-        <label class="chip">
-          <input type="checkbox" name="soorten" value="Verras me" id="chk-soorten-1">
-          <span class="chip-face chip-face--plain"><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Verras me</span>
-        </label>
+    <fieldset class="soorten builder field-wide" id="f-box" tabindex="-1" data-field="box" data-builder data-label="ProefBox" data-total-label="Totaal" data-step="100" data-max="500" data-min="100" data-unit="g" data-total="Samen: {total} van {max} g" data-refuse="Dat past niet: je ProefBox weegt maximaal {max} g. Met {grams} g {soort} erbij kom je op {sum} g. Neem eerst minder van een andere soort." data-error="Kies minstens 100 g van een soort." data-prefill="soort" aria-describedby="rule-box">
+      <legend>Stel je ProefBox samen</legend>
+      <p class="builder-rule" id="rule-box">Kies per soort hoeveel je wil proeven, in stappen van 100 g. Samen weegt je ProefBox maximaal 500 g.</p>
+      <ul class="builder-list">
+        <li class="builder-row" style="--tint:var(--tint-gele)">
+          <label class="builder-name" for="g-gele"><span class="chip-letter" aria-hidden="true">A</span>Gele oesterzwam</label>
+          <select class="builder-select" id="g-gele" name="Gele oesterzwam" data-variety="Gele oesterzwam" data-key="gele" data-slug="gele-oesterzwam">
+            <option value="0 g">0 g</option>
+            <option value="100 g">100 g</option>
+            <option value="200 g">200 g</option>
+            <option value="300 g">300 g</option>
+            <option value="400 g">400 g</option>
+            <option value="500 g">500 g</option>
+          </select>
+        </li>
+        <li class="builder-row" style="--tint:var(--tint-roze)">
+          <label class="builder-name" for="g-roze"><span class="chip-letter" aria-hidden="true">B</span>Roze oesterzwam</label>
+          <select class="builder-select" id="g-roze" name="Roze oesterzwam" data-variety="Roze oesterzwam" data-key="roze" data-slug="roze-oesterzwam">
+            <option value="0 g">0 g</option>
+            <option value="100 g">100 g</option>
+            <option value="200 g">200 g</option>
+            <option value="300 g">300 g</option>
+            <option value="400 g">400 g</option>
+            <option value="500 g">500 g</option>
+          </select>
+        </li>
+        <li class="builder-row" style="--tint:var(--tint-witte)">
+          <label class="builder-name" for="g-witte"><span class="chip-letter" aria-hidden="true">C</span>Witte oesterzwam</label>
+          <select class="builder-select" id="g-witte" name="Witte oesterzwam" data-variety="Witte oesterzwam" data-key="witte" data-slug="witte-oesterzwam">
+            <option value="0 g">0 g</option>
+            <option value="100 g">100 g</option>
+            <option value="200 g">200 g</option>
+            <option value="300 g">300 g</option>
+            <option value="400 g">400 g</option>
+            <option value="500 g">500 g</option>
+          </select>
+        </li>
+        <li class="builder-row" style="--tint:var(--tint-blauwe)">
+          <label class="builder-name" for="g-blauwe"><span class="chip-letter" aria-hidden="true">D</span>Blauwe oesterzwam</label>
+          <select class="builder-select" id="g-blauwe" name="Blauwe oesterzwam" data-variety="Blauwe oesterzwam" data-key="blauwe" data-slug="blauwe-oesterzwam">
+            <option value="0 g">0 g</option>
+            <option value="100 g">100 g</option>
+            <option value="200 g">200 g</option>
+            <option value="300 g">300 g</option>
+            <option value="400 g">400 g</option>
+            <option value="500 g">500 g</option>
+          </select>
+        </li>
+        <li class="builder-row" style="--tint:var(--tint-grijze)">
+          <label class="builder-name" for="g-grijze"><span class="chip-letter" aria-hidden="true">E</span>Grijze oesterzwam</label>
+          <select class="builder-select" id="g-grijze" name="Grijze oesterzwam" data-variety="Grijze oesterzwam" data-key="grijze" data-slug="grijze-oesterzwam">
+            <option value="0 g">0 g</option>
+            <option value="100 g">100 g</option>
+            <option value="200 g">200 g</option>
+            <option value="300 g">300 g</option>
+            <option value="400 g">400 g</option>
+            <option value="500 g">500 g</option>
+          </select>
+        </li>
+        <li class="builder-row" style="--tint:var(--tint-italiaanse)">
+          <label class="builder-name" for="g-italiaanse"><span class="chip-letter" aria-hidden="true">F</span>Italiaanse oesterzwam</label>
+          <select class="builder-select" id="g-italiaanse" name="Italiaanse oesterzwam" data-variety="Italiaanse oesterzwam" data-key="italiaanse" data-slug="italiaanse-oesterzwam">
+            <option value="0 g">0 g</option>
+            <option value="100 g">100 g</option>
+            <option value="200 g">200 g</option>
+            <option value="300 g">300 g</option>
+            <option value="400 g">400 g</option>
+            <option value="500 g">500 g</option>
+          </select>
+        </li>
+      </ul>
+      <div class="builder-total" data-builder-total hidden>
+        <p class="builder-sum" aria-live="polite" aria-atomic="true" data-builder-sum></p>
+        <span class="builder-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
       </div>
+      <p class="builder-msg" aria-live="polite" data-builder-msg></p>
+      <p class="err" id="err-box"></p>
     </fieldset>
     <div class="field field-wide" data-field="bericht" data-label="Bericht">
       <label for="f-bericht">Bericht (optioneel)</label>
@@ -284,22 +361,22 @@
         </ul>
       </div>
       <div class="foot-col">
-        <h2 class="foot-title"><a href="/gromush-site/ons-verhaal/">Ons verhaal</a></h2>
+        <h2 class="foot-title"><a href="/gromush-site/kwekerij/">Kwekerij</a></h2>
         <ul>
-          <li><a href="/gromush-site/ons-verhaal/">Over Anthony</a></li>
-          <li><a href="/gromush-site/ons-verhaal/kweekproces/">Kweekproces</a></li>
-          <li><a href="/gromush-site/ons-verhaal/buitenkweek/">Buitenkweek</a></li>
-          <li><a href="/gromush-site/ons-verhaal/adopteer/">Adopteer</a></li>
+          <li><a href="/gromush-site/kwekerij/">De kweker</a></li>
+          <li><a href="/gromush-site/kwekerij/binnenkweek/">Binnenkweek</a></li>
+          <li><a href="/gromush-site/kwekerij/buitenkweek/">Buitenkweek</a></li>
+          <li><a href="/gromush-site/kwekerij/adopteer/">Adopteer</a></li>
         </ul>
       </div>
       <div class="foot-col">
-        <h2 class="foot-title"><a href="/gromush-site/leveringsregio/">Leveringsregio</a></h2>
+        <h2 class="foot-title"><a href="/gromush-site/verkooppunten/">Verkooppunten</a></h2>
         <ul>
-          <li><a href="/gromush-site/leveringsregio/knokke-heist/">Knokke-Heist</a></li>
-          <li><a href="/gromush-site/leveringsregio/damme/">Damme</a></li>
-          <li><a href="/gromush-site/leveringsregio/sluis/">Sluis</a></li>
-          <li><a href="/gromush-site/leveringsregio/brugge/">Brugge</a></li>
-          <li><a href="/gromush-site/leveringsregio/blankenberge/">Blankenberge</a></li>
+          <li><a href="/gromush-site/verkooppunten/knokke-heist/">Knokke-Heist</a></li>
+          <li><a href="/gromush-site/verkooppunten/damme/">Damme</a></li>
+          <li><a href="/gromush-site/verkooppunten/sluis/">Sluis</a></li>
+          <li><a href="/gromush-site/verkooppunten/brugge/">Brugge</a></li>
+          <li><a href="/gromush-site/verkooppunten/blankenberge/">Blankenberge</a></li>
         </ul>
       </div>
     </div>

@@ -14,8 +14,10 @@ and a verdict line, and saves a screenshot of the first 900 px:
   ring         homepage radial opening (S9, AC13): {paths, drawn} of the visible hyphae network, where drawn counts
                paths fully drawn (visible, opacity > 0, no dash offset); null on pages without it. Fails unless
                drawn == paths. Only measurable from 1100 px (below, the opening shows its list instead).
-  recipes      /inspiratie/ (S18, AD14): {articles, readable}: recipe articles in the page and how many are visible
+  recipes      /in-de-keuken/ (S18, AD14): {articles, readable}: recipe articles in the page and how many are visible
                with a title, ingredients and steps; null on pages without them. Fails unless readable == articles.
+  strike       audience checklist note (v2 S1, R17, AC13): {items, struck} after scrolling through the page: struck
+               counts questions with class is-struck or a strike SVG; null on pages without the note. Fails unless 0.
 Verdict "nojs ok", or "nojs FAIL: ..." with exit 1.
 """
 import base64
@@ -41,6 +43,9 @@ forms:[...document.forms].map(f=>({id:f.id||null,visible:vis(f),method:f.getAttr
  fields:[...f.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(vis).length})),
 imgsBroken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.currentSrc||i.src),
 sw:document.documentElement.scrollWidth,
+strike:(()=>{const l=document.querySelector('.aud-questions');if(!l)return null;const h=document.documentElement.scrollHeight;
+ for(let y=0;y<=h;y+=300)scrollTo(0,y);scrollTo(0,0);
+ return {items:l.children.length,struck:[...l.children].filter(li=>li.classList.contains('is-struck')||li.querySelector('.strike-svg')).length}})(),
 recipes:(()=>{const a=[...document.querySelectorAll('article.rc-article')];if(!a.length)return null;
  return {articles:a.length,readable:a.filter(x=>vis(x)&&vis(x.querySelector('h3'))&&x.querySelectorAll('.rc-ingredients li').length&&x.querySelectorAll('.rc-steps li').length).length}})(),
 ring:(()=>{const g=[...document.querySelectorAll('.ring-svg .ring-hy')].find(x=>getComputedStyle(x).display!=='none');if(!g)return null;
@@ -75,6 +80,8 @@ def main(argv):
             fails.append(f"{k} not visible")
     if r["nav"] is False:
         fails.append("nav not visible")
+    if r.get("strike") and r["strike"]["struck"]:
+        fails.append(f"{r['strike']['struck']} checklist question(s) struck without JS")
     if r["sections"] is False:
         fails.append("a section is hidden or empty")
     fails += [f"form {f['id'] or '?'} not visible" for f in r["forms"] if not f["visible"]]

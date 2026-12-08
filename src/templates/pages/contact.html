@@ -53,7 +53,7 @@
     <p class="lede">{{ site.name }} vertrekt vanuit {{ site.municipality }} en bouwt aan een lokaal netwerk rond verse, ambachtelijk gekweekte oesterzwammen. We willen de verbinding versterken tussen kweker, keuken, winkel en liefhebber.</p>
     <ul class="ct-towns" aria-label="Leveringsregio">
 {% for t in towns %}
-      <li>{% include "partials/button.html" with {"label": t.name, "path": "/leveringsregio/" + t.slug + "/", "kind": "link"} %}</li>
+      <li>{% include "partials/button.html" with {"label": t.name, "path": "/verkooppunten/" + t.slug + "/", "kind": "link"} %}</li>
 {% endfor %}
     </ul>
   </div>

@@ -1,0 +1,60 @@
+{
+  "_note": "v2 PRD R2, plan AD25 (S3): v1 URLs that moved. The build renders a forward page at every 'from' (layouts/forward.html: noindex, meta refresh 0 and a canonical to 'to', one visible link labelled 'label'); never in the sitemap. 'to' must be a page this build renders. The build fails when a page template still renders a 'from' path. /inspiratie/ forwards until S14 builds the Inspiratie hub; then remove its entry.",
+  "redirects": [
+    {
+      "from": "/ons-verhaal/",
+      "to": "/kwekerij/",
+      "label": "De kweker"
+    },
+    {
+      "from": "/ons-verhaal/kweekproces/",
+      "to": "/kwekerij/binnenkweek/",
+      "label": "Binnenkweek"
+    },
+    {
+      "from": "/ons-verhaal/buitenkweek/",
+      "to": "/kwekerij/buitenkweek/",
+      "label": "Buitenkweek"
+    },
+    {
+      "from": "/ons-verhaal/adopteer/",
+      "to": "/kwekerij/adopteer/",
+      "label": "Adopteer"
+    },
+    {
+      "from": "/leveringsregio/",
+      "to": "/verkooppunten/",
+      "label": "Verkooppunten"
+    },
+    {
+      "from": "/leveringsregio/knokke-heist/",
+      "to": "/verkooppunten/knokke-heist/",
+      "label": "Verkooppunten Knokke-Heist"
+    },
+    {
+      "from": "/leveringsregio/damme/",
+      "to": "/verkooppunten/damme/",
+      "label": "Verkooppunten Damme"
+    },
+    {
+      "from": "/leveringsregio/sluis/",
+      "to": "/verkooppunten/sluis/",
+      "label": "Verkooppunten Sluis"
+    },
+    {
+      "from": "/leveringsregio/brugge/",
+      "to": "/verkooppunten/brugge/",
+      "label": "Verkooppunten Brugge"
+    },
+    {
+      "from": "/leveringsregio/blankenberge/",
+      "to": "/verkooppunten/blankenberge/",
+      "label": "Verkooppunten Blankenberge"
+    },
+    {
+      "from": "/inspiratie/",
+      "to": "/in-de-keuken/",
+      "label": "In de keuken"
+    }
+  ]
+}

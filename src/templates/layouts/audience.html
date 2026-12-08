@@ -4,9 +4,10 @@
 
    Everything shared is data: the layout finds its audience in audiences.json by the page path and reads
      primary_actions                 the R18 action(s), rendered by partials/audience_actions.html in hero and slot
-     page.hero      {title, tagline?, lede, image?, secondary? {label, path}}
-     page.problem   {title, lede?, points: [{text, anchor?}]}   anchor = id of a section on the page that answers it
-     page.offer     {title, lede?, points: [{title, text}]}
+     page.hero      {overline?, title, tagline?, lede, text?: [str], image?, secondary? {label, path}}
+     page.problem   {title, lede?, points: [{text, anchor?}]}   anchor = id of the element that answers it (a section
+                    or a heading inside one); the pen strike (v2 R17, AD24, js/strike.js) watches that element's section
+     page.offer     {id?, title, lede?, text?: [str], points?: [{title, text?}], bullets?: [str]}
      page.closing   {title, text?, points?: [str]}
    A page fills title and description (S8) and may add its own sections in these blocks, in page order:
      intro      between hero and problem (e.g. the Grootkeukens start-up statement, R19)
@@ -21,11 +22,17 @@
 <section class="section aud-hero" data-template="audience" data-section="hero" aria-labelledby="aud-title">
   <div class="wrap aud-hero-grid">
     <div class="aud-hero-text">
+{% if p.hero.get("overline") %}
+      <p class="overline">{{ p.hero.overline }}</p>
+{% endif %}
       <h1 id="aud-title">{{ p.hero.title }}</h1>
 {% if p.hero.get("tagline") %}
       <p class="hand aud-tagline">{{ p.hero.tagline }}</p>
 {% endif %}
       <p class="lede">{{ p.hero.lede }}</p>
+{% for para in p.hero.get("text", []) %}
+      <p class="aud-hero-more">{{ para }}</p>
+{% endfor %}
 {% include "partials/audience_actions.html" with {"audience": audience, "secondary": p.hero.get("secondary")} %}
     </div>
 {% if p.hero.get("image") %}
@@ -46,7 +53,7 @@
 {% if p.problem.get("lede") %}
       <p class="lede">{{ p.problem.lede }}</p>
 {% endif %}
-      <ul class="aud-questions">
+      <ul class="aud-questions" data-strike>
 {% for point in p.problem.points %}
 {% if point.get("anchor") %}
         <li><a href="#{{ point.anchor }}"><span>{{ point.text }}</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-hand-arrow"/></svg></a></li>
@@ -58,16 +65,29 @@
     </div>
 {% block problem %}{% endblock %}
 </section>
-<section class="aud-offer" data-section="aanbod" aria-labelledby="aud-offer-title">
+<section class="aud-offer"{% if p.offer.get("id") %} id="{{ p.offer.id }}"{% endif %} data-section="aanbod" aria-labelledby="aud-offer-title">
 {% include "partials/section_head.html" with {"id": "aud-offer-title", "title": p.offer.title, "lede": p.offer.get("lede")} %}
-    <ul class="aud-offer-list">
-{% for point in p.offer.points %}
-      <li><h3>{{ point.title }}</h3><p>{{ point.text }}</p></li>
+{% for para in p.offer.get("text", []) %}
+    <p class="aud-offer-text">{{ para }}</p>
+{% endfor %}
+{% if p.offer.get("bullets") %}
+    <ul class="aud-bullets">
+{% for item in p.offer.bullets %}
+      <li>{{ item }}</li>
 {% endfor %}
     </ul>
+{% endif %}
+{% if p.offer.get("points") %}
+    <ul class="aud-offer-list">
+{% for point in p.offer.points %}
+      <li><h3>{{ point.title }}</h3>{% if point.get("text") %}<p>{{ point.text }}</p>{% endif %}</li>
+{% endfor %}
+    </ul>
+{% endif %}
 {% block offer %}{% endblock %}
 </section>
 </div>
 {% block sections %}{% endblock %}
 {% include "partials/closing_banner.html" with {"id": "aud-slot-title", "section": "slot", "title": p.closing.title, "text": p.closing.get("text"), "points": p.closing.get("points"), "audience": audience} %}
+<script src="{{ url('/js/strike.js') }}" defer></script>
 {% endblock %}

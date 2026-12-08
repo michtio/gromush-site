@@ -1,10 +1,10 @@
 /* Keyboard and disclosure check of the site header (S4; R6, R38). Run via check.py at 1440 and at 390:
    python3 -I tools/check.py <url> 390 "$(cat tools/nav-a11y.js)"   -> ok
    - no positive tabindex anywhere (so Tab follows DOM order); every nav link, disclosure button, dropdown link and
-     the CTA is focusable and visible when reached (focus() lands on it while it is rendered and not inert);
+     the CTA (between 1024 and 1279 px hidden, v2 AD26: a submenu holds the ProefBox link instead) is focusable and visible when reached (focus() lands on it while it is rendered and not inert);
    - each disclosure button: aria-expanded false and its list hidden; activating it sets true and shows the list;
      Escape from inside the list closes it and returns focus to the button; activating again closes it;
-   - below 900 px: the menu button comes before the nav in DOM order (Tab goes from the button into the panel),
+   - below 1024 px (v2 AD26): the menu button comes before the nav in DOM order (Tab goes from the button into the panel),
      opens the panel (aria-expanded, label), its targets are at least 44 px, and Escape closes it and returns
      focus to the button.
    Synthetic events: element.click() stands in for Enter/Space on a <button>, and an Escape keydown on the focused
@@ -19,7 +19,7 @@
   await document.fonts.ready; await wait(200);
   const nav = document.getElementById('main-nav');
   const btn = document.querySelector('.menu-btn');
-  const wide = innerWidth >= 900;
+  const wide = innerWidth >= 1024;
   if (!nav) return JSON.stringify(['no #main-nav']);
   if (document.querySelector('[tabindex]:not([tabindex="0"]):not([tabindex="-1"])')) errs.push('positive tabindex present');
   if (!wide) {
@@ -32,7 +32,7 @@
     if (btn.getAttribute('aria-label') === closedLabel) errs.push('menu button label does not change');
   } else if (btn && vis(btn)) errs.push('menu button visible on a wide screen');
   const toggles = [...nav.querySelectorAll('.sub-toggle')];
-  if (toggles.length !== 3) errs.push('expected 3 dropdowns, got ' + toggles.length);
+  if (toggles.length !== 6) errs.push('expected 6 dropdowns, got ' + toggles.length);  // v2 R1: all but Contact
   nav.querySelectorAll('.nav-link').forEach(reach);
   for (const t of toggles) {
     const sub = document.getElementById(t.getAttribute('aria-controls'));
@@ -52,7 +52,12 @@
     if (t.getAttribute('aria-expanded') !== 'false' || vis(sub)) errs.push('second activation does not close: ' + name(t));
   }
   const cta = document.querySelector('.site-header .btn-cta');
-  if (!cta) errs.push('no CTA'); else reach(cta);
+  // v2 S3, AD26: between 1024 and 1279 px the header CTA steps out; the Bestel submenu carries the same link
+  const ctaOut = innerWidth >= 1024 && innerWidth < 1280;
+  if (!cta) errs.push('no CTA');
+  else if (!ctaOut) reach(cta);
+  else if (vis(cta)) errs.push('CTA visible between 1024 and 1279 px (AD26)');
+  if (!nav.querySelector('.sub a[href$="/proefbox/"]')) errs.push('no ProefBox link in a submenu (AD26)');
   if (!wide) {
     nav.querySelector('.nav-link').focus();
     esc(); await wait();

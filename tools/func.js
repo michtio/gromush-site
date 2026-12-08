@@ -2,6 +2,7 @@
    python3 -I tools/check.py <url>/proefbox/ 390 "$(cat tools/func.js)"   -> ok   (or a JSON list of failures)
    Navigation is intercepted through the test seam of js/forms.js: GroMushForms.navigate(url) is replaced by a
    recorder, so the mailto: URL that submitRequest() would open is read instead of handed to the OS.
+   v2 S6: the varieties are the ProefBox builder now (one select per variety; tools/func_proefbox.js checks it).
    Steps: empty submit (focus on the first invalid field, aria-invalid + aria-describedby, nothing opened); a request
    without an email address (AC30); a valid request (subject names the ProefBox, the body holds every filled field
    as "Label: value" with RFC 6068 encoding, AC28); the hand-off note (address and phone, focus, no "received"
@@ -21,11 +22,11 @@ ok(form.getAttribute('action').startsWith('mailto:info@gromush.be?subject=')&&fo
 btn.click();await w(60);
 ok(urls.length===0,'empty submit opened a mailto');
 ok(document.activeElement&&document.activeElement.id==='f-naam','empty submit: focus not on #f-naam but '+(document.activeElement&&document.activeElement.id));
-ok(JSON.stringify(errs())===JSON.stringify(['err-naam','err-zaak','err-type','err-email','err-gemeente']),'empty submit errors: '+errs());
+ok(JSON.stringify(errs())===JSON.stringify(['err-naam','err-zaak','err-type','err-email','err-gemeente','err-box']),'empty submit errors: '+errs()); // err-box: the v2 S6 builder needs at least 100 g
 ok($('#f-naam').getAttribute('aria-invalid')==='true'&&($('#f-naam').getAttribute('aria-describedby')||'').split(' ').includes('err-naam'),'aria-invalid/aria-describedby on #f-naam');
 ok(location.href===startHref,'page navigated');
 // 2. AC30: everything but the email address
-set('#f-naam','Jan Peeters');set('#f-zaak','Bistro De Zwam & Co');set('#f-type','Grootkeuken');set('#f-gemeente','Damme');
+set('#f-naam','Jan Peeters');set('#f-zaak','Bistro De Zwam & Co');set('#f-type','Grootkeuken');set('#f-gemeente','Damme');set('#g-gele','200 g');
 set('#f-email','jan@');btn.click();await w(60);
 ok(urls.length===0,'invalid email opened a mailto');
 ok(document.activeElement.id==='f-email'&&JSON.stringify(errs())==='["err-email"]','AC30: focus/flag on email: '+document.activeElement.id+' '+errs());
@@ -33,7 +34,6 @@ set('#f-email','');btn.click();await w(60);
 ok(urls.length===0&&document.activeElement.id==='f-email','AC30: empty email');
 // 3. AC28: a valid request
 set('#f-email','jan@voorbeeld.be');set('#f-tel','0499 12 34 56');
-$('#chk-gele').click();form.querySelector('input[value="Verras me"]').click();
 const msg='Graag een box voor vrijdag.\nKan dat? 100% zeker & #1 = top';
 set('#f-bericht',msg);
 ok(!$('#f-email').hasAttribute('aria-invalid'),'email still invalid after fix');
@@ -44,7 +44,7 @@ ok(u.startsWith('mailto:info@gromush.be?'),'URL does not start mailto:info@gromu
 const q={};u.slice(u.indexOf('?')+1).split('&').forEach(p=>{const i=p.indexOf('=');q[p.slice(0,i)]=decodeURIComponent(p.slice(i+1))});
 ok(/ProefBox/.test(q.subject||''),'subject: '+q.subject);
 const body=q.body||'';
-['Naam: Jan Peeters','Zaak: Bistro De Zwam & Co','Type zaak: Grootkeuken','E-mail: jan@voorbeeld.be','Leveringsgemeente: Damme','Telefoon: 0499 12 34 56','Soorten: Gele oesterzwam, Verras me','Bericht:\r\nGraag een box voor vrijdag.\r\nKan dat? 100% zeker & #1 = top']
+['Naam: Jan Peeters','Zaak: Bistro De Zwam & Co','Type zaak: Grootkeuken','E-mail: jan@voorbeeld.be','Leveringsgemeente: Damme','Telefoon: 0499 12 34 56','Gele oesterzwam: 200 g','Totaal: 200 g','Bericht:\r\nGraag een box voor vrijdag.\r\nKan dat? 100% zeker & #1 = top']
  .forEach(s=>ok(body.includes(s),'body misses '+JSON.stringify(s)));
 ok(!/[ +#]/.test(u.slice(u.indexOf('?')))&&u.includes('%0D%0A')&&u.includes('%26')&&u.includes('%23'),'RFC 6068 encoding (spaces, &, #, CRLF)');
 // AC29: the hand-off note

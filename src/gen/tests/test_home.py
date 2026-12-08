@@ -23,7 +23,7 @@ RING_SHA = "7ef8ec82548765d8c0be8b00f4707225c3c3b86391e6e34a96503fa4a1b8a3d9"
 MAP_SHA = "76b3a8c4b2fbb62a02ec44ed6e4c0d2fb022ae2bf71835d482933c0479377dfe"
 SIX = {"gele": "Gele oesterzwam", "roze": "Roze oesterzwam", "witte": "Witte oesterzwam",
        "blauwe": "Blauwe oesterzwam", "italiaanse": "Italiaanse oesterzwam", "grijze": "Grijze oesterzwam"}
-SCENES = ["opening", "levering", "assortiment", "kweek", "tafels", "kweker", "proefbox"]  # R11
+SCENES = ["opening", "assortiment", "wist-je-dat", "levering", "kweker", "kweek", "tafels", "proefbox"]  # v2: Anthony's block order 1-9 (decision 2026-12-08); blocks 2 and 4 follow in Phase 2
 
 
 def sha(text):
@@ -114,6 +114,31 @@ class Homepage(unittest.TestCase):
         self.edit("towns", lambda t: t["towns"][0]["map"].update(x=100, y=700))
         with self.assertRaisesRegex((b.BuildError, TemplateError), "not on the drawn delivery route"):
             self.render()
+
+    def test_did_you_know_numbers_have_a_source_and_no_claims(self):  # v2 S5: R16, R22
+        main = self.render()
+        block = main[main.index('data-scene="wist-je-dat"'):main.index('data-scene="kweek"')]
+        self.assertIn("per 100 gram, rauw", block)
+        self.assertIn("Bron: USDA FoodData Central", block)
+        for fdc in ("168580", "174036", "171077"):
+            self.assertIn(f"FDC {fdc}", block)
+        self.assertEqual(len(re.findall(r'<tr><th scope="row">', block)), 4)
+        for claim in ("eiwitrijk", "gezond", "hartvriendelijk", "bioactie", "superfood", "voedingswaarde", "cholesterol"):
+            self.assertNotIn(claim, block.lower())
+        self.assertIn('href="/gromush-site/in-de-keuken/"', block)
+
+    def test_outdoor_series_is_the_plan(self):  # v2 S5: R22, R23
+        main = self.render()
+        part = main[main.index('kweek-part--buiten'):main.index('data-scene="tafels"')]
+        self.assertIn("gepland voor 2027", part)
+        self.assertEqual(re.findall(r'buiten-(zagen|broed|tape|vruchten)-400\.avif', part), ["zagen", "broed", "tape", "vruchten"])
+        self.assertIn('href="/gromush-site/kwekerij/buitenkweek/"', part)
+
+    def test_network_grows_on_load_not_on_scroll(self):  # v2 R18 (P8)
+        js = (b.ROOT / "src/static/js/home.js").read_text(encoding="utf-8")
+        ring = js[js.index("function initRing"):js.index("function initDelivery")]
+        self.assertNotIn("'scroll'", ring)
+        self.assertNotIn("is-pinned", ring)
 
 
 if __name__ == "__main__":

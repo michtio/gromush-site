@@ -68,5 +68,13 @@ class TestCheckDepth(unittest.TestCase):
         self.assertIn("/a/b/: not reachable within 2 clicks", lines)
 
 
+    def test_sitemap_xml_source(self):  # v2 S3: the built sitemap.xml as the page list, base stripped
+        d = self.site({"sitemap.xml": "<urlset><url><loc>https://x.org/s/</loc></url><url><loc>https://x.org/s/a/</loc></url></urlset>",
+                       "index.html": PAGE.format('<a href="/s/a/">a</a>'), "a/index.html": PAGE.format("")})
+        self.assertEqual(check_depth.sitemap_paths(os.path.join(d, "sitemap.xml"), "/s/"), ["/", "/a/"])
+        code, lines = run([d, "--base", "/s/", "--sitemap", os.path.join(d, "sitemap.xml")])
+        self.assertEqual((code, lines[-1]), (0, "2 of 2 sitemap pages within 2 clicks (2 built, 0 pending)"))
+
+
 if __name__ == "__main__":
     unittest.main()

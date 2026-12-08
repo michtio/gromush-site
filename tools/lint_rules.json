@@ -10,8 +10,8 @@
   "text_attributes": ["alt", "title", "aria-label", "placeholder", "value"],
   "_text_attributes_note": "alt, title and aria-label as briefed. placeholder (visible in empty fields) and value (only on input type submit/button/reset, where it is the button label) are added as the stricter reading: both are text a visitor reads.",
   "meta_content": ["description", "og:*", "twitter:*", "application-name", "apple-mobile-web-app-title"],
-  "consumer_paths": ["/voor-wie/thuis/", "/inspiratie/", "/ons-verhaal/"],
-  "_consumer_paths_note": "R2a names three consumer pages: Thuis & MushLove (/voor-wie/thuis/), Inspiratie (/inspiratie/) and Ons verhaal (/ons-verhaal/, the Over Anthony page). Stricter reading: only those exact pages, not the Ons verhaal sub-pages (kweekproces, buitenkweek, adopteer). Health language anywhere else is a hit.",
+  "consumer_paths": ["/voor-wie/thuis/", "/in-de-keuken/", "/kwekerij/"],
+  "_consumer_paths_note": "R2a names three consumer pages: Thuis & MushLove (/voor-wie/thuis/), In de keuken (/in-de-keuken/, v1 Inspiratie, moved in v2 S3) and De kweker (/kwekerij/, v1 Ons verhaal, the Over Anthony page). Stricter reading: only those exact pages, not the Kwekerij sub-pages (binnenkweek, buitenkweek, adopteer). Health language anywhere else is a hit.",
   "rules": [
     {
       "id": "R1-brand",
@@ -50,8 +50,9 @@
       "id": "R3-price",
       "req": "R3",
       "ac": "AC4",
+      "except_paths": ["/kwekerij/adopteer/"],
       "pattern": "€|(?<![\\w])(?:eur|euro|euros)(?![\\w])|[$£]|\\d+\\s*,-|(?<![\\w])vanaf\\s+(?:€\\s*)?\\d[\\d.,]*|(?<![\\w%])-\\s?\\d+(?:[.,]\\d+)?\\s?%|(?<![\\w])korting\\w*|(?<![\\w])(?:prijs|prijzen)\\s*:?\\s*\\d|\\d+(?:[.,]\\d+)?\\s?%\\s*(?:korting|goedkoper|minder|reductie|voordeel|off)(?![\\w])|(?<![\\w])(?:actieprijs|promoprijs|introductieprijs|kortingscode|volumekorting|staffelprijs\\w*)",
-      "note": "No price at all (Q4): a currency sign or word (€, EUR, euro, $, £), a '12,-' price, 'vanaf' followed by a number (a 'vanaf' figure or volume tier), a discount percentage (-20%, 20% korting), 'korting' in any form, or 'prijs: 12'. A plain percentage that is not a discount (100% natuurlijk) is not a price; R2 catches '100% biologisch'."
+      "note": "No price at all (Q4): a currency sign or word (€, EUR, euro, $, £), a '12,-' price, 'vanaf' followed by a number (a 'vanaf' figure or volume tier), a discount percentage (-20%, 20% korting), 'korting' in any form, or 'prijs: 12'. A plain percentage that is not a discount (100% natuurlijk) is not a price; R2 catches '100% biologisch'. v2 S6 (v2 PRD R15, the accepted Q4 reversal): /kwekerij/adopteer/ shows Anthony's adoption price and volume discounts and is exempt; every other page still has no price until v2 S7 adds the catalogue prices and their own rules (R6 to R8)."
     },
     {
       "id": "R3-phone",
@@ -110,7 +111,7 @@
       "strip": ["gepland voor 2027"],
       "terms": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december", "jan\\.", "feb\\.", "mrt\\.", "apr\\.", "aug\\.", "sept?\\.", "okt\\.", "nov\\.", "dec\\.", "lente", "voorjaar", "zomer", "najaar", "herfst", "winter", "(?:19|20)\\d\\d", "q[1-4]", "kwartaal", "seizoen\\w*", "binnen (?:enkele|een paar|\\d+) (?:weken|maanden)"],
       "near": ["buitenkweek\\w*", "buitenteelt\\w*", "buiten gekweekt\\w*", "voedselbos\\w*", "boomstam\\w*", "houtstam\\w*", "stammen", "stam", "logs?"],
-      "near_or_paths": ["/ons-verhaal/buitenkweek/"],
+      "near_or_paths": ["/kwekerij/buitenkweek/"],
       "note": "The only timing allowed for outdoor growing is 'gepland voor 2027' (stripped before matching). Any month, season, year, quarter or 'binnen x maanden' in a sentence about outdoor growing is a hit (indoor harvest wording such as 'volgens oogst en seizoen' is R3 content, not R23); on the Buitenkweek page every such timing word is a hit, outdoor term or not. Seasons and years are the stricter reading of 'names a start month or harvest date'."
     },
     {
@@ -134,9 +135,23 @@
       "id": "R30-town",
       "req": "R30",
       "ac": "AC27",
-      "paths": ["/leveringsregio/", "/leveringsregio/knokke-heist/", "/leveringsregio/damme/", "/leveringsregio/sluis/", "/leveringsregio/brugge/", "/leveringsregio/blankenberge/"],
+      "paths": ["/verkooppunten/", "/verkooppunten/knokke-heist/", "/verkooppunten/damme/", "/verkooppunten/sluis/", "/verkooppunten/brugge/", "/verkooppunten/blankenberge/"],
       "pattern": "(?<![\\w])(?:gevestigd|gelegen|vestiging|kweken|kweek|kweekt|gekweekt|kwekerij|kweekruimte|uitvalsbasis|thuisbasis)(?![\\w])(?:\\s+[\\w'’-]+){0,3}?\\s+in\\s+(?:de\\s+(?:regio|streek)\\s+)?(?:knokke-heist|knokke|heist|damme|sluis|brugge|blankenberge)(?![\\w])|(?<![\\w])vanuit\\s+(?:de\\s+(?:regio|streek)\\s+)?(?:knokke-heist|knokke|heist|damme|sluis|brugge|blankenberge)(?![\\w])",
       "note": "Towns are delivery regions, never GroMush locations: on the hub and the five town pages, 'gevestigd / kweken / kwekerij / uitvalsbasis (up to three words) in <town>' and 'vanuit <town>' (also with 'de regio' before the town) are hits. Westkapelle is the only place named as where GroMush grows, so 'kwekerij in Westkapelle' passes. Stricter reading: Knokke-Heist counts as a town too (the briefs' 'kwekerij in de regio Knokke-Heist' becomes 'kwekerij in Westkapelle'), and so do its parts Knokke and Heist."
+    },
+    {
+      "id": "R16-claims",
+      "req": "v2 R16",
+      "ac": "v2 AC12",
+      "terms": ["antioxidant\\w*", "bioactieve stoffen", "functionele paddenstoel\\w*", "medical mushroom\\w*", "psk", "psp", "bron van plantaardige eiwitten", "bron van voedingsvezels", "boordevol goede eigenschappen", "superfood\\w*"],
+      "note": "v2 PRD R16 (specs/2026-12-08-site-v2, catalogue.md claim list): health and nutrition lines from Anthony's November briefs that are not EU-authorised claims, on every page, consumer pages included (R2a-health still allows other health words there). 'antioxidant' and 'superfood' also hit R2a-health off the consumer pages. PSK and PSP (polysaccharide-K, -peptide) are matched as whole words only."
+    },
+    {
+      "id": "R16b-debris",
+      "req": "v2 R16b",
+      "ac": "v2 R16b",
+      "pattern": "\\w\\+1\\b|kleine opmerking voor je website|(?<![\\w])(?:mokey|augst|ctea)(?![\\w])",
+      "note": "v2 PRD R16b: Anthony's notes, research citations and typos left in the product PDFs never reach the site. Citation debris is a word directly followed by '+1' (Kew+1, USU+1, catalogimages.wiley.com+1); also his note 'Kleine opmerking voor je website' and the typos Mokey, AUGST and CTEA (catalogue.md), as whole words."
     }
   ]
 }

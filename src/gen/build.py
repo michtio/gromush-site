@@ -23,8 +23,9 @@ STATIC = ROOT / "src" / "static"
 BRAND = re.compile(r"(?i)\bgro[\s_-]?mush")
 PAGE_PATH = re.compile(r"^/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*$")  # R8 + AD5: lowercase slugs, trailing slash
 DEV_PREFIX = "/_dev/"  # internal reference pages (components page): noindex, never in nav or sitemap
-DATA_FILES = ("site", "flags", "varieties", "towns", "audiences", "recipes", "future_species", "forms", "images", "nav", "wip")
-NAV_MAX_ITEMS = 6                      # R6: at most six items plus the ProefBox CTA
+DATA_FILES = ("site", "flags", "varieties", "towns", "audiences", "recipes", "future_species", "forms", "images", "nav", "wip",
+              "redirects")
+NAV_MAX_ITEMS = 7                      # v2 R1 (was v1 R6: six): at most seven items plus the ProefBox CTA
 NAV_CTA_LABEL = "Gratis ProefBox"      # R5: the header CTA, word for word
 CHEFBOX = re.compile(r"(?i)chef[\s_-]*box")  # R5/AC7: never labels the free offer
 
@@ -72,7 +73,7 @@ def validate(data):
     for key, value in data.flags.items():
         if not isinstance(value, bool):
             problems.append(f"flags.json: {key} must be true or false")
-    for key in ("certified_organic", "startup_phase", "show_future_species", "phone_published"):
+    for key in ("certified_organic", "startup_phase", "show_future_species", "phone_published", "adopt_logs"):
         if key not in data.flags:
             problems.append(f"flags.json: missing {key}")
     seen = set()
@@ -101,11 +102,12 @@ def validate(data):
 
 
 def validate_nav(nav):
-    """R5, R6, R8 on nav.json: item count, CTA label and path, URL shape, no ChefBox label."""
+    """R5, R6, R8 (v2 R1) on nav.json: item count, CTA label and path, URL shape, no ChefBox label. A nav path
+    may carry a query and fragment (v2 S3: Bestel points at /contact/?reden=...#formulier); its path part is checked."""
     problems = []
     items = nav.get("main", [])
     if not 1 <= len(items) <= NAV_MAX_ITEMS:
-        problems.append(f"nav.json: {len(items)} items; the primary navigation holds 1 to {NAV_MAX_ITEMS} (R6)")
+        problems.append(f"nav.json: {len(items)} items; the primary navigation holds 1 to {NAV_MAX_ITEMS} (v2 R1)")
     cta = nav.get("cta") or {}
     if cta.get("label") != NAV_CTA_LABEL or cta.get("path") != "/proefbox/":
         problems.append(f"nav.json: the CTA must be {NAV_CTA_LABEL!r} to /proefbox/ (R5, R6)")
@@ -122,7 +124,7 @@ def validate_nav(nav):
         label = link.get("label", link.get("title", ""))
         if CHEFBOX.search(label):
             problems.append(f"nav.json: {label!r}: ChefBox never labels a navigation link (R5)")
-        if "path" in link and not PAGE_PATH.match(link["path"]):
+        if "path" in link and not PAGE_PATH.match(re.split(r"[?#]", link["path"], maxsplit=1)[0]):
             problems.append(f"nav.json: path {link['path']!r} breaks the URL scheme (R8, AD5)")
     return problems
 
@@ -135,7 +137,7 @@ def resolve_nav(nav, varieties, towns):
             if link.get("from") == "varieties":
                 out += [AttrDict(label=v.name, path=f"/zwammen/{v.slug}/") for v in varieties]
             elif link.get("from") == "towns":
-                out += [AttrDict(label=t.name, path=f"/leveringsregio/{t.slug}/")
+                out += [AttrDict(label=t.name, path=f"/verkooppunten/{t.slug}/")
                         for t in sorted(towns, key=lambda t: t.nav_order)]
             else:
                 out.append(link)
@@ -263,11 +265,11 @@ TOWN_COPY = ("title", "description", "image", "subtitle", "tagline", "intro", "r
 
 
 def town_pages(env, towns, targets):
-    """S19, R28: /leveringsregio/<slug>/ from towns/gemeente.html for every delivery town in towns.json.
+    """S19, R28: /verkooppunten/<slug>/ from towns/gemeente.html for every delivery town in towns.json.
     A page template at the same path is an error."""
     out = []
     for t in sorted(towns, key=lambda t: t.nav_order):
-        path = f"/leveringsregio/{t.slug}/"
+        path = f"/verkooppunten/{t.slug}/"
         target = path.lstrip("/") + "index.html"
         if target in targets:
             raise BuildError(f"{path}: rendered by {TOWN_TEMPLATE} and by a page template")
@@ -280,19 +282,36 @@ def town_pages(env, towns, targets):
     return out
 
 
-def forward_pages(env, all_varieties, targets):
-    """AD17, R17: /zwammen/<slug>/ for every variety out of the range: noindex, refresh and canonical to /zwammen/."""
+def forward_pages(env, all_varieties, redirects, targets):
+    """Forward pages (layouts/forward.html: noindex, meta refresh 0 and a canonical to the target, one visible link):
+    AD17, R17: /zwammen/<slug>/ for every variety out of the range, to /zwammen/; v2 R2, AD25: every moved v1 URL in
+    redirects.json, to its v2 page. A page template at a forward path, or a target no page renders, is an error."""
+    items = [(f"/zwammen/{v.slug}/", "/zwammen/", v.slug,
+              AttrDict(title=f"{v.name} · niet meer in het assortiment",
+                       description=f"De {v.name.lower()} zit niet meer in het assortiment van GroMush. "
+                                   "Bekijk alle zwammen die we nu kweken.",
+                       heading=v.name, text=f"De {v.name.lower()} zit niet meer in ons assortiment.",
+                       link="Bekijk alle zwammen"))
+             for v in all_varieties if not v.in_range]
+    items += [(r["from"], r.to, r["from"],
+               AttrDict(title=f"{r.label}: deze pagina is verhuisd",
+                        description=f"Deze pagina heeft een nieuw adres: {r.label} op de site van GroMush. "
+                                    "Je wordt meteen doorgestuurd.",
+                        heading=r.label, text="Deze pagina is verhuisd naar een nieuw adres.",
+                        link=f"Ga naar {r.label}"))
+              for r in redirects]
     out = []
-    for v in all_varieties:
-        if v.in_range:
-            continue
-        path = f"/zwammen/{v.slug}/"
+    for path, to, name, fw in items:
         target = path.lstrip("/") + "index.html"
+        if not PAGE_PATH.match(path) or not PAGE_PATH.match(to):
+            raise BuildError(f"forward {path} -> {to}: breaks the URL scheme (R8, AD5)")
         if target in targets:
-            raise BuildError(f"{path}: {v.slug} is out of the range (in_range false) but a page template renders it")
+            raise BuildError(f"{path}: a forward page (out of the range or moved, redirects.json) but a page template renders it")
+        if to.lstrip("/") + "index.html" not in targets:
+            raise BuildError(f"{path}: forward target {to} is not a page this build renders")
         html = env.get("layouts/forward.html").render(
-            {"page": AttrDict(path=path, template="layouts/forward.html", dev=False), "variety": v})
-        out.append((f"layouts/forward.html ({v.slug})", target, path, html))
+            {"page": AttrDict(path=path, template="layouts/forward.html", dev=False), "forward": AttrDict(fw, to=to)})
+        out.append((f"layouts/forward.html ({name})", target, path, html))
     return out
 
 
@@ -390,7 +409,7 @@ def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, stat
         rendered += product_pages(env, varieties, {target for _, target, _, _ in rendered})
     if (Path(templates) / TOWN_TEMPLATE).is_file():
         rendered += town_pages(env, data.towns.towns, {target for _, target, _, _ in rendered})
-    rendered += forward_pages(env, data.varieties, {target for _, target, _, _ in rendered})
+    rendered += forward_pages(env, data.varieties, data.redirects.redirects, {target for _, target, _, _ in rendered})
     rendered += wip_pages(env, data.wip, {target for _, target, _, _ in rendered})
     written = write_pages(rendered, out, data.site, helpers["abs_url"], env.globals["og_image"](data.site.seo.og_image))
     for src in sorted(p for p in Path(static).rglob("*") if p.is_file() and p.name != ".DS_Store"):

@@ -1,4 +1,4 @@
-/* Leveringsregio: the hub /leveringsregio/ (S20, template H-lite) and the town pages /leveringsregio/<slug>/ (S19,
+/* Leveringsregio: the hub /verkooppunten/ (S20, template H-lite) and the town pages /verkooppunten/<slug>/ (S19,
    template H). The hub's map is the homepage's delivery map in its static state (css/home.css, .lv1 without .is-live);
    this file only adds what the hub needs on top of it. The town pages reuse the audience hero (site.css .aud-hero),
    the taped grid-paper note, the audience grid and the closing band. */

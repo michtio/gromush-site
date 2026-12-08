@@ -3,7 +3,7 @@
 #
 #   tools/qa.sh /                          one page
 #   tools/qa.sh / /zwammen/ /proefbox/     several pages
-#   tools/qa.sh --all                      every page in docs/ (every index.html)
+#   tools/qa.sh --all                      every page in docs/ (every index.html but forward pages)
 #
 # Site-wide steps once: build (--base $QA_BASE, default /gromush-site/), unit tests (src/gen/tests
 # and tools/tests), lint_content.py docs, check_links.py docs (pending pages from tools/pending_pages.txt
@@ -59,12 +59,16 @@ run "check_links docs" "^0 broken, 0 off-base(, [0-9]+ pending)?$" \
   python3 -I tools/check_links.py docs --base "$BASE" --pending tools/pending_pages.txt
 run "check_links --same-chrome" "^0 broken, 0 off-base, 0 chrome differences" \
   python3 -I tools/check_links.py docs --base "$BASE" --pending tools/pending_pages.txt --same-chrome
-run "check_depth (R7, AC9)" "^29 of 29 sitemap pages within 2 clicks" python3 -I tools/check_depth.py docs --base "$BASE"
+# v2 S3: the built sitemap.xml (v2 URLs only) is the page list; the v1 sitemap.md page tree names URLs that moved
+run "check_depth (R7, AC9)" "^29 of 29 sitemap pages within 2 clicks" \
+  python3 -I tools/check_depth.py docs --base "$BASE" --sitemap docs/sitemap.xml
 run "check_seo (R40)" "^0 problems$" python3 -I tools/check_seo.py docs --base "$BASE"
 
 # --- pages ---
 if [ "$1" = "--all" ]; then
-  PAGES="$(cd docs && find . -name index.html | sed 's#^\.##; s#index\.html$##' | sort)"
+  # forward pages (meta refresh: moved URLs, v2 AD25) are skipped: the page probes would measure the target
+  # mid-navigation; src/gen/tests test_every_v1_url_lands_on_a_v2_page and check_seo.py cover them
+  PAGES="$(cd docs && find . -name index.html | while read -r f; do grep -q 'http-equiv="refresh"' "$f" || printf '%s\n' "$f"; done | sed 's#^\.##; s#index\.html$##' | sort)"
 else
   PAGES="$*"
 fi

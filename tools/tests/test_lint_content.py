@@ -33,16 +33,17 @@ class LintTestCase(unittest.TestCase):
 
 
 class TestFixtures(LintTestCase):
-    def test_fixture_folder_has_exactly_the_nine_seeded_hits(self):
+    def test_fixture_folder_has_exactly_the_eleven_seeded_hits(self):
         buf = io.StringIO()
         with redirect_stdout(buf):
             code = lint_content.main([FIXTURES, "--flags", os.path.join(TOOLS, "..", "src", "data", "flags.json")])
         lines = buf.getvalue().strip().splitlines()
         self.assertEqual(code, 1)
-        self.assertEqual(lines[-1], "9 hits")
+        self.assertEqual(lines[-1], "11 hits")
         ids = sorted(line.split("[")[1].split("]")[0] for line in lines[:-1])
         self.assertEqual(ids, sorted(["R1-brand", "R2-organic", "R2a-health", "R2a-medical", "R3-price",
-                                      "R5-chefbox-free", "R21-speciaalzaken", "R23-ours", "R23-timing"]))
+                                      "R5-chefbox-free", "R21-speciaalzaken", "R23-ours", "R23-timing",
+                                      "R16-claims", "R16-claims"]))  # v2 R16: "superfood" on chefs and on thuis
 
     def test_page_path(self):
         self.assertEqual(lint_content.page_path("docs", "docs/index.html"), "/")
@@ -88,20 +89,20 @@ class TestR2Organic(LintTestCase):
 
 class TestR2aHealth(LintTestCase):
     def test_superfood_on_professional_pages(self):
-        for path in ("/voor-wie/chefs/", "/voor-wie/grootkeukens/", "/voor-wie/speciaalzaken/", "/zwammen/gele-oesterzwam/", "/leveringsregio/brugge/", "/"):
-            self.assertEqual(self.hits(page("<p>Een gezonde superfood.</p>"), path), ["R2a-health"], path)
+        for path in ("/voor-wie/chefs/", "/voor-wie/grootkeukens/", "/voor-wie/speciaalzaken/", "/zwammen/gele-oesterzwam/", "/verkooppunten/brugge/", "/"):
+            self.assertEqual(self.hits(page("<p>Een gezonde, voedzame zwam.</p>"), path), ["R2a-health"], path)
 
     def test_health_allowed_on_consumer_pages(self):
-        for path in ("/voor-wie/thuis/", "/inspiratie/", "/ons-verhaal/"):
-            self.assertEqual(self.hits(page("<p>Een gezonde superfood.</p>"), path), [], path)
+        for path in ("/voor-wie/thuis/", "/in-de-keuken/", "/kwekerij/"):
+            self.assertEqual(self.hits(page("<p>Een gezonde, voedzame zwam.</p>"), path), [], path)  # v2 R16 bans "superfood" here too
 
     def test_medical_claims_hit_everywhere(self):
-        for path in ("/voor-wie/thuis/", "/inspiratie/", "/voor-wie/chefs/"):
+        for path in ("/voor-wie/thuis/", "/in-de-keuken/", "/voor-wie/chefs/"):
             self.assertIn("R2a-medical", self.hits(page("<p>Oesterzwammen voorkomen kanker.</p>"), path), path)
-        self.assertEqual(self.hits(page("<p>Een geneeskrachtige zwam.</p>"), "/inspiratie/"), ["R2a-medical"])
+        self.assertEqual(self.hits(page("<p>Een geneeskrachtige zwam.</p>"), "/in-de-keuken/"), ["R2a-medical"])
 
     def test_ordinary_verbs_pass(self):
-        self.assertEqual(self.hits(page("<p>Behandel ze voorzichtig. Wij voorkomen dat de hoedjes breken.</p>"), "/inspiratie/"), [])
+        self.assertEqual(self.hits(page("<p>Behandel ze voorzichtig. Wij voorkomen dat de hoedjes breken.</p>"), "/in-de-keuken/"), [])
 
 
 class TestR3Price(LintTestCase):
@@ -147,7 +148,7 @@ class TestR21(LintTestCase):
 
 class TestR23(LintTestCase):
     def test_allowed_plan_line_passes(self):
-        self.assertEqual(self.hits(page("<main><h1>Buitenkweek op boomstammen, gepland voor 2027</h1></main>"), "/ons-verhaal/buitenkweek/"), [])
+        self.assertEqual(self.hits(page("<main><h1>Buitenkweek op boomstammen, gepland voor 2027</h1></main>"), "/kwekerij/buitenkweek/"), [])
         self.assertEqual(self.hits(page("<p>Een voedselbos is een bos dat voedsel geeft.</p>")), [])
 
     def test_existing_forest_and_offers_hit(self):
@@ -162,7 +163,7 @@ class TestR23(LintTestCase):
         self.assertEqual(self.hits(page("<p>Levering op maandag. Opgericht in 2025.</p>")), [])
 
     def test_any_timing_in_main_of_buitenkweek_page(self):
-        self.assertEqual(self.hits(page("<main><p>Start in maart.</p></main>"), "/ons-verhaal/buitenkweek/"), ["R23-timing"])
+        self.assertEqual(self.hits(page("<main><p>Start in maart.</p></main>"), "/kwekerij/buitenkweek/"), ["R23-timing"])
 
     def test_bucket_adoption_passes(self):
         self.assertEqual(self.hits(page("<p>Adopteer een emmer en volg de groei.</p>")), [])
@@ -172,14 +173,36 @@ class TestR30Town(LintTestCase):
     def test_town_as_location_hits_on_town_pages(self):
         for bad in ("Onze kwekerij in Brugge.", "GroMush is gevestigd in Damme.", "Wij kweken in Sluis.",
                     "Vanuit onze kwekerij in de regio Knokke-Heist leveren we.", "Van daaruit, vanuit Knokke-Heist, rijden we."):
-            self.assertEqual(self.hits(page(f"<p>{bad}</p>"), "/leveringsregio/brugge/"), ["R30-town"], bad)
+            self.assertEqual(self.hits(page(f"<p>{bad}</p>"), "/verkooppunten/brugge/"), ["R30-town"], bad)
 
     def test_westkapelle_and_delivery_pass(self):
         self.assertEqual(self.hits(page("<p>Vanuit onze kwekerij in Westkapelle leveren we in Brugge en omgeving.</p>"),
-                                   "/leveringsregio/brugge/"), [])
+                                   "/verkooppunten/brugge/"), [])
 
     def test_only_on_town_pages(self):
-        self.assertEqual(self.hits(page("<p>Onze kwekerij in Knokke-Heist.</p>"), "/ons-verhaal/"), [])
+        self.assertEqual(self.hits(page("<p>Onze kwekerij in Knokke-Heist.</p>"), "/kwekerij/"), [])
+
+
+class TestR16Claims(LintTestCase):  # v2 R16, AC12
+    def test_claims_hit_everywhere_consumer_pages_included(self):
+        for bad in ("Bevat antioxidanten en bioactieve stoffen.", "Een functionele paddenstoel.", "Een echte Medical Mushroom.",
+                    "Rijk aan PSK.", "Met PSP.", "Een bron van plantaardige eiwitten.", "Een bron van voedingsvezels.",
+                    "Boordevol goede eigenschappen.", "Een superfood."):
+            for path in ("/voor-wie/thuis/", "/in-de-keuken/", "/zwammen/"):
+                self.assertIn("R16-claims", self.hits(page(f"<p>{bad}</p>"), path), (bad, path))
+
+    def test_lookalikes_pass(self):
+        self.assertNotIn("R16-claims", self.hits(page("<p>Functionele keukens en een PSKX-code. Een bron van smaak.</p>")))
+
+
+class TestR16bDebris(LintTestCase):  # v2 R16b
+    def test_citation_debris_and_notes_hit(self):
+        for bad in ("Smaakt nootachtig Kew+1.", "Zie USU+1 voor meer.", "Bron: catalogimages.wiley.com+1",
+                    "Kleine opmerking voor je website: dit klopt niet.", "Mokey smaak.", "Oogst in AUGST.", "CTEA"):
+            self.assertEqual(self.hits(page(f"<p>{bad}</p>")), ["R16b-debris"], bad)
+
+    def test_ordinary_text_passes(self):
+        self.assertEqual(self.hits(page("<p>Voor 1 tot 2 personen, 1+ jaar houdbaar? Nee. Een monkey nut.</p>")), [])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {% extends "layouts/base.html" %}
 {# Town page, template H (S19; PRD R2a, R28, R30, R37, R38, R40). src/gen/build.py town_pages() renders this template
-   at /leveringsregio/<slug>/ for every town in towns.json; all copy is that town's "page" entry (Anthony's local
+   at /verkooppunten/<slug>/ for every town in towns.json; all copy is that town's "page" entry (Anthony's local
    landing briefs, content-inventory 2.16-2.20, lightly edited).
    R30: the town is a delivery region, never a GroMush location. Only Westkapelle is named as the place GroMush grows
    (tools/lint_rules.json R30-town checks every town page). R2a: factual copy only, no health language. R5: the free
@@ -22,7 +22,7 @@
     <div class="aud-hero-text">
       <nav class="crumbs" aria-label="Kruimelpad">
         <ol>
-          <li><a href="{{ url('/leveringsregio/') }}">Leveringsregio</a></li>
+          <li><a href="{{ url('/verkooppunten/') }}">Verkooppunten</a></li>
           <li><span aria-current="page">{{ town.name }}</span></li>
         </ol>
       </nav>
@@ -101,7 +101,7 @@
 {% for para in p.delivery.text %}
       <p>{{ para }}</p>
 {% endfor %}
-      <p class="aud-more">{% include "partials/button.html" with {"label": "Bespreek een samenwerking", "path": "/contact/", "kind": "link"} %}{% include "partials/button.html" with {"label": "Ontdek ons verhaal", "path": "/ons-verhaal/", "kind": "link"} %}{% include "partials/button.html" with {"label": "Bekijk de hele leveringsregio", "path": "/leveringsregio/", "kind": "link"} %}</p>
+      <p class="aud-more">{% include "partials/button.html" with {"label": "Bespreek een samenwerking", "path": "/contact/", "kind": "link"} %}{% include "partials/button.html" with {"label": "Ontdek ons verhaal", "path": "/kwekerij/", "kind": "link"} %}{% include "partials/button.html" with {"label": "Bekijk de hele leveringsregio", "path": "/verkooppunten/", "kind": "link"} %}</p>
     </div>
   </div>
 </section>

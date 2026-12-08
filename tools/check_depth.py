@@ -3,7 +3,8 @@
 usage: python3 -I tools/check_depth.py <dir> --base /gromush-site/ [--sitemap PATH] [--max 2]
 
 Reads the page paths from the "Page tree" code block of specs/2026-10-19-gromush-site/sitemap.md (the
-legal line included), then crawls the built HTML under <dir> breadth-first from the homepage, following
+legal line included), or, when --sitemap names a .xml file (v2 S3: the built docs/sitemap.xml, since the v1
+page tree lists URLs that moved), from its <loc> entries with origin and base stripped. Then it crawls the built HTML under <dir> breadth-first from the homepage, following
 every <a href> that resolves to an internal page (base path stripped, query and fragment dropped). A page
 that is linked but not built yet (a pending page, see tools/pending_pages.txt) counts as found at that
 depth; it cannot be crawled further, so links that will live on it are not credited.
@@ -24,10 +25,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITEMAP = os.path.join(HERE, "..", "specs", "2026-10-19-gromush-site", "sitemap.md")
 
 
-def sitemap_paths(path=SITEMAP):
-    """Page paths from the sitemap's "Page tree" block, in order, with the trailing slash of plan AD5."""
+def sitemap_paths(path=SITEMAP, base="/"):
+    """Page paths from the sitemap's "Page tree" block, in order, with the trailing slash of plan AD5; from a
+    sitemap.xml: the path of every <loc> with the base stripped."""
     with open(path, encoding="utf-8") as f:
         text = f.read()
+    if path.endswith(".xml"):
+        out = []
+        for loc in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text):
+            p = urlsplit(loc).path
+            p = "/" + p[len(base):] if p.startswith(base) else p
+            if p not in out:
+                out.append(p)
+        return out
     block = text.split("## Page tree", 1)[1].split("```")[1]
     out = []
     for line in block.splitlines():
@@ -86,7 +96,7 @@ def crawl(root, base, max_depth):
 
 def report(root, base, sitemap=SITEMAP, max_depth=2):
     """Counts for the sitemap pages: (missing paths, reachable, total, built, pending)."""
-    wanted = sitemap_paths(sitemap)
+    wanted = sitemap_paths(sitemap, base)
     depth, file_for = crawl(root, base, max_depth)
     missing, built, pending = [], 0, 0
     for path in wanted:

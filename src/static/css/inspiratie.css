@@ -1,4 +1,4 @@
-/* /inspiratie/ (S18, template G): hero, the bereidingsformule as a process line, the two methods as cut-out cards
+/* /in-de-keuken/ (S18, template G): hero, the bereidingsformule as a process line, the two methods as cut-out cards
    on grid paper, the ink tip band, the recipe cards and the recipe dialogs (recipes.js; plan AD14).
    Built from final.html's pieces: coupon photos, dashed cut lines, tape, grid paper, ink bands. */
 
@@ -6,6 +6,7 @@
 .in-hero{padding-block:clamp(2.5rem,6vw,4.5rem) clamp(2.5rem,5vw,3.5rem)}
 .in-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.8rem,4vw,4rem);align-items:center}
 .in-hero h1{font-size:clamp(2.4rem,5vw,3.9rem);line-height:1.05;letter-spacing:-0.02em;max-width:14ch;margin-bottom:1.2rem;overflow-wrap:normal}
+.in-title-kicker{display:block;font-family:var(--font-hand);font-size:.55em;line-height:1.2;letter-spacing:0;color:var(--ink-soft);margin-bottom:.35rem}
 .in-hero .lede{margin-bottom:1.6rem}
 .in-hero-actions{display:flex;flex-wrap:wrap;gap:1.4rem 2rem}
 .in-hero-photo{transform:rotate(.8deg)}
