@@ -2,16 +2,16 @@
 {# /zwammen/ (S10, template B; PRD R4, R13, R17, R37, R38, R40). The range overview: every variety in the range
    (the global `varieties`: in_range only, in nav order) as a flip card that links to its product page; a variety taken
    out of the range drops out here by itself (AC14). Copy: Anthony's "Ontdek onze zwammen" brief (content-inventory 2.7),
-   final.html's assortiment and outdoor note, the wireframe's template B. No variety count is written in the copy, so
-   the page stays right when the range changes. #}
+   final.html's assortiment, the wireframe's template B; v2 S5 adds Anthony's November blocks (ambachtelijk, vers van
+   dichtbij, koken, seizoen). No variety count is written in the copy, so the page stays right when the range changes. #}
 {% block title %}Alle zwammen · {{ site.name }}{% endblock %}
-{% block description %}De oesterzwammen van {{ site.name }}, elk met hun eigen kleur, textuur en karakter: smaak, beet en culinaire indicaties per soort. Ambachtelijk gekweekt in {{ site.municipality }}.{% endblock %}
+{% block description %}De oesterzwammen van {{ site.name }}, elk met hun eigen kleur, textuur en karakter: smaak, beet en culinaire indicaties per soort. Ambachtelijk en vers, rechtstreeks van {{ site.name }} in {{ site.municipality }}.{% endblock %}
 {% block main %}
 <section class="zw-head" aria-labelledby="zwammen-title">
   <div class="wrap zw-head-grid">
     <h1 id="zwammen-title">Ontdek onze zwammen.</h1>
     <div class="zw-head-side">
-      <p class="lede">Bijzondere oesterzwammen, elk met hun eigen kleur, textuur en karakter. Ambachtelijk gekweekt in {{ site.municipality }}, met aandacht voor kwaliteit, versheid en smaak.</p>
+      <p class="lede">Bijzondere oesterzwammen, elk met hun eigen kleur, textuur en karakter. Ambachtelijk en vers, rechtstreeks van {{ site.name }} in {{ site.municipality }}, met aandacht voor kwaliteit, versheid en smaak.</p>
       <div class="zw-actions">
 {% include "partials/button.html" with {"label": "Vraag je gratis ProefBox aan", "path": "/proefbox/#formulier"} %}
 {% include "partials/button.html" with {"label": "Kook je thuis? Vraag een bestelling aan", "path": "/contact/?reden=bestelling-thuis#formulier", "kind": "second"} %}
@@ -32,15 +32,65 @@
   </div>
 </section>
 
-<section class="section zw-more" aria-labelledby="zwammen-koken">
-  <div class="wrap zw-more-grid">
-    <div class="zw-cook">
-      <h2 id="zwammen-koken">Heerlijk koken met oesterzwammen.</h2>
-{% include "partials/coupon.html" with {"image": "dish-geroosterd", "sizes": "(min-width: 1440px) 560px, (min-width: 900px) 42vw, calc(100vw - 2.5rem)"} %}
-{% include "partials/button.html" with {"label": "Laat je inspireren", "path": "/inspiratie/", "kind": "link"} %}
+{# ---------- v2 S5: Anthony's Zwammen blocks 2 to 4 (Drive zwammen.pdf), edited for R16c and R23 (edits-anthony.md).
+   Held back for Phase 2: the Classic list with prices, "Hoe bestel je" (pre-order), the four formules (S10, S11). ---------- #}
+{% set towns = sorted(data.towns.towns, key=lambda t: t.nav_order) %}
+{% set town_names = [t.name for t in towns] %}
+<section class="section zw-craft" aria-labelledby="zwammen-ambacht">
+  <div class="wrap zw-split">
+    <div class="zw-text">
+      <h2 id="zwammen-ambacht">Ambachtelijk gekweekt. Met respect voor de natuur.</h2>
+      <p>Elke paddenstoel van {{ site.name }} begint bij zorg, kennis en geduld. We combineren ambachtelijke teelttechnieken met een vernieuwende kijk op voedselproductie.</p>
+      <p>Vandaag kweken we binnen, in een gecontroleerd klimaat; buitenkweek op hout is gepland voor 2027. We kiezen bewust voor korte ketens, lokale levering en respect voor de natuurlijke groeicyclus.</p>
+      <p class="zw-kicker">Ontdek hoe onze paddenstoelen groeien.</p>
+      <div class="zw-links">
+{% include "partials/button.html" with {"label": "Ontdek onze binnenkweek", "path": "/kwekerij/binnenkweek/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Volg onze buitenkweek", "path": "/kwekerij/buitenkweek/", "kind": "link"} %}
+      </div>
     </div>
-    <div class="zw-outdoor">
-{% include "partials/paper_note.html" with {"title": "Buiten gekweekt: groeien met het ritme van de natuur.", "level": 2, "status": "In voorbereiding, gepland voor 2027.", "text": "Later kweken we ook buiten, op hout, met het ritme van de seizoenen. We houden je op de hoogte.", "link": {"label": "Volg onze buitenkweek", "path": "/ons-verhaal/buitenkweek/"}} %}
+    <div class="zw-pair">
+{% include "partials/coupon.html" with {"image": "zw-binnenkweek", "sizes": "(min-width: 1440px) 340px, (min-width: 900px) 24vw, calc(50vw - 2rem)", "caption": "Binnenkweek in emmers."} %}
+{% include "partials/coupon.html" with {"image": "zw-buitenkweek", "sizes": "(min-width: 1440px) 340px, (min-width: 900px) 24vw, calc(50vw - 2rem)", "caption": "Buitenkweek op hout: gepland voor 2027."} %}
+    </div>
+  </div>
+</section>
+
+<section class="section zw-local" aria-labelledby="zwammen-lokaal">
+  <div class="wrap zw-split zw-split--photo">
+    <div class="zw-text">
+      <h2 id="zwammen-lokaal">Vers van dichtbij. Rechtstreeks van de kweker.</h2>
+      <p>We leveren lokaal, met aandacht voor kwaliteit, versheid en smaak. Geen lange omweg of onnodige tussenstappen, maar een korte keten tussen kweker en keuken.</p>
+      <p>We oogsten op bestelling, zodat onze paddenstoelen zo vers mogelijk hun weg vinden naar chefs, lokale handelaars en particuliere liefhebbers.</p>
+      <p class="zw-kicker">Vers geoogst. Lokaal en met zorg geleverd.</p>
+{% include "partials/button.html" with {"label": "Ontdek onze regio’s: " + ", ".join(town_names[:-1]) + " en " + town_names[-1], "path": "/verkooppunten/", "kind": "link"} %}
+    </div>
+    <div class="zw-photo-wrap">{{ picture('anthony-krat', cls="zw-photo", sizes="(min-width: 1440px) 420px, (min-width: 900px) 30vw, calc(100vw - 2.5rem)") }}</div>
+  </div>
+</section>
+
+<section class="section zw-cookblock" aria-labelledby="zwammen-koken">
+  <div class="wrap zw-split zw-split--rev">
+{% include "partials/coupon.html" with {"image": "pan-tijm", "sizes": "(min-width: 1440px) 640px, (min-width: 900px) 46vw, calc(100vw - 2.5rem)"} %}
+    <div class="zw-text">
+      <h2 id="zwammen-koken">Hoe kook je met oesterzwammen?</h2>
+      <p>Van krokant gebakken tot heerlijk gegrild: oesterzwammen zijn verrassend veelzijdig in de keuken. Hun stevige, sappige structuur en volle smaak maken ze geschikt voor talloze gerechten.</p>
+      <p>Bak ze goudbruin in een hete pan, laat ze lekker karamelliseren met wat olijfolie of boter en werk af met verse kruiden. Of ontdek hoe je ze verwerkt in pasta’s, risotto’s, soepen en creatieve vegetarische gerechten.</p>
+      <p class="zw-kicker">Laat je inspireren en ontdek wat je allemaal met oesterzwammen kunt bereiden.</p>
+{% include "partials/button.html" with {"label": "Ontdek onze gerechten", "path": "/in-de-keuken/", "kind": "link"} %}
+    </div>
+  </div>
+</section>
+
+<section class="section zw-season" aria-labelledby="zwammen-seizoen">
+  <div class="wrap">
+    <div class="paper-note grid-paper zw-season-note">
+      <span class="tape tape--l" aria-hidden="true"></span>
+      <span class="tape tape--r" aria-hidden="true"></span>
+      <h2 id="zwammen-seizoen">Elk seizoen z’n eigen paddenstoel.</h2>
+      <p>De natuur heeft haar eigen ritme. Temperatuur, luchtvochtigheid en licht bepalen mee wanneer paddenstoelen tot ontwikkeling komen.</p>
+      <p>Bij {{ site.name }} brengen we dat natuurlijke ritme dichterbij. Door het klimaat zorgvuldig na te bootsen, creëren we binnen de juiste omstandigheden voor verschillende soorten en groeicycli.</p>
+      <p>Sommige soorten voelen zich thuis in de warme maanden, andere komen juist tot hun recht bij koelere temperaturen. Zo ontdekken we doorheen het jaar telkens nieuwe smaken, kleuren en structuren.</p>
+      <p class="zw-season-close">Met de seizoenen als inspiratie. Met de natuur als leermeester.</p>
     </div>
   </div>
 </section>

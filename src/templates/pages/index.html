@@ -1,15 +1,15 @@
 {% extends "layouts/base.html" %}
 {# / (S9, template A; PRD R4, R10, R10a, R10b, R11, R12, R16, R23, R37, R40). The scroll-driven story of the approved
    design reference final.html (radial opening, round 4, approved 2026-11-04), in R11's order: opening, delivery region,
-   the range, growing, the four audiences, the grower, the ProefBox request form.
+   the range, did you know (v2 S5), growing, the four audiences, the grower, the ProefBox request form.
    Opening: from 1100 px the radial ring (.ring: title block in the centre, the in-range varieties as medallions with
    curved names, the baked hyphae network of src/gen/hyphae.py); below 1100 px the trunk-and-twig list (.opening, R10b).
    Each medallion links to its product page by its plain name (R10a) and has its own "Vraag aan" pill to the request
    form with the variety pre-selected (AD10). Delivery: variant 1, the route with the electric van (src/gen/levering.py).
    Every variety text comes from varieties.json (R4); a variety out of the range drops out of every scene.
    js/home.js grows the network and drives the van; without it, or with reduced motion, all of it is drawn (R12). #}
-{% block title %}{{ site.name }} · Ambachtelijk gekweekte oesterzwammen uit {{ site.municipality }}{% endblock %}
-{% block description %}Ambachtelijk gekweekte oesterzwammen uit {{ site.municipality }}, lokaal geproduceerd met respect voor natuur, mens en smaak. Vraag je gratis ProefBox aan en proef het verschil.{% endblock %}
+{% block title %}{{ site.name }} · Ambachtelijke oesterzwammen uit {{ site.municipality }}{% endblock %}
+{% block description %}Ambachtelijke oesterzwammen uit {{ site.municipality }}, rechtstreeks van de kweker, met respect voor natuur, mens en smaak. Vraag je gratis ProefBox aan en proef het verschil.{% endblock %}
 {% block head %}
 <script>/* the radial network is hidden only while home.js grows it; set before paint, never without script or with reduced motion */
 if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ring-grow');</script>
@@ -77,6 +77,55 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
 </div>
 </section>
 
+{# ---------- the range: flip cards ---------- #}
+<section class="section" id="assortiment" data-scene="assortiment" aria-labelledby="assortiment-title">
+  <div class="wrap">
+    <h2 id="assortiment-title">Oesterzwammen van topkwaliteit.</h2>
+    <p class="lead">Bijzondere oesterzwammen, elk met hun eigen kleur, textuur en karakter. Ambachtelijk en vers, rechtstreeks van {{ site.name }} in {{ site.municipality }}, met aandacht voor kwaliteit, versheid en smaak.</p>
+    <h3 class="cat-h">De volledige set</h3>
+    <ul class="cat-grid">
+{% for v in varieties %}
+{% include "partials/flip_card.html" with {"variety": v, "number": loop.index} %}
+{% endfor %}
+    </ul>
+    <p class="cat-note">{{ t('card_note') }}</p>
+    <p class="cat-more"><a class="hit" href="{{ url('/zwammen/') }}">Bekijk alle soorten</a></p>
+  </div>
+</section>
+
+{# ---------- did you know (v2 S5, Anthony's homepage block 3; v2 R16): his copy, edited where it implied nutritional
+   benefits (edits-anthony.md), and the comparison he asked for as plain numbers per 100 g with their source. No claim
+   beyond the numbers: no "eiwitrijk", "gezonder", "hartvriendelijk" (EU 1924/2006; lint R2a-health, R16-claims). ---------- #}
+<section class="section wjd" id="wist-je-dat" data-scene="wist-je-dat" aria-labelledby="wjd-title">
+  <div class="wrap wjd-grid">
+    <div class="wjd-copy">
+      <p class="hand">Wist je dat paddenstoelen een goede vleesvervanger zijn?</p>
+      <h2 id="wjd-title">De kracht van paddenstoelen</h2>
+      <p class="lede"><strong>Meer dan alleen smaak.</strong> Ontdek hoe een oesterzwam zich verhoudt tot vlees.</p>
+      <p class="measure">Daarmee verkoopt {{ site.name }} niet zomaar een paddenstoel. We vertellen een verhaal over voeding, gastronomie en de toekomst van voedsel.</p>
+{% include "partials/button.html" with {"label": "Meer inspiratie", "path": "/in-de-keuken/", "kind": "link"} %}
+    </div>
+{% include "partials/coupon.html" with {"image": "pan-koningsoester", "sizes": "(min-width: 1440px) 600px, (min-width: 900px) 44vw, calc(100vw - 2.5rem)"} %}
+  </div>
+  <div class="wrap">
+    <figure class="wjd-compare">
+      <p class="wjd-title" id="wjd-caption">Oesterzwam naast vlees: per 100 gram, rauw</p>
+      <div class="wjd-scroll" tabindex="0" role="region" aria-labelledby="wjd-caption">
+        <table class="wjd-table" aria-labelledby="wjd-caption">
+          <thead><tr><th scope="col"><span class="sr-only">Per 100 gram</span></th><th scope="col">Oesterzwam</th><th scope="col">Gehakt (rund)</th><th scope="col">Kipfilet</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Energie (kcal)</th><td>33</td><td>254</td><td>120</td></tr>
+            <tr><th scope="row">Eiwit (g)</th><td>3,3</td><td>17,2</td><td>22,5</td></tr>
+            <tr><th scope="row">Vet (g)</th><td>0,4</td><td>20,0</td><td>2,6</td></tr>
+            <tr><th scope="row">Voedingsvezel (g)</th><td>2,3</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption class="wjd-source">Bron: USDA FoodData Central, SR Legacy (2019): Mushrooms, oyster, raw (FDC 168580); Beef, ground, 80% lean meat / 20% fat, raw (FDC 174036); Chicken, broilers or fryers, breast, skinless, boneless, meat only, raw (FDC 171077). Afgerond op één decimaal.</figcaption>
+    </figure>
+  </div>
+</section>
+
 {# ---------- delivery region: variant 1, the route with the van ---------- #}
 <section class="section lv1" id="levering" data-scene="levering" data-start="{{ levering_start }}" aria-labelledby="levering-title">
   <div class="wrap">
@@ -109,56 +158,8 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
       </div>
     </div>
   </div>
-  <div class="wrap"><p class="lv1-close">Een paddenstoel groeit niet alleen. Hij groeit dankzij zijn netwerk. {{ site.name }} doet hetzelfde.</p></div>
-</section>
-
-{# ---------- the range: flip cards ---------- #}
-<section class="section" id="assortiment" data-scene="assortiment" aria-labelledby="assortiment-title">
-  <div class="wrap">
-    <h2 id="assortiment-title">Oesterzwammen van topkwaliteit.</h2>
-    <p class="lead">Bijzondere oesterzwammen, elk met hun eigen kleur, textuur en karakter. Ambachtelijk gekweekt in {{ site.municipality }}, met aandacht voor kwaliteit, versheid en smaak.</p>
-    <h3 class="cat-h">De volledige set</h3>
-    <ul class="cat-grid">
-{% for v in varieties %}
-{% include "partials/flip_card.html" with {"variety": v, "number": loop.index} %}
-{% endfor %}
-    </ul>
-    <p class="cat-note">{{ t('card_note') }}</p>
-    <p class="cat-more"><a class="hit" href="{{ url('/zwammen/') }}">Bekijk alle soorten</a></p>
-  </div>
-</section>
-
-{# ---------- growing: taped polaroids, then the outdoor plan (R23: "gepland voor 2027" only) ---------- #}
-<section class="section" id="kweek" data-scene="kweek" aria-labelledby="kweek-title">
-  <div class="wrap">
-    <h2 id="kweek-title">Van gecontroleerde groei tot de kracht van de natuur</h2>
-    <h3 class="subhead">Binnen gekweekt: precisie die je kunt proeven.</h3>
-    <p class="measure">In onze kweekruimte creëren we het klimaat waarin oesterzwammen optimaal groeien. Temperatuur, luchtvochtigheid, luchtstroom en licht worden afgestemd op elke soort.</p>
-    <p><a class="hit" href="{{ url('/ons-verhaal/kweekproces/') }}">Ontdek ons kweekproces</a></p>
-    <div class="snaps-wrap">
-      <svg class="phase-line" viewBox="0 0 1100 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path vector-effect="non-scaling-stroke" d="M0 32C150 18,300 46,450 32C600 18,750 46,900 32C990 22,1050 42,1100 32"/>
-      </svg>
-      <ol class="snaps">
-{% include "partials/polaroid.html" with {"image": "fase1-stro", "number": 1, "title": "Stro voorbereiden.", "text": "Het stro weekt in koud water en laat daarna uitlekken."} %}
-{% include "partials/polaroid.html" with {"image": "fase2-emmer", "number": 2, "title": "Opbouw in 20-literemmers.", "text": "Stro en paddenstoelenbroed in afwisselende lagen."} %}
-{% include "partials/polaroid.html" with {"image": "fase3-incubatie-a", "number": 3, "title": "Incubatie.", "text": "In het donker neemt het mycelium het stro over.", "extra": "fase3-incubatie-b"} %}
-{% include "partials/polaroid.html" with {"image": "fase4-kweekruimte", "number": 4, "title": "Groei en oogst.", "text": "Vochtig, licht en frisse lucht: de zwammen groeien en worden met de hand geoogst."} %}
-      </ol>
-    </div>
-    <div class="outdoor">
-{% include "partials/paper_note.html" with {"title": "Buiten gekweekt: groeien met het ritme van de natuur.", "status": "In voorbereiding, gepland voor 2027.", "text": "Later kweken we ook buiten, op hout, met het ritme van de seizoenen. We houden je op de hoogte.", "link": {"label": "Volg onze buitenkweek", "path": "/ons-verhaal/buitenkweek/"}} %}
-    </div>
-  </div>
-</section>
-
-{# ---------- the four audiences ---------- #}
-<section class="section tafels grid-paper" id="tafels" data-scene="tafels" aria-labelledby="tafels-title">
-  <div class="wrap">
-    <h2 id="tafels-title">Voor elke tafel een eigen verhaal.</h2>
-{% include "partials/audience_grid.html" with {"level": 3, "link_to": "page"} %}
-    <p class="versions-close">Eén kwekerij. Verschillende behoeften.</p>
-  </div>
+  <div class="wrap"><p class="lv1-close">Een paddenstoel groeit niet alleen. Hij groeit dankzij zijn netwerk. {{ site.name }} doet hetzelfde.</p>
+    <p class="lv1-cta">{% include "partials/button.html" with {"label": "Ontdek onze verkooppunten", "path": "/verkooppunten/", "kind": "link"} %}</p></div>
 </section>
 
 {# ---------- the grower (anthony-krat: AI-styled, art-directed by Anthony, approved by Michael 2026-11-05) ---------- #}
@@ -169,8 +170,61 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
       <h2 id="kweker-title">“Ik wil weten waar mijn eten vandaan komt.”</h2>
       <p class="story">{{ site.name }} is ontstaan vanuit een fascinatie voor paddenstoelen en de overtuiging dat lokaal voedsel opnieuw dichter bij de mensen mag komen. Vanuit {{ site.municipality }} bouw ik aan een kleinschalige, ambachtelijke kwekerij. Ik wil een korte verbinding creëren tussen kweker, chef en consument: verse zwammen waarvan je weet waar ze vandaan komen én wie ze heeft gekweekt.</p>
       <p class="signature">Anthony Watteeuw<span class="signature-role"><span class="sr-only">, </span>kweker en oprichter</span></p>
-      <a class="hit" href="{{ url('/ons-verhaal/') }}">Ontdek het verhaal achter {{ site.name }}</a>
+      <a class="hit" href="{{ url('/kwekerij/') }}">Ontdek het verhaal achter {{ site.name }}</a>
     </div>
+  </div>
+</section>
+
+{# ---------- growing (Anthony's homepage block 7): binnenkweek, the existing four phases; buitenkweek, his four-step
+   photo series, framed as the plan it is (R23: "gepland voor 2027" is the only timing; no forest, logs or harvest
+   presented as GroMush's own; flagged images, images.json). ---------- #}
+<section class="section" id="kweek" data-scene="kweek" aria-labelledby="kweek-title">
+  <div class="wrap">
+    <h2 id="kweek-title">Van gecontroleerde groei tot de kracht van de natuur</h2>
+    <div class="kweek-part">
+      <p class="kweek-kind hand">Binnenkweek</p>
+      <h3 class="subhead">Binnen gekweekt: precisie die je kunt proeven.</h3>
+      <p class="measure">In onze kweekruimte creëren we het klimaat waarin oesterzwammen optimaal groeien. Temperatuur, luchtvochtigheid, luchtstroom en licht worden afgestemd op elke soort.</p>
+      <p><a class="hit" href="{{ url('/kwekerij/binnenkweek/') }}">Ontdek ons kweekproces</a></p>
+      <div class="snaps-wrap">
+        <svg class="phase-line" viewBox="0 0 1100 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path vector-effect="non-scaling-stroke" d="M0 32C150 18,300 46,450 32C600 18,750 46,900 32C990 22,1050 42,1100 32"/>
+        </svg>
+        <ol class="snaps">
+{% include "partials/polaroid.html" with {"image": "fase1-stro", "number": 1, "title": "Stro voorbereiden.", "text": "Het stro weekt in koud water en laat daarna uitlekken."} %}
+{% include "partials/polaroid.html" with {"image": "fase2-emmer", "number": 2, "title": "Opbouw in 20-literemmers.", "text": "Stro en paddenstoelenbroed in afwisselende lagen."} %}
+{% include "partials/polaroid.html" with {"image": "fase3-incubatie-a", "number": 3, "title": "Incubatie.", "text": "In het donker neemt het mycelium het stro over.", "extra": "fase3-incubatie-b"} %}
+{% include "partials/polaroid.html" with {"image": "fase4-kweekruimte", "number": 4, "title": "Groei en oogst.", "text": "Vochtig, licht en frisse lucht: de zwammen groeien en worden met de hand geoogst."} %}
+        </ol>
+      </div>
+    </div>
+    <div class="kweek-part kweek-part--buiten">
+      <p class="kweek-kind hand">Buitenkweek</p>
+      <h3 class="subhead">Buiten gekweekt: groeien met het ritme van de natuur.</h3>
+      <p class="kweek-status">In voorbereiding, gepland voor 2027.</p>
+      <p class="measure">Later kweken we ook buiten, op hout, met het ritme van de seizoenen. Zo gaan we het aanpakken, in vier stappen.</p>
+      <p><a class="hit" href="{{ url('/kwekerij/buitenkweek/') }}">Volg onze buitenkweek</a></p>
+      <div class="snaps-wrap">
+        <svg class="phase-line" viewBox="0 0 1100 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path vector-effect="non-scaling-stroke" d="M0 32C150 46,300 18,450 32C600 46,750 18,900 32C990 42,1050 22,1100 32"/>
+        </svg>
+        <ol class="snaps snaps--plan">
+{% include "partials/polaroid.html" with {"image": "buiten-zagen", "number": 1, "title": "Boomstammen.", "text": "Met een kettingzaag gaan we de boomstammen verzagen tot stukken van 100 cm."} %}
+{% include "partials/polaroid.html" with {"image": "buiten-broed", "number": 2, "title": "Broedplaats.", "text": "Een zaagsnede van 2 cm vullen we dan met paddenstoelenbroed."} %}
+{% include "partials/polaroid.html" with {"image": "buiten-tape", "number": 3, "title": "Beschermen.", "text": "Daarna kleven we het broed af met tape, zodat er van buitenaf geen insecten bij kunnen."} %}
+{% include "partials/polaroid.html" with {"image": "buiten-vruchten", "number": 4, "title": "Vruchten.", "text": "De paddenstoelen hebben minstens één groeijaar nodig om te vruchten."} %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- the four audiences ---------- #}
+<section class="section tafels grid-paper" id="tafels" data-scene="tafels" aria-labelledby="tafels-title">
+  <div class="wrap">
+    <h2 id="tafels-title">Voor elke tafel een eigen verhaal.</h2>
+{% include "partials/audience_grid.html" with {"level": 3, "link_to": "page"} %}
+    <p class="versions-close">Eén kwekerij. Verschillende behoeften.</p>
   </div>
 </section>
 

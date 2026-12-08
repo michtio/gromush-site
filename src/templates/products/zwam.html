@@ -11,7 +11,7 @@
    Colour (R15): the variety colour reaches only the hero plate's edge, the stat pips and the other varieties' own
    cards; witte takes its darker stand-ins (witte-edge, pip-witte) as on the flip card. No price, ever (R3). #}
 {% block title %}{{ variety.name }}: {{ ", ".join(w.lower() for w in variety.taste_words) }} · {{ site.name }}{% endblock %}
-{% block description %}{{ variety.name }} ({{ variety.latin }}), lokaal gekweekt in {{ site.municipality }}. {{ variety.page.hero_title }} Bestel voor thuis of vraag een gratis ProefBox aan.{% endblock %}
+{% block description %}{{ variety.name }} ({{ variety.latin }}), vers van {{ site.name }} uit {{ site.municipality }}. {{ variety.page.hero_title }} Bestel voor thuis of vraag een gratis ProefBox aan.{% endblock %}
 {% block head %}
 {{{ og_image(variety.photo) }}}
 {{{ jsonld_product(variety) }}}
@@ -38,7 +38,7 @@
       <h1 id="zw-title">{{ variety.name }}</h1>
       <p class="zw-latin" lang="la">{{ variety.latin }}</p>
       <p class="zw-slogan">{{ p.hero_title }}</p>
-      <p class="lede">Lokaal gekweekt in {{ site.municipality }}. Vers geoogst voor jouw keuken.</p>
+      <p class="lede">Ambachtelijk en vers, rechtstreeks van {{ site.name }} in {{ site.municipality }}. Voor jouw keuken.</p>
       <div class="zw-actions">
         <a class="btn-primary" href="{{ url(order_path) }}">{{ order_label }}</a>
         <a class="btn-second" href="{{ url(proefbox_path) }}">{{ proefbox_label }}</a>
@@ -119,7 +119,7 @@
         <blockquote><p>“We willen mensen laten genieten van eerlijke, kwaliteitsvolle oesterzwammen, rechtstreeks van bij ons.”</p></blockquote>
         <figcaption>{{ site.name }}</figcaption>
       </figure>
-{% include "partials/button.html" with {"label": "Lees meer over onze kwekerij", "path": "/ons-verhaal/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Lees meer over onze kwekerij", "path": "/kwekerij/", "kind": "link"} %}
     </div>
   </div>
 </section>
@@ -145,7 +145,7 @@
 {% endfor %}
       </ul>
 {% endif %}
-{% include "partials/button.html" with {"label": "Bekijk meer inspiratie", "path": "/inspiratie/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Bekijk meer inspiratie", "path": "/in-de-keuken/", "kind": "link"} %}
     </div>
     <div class="zw-kitchen-media">
 {% include "partials/coupon.html" with {"image": p.kitchen_image, "sizes": "(min-width: 1440px) 560px, (min-width: 900px) 40vw, 92vw"} %}
@@ -226,7 +226,7 @@
 </section>
 {% endif %}
 
-{% include "partials/closing_banner.html" with {"section": "slot", "id": "zw-slot-title", "title": "Van onze kwekerij naar jouw bord.", "text": "Geen lange keten. Geen onnodige tussenstappen. Gewoon verse paddenstoelen, lokaal gekweekt.", "action": {"label": order_label, "path": order_path}, "link": {"label": "Ontdek " + site.name, "path": "/ons-verhaal/"}} %}
+{% include "partials/closing_banner.html" with {"section": "slot", "id": "zw-slot-title", "title": "Van onze kwekerij naar jouw bord.", "text": "Geen lange keten. Geen onnodige tussenstappen. Gewoon verse paddenstoelen, lokaal gekweekt.", "action": {"label": order_label, "path": order_path}, "link": {"label": "Ontdek " + site.name, "path": "/kwekerij/"}} %}
 
 </div>
 {% endblock %}

@@ -5,7 +5,6 @@
 
 /* ---------- opening: the radial ring from 1100 px, the trunk-and-twig list below (R10, R10b) ---------- */
 .ring-pin{display:none;position:relative}
-.ring-pin.is-pinned .ring{position:sticky}
 /* in em, so a large default font size (200 % text) gets the list, which reflows; 68.75em = 1100 px at 16 px */
 @media (min-width:68.75em){.ring-pin{display:block}}
 
@@ -31,6 +30,7 @@
 /* the drawing is hidden only while the script grows it (class set before paint) */
 .ring-grow .ring-svg path[data-b]{stroke-dasharray:1 1;stroke-dashoffset:1;visibility:hidden}
 .ring-grow .ring-svg path[data-f]{opacity:0}
+.ring-grow .med{--o:.3;--s:.95} /* the medallions wait for their main too (home.js sets --o/--s inline) */
 .ring-core{
   position:absolute;left:50%;top:50%;width:38cqi;transform:translate(-50%,-50%);
   display:flex;flex-direction:column;align-items:center;text-align:center;
@@ -312,10 +312,40 @@
 .lv1.is-live:not(.lv1-all) .lv1-stop:not(.is-on) .lv1-card{opacity:0;transform:translateY(8px)}
 .lv1.is-live:not(.lv1-all) .lv1-stop:not(.is-on){border-color:transparent}
 .lv1-close{font-family:var(--font-display);font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1.25;max-width:26ch;margin:clamp(2.4rem,5vw,3.5rem) auto 0;text-align:center;text-wrap:balance}
+.lv1-cta{text-align:center;margin:1.4rem 0 0} /* v2 S5: Anthony's block 5 CTA */
 
 /* ---------- the range, growing, audiences ---------- */
 .cat-more{margin:1.6rem 0 0;font-weight:500}
-.outdoor{margin-top:4.5rem}
+
+/* did you know (v2 S5, Anthony's block 3): copy beside the pan photo, then the comparison table on a paper card */
+.wjd-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.wjd-copy .hand{margin-bottom:.5rem}
+.wjd-copy h2{font-size:clamp(2.1rem,4vw,3.25rem);max-width:20ch;margin-bottom:1rem}
+.wjd-copy .lede{margin-bottom:1rem}
+.wjd-copy .lede strong{color:var(--ink);font-weight:600}
+.wjd-copy .measure{margin-bottom:1.2rem}
+.wjd .coupon{transform:rotate(1.2deg)}
+.wjd-compare{margin:clamp(2.5rem,5vw,3.5rem) 0 0;max-width:52rem;border:var(--cut);background:var(--paper-card);padding:clamp(1rem,2.5vw,1.6rem)}
+.wjd-scroll{overflow-x:auto}
+.wjd-scroll:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+.wjd-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.wjd-title{font-family:var(--font-display);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.2;margin:0 0 .8rem;text-wrap:balance}
+.wjd-table th,.wjd-table td{padding:.55rem .7rem;border-bottom:1px solid rgb(var(--ink-rgb) / .25);text-align:right;vertical-align:bottom;hyphens:auto;overflow-wrap:normal;word-break:normal}
+.wjd-table thead th{font-weight:600;font-size:.95rem;border-bottom:2px solid var(--ink)}
+.wjd-table tbody th{text-align:left;font-weight:500}
+.wjd-table td:nth-child(2),.wjd-table thead th:nth-child(2){background:rgb(var(--ink-rgb) / .05)}
+.wjd-table tbody tr:last-child th,.wjd-table tbody tr:last-child td{border-bottom:0}
+.wjd-table th:first-child{padding-left:0}
+.wjd-source{font-size:.8rem;line-height:1.5;color:var(--ink-soft);margin-top:.9rem;max-width:80ch}
+@media (max-width:899px){.wjd-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:479px){.wjd-table th,.wjd-table td{padding:.5rem .4rem;font-size:.92rem}}
+
+/* growing (Anthony's block 7): binnenkweek and buitenkweek as two parts, each with its own four polaroids */
+.kweek-part{margin-top:clamp(1.6rem,3vw,2.4rem)}
+.kweek-part--buiten{margin-top:clamp(3.5rem,7vw,5rem);padding-top:clamp(2rem,4vw,3rem);border-top:var(--cut)}
+.kweek-kind{margin-bottom:-.2rem}
+.kweek-part .subhead{margin-top:0}
+.kweek-status{font-weight:600;margin:0 0 .5rem}
 .tafels h2{margin-bottom:clamp(2rem,4vw,3rem);max-width:20ch}
 .versions-close{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.12;margin-top:clamp(2.5rem,5vw,3.5rem);text-wrap:balance}
 
