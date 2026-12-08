@@ -4,16 +4,15 @@
    in the markup fully drawn; this script only animates them, and never with prefers-reduced-motion (R12, AC12).
    1. Radial opening (68.75em, 1100 px at the default text size, and up; larger text gets the list): the mains and longer strands carry pathLength="1" and the network distance at
       which they start (data-a) and end (data-b), measured from the title block; the fine web is merged into a few
-      paths that fade in from their bucket's distance (data-f). One distance D sweeps the network outward: on load it
-      carries the six mains from the title to their medallions, each medallion resolving as its main arrives (AC10),
-      and scroll grows the web beyond while the opening holds (pinned). Keyboard focus anywhere in the opening
-      completes the drawing at once. Hover or focus on a medallion gives its main branch the variety colour.
+      paths that fade in from their bucket's distance (data-f). One distance D sweeps the network outward, once, on
+      page load and never on scroll (v2 R18, P8): first the six mains from the title to their medallions, each
+      medallion resolving as its main arrives (AC10), then the web beyond; fully drawn within 3 s. Keyboard focus
+      anywhere in the opening completes the drawing at once. Hover or focus on a medallion gives its main branch the variety colour.
    2. Delivery: the route with the van, driven by scroll (a sticky map; the stops appear as the van reaches them).
       A stage taller than the viewport cannot pin and falls back to the static map and register. */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var header = document.querySelector('.site-header');
 
   /* ---------- 1. radial opening ---------- */
   function initRing() {
@@ -85,64 +84,56 @@
       meds.forEach(function (li) { li.style.removeProperty('--o'); li.style.removeProperty('--s'); });
     }
 
-    var cur = 0, target = 0, raf = null, start = null, active = false, done = false, runway = 1;
-    var INTRO = 1500;
-    function layout(on) {
-      ringPin.classList.toggle('is-pinned', on);
-      if (!on) { ringPin.style.height = ''; ring.style.top = ''; return; }
-      var hdr = header ? header.offsetHeight : 0;
-      runway = Math.round(window.innerHeight * 0.9);
-      ring.style.top = Math.min(hdr, window.innerHeight - ring.offsetHeight) + 'px';
-      ringPin.style.height = (ring.offsetHeight + runway) + 'px';
+    /* v2 R18 (P8, Anthony: "bij het inladen van de pagina, géén scroll animatie"): the whole network grows once on
+       load, time-based and independent of scroll: the six mains from the title to their medallions (INTRO), then the
+       web beyond to the far tips (WEB). Fully drawn 2.3 s after the script starts (under 3 s from navigation); no pin, no scroll runway. */
+    var raf = null, start = null, active = false, done = false, fallback = null;
+    var INTRO = 1200, WEB = 1100;
+    function dAt(ms) {
+      if (ms <= INTRO) { var a = ms / INTRO; return dIntro * (1 - Math.pow(1 - a, 3)); }
+      var b = Math.min(1, (ms - INTRO) / WEB);
+      return dIntro + (dMax - dIntro) * (b < .5 ? 2 * b * b : 1 - Math.pow(-2 * b + 2, 2) / 2);
     }
-    function scrollShare() {
-      var s0 = ringPin.offsetTop - (parseFloat(ring.style.top) || 0);
-      return Math.min(1, Math.max(0, (window.scrollY - s0) / runway));
+    function finish() {
+      done = true;
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      if (fallback) { clearTimeout(fallback); fallback = null; }
+      apply(dMax);
     }
     function frame(ts) {
       if (start === null) start = ts;
-      var ti = Math.min(1, (ts - start) / INTRO);
-      var intro = dIntro * (1 - Math.pow(2, -9 * ti));
-      var s = scrollShare();
-      /* scroll carries D from where the intro ends to the far tips; the full drawing holds for the last fifth */
-      var fromScroll = s > 0 ? dIntro + (dMax - dIntro) * Math.min(1, s / 0.8) : 0;
-      target = done ? dMax : Math.max(intro, fromScroll);
-      cur += (target - cur) * 0.12;
-      if (Math.abs(target - cur) < 0.3) cur = target;
-      apply(cur);
-      if (ti >= 1 && cur === target) { raf = null; return; }
+      var ms = ts - start;
+      if (ms >= INTRO + WEB) { finish(); return; }
+      apply(dAt(ms));
       raf = requestAnimationFrame(frame);
     }
-    function kick() { if (!raf && active) raf = requestAnimationFrame(frame); }
-    function reveal() {
-      if (!active || done) return;
-      done = true; cur = target = dMax; apply(dMax);
-    }
+    function reveal() { if (active && !done) finish(); }
     var wide = window.matchMedia('(min-width: 68.75em)'); /* 1100 px at 16 px */
     function setup() {
       var on = wide.matches && !reduce.matches;
       if (on && !active) {
-        active = true; done = false;
+        active = true;
         rootEl.classList.add('ring-grow');
-        layout(true);
-        cur = target = 0; start = null;
+        if (done) { apply(dMax); return; } /* grows once per page load; later width changes show it whole */
+        start = null;
         apply(0);
-        kick();
+        raf = requestAnimationFrame(frame);
+        /* a background tab pauses requestAnimationFrame: never leave the network hidden */
+        fallback = setTimeout(reveal, INTRO + WEB + 1500);
         if (ring.contains(document.activeElement)) reveal();
       } else if (!on && active) {
         active = false;
-        layout(false);
         if (raf) { cancelAnimationFrame(raf); raf = null; }
+        if (fallback) { clearTimeout(fallback); fallback = null; }
+        done = true;
         setStatic();
       } else if (!on) {
         setStatic();
       }
     }
     if (wide.addEventListener) { wide.addEventListener('change', setup); reduce.addEventListener('change', setup); }
-    window.addEventListener('scroll', kick, {passive: true});
     window.addEventListener('resize', function () {
-      if (collect()) { if (active) apply(done ? dMax : cur); else setStatic(); }
-      if (active) { layout(true); kick(); }
+      if (collect()) { if (active) apply(done ? dMax : dAt(start === null ? 0 : performance.now() - start)); else setStatic(); }
     });
     ring.addEventListener('focusin', reveal);
     setup();

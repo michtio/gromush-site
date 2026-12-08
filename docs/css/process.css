@@ -90,6 +90,28 @@ figure.pf-snap{margin:0;width:100%;max-width:23rem;justify-self:center}
 .pf-ticks .icon{width:1.1rem;height:1.1rem;stroke-width:2.4}
 
 /* ---------- adoption ---------- */
+/* v2 S6 (R15): the adoption options as cut-out price cards; one card (no logs, OQ7) keeps a card's width */
+.pf-option-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.6rem,3vw,2.6rem)}
+/* one option: the head and its action beside the card (from 900 px); two: the head above both cards */
+.pf-options-grid--one{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.pf-options-grid--one .pf-option-list{grid-template-columns:minmax(0,1fr);max-width:34rem}
+.pf-options-cta{margin:0}
+.pf-options-grid:not(.pf-options-grid--one) .pf-options-head{margin-bottom:clamp(2rem,4vw,3rem)}
+.pf-options-grid:not(.pf-options-grid--one) .section-head{margin-bottom:1.4rem}
+.pf-option::after{content:"";position:absolute;bottom:-9px;right:24px;width:14px;height:14px;border-right:2px dashed var(--ink);border-bottom:2px dashed var(--ink)}
+.pf-option{position:relative;min-width:0;border:var(--cut);background:var(--paper-card);padding:clamp(1.3rem,2.6vw,1.9rem);overflow-wrap:break-word;hyphens:auto}
+.pf-option::before{content:"";position:absolute;top:-9px;left:24px;width:14px;height:14px;border-left:2px dashed var(--ink);border-top:2px dashed var(--ink)}
+.pf-option .overline{margin-bottom:.4rem}
+.pf-option h3{font-size:clamp(1.45rem,2.2vw,1.85rem);margin-bottom:.8rem}
+.pf-price{margin:0 0 .3rem;font-size:1.1rem;color:var(--ink-soft)}
+.pf-price strong{font-family:var(--font-display);font-weight:400;font-size:clamp(2.2rem,4vw,2.8rem);line-height:1;color:var(--ink);margin-right:.15em}
+.pf-yield{margin:0;font-weight:500}
+.pf-option .pf-points{margin:1.1rem 0 1.3rem}
+.pf-discount{border-top:1px dotted color-mix(in srgb,var(--ink) 50%,transparent);padding-top:1rem}
+.pf-discount h4{font-family:var(--font-display);font-weight:400;font-size:1.25rem;line-height:1.2;margin:0 0 .5rem}
+.pf-discount ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+@media (max-width:899px){.pf-options-grid--one{grid-template-columns:minmax(0,1fr)}.pf-options-grid--one .pf-options-head{display:contents}.pf-options-grid--one .pf-options-cta{order:2}}
+@media (max-width:767px){.pf-option-list{grid-template-columns:minmax(0,1fr)}}
 .pf-benefit-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr));gap:clamp(1.2rem,2.4vw,2rem)}
 .pf-benefit-list li{position:relative;min-width:0;border:var(--cut);background:var(--paper-card);padding:1.3rem 1.4rem 1.4rem;overflow-wrap:break-word;hyphens:auto}
 .pf-benefit-list h3{font-size:1.4rem;margin-bottom:.5rem}
