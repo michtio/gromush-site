@@ -1,6 +1,7 @@
 """Unit tests for the generator: base-path helpers, data rules, flags, routes, a full build.
 Run: python3 -I -m unittest discover -s src/gen/tests"""
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -70,6 +71,21 @@ class Urls(unittest.TestCase):
 
 
 class DataRules(unittest.TestCase):
+    def test_audience_cards_use_anthonys_photos(self):  # v2 R21, AC15 (S2)
+        """Each audience card shows the photo Anthony assigned in 'Aanpassing - voor wie pagina' (2026-11-22). Two are
+        new in the register; Grootkeukens and Speciaalzaken were already there from his earlier material (the same
+        kitchen photo, and the shop photo with its price boards cropped off)."""
+        assigned = {"chefs": "doelgroep-chef", "grootkeukens": "grootkeuken-kratten",
+                    "speciaalzaken": "speciaalzaak-groenteboer", "thuis": "doelgroep-mushlove"}
+        data = b.load_data()
+        images = {i.id: i for i in data.images.images}
+        self.assertEqual({a.key: a.card.get("image") for a in data.audiences}, assigned)
+        for key, image_id in assigned.items():
+            self.assertIn(image_id, images, key)
+            self.assertTrue(images[image_id].alt, key)
+        for image_id in ("doelgroep-chef", "doelgroep-mushlove"):
+            self.assertIn("aanpassing-voor-wie-pagina", images[image_id].source)
+
     def test_real_data_loads_and_validates(self):
         data = b.load_data()
         self.assertEqual(data.site.name, "GroMush")
@@ -138,22 +154,25 @@ class FullBuild(unittest.TestCase):
         self.assertNotIn("tel:", html)
         self.assertNotIn("wa.me", html)
 
-    def test_nav_from_data(self):  # S4: R5, R6, AD19
+    def test_nav_from_data(self):  # S4: R5, R6, AD19; v2 S3: R1 (seven items in order)
         html = self.run_build()
         header = html.split('<header class="site-header"', 1)[1].split("</header>", 1)[0]
-        for label in ("Zwammen", "Voor wie", "Ons verhaal", "Inspiratie", "Contact", "Alle zwammen",
-                      "Thuis &amp; MushLove", "Over Anthony", "Leveringsregio", "Italiaanse oesterzwam"):
+        top = re.findall(r'<a class="nav-link" href="[^"]*"[^>]*>([^<]+)</a>', header)
+        self.assertEqual(top, ["Zwammen", "Voor wie", "Inspiratie", "Bestel", "Kwekerij", "Verkooppunten", "Contact"])
+        for label in ("Alle zwammen", "Thuis &amp; MushLove", "In de keuken", "Gratis ProefBox", "De kweker",
+                      "Binnenkweek", "Buitenkweek", "Adopteer", "Brugge", "Italiaanse oesterzwam"):
             self.assertIn(f">{label}</a>", header)
+        self.assertIn('href="/gromush-site/contact/?reden=bestelling-thuis#formulier">Bestel</a>', header)
         self.assertIn('<a class="btn-cta" href="/gromush-site/proefbox/">Gratis ProefBox</a>', header)
-        self.assertEqual(header.count('class="nav-item'), 5)
-        self.assertEqual(header.count('class="sub-toggle"'), 3)
+        self.assertEqual(header.count('class="nav-item'), 7)
+        self.assertEqual(header.count('class="sub-toggle"'), 6)
         self.assertIn('href="/gromush-site/zwammen/grijze-oesterzwam/"', header)
         self.edit("varieties", lambda vs: [v.update(in_range=False) for v in vs if v["key"] == "grijze"])
         self.assertNotIn("grijze-oesterzwam", self.run_build())  # header and footer follow the range (R17)
 
-    def test_nav_rules(self):  # R5, R6
-        self.edit("nav", lambda n: n["main"].extend([{"label": f"X{i}", "path": "/x/"} for i in range(2)]))
-        with self.assertRaisesRegex(b.BuildError, "R6"):
+    def test_nav_rules(self):  # R5, R6; v2 R1: at most seven items
+        self.edit("nav", lambda n: n["main"].append({"label": "X", "path": "/x/"}))
+        with self.assertRaisesRegex(b.BuildError, "8 items.*R1"):
             self.run_build()
         shutil.copy(b.DATA / "nav.json", self.data / "nav.json")
         self.edit("nav", lambda n: n["cta"].update(label="Gratis ChefBox"))
@@ -167,7 +186,7 @@ class FullBuild(unittest.TestCase):
                        "Westkapelle", 'href="https://www.instagram.com/gromush.be/"',
                        'href="https://www.facebook.com/profile.php?id=61590322125848"',
                        'href="/gromush-site/privacy/"', 'href="/gromush-site/cookies/"', 'href="/gromush-site/voorwaarden/"',
-                       'href="/gromush-site/leveringsregio/blankenberge/"', 'href="/gromush-site/ons-verhaal/adopteer/"'):
+                       'href="/gromush-site/verkooppunten/blankenberge/"', 'href="/gromush-site/kwekerij/adopteer/"'):
             self.assertIn(needle, footer)
         self.assertNotIn("61594707453474", footer)  # the MushLove page belongs on Thuis (S14), not the footer
 
@@ -176,13 +195,13 @@ class FullBuild(unittest.TestCase):
         shutil.copytree(b.TEMPLATES, tpl)
         page = ('{% extends "layouts/base.html" %}{% block title %}{{ page.path }} · GroMush{% endblock %}'
                 '{% block description %}Testpagina {{ page.path }}.{% endblock %}{% block main %}<p>x</p>{% endblock %}')
-        for slug in ("proefbox", "contact", "inspiratie"):
+        for slug in ("proefbox", "contact", "voor-wie/thuis-test"):
             (tpl / "pages" / slug).mkdir()
             (tpl / "pages" / slug / "index.html").write_text(page)
         b.build(base="/gromush-site/", out=self.out, data_dir=self.data, templates=tpl)
         read = lambda rel: (self.out / rel).read_text(encoding="utf-8")
         self.assertIn('<dialog class="promo" id="promo"', read("index.html"))
-        self.assertIn('<dialog class="promo" id="promo"', read("inspiratie/index.html"))
+        self.assertIn('<dialog class="promo" id="promo"', read("voor-wie/thuis-test/index.html"))
         self.assertIn('data-never-on="/gromush-site/proefbox/ /gromush-site/voor-wie/thuis/ /gromush-site/contact/ /gromush-site/voor-wie/grootkeukens/ /gromush-site/voor-wie/speciaalzaken/ /gromush-site/privacy/ /gromush-site/cookies/ /gromush-site/voorwaarden/"', read("index.html"))
         for rel in ("proefbox/index.html", "contact/index.html"):
             self.assertNotIn('id="promo"', read(rel), rel)
@@ -239,6 +258,55 @@ class FullBuild(unittest.TestCase):
         b.build(base="/gromush-site/", out=self.out, data_dir=self.data)
         html = (self.out / "_dev" / "componenten" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<meta name="robots" content="noindex', html)
+
+
+    def test_every_v1_url_lands_on_a_v2_page(self):  # v2 R2, AC2 (S3, AD25)
+        """Every URL of the v1 sitemap (fixture v1_urls.txt, taken from docs/sitemap.xml before S3) is a v2 page in
+        the sitemap, or a noindex forward page whose refresh and canonical point at one; the sitemap holds no
+        forward path."""
+        b.build(base="/gromush-site/", out=self.out, data_dir=self.data)
+        origin = "https://michtio.github.io/gromush-site"
+        sitemap = set(re.findall(r"<loc>([^<]+)</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8")))
+        v1 = [line.strip() for line in (Path(__file__).parent / "v1_urls.txt").read_text().splitlines() if line.strip()]
+        self.assertEqual(len(v1), 29)
+        forwards = 0
+        for path in v1:
+            html = (self.out / path.lstrip("/") / "index.html").read_text(encoding="utf-8")
+            refresh = re.search(r'<meta http-equiv="refresh" content="0; url=/gromush-site(/[^"]*)">', html)
+            if refresh is None:
+                self.assertIn(origin + path, sitemap, path)
+                continue
+            forwards += 1
+            target = refresh.group(1)
+            self.assertIn('<meta name="robots" content="noindex">', html, path)
+            self.assertIn(f'<link rel="canonical" href="{origin}{target}">', html, path)
+            self.assertIn(f'<a href="/gromush-site{target}">', html, path)
+            self.assertIn(origin + target, sitemap, f"{path} forwards to {target}, not a v2 sitemap page")
+            self.assertNotIn(origin + path, sitemap, path)
+            self.assertNotIn('http-equiv="refresh"', (self.out / target.lstrip("/") / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(forwards, 11)  # ons-verhaal (4), leveringsregio (6), inspiratie
+        self.assertFalse([u for u in sitemap if re.search(r"/(?:ons-verhaal|leveringsregio|inspiratie)/", u)])
+
+    def test_audience_checklist_strike_hooks(self):  # v2 R17, AD24 (S1)
+        """Every question on the four audience notes links to an element of the same page (the pen strike watches its
+        section), the list carries data-strike, strike.js is loaded, and nothing is struck in the HTML (no JS: unstruck)."""
+        b.build(base="/gromush-site/", out=self.out, data_dir=self.data)
+        for slug in ("chefs", "grootkeukens", "speciaalzaken", "thuis"):
+            html = (self.out / "voor-wie" / slug / "index.html").read_text(encoding="utf-8")
+            note = re.search(r'<ul class="aud-questions" data-strike>(.*?)</ul>', html, re.S)
+            self.assertIsNotNone(note, slug)
+            anchors = re.findall(r'<a href="#([^"]+)">', note.group(1))
+            self.assertEqual(len(anchors), note.group(1).count("<li>"), f"{slug}: a question without a target")
+            for anchor in anchors:
+                self.assertIn(f'id="{anchor}"', html, f"{slug}: #{anchor} is not on the page")
+            self.assertIn('<script src="/gromush-site/js/strike.js" defer></script>', html, slug)
+            self.assertNotIn("is-struck", html, slug)
+            self.assertNotIn("strike-svg", html, slug)
+
+    def test_forward_target_must_be_built(self):  # v2 R2: a redirect to a page that does not exist fails the build
+        self.edit("redirects", lambda r: r["redirects"].append({"from": "/oud/", "to": "/bestaat-niet/", "label": "X"}))
+        with self.assertRaisesRegex(b.BuildError, "forward target /bestaat-niet/"):
+            self.run_build()
 
 
 if __name__ == "__main__":

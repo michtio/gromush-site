@@ -11,7 +11,7 @@ Per page (every *.html under the folder; docs/x/index.html is /x/, docs/404.html
   - the 404 page and /_dev/ pages are noindex; a page with a meta refresh is noindex and its canonical is the
     refresh target (AD17 forward page)
   - every application/ld+json block parses, uses only Organization, LocalBusiness, Product, Recipe at the top
-    (LocalBusiness only on /, Recipe only on /inspiratie/, Product only on /zwammen/<slug>/), and has no
+    (LocalBusiness only on /, Recipe only on /in-de-keuken/, Product only on /zwammen/<slug>/), and has no
     offers, price or streetAddress anywhere (AD18, R3, R40)
 Site-wide: sitemap.xml (sitemaps.org 0.9) lists exactly the canonicals of the indexable pages; robots.txt names
 the sitemap's absolute URL.
@@ -125,8 +125,8 @@ def check_jsonld(path, blocks, problems):
             problems.append(f"{where}: {key!r} is not allowed (R3, R40: no offers, price or street address)")
     if "LocalBusiness" in types and path != "/":
         problems.append(f"{path}: LocalBusiness only on the homepage (AD18)")
-    if "Recipe" in types and path != "/inspiratie/":
-        problems.append(f"{path}: Recipe only on /inspiratie/ (AD18)")
+    if "Recipe" in types and path != "/in-de-keuken/":
+        problems.append(f"{path}: Recipe only on /in-de-keuken/ (AD18)")
     if "Product" in types and not PRODUCT_PATH.match(path):
         problems.append(f"{path}: Product only on /zwammen/<slug>/ (AD18)")
     return types

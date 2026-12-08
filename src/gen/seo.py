@@ -179,7 +179,7 @@ def make_jsonld(site, flags, towns, abs_url, image_url):
         """Recipe from recipes.json; only the fields the recipe actually has."""
         obj = {"@context": SCHEMA, "@type": "Recipe", "name": r.title, "author": {"@id": org_id}}
         if r.get("id"):
-            obj["url"] = abs_url("/inspiratie/") + "#recept-" + r.id
+            obj["url"] = abs_url("/in-de-keuken/") + "#recept-" + r.id
         if r.get("intro"):
             obj["description"] = r.intro
         if r.get("image"):

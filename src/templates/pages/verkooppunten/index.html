@@ -1,5 +1,5 @@
 {% extends "layouts/base.html" %}
-{# /leveringsregio/ (S20, template H-lite; PRD R29, R30, R37, R38). Every delivery town on the stylised region map of
+{# /verkooppunten/ (S20, template H-lite; PRD R29, R30, R37, R38). Every delivery town on the stylised region map of
    delivery variant 1 (src/gen/levering.py, the homepage's map, drawn in its static state: full route, van parked at the
    farm, no script), each with a link to its town page on the map and in the register beside it, then the ProefBox
    call to action. No map service, no embed (R29). Towns are delivery regions; Westkapelle is the only place named as
@@ -27,7 +27,7 @@
           <div class="regio-scroll" tabindex="0" role="region" aria-label="Kaart van de leveringsregio">
           <div class="lv1-canvas">
           {{{ levering_map() }}}
-            <div class="lv1-pins regio-pins" data-map-links><span class="lv1-pin" data-t="{{ origin.key }}" style="{{ levering_pos(origin.x, origin.y) }}" aria-hidden="true">{{ origin.name }}</span>{% for t in towns %}<a class="lv1-pin regio-pin" data-t="{{ t.slug }}" href="{{ url('/leveringsregio/' + t.slug + '/') }}" style="{{ levering_pos(t.map.x, t.map.y) }}" tabindex="-1" aria-hidden="true">{{ t.name }}</a>{% endfor %}</div>
+            <div class="lv1-pins regio-pins" data-map-links><span class="lv1-pin" data-t="{{ origin.key }}" style="{{ levering_pos(origin.x, origin.y) }}" aria-hidden="true">{{ origin.name }}</span>{% for t in towns %}<a class="lv1-pin regio-pin" data-t="{{ t.slug }}" href="{{ url('/verkooppunten/' + t.slug + '/') }}" style="{{ levering_pos(t.map.x, t.map.y) }}" tabindex="-1" aria-hidden="true">{{ t.name }}</a>{% endfor %}</div>
             <div class="lv1-van" aria-hidden="true" style="{{ levering_van_style() }}">{{{ levering_van() }}}</div>
           </div>
           </div>

@@ -1,5 +1,5 @@
-/* Recipe dialog check for /inspiratie/ (S18; PRD R26, AC24). Run via check.py at 390 and 1440:
-   python3 -I tools/check.py <url>/inspiratie/ 390 "$(cat tools/dialog.js)"   -> open focus-inside esc-closed focus-returned
+/* Recipe dialog check for /in-de-keuken/ (S18; PRD R26, AC24). Run via check.py at 390 and 1440:
+   python3 -I tools/check.py <url>/in-de-keuken/ 390 "$(cat tools/dialog.js)"   -> open focus-inside esc-closed focus-returned
    For every recipe card: its trigger is a <button> (recipes.js replaced the no-JS link); activating it opens a modal
    <dialog> labelled by the recipe title, with focus inside; Escape (a keydown on the focused element, bubbling to the
    dialog's listener in recipes.js) closes it and focus returns to the card's button. Also: the dialog holds the

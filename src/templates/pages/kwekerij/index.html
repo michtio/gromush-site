@@ -1,5 +1,5 @@
 {% extends "layouts/base.html" %}
-{# /ons-verhaal/ (S15, template E; PRD R2, R2a, R25, R37, R38, R40). Over Anthony, in his own voice.
+{# /kwekerij/ (S15, template E; PRD R2, R2a, R25, R37, R38, R40). Over Anthony, in his own voice.
    Copy: Anthony's "Over GroMush" brief (content-inventory 2.23, over-ons PDF), lightly edited; the wireframe's template E.
    Consumer page: his health and superfood lines may stay (R2a), never a medical claim. Left out on purpose:
    "100% biologisch" (R2, certification in progress), the "Reserveer nu" / "Kom langs & beleef" reservation flow (none
@@ -18,7 +18,7 @@
       <h1 id="ov-title">Wie is Anthony Watteeuw?</h1>
       <p class="ov-roles">Kweker. Dromer. Vader. Verbinder.</p>
       <p class="ov-intro">Ik ben Anthony, oprichter en kweker bij {{ site.name }}. Mijn reis bracht me van de wereld van beeld en film naar de wondere wereld van paddenstoelen. Wat begon als nieuwsgierigheid, groeide uit tot een diepe passie en een missie: <strong>gezonde voeding, lokale teelt en pure beleving delen met zoveel mogelijk mensen.</strong></p>
-{% include "partials/button.html" with {"label": "Ontdek ons verhaal", "path": "/ons-verhaal/#mijn-verhaal", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Ontdek ons verhaal", "path": "/kwekerij/#mijn-verhaal", "kind": "link"} %}
     </div>
     <div class="ov-hero-visual">
       <div class="snap ov-hero-snap">
@@ -99,7 +99,7 @@
       </li>
       <li>
         <h3>Gezondheid eerst</h3>
-        <p>Voeding die voedt. Echt, puur en boordevol goede eigenschappen.</p>
+        <p>Voeding die voedt. Echt, puur en met zorg gekweekt.</p>
       </li>
       <li>
         <h3>Duurzaam denken</h3>
@@ -140,15 +140,15 @@
 {% include "partials/section_head.html" with {"id": "verder-title", "title": "Verder in ons verhaal."} %}
     <ul class="ov-next-list">
       <li>
-{% include "partials/button.html" with {"label": "Ons kweekproces", "path": "/ons-verhaal/kweekproces/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Ons kweekproces", "path": "/kwekerij/binnenkweek/", "kind": "link"} %}
         <p>Van stro tot verse zwammen, binnen gekweekt in vier fases.</p>
       </li>
       <li>
-{% include "partials/button.html" with {"label": "Buitenkweek", "path": "/ons-verhaal/buitenkweek/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Buitenkweek", "path": "/kwekerij/buitenkweek/", "kind": "link"} %}
         <p>Buitenkweek op boomstammen, gepland voor 2027. Nu nog een plan.</p>
       </li>
       <li>
-{% include "partials/button.html" with {"label": "Leveringsregio", "path": "/leveringsregio/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Leveringsregio", "path": "/verkooppunten/", "kind": "link"} %}
         <p>{{ ", ".join(town_names[:-1]) }} en {{ town_names[-1] }}.</p>
       </li>
     </ul>

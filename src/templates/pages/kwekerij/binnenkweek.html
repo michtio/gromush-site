@@ -1,5 +1,5 @@
 {% extends "layouts/process.html" %}
-{# /ons-verhaal/kweekproces/ (S16, template F; PRD R22, R23, R37, R38). The indoor process in four phases, then harvest
+{# /kwekerij/binnenkweek/ (S16, template F; PRD R22, R23, R37, R38). The indoor process in four phases, then harvest
    and delivery. Copy: Anthony's Binnenkweek brief (content-inventory 2.14), lightly edited. Figures only where they are
    his text: 24 uur weken and 24 uur uitlekken (phase 1), 20–24 °C as a guide and "ongeveer 2 à 3 weken" (phase 3; his
    title says "ongeveer 2 weken", his panel "2-3 weken": inventory question 16). Left out on purpose: the mockup's
@@ -174,11 +174,11 @@
         <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#i-tick"/></svg>Dagverse kwaliteit</li>
       </ul>
       <p>We leveren in {{ ", ".join(town_names[:-1]) }} en {{ town_names[-1] }}.</p>
-{% include "partials/button.html" with {"label": "Bekijk onze leveringsregio", "path": "/leveringsregio/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Bekijk onze leveringsregio", "path": "/verkooppunten/", "kind": "link"} %}
     </div>
   </div>
 </section>
 {% endblock %}
 {% block closing %}
-{% include "partials/closing_banner.html" with {"id": "pf-slot-title", "section": "slot", "title": "Natuurlijk proces. Ambachtelijk gekweekt. Voor de beste smaak.", "action": {"label": "Ontdek onze zwammen", "path": "/zwammen/"}, "link": {"label": "Of adopteer zelf een emmer", "path": "/ons-verhaal/adopteer/"}} %}
+{% include "partials/closing_banner.html" with {"id": "pf-slot-title", "section": "slot", "title": "Natuurlijk proces. Ambachtelijk gekweekt. Voor de beste smaak.", "action": {"label": "Ontdek onze zwammen", "path": "/zwammen/"}, "link": {"label": "Of adopteer zelf een emmer", "path": "/kwekerij/adopteer/"}} %}
 {% endblock %}

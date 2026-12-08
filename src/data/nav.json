@@ -1,5 +1,5 @@
 {
-  "_note": "Primary navigation and footer columns (plan AD19, sitemap.md 'Primary navigation' and 'Footer'). Labels are the sitemap's. 'from' fills a list from data: 'varieties' (in range, nav order, name) or 'towns' (nav order, name). 'main' is the primary navigation; R6: at most six items plus the ProefBox CTA; the build checks it.",
+  "_note": "Primary navigation and footer columns (v1 plan AD19; v2 PRD R1, plan S3/AD26). 'from' fills a list from data: 'varieties' (in range, nav order, name) or 'towns' (nav order, name). 'main' is the primary navigation; R1: at most seven items plus the ProefBox CTA; the build checks it. A path may carry a query and fragment (Bestel points at the contact form with its home-cook reason until S9 builds /bestel/). Submenu items for pages that do not exist yet are left out.",
   "label": "Hoofdnavigatie",
   "main": [
     {
@@ -38,30 +38,63 @@
       ]
     },
     {
-      "label": "Ons verhaal",
-      "path": "/ons-verhaal/",
+      "label": "Inspiratie",
+      "path": "/in-de-keuken/",
       "children": [
         {
-          "label": "Over Anthony",
-          "path": "/ons-verhaal/"
-        },
-        {
-          "label": "Kweekproces",
-          "path": "/ons-verhaal/kweekproces/"
-        },
-        {
-          "label": "Buitenkweek",
-          "path": "/ons-verhaal/buitenkweek/"
-        },
-        {
-          "label": "Leveringsregio",
-          "path": "/leveringsregio/"
+          "label": "In de keuken",
+          "path": "/in-de-keuken/"
         }
       ]
     },
     {
-      "label": "Inspiratie",
-      "path": "/inspiratie/"
+      "label": "Bestel",
+      "path": "/contact/?reden=bestelling-thuis#formulier",
+      "children": [
+        {
+          "label": "Bestelling aanvragen",
+          "path": "/contact/?reden=bestelling-thuis#formulier"
+        },
+        {
+          "label": "Gratis ProefBox",
+          "path": "/proefbox/"
+        }
+      ]
+    },
+    {
+      "label": "Kwekerij",
+      "path": "/kwekerij/",
+      "children": [
+        {
+          "label": "De kweker",
+          "path": "/kwekerij/"
+        },
+        {
+          "label": "Binnenkweek",
+          "path": "/kwekerij/binnenkweek/"
+        },
+        {
+          "label": "Buitenkweek",
+          "path": "/kwekerij/buitenkweek/"
+        },
+        {
+          "label": "Adopteer",
+          "path": "/kwekerij/adopteer/"
+        }
+      ]
+    },
+    {
+      "label": "Verkooppunten",
+      "path": "/verkooppunten/",
+      "children": [
+        {
+          "label": "Alle verkooppunten",
+          "path": "/verkooppunten/"
+        },
+        {
+          "from": "towns"
+        }
+      ]
     },
     {
       "label": "Contact",
@@ -109,30 +142,30 @@
       ]
     },
     {
-      "title": "Ons verhaal",
+      "title": "Kwekerij",
+      "path": "/kwekerij/",
       "links": [
         {
-          "label": "Over Anthony",
-          "path": "/ons-verhaal/"
+          "label": "De kweker",
+          "path": "/kwekerij/"
         },
         {
-          "label": "Kweekproces",
-          "path": "/ons-verhaal/kweekproces/"
+          "label": "Binnenkweek",
+          "path": "/kwekerij/binnenkweek/"
         },
         {
           "label": "Buitenkweek",
-          "path": "/ons-verhaal/buitenkweek/"
+          "path": "/kwekerij/buitenkweek/"
         },
         {
           "label": "Adopteer",
-          "path": "/ons-verhaal/adopteer/"
+          "path": "/kwekerij/adopteer/"
         }
-      ],
-      "path": "/ons-verhaal/"
+      ]
     },
     {
-      "title": "Leveringsregio",
-      "path": "/leveringsregio/",
+      "title": "Verkooppunten",
+      "path": "/verkooppunten/",
       "links": [
         {
           "from": "towns"

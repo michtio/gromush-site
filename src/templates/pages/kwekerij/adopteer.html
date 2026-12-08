@@ -1,5 +1,10 @@
 {% extends "layouts/process.html" %}
-{# /ons-verhaal/adopteer/ (S16, template F; PRD R23, R24, R33, R34, R37, R38). Bucket adoption by request form.
+{# /kwekerij/adopteer/ (S16, template F; PRD R23, R24, R33, R34, R37, R38). Bucket adoption by request form.
+   v2 S6 (v2 PRD R15, the Q4 reversal): the "Kies je traject" section shows Anthony's adoption options with his price
+   and volume discounts (copy: his Adopteer-pagina mail of 2026-11-22; dashes and "Vanaf 2 / Meer dan 2" made
+   unambiguous: 2 = 10%, 3 or more = 20%). The log card, and every mention of logs, renders only with flags.adopt_logs
+   (OQ7); off, the bucket is the only option (AC11). No "incl./excl. btw" until Anthony answers that. The v1 notes
+   below on what was left out (prices) no longer hold for the price and the indicative harvest; the rest stands.
    Copy: the Adoptie brief's bucket card and the Community brief's "Adopteer een emmer" block (content-inventory 2.21,
    2.22), lightly edited. Left out on purpose (R23, R24, Q4): every price (the brief's per-cycle amount), the log-set card,
    price card and "Wat krijg je" lines about logs or a forest, "biologisch" (R2), the "1 volle oogst (ca. 2–3 kg)"
@@ -16,8 +21,8 @@
 {% block hero_text %}
       <p class="lede">Met een adoptie-emmer haal je een stukje {{ site.name }} in huis. Je kiest jouw favoriete oesterzwam en adopteert een 20-literemmer in onze binnenkweek. Wij begeleiden de kweek; jij volgt hoe jouw oesterzwammen groeien, tot aan de oogst.</p>
       <div class="pf-actions">
-{% include "partials/button.html" with {"label": "Vraag je emmer aan", "path": "/ons-verhaal/adopteer/#formulier"} %}
-{% include "partials/button.html" with {"label": "Hoe werkt het?", "path": "/ons-verhaal/adopteer/#stappen", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Vraag je emmer aan", "path": "/kwekerij/adopteer/#formulier"} %}
+{% include "partials/button.html" with {"label": "Hoe werkt het?", "path": "/kwekerij/adopteer/#stappen", "kind": "link"} %}
       </div>
 {% endblock %}
 {% block hero_aside %}
@@ -29,6 +34,57 @@
     </figure>
 {% endblock %}
 {% block sections %}
+<section class="section pf-options" data-section="traject" aria-labelledby="traject-title">
+  <div class="wrap pf-options-grid{{ ' pf-options-grid--one' if not flags.adopt_logs else '' }}">
+    <div class="pf-options-head">
+{% include "partials/section_head.html" with {"id": "traject-title", "title": "Adopteer jouw paddenstoeltraject.", "lede": "Wij laten het voor jou groeien. Jij volgt de groei van dichtbij via regelmatige foto's en video's, tot aan de oogst."} %}
+      <p class="pf-options-cta">{% include "partials/button.html" with {"label": "Vraag je adoptie aan" if flags.adopt_logs else "Vraag je emmer aan", "path": "/kwekerij/adopteer/#formulier"} %}</p>
+    </div>
+    <ul class="pf-option-list">
+      <li class="pf-option" data-option="emmer">
+        <p class="overline">01 · Kweekemmer</p>
+        <h3>Binnenkweek: wij kweken voor jou</h3>
+        <p class="pf-price"><strong>€ 79</strong> / emmer</p>
+        <p class="pf-yield">Indicatieve oogst: ongeveer 3 kg per maand.</p>
+        <ul class="pf-points">
+          <li>Oesterzwammen, professioneel gekweekt</li>
+          <li>Regelmatige updates (foto's &amp; video's)</li>
+          <li>Je volgt de groei stap voor stap</li>
+          <li>Oogstklaar en vers geleverd</li>
+        </ul>
+        <div class="pf-discount">
+          <h4>Meer emmers, meer voordeel</h4>
+          <ul>
+            <li><strong>2 emmers:</strong> 10% korting</li>
+            <li><strong>3 of meer:</strong> 20% korting</li>
+          </ul>
+        </div>
+      </li>
+{% if flags.adopt_logs %}
+      <li class="pf-option" data-option="boomstam">
+        <p class="overline">02 · Boomstam</p>
+        <h3>Buitenkweek: wij kweken voor jou</h3>
+        <p class="pf-price"><strong>€ 89</strong> / boomstam</p>
+        <p class="pf-yield">Goed voor 2 à 3 jaar oogst.</p>
+        <ul class="pf-points">
+          <li>Oesterzwammen op loofhout</li>
+          <li>Langdurige teelt met meerdere oogsten</li>
+          <li>Regelmatige updates (foto's &amp; video's)</li>
+          <li>Oogst gedurende 2 tot 3 jaar</li>
+        </ul>
+        <div class="pf-discount">
+          <h4>Meer boomstammen, meer voordeel</h4>
+          <ul>
+            <li><strong>2 boomstammen:</strong> 10% korting</li>
+            <li><strong>3 of meer:</strong> 20% korting</li>
+          </ul>
+        </div>
+      </li>
+{% endif %}
+    </ul>
+  </div>
+</section>
+
 <section class="section pf-adopt" data-section="emmer" aria-labelledby="emmer-title">
   <div class="wrap">
 {% include "partials/section_head.html" with {"id": "emmer-title", "title": "Wat krijg je als adoptant?", "lede": "Je adopteert een emmer waarin wij het kweekproces begeleiden. Ondertussen kijk je mee over onze schouder."} %}
@@ -60,19 +116,19 @@
 
 <section class="section pf-steps" id="stappen" data-section="stappen" aria-labelledby="stappen-title">
   <div class="wrap">
-{% include "partials/section_head.html" with {"id": "stappen-title", "title": "Hoe werkt het?", "lede": "Van je aanvraag tot de oogst, in vier stappen."} %}
+{% include "partials/section_head.html" with {"id": "stappen-title", "title": "Hoe werkt het?", "lede": "Van je keuze tot de oogst, in vier stappen."} %}
     <div class="snaps-wrap">
       <svg class="phase-line" viewBox="0 0 1100 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path vector-effect="non-scaling-stroke" d="M0 32C150 18,300 46,450 32C600 18,750 46,900 32C990 22,1050 42,1100 32"/>
       </svg>
       <ol class="snaps">
-{% include "partials/polaroid.html" with {"image": "anthony-krat", "number": 1, "title": "Je vraagt je emmer aan.", "text": "Kies je oesterzwam in het formulier. Anthony neemt persoonlijk contact met je op en bevestigt je adoptie."} %}
-{% include "partials/polaroid.html" with {"image": "fase2-emmer", "number": 2, "title": "Wij starten de kweek.", "text": "We vullen jouw emmer met stro en broed. Je emmer krijgt een uniek nummer."} %}
-{% include "partials/polaroid.html" with {"image": "fase3-incubatie-a", "number": 3, "title": "Je volgt de groei.", "text": "Je krijgt foto's en updates terwijl het mycelium het stro overneemt.", "extra": "fase3-incubatie-b"} %}
-{% include "partials/polaroid.html" with {"image": "fase4-kweekruimte", "number": 4, "title": "Je geniet van de oogst.", "text": "We oogsten jouw oesterzwammen op het juiste moment. Afhalen of levering, in overleg."} %}
+{% include "partials/polaroid.html" with {"image": "anthony-krat", "number": 1, "title": "Kies je traject.", "text": ("Kweekemmer of boomstam." if flags.adopt_logs else "Kies je oesterzwam en het aantal emmers.") + " Anthony neemt persoonlijk contact met je op en bevestigt je adoptie."} %}
+{% include "partials/polaroid.html" with {"image": "fase2-emmer", "number": 2, "title": "Wij kweken het.", "text": "Wij laten het groeien met zorg en expertise. Je emmer krijgt een uniek nummer."} %}
+{% include "partials/polaroid.html" with {"image": "fase3-incubatie-a", "number": 3, "title": "Volg de groei.", "text": "Ontvang regelmatig foto's en video's.", "extra": "fase3-incubatie-b"} %}
+{% include "partials/polaroid.html" with {"image": "fase4-kweekruimte", "number": 4, "title": "Oogst en geniet.", "text": "Wij oogsten en leveren jouw verse oesterzwammen."} %}
       </ol>
     </div>
-    <p class="pf-more">{% include "partials/button.html" with {"label": "Meer over ons kweekproces", "path": "/ons-verhaal/kweekproces/", "kind": "link"} %}</p>
+    <p class="pf-more">{% include "partials/button.html" with {"label": "Meer over ons kweekproces", "path": "/kwekerij/binnenkweek/", "kind": "link"} %}</p>
   </div>
 </section>
 
@@ -107,7 +163,7 @@
         <div class="pf-aside-next">
           <h2>Buitenkweek</h2>
           <p>De buitenkweek is gepland voor 2027. Wil je daarover op de hoogte blijven?</p>
-{% include "partials/button.html" with {"label": "Schrijf je in voor nieuws", "path": "/ons-verhaal/buitenkweek/#interesse", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Schrijf je in voor nieuws", "path": "/kwekerij/buitenkweek/#interesse", "kind": "link"} %}
         </div>
       </aside>
     </div>

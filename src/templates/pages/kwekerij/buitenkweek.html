@@ -1,5 +1,5 @@
 {% extends "layouts/process.html" %}
-{# /ons-verhaal/buitenkweek/ (S17, template F as a plan page; PRD R2, R23, R33, R34, R43, R44, R45). Nothing outdoors
+{# /kwekerij/buitenkweek/ (S17, template F as a plan page; PRD R2, R23, R33, R34, R43, R44, R45). Nothing outdoors
    exists yet (Q17): the page explains the plan and collects interest, it promises nothing. Order (R43, AC39):
    hero, voedselbos, methode, soorten, interesse. Copy: Anthony's Buitenkweek brief (content-inventory 2.15) as reworded
    in the PRD table "Buitenkweek: what stays and what goes": no "biologisch" (R2), no "ons voedselbos", no month, season
@@ -20,8 +20,8 @@
       <p class="lede">Sommige smaken kan alleen de natuur maken. Naast onze binnenkweek willen we ook buiten kweken: langzaam, op hardhouten stammen, op het ritme van de natuur.</p>
       <p class="pf-hero-note">Vandaag is dit een plan, nog geen kwekerij. Op deze pagina lees je hoe het werkt.</p>
       <div class="pf-actions">
-{% include "partials/button.html" with {"label": "Hou me op de hoogte", "path": "/ons-verhaal/buitenkweek/#interesse"} %}
-{% include "partials/button.html" with {"label": "Zo werkt het", "path": "/ons-verhaal/buitenkweek/#methode", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Hou me op de hoogte", "path": "/kwekerij/buitenkweek/#interesse"} %}
+{% include "partials/button.html" with {"label": "Zo werkt het", "path": "/kwekerij/buitenkweek/#methode", "kind": "link"} %}
       </div>
 {% endblock %}
 {% block hero_aside %}
@@ -129,7 +129,7 @@
         <h2>Vandaag al proeven?</h2>
         <p>Onze oesterzwammen kweken we nu al binnen, in {{ site.municipality }}.</p>
 {% include "partials/button.html" with {"label": "Ontdek onze zwammen", "path": "/zwammen/", "kind": "link"} %}
-{% include "partials/button.html" with {"label": "Ons kweekproces", "path": "/ons-verhaal/kweekproces/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Ons kweekproces", "path": "/kwekerij/binnenkweek/", "kind": "link"} %}
       </div>
     </aside>
   </div>

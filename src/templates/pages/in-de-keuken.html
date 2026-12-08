@@ -1,5 +1,5 @@
 {% extends "layouts/base.html" %}
-{# /inspiratie/ (S18, template G; PRD R2a, R5, R26, R27, R37, R38, R40; plan AD14, AD18).
+{# /in-de-keuken/ (v2 S3: moved from /inspiratie/, which forwards here until S14 builds the Inspiratie hub; v1 S18, template G; PRD R2a, R5, R26, R27, R37, R38, R40; plan AD14, AD18).
    Copy: Anthony's Inspiratie brief (content-inventory 2.25), lightly edited: no fixed recipe count ("zes" dropped,
    R27); the brief's "Gratis ChefBox" promo is the ProefBox here (R5: ChefBox only names the paid order); the
    bereidingsformule shows once, as the process line, and the dark tip block carries the four tips.
@@ -7,7 +7,7 @@
    Recipes: recipes.json, however many there are (R27), each a card plus a full <article> (partials/recipe.html).
    Without JS the cards link to the articles, which read in place; recipes.js opens each article in a native
    <dialog> (AD14). One Recipe JSON-LD per recipe, built from the same data (AD18). #}
-{% block title %}Oesterzwammen bakken en recepten · {{ site.name }}{% endblock %}
+{% block title %}In de keuken: oesterzwammen bakken en recepten · {{ site.name }}{% endblock %}
 {% block description %}Zo bak je oesterzwammen écht lekker: twee bakmethodes, de {{ site.name }}-bereidingsformule en recepten met verse oesterzwammen, van burger tot stoofpot.{% endblock %}
 {% block head %}{{{ og_image('pan-tijm') }}}
 <link rel="stylesheet" href="{{ url('/css/inspiratie.css') }}">
@@ -18,12 +18,17 @@
 <section class="in-hero" aria-labelledby="in-title">
   <div class="wrap in-hero-grid">
     <div class="in-hero-text">
-      <p class="overline">{{ site.name }} inspiratie</p>
-      <h1 id="in-title">Zo bak je oester&shy;zwammen écht lekker.</h1>
+      <nav class="crumbs" aria-label="Kruimelpad">
+        <ol>
+          <li>Inspiratie</li>
+          <li><span aria-current="page">In de keuken</span></li>
+        </ol>
+      </nav>
+      <h1 id="in-title"><span class="in-title-kicker">In de keuken.</span> Zo bak je oester&shy;zwammen écht lekker.</h1>
       <p class="lede">Van sappig en zacht tot goudbruin en krokant. Ontdek twee manieren om oesterzwammen te bereiden en laat je inspireren door onze recepten.</p>
       <div class="in-hero-actions">
-{% include "partials/button.html" with {"label": "Ontdek de twee bakmethodes", "path": "/inspiratie/#bakmethodes", "kind": "link"} %}
-{% include "partials/button.html" with {"label": "Naar de recepten", "path": "/inspiratie/#recepten", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Ontdek de twee bakmethodes", "path": "/in-de-keuken/#bakmethodes", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Naar de recepten", "path": "/in-de-keuken/#recepten", "kind": "link"} %}
       </div>
     </div>
     <figure class="coupon in-hero-photo"><svg class="icon coupon-scissors" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-scissors"/></svg>{{ picture('pan-tijm', sizes="(min-width: 1440px) 680px, (min-width: 900px) 48vw, calc(100vw - 2.5rem)", loading="eager") }}</figure>

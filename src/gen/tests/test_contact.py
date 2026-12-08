@@ -84,7 +84,7 @@ class ContactPage(unittest.TestCase):
         self.assertIn("Westkapelle (Knokke-Heist)", html)
         self.assertIn('href="/gromush-site/privacy/"', html)  # R34
         for slug in ("knokke-heist", "damme", "sluis", "brugge", "blankenberge"):
-            self.assertIn(f'href="/gromush-site/leveringsregio/{slug}/"', html)
+            self.assertIn(f'href="/gromush-site/verkooppunten/{slug}/"', html)
 
     def test_phone_flag_hides_phone(self):  # AC5 on the contact page
         self.edit("flags", lambda f: f.update(phone_published=False))
