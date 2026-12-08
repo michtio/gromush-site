@@ -20,6 +20,13 @@
       body under MAX_BODY characters by shortening the message with a note, and opens it. A form service can
       replace this one function later. The page then shows the hand-off note: the request only arrives once the
       visitor sends that mail; it never says the request was received.
+   2c. Builder (v2 S6, PRD R13): a fieldset [data-builder] holds one select per variety (0 to data-max in steps of
+      data-step). It shows a running total ("{total} van {max} g", polite live region) and a meter; a choice that
+      would take the total past data-max is refused: the select goes back to its previous value and a polite message
+      (data-refuse: {max}, {grams}, {soort}, {sum}) says why. On submit the total must be at least data-min (else
+      data-error, focus on the first select). ?soort=<key or slug> starts that variety at one step. In the mail each
+      chosen variety is its own "Variety: n g" line, then "<data-total-label>: n g". Without JS the selects post as
+      they are and the intro states the maximum (Anthony checks).
    Test seam: GroMushForms.navigate(url) does the navigation; tools/func.js replaces it to read the URL. */
 (function () {
   'use strict';
@@ -106,13 +113,30 @@
     if (wrap) wrap.classList.remove('invalid');
   }
 
+  /* ---------- 2c. builder helpers ---------- */
+  function grams(sel) { return parseInt(sel.value, 10) || 0; }
+  function builderSelects(wrap) { return Array.prototype.slice.call(wrap.querySelectorAll('select')); }
+  function builderTotal(wrap) { return builderSelects(wrap).reduce(function (n, s) { return n + grams(s); }, 0); }
+  function fill(text, values) {
+    return text.replace(/\{(\w+)\}/g, function (m, k) { return values[k] !== undefined ? values[k] : m; });
+  }
+
   function collect(form) {
     var empty = form.getAttribute('data-empty') || '';
     var wraps = Array.prototype.filter.call(form.querySelectorAll('[data-field]'), function (w) { return !inactive(w); });
-    return wraps.map(function (wrap) {
+    var out = [];
+    wraps.forEach(function (wrap) {
       var name = wrap.getAttribute('data-field');
       var label = wrap.getAttribute('data-label');
       var value, block = false;
+      if (wrap.hasAttribute('data-builder')) {
+        var unit = wrap.getAttribute('data-unit') || 'g';
+        builderSelects(wrap).forEach(function (sel) {
+          if (grams(sel) > 0) out.push({label: sel.getAttribute('data-variety'), value: grams(sel) + ' ' + unit, block: false});
+        });
+        out.push({label: wrap.getAttribute('data-total-label') || label, value: builderTotal(wrap) + ' ' + unit, block: false});
+        return;
+      }
       if (wrap.tagName === 'FIELDSET') {
         value = Array.prototype.filter.call(wrap.querySelectorAll('input[type=checkbox], input[type=radio]'), function (c) { return c.checked; })
           .map(function (c) { return c.value; }).join(', ');
@@ -123,8 +147,9 @@
         if (input.tagName === 'SELECT' && value !== '') value = input.options[input.selectedIndex].textContent.trim();
         block = input.tagName === 'TEXTAREA' && value !== '';
       }
-      return {label: label, value: value || empty, block: block};
+      out.push({label: label, value: value || empty, block: block});
     });
+    return out;
   }
 
   /* ---------- per form ---------- */
@@ -132,7 +157,7 @@
     var key = form.getAttribute('data-form');
     var note = document.querySelector('[data-handoff="' + key + '"]');
     var controls = Array.prototype.filter.call(form.querySelectorAll('input, select, textarea'), function (el) {
-      return el.type !== 'checkbox' && el.type !== 'radio';
+      return el.type !== 'checkbox' && el.type !== 'radio' && !el.closest('[data-builder]');
     });
     form.noValidate = true;
 
@@ -151,7 +176,7 @@
     if (params) {
       form.querySelectorAll('[data-prefill]').forEach(function (el) {
         var value = params.get(el.getAttribute('data-prefill'));
-        if (!value) return;
+        if (!value || el.hasAttribute('data-builder')) return; /* the builder reads ?soort= itself (2c) */
         if (el.tagName === 'SELECT') {
           if (Array.prototype.some.call(el.options, function (o) { return o.value === value && value !== ''; })) el.value = value;
         } else {
@@ -186,6 +211,68 @@
       update();
       p.hidden = false;
     });
+
+    /* 2c. builder (R13) */
+    var builders = Array.prototype.slice.call(form.querySelectorAll('[data-builder]'));
+    builders.forEach(function (wrap) {
+      var max = parseInt(wrap.getAttribute('data-max'), 10);
+      var step = parseInt(wrap.getAttribute('data-step'), 10);
+      var unit = wrap.getAttribute('data-unit') || 'g';
+      var sum = wrap.querySelector('[data-builder-sum]');
+      var meter = wrap.querySelectorAll('.builder-meter > span');
+      var msg = wrap.querySelector('[data-builder-msg]');
+      var err = document.getElementById('err-' + wrap.getAttribute('data-field'));
+      var selects = builderSelects(wrap);
+      function show() {
+        var total = builderTotal(wrap);
+        sum.textContent = fill(wrap.getAttribute('data-total') || '', {total: total, max: max});
+        Array.prototype.forEach.call(meter, function (seg, i) { seg.classList.toggle('is-full', (i + 1) * step <= total); });
+        wrap.classList.toggle('is-full', total >= max);
+      }
+      if (params) {
+        var wanted = (params.get(wrap.getAttribute('data-prefill')) || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+        var hit = wanted && selects.filter(function (sel) { return sel.getAttribute('data-key') === wanted || sel.getAttribute('data-slug') === wanted; })[0];
+        if (hit && builderTotal(wrap) === 0) hit.value = step + ' ' + unit;
+      }
+      selects.forEach(function (sel) {
+        sel.setAttribute('data-prev', sel.value);
+        sel.addEventListener('change', function () {
+          var total = builderTotal(wrap);
+          if (total > max) {
+            var asked = grams(sel);
+            sel.value = sel.getAttribute('data-prev');
+            msg.textContent = fill(wrap.getAttribute('data-refuse') || '', {max: max, grams: asked, soort: sel.getAttribute('data-variety').toLowerCase(), sum: total});
+            msg.classList.add('is-on');
+            return;
+          }
+          sel.setAttribute('data-prev', sel.value);
+          msg.textContent = '';
+          msg.classList.remove('is-on');
+          if (total > 0) clearBuilder(wrap);
+          show();
+        });
+      });
+      show();
+      wrap.querySelector('[data-builder-total]').hidden = false;
+      wrap._err = err;
+    });
+    function clearBuilder(wrap) {
+      var err = wrap._err;
+      if (err) err.textContent = '';
+      wrap.classList.remove('invalid');
+      var first = builderSelects(wrap)[0];
+      if (first) describe(first, err ? err.id : '', false);
+    }
+    function checkBuilder(wrap) {
+      var min = parseInt(wrap.getAttribute('data-min'), 10) || 0;
+      var ok = builderTotal(wrap) >= min;
+      var first = builderSelects(wrap)[0];
+      if (ok) { clearBuilder(wrap); return true; }
+      if (wrap._err) wrap._err.textContent = wrap.getAttribute('data-error') || '';
+      wrap.classList.add('invalid');
+      if (first && wrap._err) describe(first, wrap._err.id, true);
+      return false;
+    }
 
     /* 2a. modes (R42): the mode follows the chosen option of data-mode-field */
     var modeField = form.getAttribute('data-mode-field');
@@ -253,6 +340,12 @@
       controls.forEach(function (input) {
         if (inactive(input)) return;
         if (!validate(input) && !firstInvalid) firstInvalid = input;
+      });
+      builders.forEach(function (wrap) {
+        if (inactive(wrap) || checkBuilder(wrap)) return;
+        var first = builderSelects(wrap)[0];
+        /* the first invalid field in page order gets focus */
+        if (first && (!firstInvalid || (first.compareDocumentPosition(firstInvalid) & Node.DOCUMENT_POSITION_FOLLOWING))) firstInvalid = first;
       });
       if (firstInvalid) { firstInvalid.focus(); return; }
       var result = submitRequest(form, {

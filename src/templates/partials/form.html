@@ -13,16 +13,26 @@
    S13 additions: "radios" (a fieldset of single-choice chips, options or options_from "towns", data-prefill by name)
    and "group_start" / "group_end" entries that wrap the fields between them in a fieldset with a legend (optional
    intro, section = a data-section marker, progress = "{n} van {total} beantwoord": js/forms.js counts the answered
-   fields of the group, hidden without JS). #}
+   fields of the group, hidden without JS).
+   v2 S6 additions: "builder" (R13): one select per in-range variety, 0 to max in steps of step (value "<n> <unit>",
+   name = the variety name, so the no-JS mail reads "Gele oesterzwam=100 g"), the intro states the maximum; with JS a
+   running total, a polite refusal past max and a minimum total (js/forms.js). "flag" / "flag_not" on a field: render it
+   only when that flags.json flag is true / false; "with_flag" on the form: subject, subject_field and submit overrides
+   while that flag is true (R15: adopt_logs). #}
 {% set form = data.forms.forms[key] %}
+{% set over = ([o for fl, o in form.get("with_flag", {}).items() if flags.get(fl)] + [{}])[0] %}
+{% set subject = over.get("subject", form.subject) %}
+{% set subject_field = over.get("subject_field", form.get("subject_field")) %}
+{% set submit_text = over.get("submit", form.submit) %}
+{% set fields = [f for f in form.fields if (not f.get("flag") or flags.get(f.flag)) and not (f.get("flag_not") and flags.get(f.flag_not))] %}
 {% set ui = data.forms.ui %}
 {% set modes = form.get("modes", {}) %}
-<form class="req-form" id="form-{{ key }}" data-form="{{ key }}" data-recipient="{{ site.form_recipient }}" data-subject="{{ form.subject }}"{% if form.get('subject_field') %} data-subject-field="{{ form.subject_field }}"{% endif %}{% if modes %} data-mode-field="{{ form.mode_field }}"{% for m, cfg in modes.items() %} data-mode-{{ m }}-announce="{{ cfg.announce }}" data-mode-{{ m }}-mail-label="{{ cfg.mail_label }}" data-mode-{{ m }}-mail="{{ cfg.mail_note }}"{% endfor %}{% endif %} data-empty="{{ ui.empty_value }}" data-truncated="{{ ui.truncated_mail }}" action="{{ mailto(form.subject) }}" method="post" enctype="text/plain">
+<form class="req-form" id="form-{{ key }}" data-form="{{ key }}" data-recipient="{{ site.form_recipient }}" data-subject="{{ subject }}"{% if subject_field %} data-subject-field="{{ subject_field }}"{% endif %}{% if modes %} data-mode-field="{{ form.mode_field }}"{% for m, cfg in modes.items() %} data-mode-{{ m }}-announce="{{ cfg.announce }}" data-mode-{{ m }}-mail-label="{{ cfg.mail_label }}" data-mode-{{ m }}-mail="{{ cfg.mail_note }}"{% endfor %}{% endif %} data-empty="{{ ui.empty_value }}" data-truncated="{{ ui.truncated_mail }}" action="{{ mailto(subject) }}" method="post" enctype="text/plain">
 {% if modes %}
   <p class="sr-only" role="status" aria-live="polite" data-mode-live></p>
 {% endif %}
   <div class="fields">
-{% for f in form.fields %}
+{% for f in fields %}
 {% set mail_label = f.get("mail_label", f.get("label", "")) %}
 {% set mode_attrs = (' data-mode-only="' + f.mode_only + '"' if f.get('mode_only') else '') + (' data-mode-not="' + f.mode_not + '"' if f.get('mode_not') else '') + (' data-optional-in="' + f.optional_in + '"' if f.get('optional_in') else '') %}
 {% set required = f.get("required") and not f.get("mode_only") %}
@@ -63,6 +73,29 @@
 {% endfor %}
       </ul>
     </div>
+{% elif f.type == "builder" %}
+    <fieldset class="soorten builder field-wide" id="f-{{ f.name }}" tabindex="-1" data-field="{{ f.name }}" data-builder data-label="{{ mail_label }}" data-total-label="{{ f.total_mail_label }}" data-step="{{ f.step }}" data-max="{{ f.max }}" data-min="{{ f.min_total }}" data-unit="{{ f.unit }}" data-total="{{ f.total }}" data-refuse="{{ f.refuse }}" data-error="{{ f.error }}" data-prefill="soort" aria-describedby="rule-{{ f.name }}">
+      <legend>{{ f.label }}</legend>
+      <p class="builder-rule" id="rule-{{ f.name }}">{{ f.intro }}</p>
+      <ul class="builder-list">
+{% for v in varieties %}
+        <li class="builder-row" style="--tint:var({{ v.tint }})">
+          <label class="builder-name" for="g-{{ v.key }}"><span class="chip-letter" aria-hidden="true">{{ "ABCDEFGHIJ"[loop.index0] }}</span>{{ v.name }}</label>
+          <select class="builder-select" id="g-{{ v.key }}" name="{{ v.name }}" data-variety="{{ v.name }}" data-key="{{ v.key }}" data-slug="{{ v.slug }}">
+{% for g in range(0, f.max + f.step, f.step) %}
+            <option value="{{ g }} {{ f.unit }}">{{ g }} {{ f.unit }}</option>
+{% endfor %}
+          </select>
+        </li>
+{% endfor %}
+      </ul>
+      <div class="builder-total" data-builder-total hidden>
+        <p class="builder-sum" aria-live="polite" aria-atomic="true" data-builder-sum></p>
+        <span class="builder-meter" aria-hidden="true">{% for g in range(0, f.max, f.step) %}<span></span>{% endfor %}</span>
+      </div>
+      <p class="builder-msg" aria-live="polite" data-builder-msg></p>
+      <p class="err" id="err-{{ f.name }}"></p>
+    </fieldset>
 {% elif f.type == "checkboxes" %}
     <fieldset class="soorten field-wide" id="f-{{ f.name }}" tabindex="-1" data-field="{{ f.name }}" data-label="{{ mail_label }}" data-prefill="{{ 'soort' if f.get('options_from') == 'varieties' else f.name }}"{{{ mode_attrs }}}>
       <legend>{{ f.label }}{% if f.get('mode_only') %} {{ ui.optional }}{% endif %}</legend>
@@ -114,7 +147,7 @@
 {% endfor %}
   </div>
   <p class="form-privacy">{{ ui.privacy_before }} <a href="{{ url('/privacy/') }}">{{ ui.privacy_link }}</a>.</p>
-  <button class="submit-btn" type="submit"{% if modes %} data-text-default="{{ form.submit }}"{% for m, cfg in modes.items() %} data-text-{{ m }}="{{ cfg.submit }}"{% endfor %}{% endif %}>{{ form.submit }}</button>
+  <button class="submit-btn" type="submit"{% if modes %} data-text-default="{{ submit_text }}"{% for m, cfg in modes.items() %} data-text-{{ m }}="{{ cfg.submit }}"{% endfor %}{% endif %}>{{ submit_text }}</button>
   <p class="form-how">{{ ui.how }}</p>
 </form>
 <noscript><p class="noscript-note">{{ ui.noscript }}</p></noscript>
@@ -127,7 +160,7 @@
 {% endfor %}
   <p>{{ ui.handoff_fallback }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% if flags.phone_published %}, {{ ui.handoff_fallback_phone }} <a href="tel:{{ site.phone.tel }}">{{ site.phone.display }}</a> (<a href="{{ site.whatsapp }}" rel="noopener">{{ ui.handoff_whatsapp }}</a>){% endif %}.</p>
   <div class="form-handoff-actions">
-    <a class="form-handoff-reopen" href="{{ mailto(form.subject) }}">{{ ui.handoff_reopen }}</a>
+    <a class="form-handoff-reopen" href="{{ mailto(subject) }}">{{ ui.handoff_reopen }}</a>
     <button class="form-handoff-edit" type="button">{{ ui.handoff_edit }}</button>
   </div>
 </div>

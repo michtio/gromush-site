@@ -1,5 +1,5 @@
 {
-  "_note": "Form definitions (plan AD7). Every form hands off to site.form_recipient by mailto (partials/form.html, js/forms.js). Options marked options_from are built from that data file (in-range varieties, towns), never copied here; extra_options are added after them. label: the visible label; mail_label: the label in the mail body when it differs; error: the inline message when the field is empty or invalid. ui: the strings the form engine shows around every form. contact (S6): reasons select (R32) first, a mode per reason (\"afhalen\" for bestelling-thuis, R42) whose strings live under modes; fields with mode_only/mode_not/optional_in follow it in js/forms.js. grootkeuken (S13): the needs helper is the first fieldset (group_start/group_end, radios), its four answers are ordinary fields of the form, so they are in the mail body; no kilogram figure, price or formula (R20). Forms with an empty fields list are defined in their own slice: speciaalzaak S14, adoptie S16, interesse-buitenkweek S17.",
+  "_note": "Form definitions (plan AD7). Every form hands off to site.form_recipient by mailto (partials/form.html, js/forms.js). Options marked options_from are built from that data file (in-range varieties, towns), never copied here; extra_options are added after them. label: the visible label; mail_label: the label in the mail body when it differs; error: the inline message when the field is empty or invalid. ui: the strings the form engine shows around every form. contact (S6): reasons select (R32) first, a mode per reason (\"afhalen\" for bestelling-thuis, R42) whose strings live under modes; fields with mode_only/mode_not/optional_in follow it in js/forms.js. grootkeuken (S13): the needs helper is the first fieldset (group_start/group_end, radios), its four answers are ordinary fields of the form, so they are in the mail body; no kilogram figure, price or formula (R20). Forms with an empty fields list are defined in their own slice: speciaalzaak S14, adoptie S16, interesse-buitenkweek S17. proefbox (v2 S6, R13): the varieties are a \"builder\" field: one select per in-range variety (options_from varieties) in steps of step up to max, a running total and a refusal past max (js/forms.js); without JS the selects post as \"<variety>=<n> g\" and the intro states the maximum. adoptie (v2 S6, R15): a field with \"flag\" renders only when that flags.json flag is true, \"flag_not\" only when it is false; \"with_flag\" overrides subject, subject_field and submit when its flag is true (adopt_logs: the log option, PRD OQ7).",
   "reasons": [
     {
       "key": "chef-restaurant",
@@ -103,15 +103,20 @@
           "error": "Vul een geldig telefoonnummer in, of laat dit veld leeg."
         },
         {
-          "name": "soorten",
-          "label": "Welke soorten wil je proeven?",
-          "type": "checkboxes",
-          "required": false,
+          "name": "box",
+          "label": "Stel je ProefBox samen",
+          "type": "builder",
           "options_from": "varieties",
-          "extra_options": [
-            "Verras me"
-          ],
-          "mail_label": "Soorten"
+          "step": 100,
+          "max": 500,
+          "min_total": 100,
+          "unit": "g",
+          "intro": "Kies per soort hoeveel je wil proeven, in stappen van 100 g. Samen weegt je ProefBox maximaal 500 g.",
+          "total": "Samen: {total} van {max} g",
+          "refuse": "Dat past niet: je ProefBox weegt maximaal {max} g. Met {grams} g {soort} erbij kom je op {sum} g. Neem eerst minder van een andere soort.",
+          "error": "Kies minstens 100 g van een soort.",
+          "mail_label": "ProefBox",
+          "total_mail_label": "Totaal"
         },
         {
           "name": "bericht",
@@ -495,7 +500,7 @@
     },
     "adoptie": {
       "subject": "Adoptie emmer",
-      "_note": "S16 (R24, AC23): a request for a bucket adoption. No price, no log set; Anthony confirms the conditions personally.",
+      "_note": "S16 (R24, AC23), v2 S6 (R15): a request for a bucket adoption, with the number of buckets (the discounts in the hint). With flags.adopt_logs the log option appears: a \"traject\" select (bucket or log) that also names the mail subject. No online payment; Anthony confirms every adoption personally.",
       "fields": [
         {
           "name": "naam",
@@ -533,6 +538,20 @@
           ]
         },
         {
+          "name": "traject",
+          "label": "Wat wil je adopteren?",
+          "type": "select",
+          "required": true,
+          "flag": "adopt_logs",
+          "placeholder": "Kies een kweekemmer of een boomstam",
+          "options": [
+            "Kweekemmer (€ 79 / emmer)",
+            "Boomstam (€ 89 / boomstam)"
+          ],
+          "mail_label": "Traject",
+          "error": "Kies een kweekemmer of een boomstam."
+        },
+        {
           "name": "soort",
           "label": "Welke oesterzwam wil je in je emmer?",
           "type": "select",
@@ -543,20 +562,56 @@
             "Nog geen voorkeur"
           ],
           "mail_label": "Soort",
-          "error": "Kies een soort, of kies 'Nog geen voorkeur'."
+          "error": "Kies een soort, of kies 'Nog geen voorkeur'.",
+          "flag_not": "adopt_logs"
+        },
+        {
+          "name": "soort",
+          "label": "Welke oesterzwam wil je laten kweken?",
+          "type": "select",
+          "required": true,
+          "placeholder": "Kies een soort",
+          "options_from": "varieties",
+          "extra_options": [
+            "Nog geen voorkeur"
+          ],
+          "mail_label": "Soort",
+          "error": "Kies een soort, of kies 'Nog geen voorkeur'.",
+          "flag": "adopt_logs"
         },
         {
           "name": "aantal",
           "label": "Aantal emmers",
           "type": "select",
-          "required": false,
+          "required": true,
+          "flag_not": "adopt_logs",
           "placeholder": "Kies een aantal",
           "options": [
             "1",
             "2",
             "3",
             "Meer dan 3"
-          ]
+          ],
+          "hint": "2 emmers: 10% korting. 3 of meer: 20% korting.",
+          "mail_label": "Aantal emmers",
+          "error": "Kies hoeveel emmers je wil adopteren."
+        },
+        {
+          "name": "aantal",
+          "label": "Aantal emmers of boomstammen",
+          "type": "select",
+          "required": true,
+          "placeholder": "Kies een aantal",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "Meer dan 3"
+          ],
+          "hint": "2 stuks: 10% korting. 3 of meer: 20% korting.",
+          "mail_label": "Aantal",
+          "error": "Kies hoeveel je wil adopteren.",
+          "flag": "adopt_logs"
         },
         {
           "name": "voor",
@@ -580,7 +635,14 @@
           "required": false
         }
       ],
-      "submit": "Vraag mijn emmer aan"
+      "submit": "Vraag mijn emmer aan",
+      "with_flag": {
+        "adopt_logs": {
+          "subject": "Adoptie",
+          "subject_field": "traject",
+          "submit": "Vraag je adoptie aan"
+        }
+      }
     },
     "interesse-buitenkweek": {
       "subject": "Interesse buitenkweek",
