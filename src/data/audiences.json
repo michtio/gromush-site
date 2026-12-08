@@ -15,13 +15,13 @@
       "title": "Voor chefs.",
       "text": "Bijzondere zwammen voor bijzondere gerechten. Verse, lokale oesterzwammen voor chefs die smaak, textuur en seizoensgebonden producten centraal zetten.",
       "explore": "Ontdek voor chefs",
-      "image": "dish-geroosterd"
+      "image": "doelgroep-chef"
     },
     "page": {
       "hero": {
-        "title": "Paddenstoelen met karakter.",
-        "tagline": "Voor chefs die smaak willen laten groeien.",
-        "lede": "Ambachtelijk gekweekte gourmetpaddenstoelen, rechtstreeks van de kweker naar jouw keuken.",
+        "overline": "Voor chefs & restaurants",
+        "title": "Een bijzonder ingrediënt. Een verhaal op je bord.",
+        "lede": "Van klassieke oesterzwammen tot exclusieve variëteiten. GroMush brengt ambachtelijk gekweekte paddenstoelen naar chefs die graag met smaak, textuur en creativiteit werken.",
         "image": "dish-geroosterd",
         "secondary": {
           "label": "Ontdek onze soorten",
@@ -32,61 +32,60 @@
         "title": "Wat chefs écht willen weten.",
         "points": [
           {
-            "text": "Hoe smaakt deze soort?",
+            "text": "Welke paddenstoelen bieden jullie aan?",
             "anchor": "soorten"
           },
           {
-            "text": "Hoe bereid ik ze optimaal?",
-            "anchor": "soorten"
+            "text": "Wat maakt jullie paddenstoelen bijzonder?",
+            "anchor": "bijzonder"
+          },
+          {
+            "text": "Zijn ze beschikbaar wanneer ik ze nodig heb?",
+            "anchor": "beschikbaar"
+          },
+          {
+            "text": "Wat kosten ze en hoe kan ik bestellen?",
+            "anchor": "bestellen"
+          },
+          {
+            "text": "Kan ik rekenen op een betrouwbare levering?",
+            "anchor": "levering"
           },
           {
             "text": "Hoe lang blijven ze vers?",
-            "anchor": "kweekproces"
+            "anchor": "vers"
           },
           {
-            "text": "Zijn ze lokaal?",
-            "anchor": "levering"
-          },
-          {
-            "text": "Kan ik erop rekenen dat je levert?",
-            "anchor": "levering"
+            "text": "Hoe haal ik het beste uit deze paddenstoelen?",
+            "anchor": "keuken"
           }
         ]
       },
       "offer": {
-        "title": "Waarom chefs kiezen voor GroMush",
+        "id": "bijzonder",
+        "title": "Wat maakt jullie paddenstoelen bijzonder?",
+        "lede": "Onze paddenstoelen worden met aandacht en vakmanschap gekweekt. We kiezen bewust voor verschillende soorten met elk hun eigen karakter, smaak en structuur. Rechtstreeks vanuit onze lokale teelt naar jouw keuken, met respect voor product en natuur.",
         "points": [
           {
-            "title": "Uitzonderlijke smaak",
-            "text": "Natuurlijke umami en karakter in elke soort."
+            "title": "Verschillende soorten en variëteiten"
           },
           {
-            "title": "Unieke texturen",
-            "text": "Van krokant gebakken tot heerlijk vlezig."
+            "title": "Uniek karakter, smaak en structuur"
           },
           {
-            "title": "Visueel onderscheidend",
-            "text": "Kleuren en vormen die gerechten laten spreken."
+            "title": "Lokaal geleverd"
           },
           {
-            "title": "Veelzijdig inzetbaar",
-            "text": "Van amuse tot hoofdgerecht, van vegetarisch tot verfijnde begeleiding."
+            "title": "Met respect voor product en natuur"
           },
           {
-            "title": "Rechtstreeks van de kweker",
-            "text": "Vers, lokaal en met liefde voor het vak gekweekt."
+            "title": "Rechtstreeks van onze teelt naar jouw keuken"
           }
         ]
       },
       "closing": {
-        "title": "Eerst proeven?",
-        "text": "Vraag jouw ProefBox aan en ontdek welke soorten passen bij jouw keuken.",
-        "points": [
-          "Verschillende soorten uitproberen",
-          "Ideaal om te testen in jouw gerechten",
-          "Geen verplichtingen",
-          "Snel en eenvoudig aangevraagd"
-        ]
+        "title": "Ontdek GroMush in jouw keuken, met een ProefBox.",
+        "text": "Laat onze paddenstoelen voor zichzelf spreken. Vraag een ProefBox aan en ontdek wat onze soorten kunnen betekenen voor jouw menukaart."
       }
     },
     "nav_order": 1
@@ -107,7 +106,8 @@
       "title": "Voor grootkeukens.",
       "text": "Lokaal gekweekt, gemaakt voor grotere volumes. Verse oesterzwammen voor zorginstellingen, scholen, bedrijfsrestaurants en catering.",
       "startup_note": "We zitten in een opstartfase: grote volumes zijn nog niet gegarandeerd.",
-      "explore": "Ontdek voor grootkeukens"
+      "explore": "Ontdek voor grootkeukens",
+      "image": "grootkeuken-kratten"
     },
     "page": {
       "hero": {
@@ -193,65 +193,82 @@
     "card": {
       "title": "Voor speciaalzaken.",
       "text": "Kwaliteit in het rek. Vers uit de polder. Voor groentewinkels, bakkers, traiteurs en delicatessenzaken die hun klanten iets bijzonders willen bieden.",
-      "explore": "Ontdek voor winkels"
+      "explore": "Ontdek voor winkels",
+      "image": "speciaalzaak-groenteboer"
     },
     "page": {
       "hero": {
-        "title": "De smaak van echte natuur, rechtstreeks naar jouw zaak.",
-        "tagline": "Lokaal is lekkerder.",
-        "lede": "GroMush levert verse, ambachtelijk gekweekte oesterzwammen aan speciaalzaken in onze leveringsregio, van Knokke-Heist tot Brugge. Bijzondere smaken, een lokaal verhaal en kwaliteit die je klanten kunnen proeven.",
-        "image": "krat-overdracht",
+        "overline": "GroMush voor speciaalzaken",
+        "title": "Een bijzonder lokaal product in jouw winkel.",
+        "tagline": "Op zoek naar iets bijzonders voor je klanten?",
+        "lede": "GroMush brengt ambachtelijk gekweekte paddenstoelen naar speciaalzaken, buurtwinkels en lokale handelaars. Van kleurrijke oesterzwammen tot exclusieve variëteiten: onze paddenstoelen geven jouw assortiment een eigen karakter.",
+        "text": [
+          "We geloven in lokale productie, korte ketens en producten met een verhaal. Samen met lokale handelaars willen we meer mensen laten kennismaken met de veelzijdigheid van paddenstoelen."
+        ],
+        "image": "speciaalzaak-groenteboer",
         "secondary": {
-          "label": "Hoe werkt samenwerken?",
-          "path": "#samenwerken"
+          "label": "Word verkooppartner",
+          "path": "#verkooppartner"
         }
       },
       "problem": {
-        "title": "Wat een speciaalzaak wil weten.",
-        "lede": "Je wilt je klanten iets bijzonders aanbieden. Maar past het bij je zaak, en hoe begin je eraan?",
+        "title": "Een nieuw product overweegt?",
         "points": [
           {
-            "text": "Past dit in mijn assortiment?",
-            "anchor": "zaken"
+            "text": "Wat kan GroMush mijn winkel bieden?",
+            "anchor": "assortiment"
           },
           {
-            "text": "Welke soorten kan ik aanbieden?",
-            "anchor": "soorten"
+            "text": "Waarom zouden mijn klanten dit kopen?",
+            "anchor": "waarom"
           },
           {
-            "text": "Wat doen mijn klanten ermee?",
-            "anchor": "in-de-winkel"
+            "text": "Welke marge kan ik realiseren?",
+            "anchor": "marges"
           },
           {
-            "text": "Hoe starten we samen?",
-            "anchor": "samenwerken"
+            "text": "Hoe vers blijven de producten?",
+            "anchor": "versheid"
+          },
+          {
+            "text": "Hoe verloopt de levering?",
+            "anchor": "versheid"
+          },
+          {
+            "text": "Hoe help je mij verkopen?",
+            "anchor": "verkopen"
+          },
+          {
+            "text": "Hoe word ik verkooppartner?",
+            "anchor": "verkooppartner"
           }
         ]
       },
       "offer": {
-        "title": "Waarom kiezen voor GroMush?",
+        "id": "waarom",
+        "title": "Waarom GroMush in jouw winkel past",
         "points": [
           {
-            "title": "Lokaal en dichtbij",
-            "text": "Een kweker uit de regio, met korte lijnen en persoonlijk contact. Zo bouw je mee aan een sterk lokaal voedingsverhaal."
+            "title": "Een onderscheidend assortiment",
+            "text": "Geef je klanten toegang tot paddenstoelen die ze niet overal vinden. Onze verschillende soorten zorgen voor variatie en trekken de aandacht."
           },
           {
-            "title": "Vers en ambachtelijk",
-            "text": "Met aandacht gekweekt en met zorg geselecteerd. Een bijzonder product dat visueel én culinair opvalt."
+            "title": "Een lokaal verhaal",
+            "text": "Onze paddenstoelen worden ambachtelijk gekweekt. Je biedt niet zomaar een product aan, maar ook een verhaal over lokale productie, vakmanschap en korte ketens."
           },
           {
-            "title": "Veelzijdig in gebruik",
-            "text": "Van wokgerechten en pasta tot hartige broodjes, traiteurproducten en creatieve bereidingen."
+            "title": "Een veelzijdig product",
+            "text": "Paddenstoelen passen in tal van gerechten. Van dagelijkse maaltijden tot vegetarische alternatieven en gastronomische bereidingen."
           },
           {
-            "title": "Persoonlijke samenwerking",
-            "text": "Rechtstreeks contact met de kweker om assortiment, volumes en levermomenten op jouw zaak af te stemmen."
+            "title": "Een extra verkoopkans",
+            "text": "Met een bijzonder assortiment kan je nieuwe klanten aanspreken, bestaande klanten inspireren en je winkel onderscheiden."
           }
         ]
       },
       "closing": {
-        "title": "Laten we samen meer smaak op tafel brengen.",
-        "text": "Ben je bakker, groente- en fruitwinkelier, beenhouwer, traiteur of uitbater van een speciaalzaak? Vertel ons wat je zoekt. We bekijken graag hoe verse GroMush-oesterzwammen jouw assortiment kunnen versterken."
+        "title": "Ambachtelijk gekweekt. Lokaal verbonden.",
+        "text": "Vraag informatie aan over ons assortiment, onze zakelijke prijzen en de mogelijkheden voor samenwerking."
       }
     },
     "nav_order": 3
@@ -276,69 +293,71 @@
       },
       {
         "label": "Adopteer een emmer",
-        "path": "/ons-verhaal/adopteer/"
+        "path": "/kwekerij/adopteer/"
       }
     ],
     "card": {
       "title": "Voor thuis.",
       "text": "Van onze kwekerij naar jouw keuken. Verse oesterzwammen om zelf mee te koken, en de MushLove-community om mee te groeien.",
       "explore": "Ontdek voor thuis",
-      "image": "dish-curry"
+      "image": "doelgroep-mushlove"
     },
     "page": {
       "hero": {
-        "title": "Van onze kwekerij naar jouw keuken.",
-        "tagline": "Volg onze reis en word deel van MushLove.",
-        "lede": "Verse oesterzwammen, rechtstreeks uit de lokale kwekerij. Ontdek nieuwe smaken en kook zelf met bijzondere zwammen. En met MushLove volg je van dichtbij hoe ze groeien.",
-        "image": "thuis-gezin"
+        "title": "MushLove",
+        "tagline": "Samen ontdekken. Samen leren. Samen genieten.",
+        "lede": "Paddenstoelen brengen mensen samen. Ze inspireren in de keuken, verrassen in de natuur en verbinden ons met een bijzondere wereld die vaak verborgen blijft.",
+        "text": [
+          "Met MushLove willen we die fascinatie delen.",
+          "MushLove is de community van GroMush: een ontmoetingsplek voor iedereen die meer wil ontdekken over paddenstoelen, gezonde voeding, duurzaam leven en natuurlijke voedselproductie.",
+          "Of je nu graag kookt, zelf paddenstoelen wilt kweken, de natuur wilt ontdekken of gewoon nieuwsgierig bent naar de wereld van schimmels: bij MushLove ben je welkom."
+        ],
+        "image": "doelgroep-mushlove"
       },
       "problem": {
-        "title": "Wat je thuis wil weten.",
-        "lede": "Bijzondere oesterzwammen, vers van hier, liggen niet zomaar in de winkel. En hoe maak je ze dan klaar?",
+        "title": "Meer dan paddenstoelen, een community.",
         "points": [
           {
-            "text": "Hoe kom ik aan verse oesterzwammen?",
-            "anchor": "bestellen"
+            "text": "Ontdek de wereld van paddenstoelen",
+            "anchor": "ontdek"
           },
           {
-            "text": "Hoe maak ik ze lekker klaar?",
-            "anchor": "inspiratie"
+            "text": "Samen koken en proeven",
+            "anchor": "koken"
           },
           {
-            "text": "Hoe groeien ze eigenlijk?",
-            "anchor": "mushlove"
-          },
-          {
-            "text": "Kan ik zelf een emmer volgen?",
+            "text": "Adopteer je eigen paddenstoelenemmer",
             "anchor": "adopteer"
+          },
+          {
+            "text": "Samen bouwen aan een lokale community",
+            "anchor": "community"
+          },
+          {
+            "text": "Word deel van MushLove",
+            "anchor": "aud-slot-title"
           }
         ]
       },
       "offer": {
-        "title": "Zo doe je mee.",
-        "lede": "MushLove is er voor iedereen die meer wil weten, meer wil proeven en meer wil beleven. Of je nu een nieuwsgierige hobbykok bent of een gezin met kinderen: er is altijd een manier om mee te groeien.",
-        "points": [
-          {
-            "title": "Bestel & haal af",
-            "text": "Geniet van verse oesterzwammen uit onze kwekerij. Bestel en haal ze lokaal af."
-          },
-          {
-            "title": "Volg ons proces",
-            "text": "Van mycelium tot oogst. Bekijk onze foto's en video's op MushLove en ontdek hoe onze oesterzwammen groeien."
-          },
-          {
-            "title": "Adopteer een emmer",
-            "text": "Wij begeleiden de kweek, jij volgt hoe jouw oesterzwammen groeien, tot je zelf kunt oogsten."
-          },
-          {
-            "title": "Kook zelf",
-            "text": "Van eenvoudig gebakken tot een verrassend gerecht: ontdek hoe je het beste uit elke soort haalt."
-          }
+        "id": "ontdek",
+        "title": "Ontdek de wereld van paddenstoelen",
+        "lede": "Paddenstoelen hebben zoveel meer te bieden dan wat er op ons bord verschijnt.",
+        "text": [
+          "Van het verborgen leven van mycelium tot bijzondere wilde soorten en nieuwe manieren van kweken: er valt altijd iets te ontdekken.",
+          "Via MushLove delen we kennis, ervaringen en inspiratie. We nemen je mee in de wereld van paddenstoelen en laten je kennismaken met hun veelzijdigheid.",
+          "Je ontdekt onder andere:"
+        ],
+        "bullets": [
+          "Hoe paddenstoelen groeien en zich ontwikkelen.",
+          "Welke rol schimmels spelen in de natuur.",
+          "Hoe je zelf paddenstoelen kunt kweken.",
+          "Welke soorten eetbaar en culinair interessant zijn.",
+          "Hoe je paddenstoelen kunt verwerken in je dagelijkse keuken."
         ]
       },
       "closing": {
-        "title": "Word deel van MushLove.",
-        "text": "Volg hoe onze oesterzwammen groeien, leer ermee koken en ontmoet mensen die net als jij houden van lokaal en eerlijk voedsel. Je hoeft geen kweker of chef te zijn. Nieuwsgierigheid is genoeg."
+        "title": "Word deel van MushLove."
       }
     },
     "nav_order": 4

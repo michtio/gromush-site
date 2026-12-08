@@ -23,7 +23,7 @@
     <p class="aud-router-text">Wij kweken lokaal in {{ site.municipality }} en bouwen aan een netwerk met chefs, grootkeukens, speciaalzaken en liefhebbers in de hele regio.</p>
     <ul class="aud-towns" aria-label="Onze leveringsregio">
 {% for town in towns %}
-      <li><a href="{{ url('/leveringsregio/' + town.slug + '/') }}">{{ town.name }}</a></li>
+      <li><a href="{{ url('/verkooppunten/' + town.slug + '/') }}">{{ town.name }}</a></li>
 {% endfor %}
     </ul>
   </div>

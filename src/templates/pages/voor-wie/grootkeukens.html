@@ -68,12 +68,20 @@
       <figcaption><span class="gk-kitchen-num" aria-hidden="true">05</span> Jouw keuken, elke dag opnieuw.</figcaption>
     </figure>
     </div>
-    <p class="aud-more">{% include "partials/button.html" with {"label": "Ontdek ons kweekproces", "path": "/ons-verhaal/kweekproces/", "kind": "link"} %}</p>
+    <p class="aud-more">{% include "partials/button.html" with {"label": "Ontdek ons kweekproces", "path": "/kwekerij/binnenkweek/", "kind": "link"} %}</p>
   </div>
 </section>
 <section class="section gk-faq" id="vragen" data-section="vragen" aria-labelledby="vragen-title">
   <div class="wrap gk-faq-grid">
+    <div class="gk-faq-side">
 {% include "partials/section_head.html" with {"id": "vragen-title", "title": "Wat je wilt weten over levering en bewaring.", "lede": "De antwoorden van Anthony, onze kweker."} %}
+      {# v2 S4: Anthony's third image for this page (mail 'Aanpassing - grootkeuken pagina'); his other two are the hero
+         (grootkeuken-kratten) and the kitchen scene at step 05 (grootkeuken-gerechten). #}
+      <figure class="aud-photo gk-faq-photo">
+        <span class="tape tape--l" aria-hidden="true"></span>
+        {{ picture("krat-overdracht", sizes="(min-width: 900px) 36vw, calc(100vw - 2.5rem)") }}
+      </figure>
+    </div>
     <div class="gk-faq-list">
       <details>
         <summary><span>Welke soorten kweken jullie?</span></summary>

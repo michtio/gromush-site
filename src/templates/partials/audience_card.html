@@ -2,12 +2,15 @@
    and the audience's first primary action from audiences.json (R18). with: audience, letter, text (optional),
    image + sizes (optional: a wide card with a coupon photo), rev (optional: photo on the right).
    S12 additions (all optional, defaults unchanged): title (heading text, default audience.name), level (heading level,
-   default 3), note (an extra line under the text), link {label, path} (default: the first primary action). #}
+   default 3), note (an extra line under the text), link {label, path} (default: the first primary action).
+   v2 S2 (R21): wide (optional, default: true when an image is given). An image with wide false makes a half-width card
+   with the photo beside the text (Anthony's "Voor wie" layout: the two middle cards). #}
 {% set action = opt("link") or [a for a in audience.primary_actions if a.get("path")][0] %}
-{% set wide = opt("image") is not None %}
+{% set has_image = opt("image") is not None %}
+{% set wide = has_image and opt("wide", True) %}
 {% set level = opt("level", 3) %}
-<article class="version{{ ' version-wide' if wide else '' }}{{ ' rev' if opt('rev') else '' }}">
-{% if wide %}
+<article class="version{{ ' version-wide' if wide else (' version-photo' if has_image else '') }}{{ ' rev' if opt('rev') else '' }}">
+{% if has_image %}
 {% include "partials/coupon.html" with {"image": image, "sizes": opt("sizes", "100vw")} %}
   <div>
 {% endif %}
@@ -19,7 +22,7 @@
   <p class="version-note">{{ note }}</p>
 {% endif %}
   <a class="link-action" href="{{ url(action['path']) }}"><span>{{ action['label'] }}</span> <svg class="icon" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-{% if wide %}
+{% if has_image %}
   </div>
 {% endif %}
 </article>
