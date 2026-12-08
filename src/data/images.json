@@ -458,6 +458,126 @@
       "flagged": false,
       "flag_reason": null,
       "approved_by": null
+    },
+    {
+      "id": "doelgroep-chef",
+      "source": "_resources/2026-11-22-mails-anthony/mail/aanpassing-voor-wie-pagina/ChatGPT Image 3 okt 2026, 14_20_02.png",
+      "width": 1927,
+      "height": 816,
+      "alt": "Een chef werkt met een pincet een bord pasta met gele oesterzwammen af, met verse gele oesterzwammen op het werkblad",
+      "flagged": true,
+      "flag_reason": "AI-gegenereerd, door Anthony aangeleverd voor de kaart 'Voor chefs' (mail 'Aanpassing - voor wie pagina', 2026-11-22; v2 R21)",
+      "approved_by": null
+    },
+    {
+      "id": "doelgroep-mushlove",
+      "source": "_resources/2026-11-22-mails-anthony/mail/aanpassing-voor-wie-pagina/MushLove-mushroomgemeenschap in het bos.png",
+      "width": 2056,
+      "height": 765,
+      "alt": "Een lachende kweker met een krat gemengde oesterzwammen in het bos, omringd door mensen die met hun handen een hartje vormen, naast een houten MushLove-bord",
+      "flagged": true,
+      "flag_reason": "AI-gegenereerd, door Anthony aangeleverd voor de kaart 'Voor thuis' (mail 'Aanpassing - voor wie pagina', 2026-11-22; v2 R21). Toont een MushLove-bijeenkomst in het bos: een sfeerbeeld, geen verslag van een echte bijeenkomst; nooit met een bijschrift dat dat suggereert (R44)",
+      "approved_by": null
+    },
+    {
+      "id": "chef-gebakken",
+      "source": "_resources/2026-11-22-mails-anthony/mail/aanpassing-chef-pagina/Gebakken paddenstoelen met kruiden.png",
+      "width": 1199,
+      "height": 1312,
+      "alt": "Een schaal goudbruin gebakken paddenstoelen met verse peterselie op een houten tafel",
+      "flagged": true,
+      "flag_reason": "Waarschijnlijk AI-gegenereerd, door Anthony aangeleverd voor de Chefpagina, blok 9 'Hoe haal ik het beste uit deze paddenstoelen?' (mail 'Aanpassing Chef pagina', 2026-11-22; v2 S4). Een sfeerbeeld van een bereiding: het bijschrift noemt geen soort.",
+      "approved_by": null
+    },
+    {
+      "id": "oesters-verweerd-hout",
+      "source": "_resources/2026-11-22-mails-anthony/mail/aanpassing-community-pagina/Oesterzwammen op verweerd hout.png",
+      "width": 1618,
+      "height": 972,
+      "alt": "Twee trossen lichte oesterzwammen op een verweerde houten plank",
+      "flagged": true,
+      "flag_reason": "Herkomst niet vermeld (waarschijnlijk AI-gegenereerd of stockbeeld), door Anthony aangeleverd voor de Communitypagina, blok 1 'Ontdek de wereld van paddenstoelen' (mail 'Aanpassing : community pagina', 2026-11-22; v2 S4).",
+      "approved_by": null
+    },
+    {
+      "id": "mushlove-keuken",
+      "source": "_resources/2026-11-22-mails-anthony/mail/aanpassing-community-pagina/Ambachtelijke oesterzwammen in de keuken.png",
+      "width": 1312,
+      "height": 1199,
+      "alt": "Een kok met een GroMush-schort schept gebakken oesterzwammen uit een pan, naast een krat verse oesterzwammen en een schaaltje gele oesterzwammen",
+      "flagged": true,
+      "flag_reason": "AI-gegenereerd, door Anthony aangeleverd voor de Communitypagina, blok 2 'Samen koken en proeven' (mail 'Aanpassing : community pagina', 2026-11-22; v2 S4). Een sfeerbeeld, geen foto van een echte kooksessie; nooit met een bijschrift dat dat suggereert (R44).",
+      "approved_by": null
+    },
+    {
+      "id": "pan-koningsoester",
+      "source": "_resources/2026-11-22-mails-anthony/images/homepage/Goudbruin gebakken oesterzwammen met tijm.png",
+      "width": 1537,
+      "height": 1023,
+      "alt": "Gehalveerde koningsoesterzwammen bakken goudbruin met tijm en knoflook in een pan",
+      "flagged": true,
+      "flag_reason": "Waarschijnlijk AI-gegenereerd, door Anthony aangeleverd voor homepage blok 3 'Wist je dat' (Drive homepage-content.zip, 2026-11-22; v2 S5). Koningsoesterzwam is niet een van de zes soorten van nu: het bijschrift noemt geen soort.",
+      "approved_by": null
+    },
+    {
+      "id": "buiten-zagen",
+      "source": "_resources/2026-11-22-mails-anthony/images/homepage/Houtbewerker zaagt boomstam in bosrijke omgeving.png",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Iemand zaagt met een kettingzaag een boomstam op lengte, in het bos",
+      "flagged": true,
+      "flag_reason": "Waarschijnlijk AI-gegenereerd, door Anthony aangeleverd voor de buitenkweek-fotoreeks, foto 1 'Boomstammen' (homepage blok 7, Drive homepage-content.zip, 2026-11-22; v2 S5). Toont hoe buitenkweek op hout gaat, niet GroMush' eigen stammen of bos: alleen naast tekst die de buitenkweek als plan toont ('gepland voor 2027'; R23, R44, vraag 7).",
+      "approved_by": null
+    },
+    {
+      "id": "buiten-broed",
+      "source": "_resources/2026-11-22-mails-anthony/images/homepage/Hand onderzoekt verse houtsplijting.png",
+      "width": 1024,
+      "height": 1536,
+      "alt": "Een hand bij een verse zaagsnede in een boomstam",
+      "flagged": true,
+      "flag_reason": "Waarschijnlijk AI-gegenereerd, door Anthony aangeleverd voor de buitenkweek-fotoreeks, foto 2 'Broedplaats' (homepage blok 7, Drive homepage-content.zip, 2026-11-22; v2 S5). Toont hoe buitenkweek op hout gaat, niet GroMush' eigen stammen of bos: alleen naast tekst die de buitenkweek als plan toont ('gepland voor 2027'; R23, R44, vraag 7).",
+      "approved_by": null
+    },
+    {
+      "id": "buiten-tape",
+      "source": "_resources/2026-11-22-mails-anthony/images/homepage/Inoculant aanbrengen op boomstam.png",
+      "width": 1013,
+      "height": 1553,
+      "alt": "Paddenstoelenbroed in een zaagsnede wordt met tape afgekleefd op een bemoste boomstam",
+      "flagged": true,
+      "flag_reason": "Waarschijnlijk AI-gegenereerd, door Anthony aangeleverd voor de buitenkweek-fotoreeks, foto 3 'Beschermen' (homepage blok 7, Drive homepage-content.zip, 2026-11-22; v2 S5). Toont hoe buitenkweek op hout gaat, niet GroMush' eigen stammen of bos: alleen naast tekst die de buitenkweek als plan toont ('gepland voor 2027'; R23, R44, vraag 7).",
+      "approved_by": null
+    },
+    {
+      "id": "buiten-vruchten",
+      "source": "_resources/2026-11-22-mails-anthony/images/homepage/Oesterzwammen op bemoste boomstammen.png",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Oesterzwammen groeien uit rechtopstaande, bemoste boomstammen in het bos",
+      "flagged": true,
+      "flag_reason": "Waarschijnlijk AI-gegenereerd, door Anthony aangeleverd voor de buitenkweek-fotoreeks, foto 4 'Vruchten' (homepage blok 7, Drive homepage-content.zip, 2026-11-22; v2 S5; zijn pdf toont een ander beeld van paddenstoelen op een stronk, dat niet in de zip zit). Toont hoe buitenkweek op hout gaat, niet GroMush' eigen stammen of bos: alleen naast tekst die de buitenkweek als plan toont ('gepland voor 2027'; R23, R44, vraag 7).",
+      "approved_by": null
+    },
+    {
+      "id": "zw-binnenkweek",
+      "source": "_resources/2026-11-22-mails-anthony/images/zwammen/Industriele oesterzwammenkwekerij in mist.png",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Rijen witte kweekemmers met oesterzwammen in een vochtige kweekruimte met nevel",
+      "flagged": true,
+      "flag_reason": "Waarschijnlijk AI-gegenereerd (bestandsnaam 'Industriële oesterzwammenkwekerij in mist'), door Anthony aangeleverd voor Zwammen, blok 'Ambachtelijk gekweekt' (Drive zwammen.zip, 2026-11-22; v2 S5). Een sfeerbeeld van binnenkweek in emmers: het bijschrift zegt niet dat dit de kweekruimte van GroMush is.",
+      "approved_by": null
+    },
+    {
+      "id": "zw-buitenkweek",
+      "source": "_resources/2026-11-22-mails-anthony/images/zwammen/Gespikkelde paddenstoelen op een verweerde boomstam.png",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Bruine paddenstoelen met gespikkelde hoeden groeien op een liggende boomstam",
+      "flagged": true,
+      "flag_reason": "Waarschijnlijk AI-gegenereerd, door Anthony aangeleverd voor Zwammen, blok 'Ambachtelijk gekweekt' (Drive zwammen.zip, 2026-11-22; v2 S5). Toont hoe buitenkweek op hout gaat, niet GroMush' eigen stammen of bos: alleen naast tekst die de buitenkweek als plan toont ('gepland voor 2027'; R23, R44, vraag 7).",
+      "approved_by": null
     }
   ]
 }
