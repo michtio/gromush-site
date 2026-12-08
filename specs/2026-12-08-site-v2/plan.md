@@ -1,0 +1,255 @@
+---
+id: PLAN-2026-12-08-site-v2
+prd: SPEC-2026-12-08-site-v2
+status: draft            # draft | approved | in-progress | done
+approved_by:
+approved_on:
+---
+
+# Plan: GroMush site v2
+
+Source documents: `prd.md` (draft), `catalogue.md`, `vragen-anthony.md`, Anthony's material in `_resources/2026-11-22-mails-anthony/`, and the v1 plan (`specs/2026-10-19-gromush-site/plan.md`). Its architecture decisions AD1 to AD20 all stay: Python stdlib generator, `src/data/*.json` as the single data source, `mailto:` forms, trailing-slash URLs, the image pipeline, and the QA tools in `tools/`.
+
+## Order
+
+Michael's rule (2026-12-08): **fixes and adjustments to what exists come first, additions and new features last.**
+
+- **Phase 1, fixes and adjustments (S1 to S6):** changes to existing pages, components and forms. No new pages, no prices, nothing that depends on the catalogue.
+- **Phase 2, additions (S7 to S15):** the catalogue, prices, tier and product pages, pre-order, partner plans, sales points and the new content pages.
+
+Within each phase, slices that are not blocked by an open question go first. The **Blocked by** line names the question in `vragen-anthony.md` (A1 to A15) or in the PRD.
+
+## Architecture decisions (new in v2)
+
+- **AD21 Catalogue in `src/data/varieties.json`, extended, not a new file.** Each variety gets these fields:
+  - `sales_name`, `common_name`, `latin`, `tier` (`classic`, `select` or `exclusive`)
+  - `growing` (`binnen` or `buiten`), `price_kg_excl` (integer euro), `status` (`beschikbaar`, `beperkt` or `vanaf:<YYYY>`)
+  - `season`, `shelf_life`, `grown_by` (`gromush` or `ingekocht`), `image`
+
+  The v1 fields (taste scores and the like) stay where they exist. The build derives the tier ranges (R7) and consumer prices (×1.06, Belgian VAT on fresh vegetables and mushrooms; the rate gets a source line in `site.json`). A template that types a price range by hand fails a lint rule. `future_species.json` folds into this file.
+- **AD22 Pre-order list in `localStorage` under one key (`gromush.preorder.v1`), JSON list of variety slugs.** `preorder.js` owns it. Product pages and Bestel read and write it, and nothing leaves the browser except through the `mailto:`. A `storage` event keeps two open tabs in sync. Without JS the toggle buttons are not rendered and the Bestel form is a plain checkbox list.
+- **AD23 Rounds from a rule, not a list.** `site.json.order_rounds` holds the rhythm (A2), for example `{"type": "monthly", "open_day": 1, "close_day": 15, "close_time": "23:59", "delivery_offset_days": 14}`. `preorder.js` computes the current close and delivery date in Europe/Brussels (`Intl.DateTimeFormat` with `timeZone`), so the countdown never needs a rebuild. The build also renders the next close date as text for no-JS.
+- **AD24 Pen strike as SVG, not text-decoration.** Each list item gets an absolutely positioned inline SVG path: a slightly wavy hand line, `stroke-dasharray` drawn by CSS transition. An `IntersectionObserver` on each question's target section (threshold ~0.5 or the section filling most of the viewport, 1 s dwell) adds `is-struck` to that question; questions without a target fall back to observing the item itself. With `prefers-reduced-motion` and the `is-struck` class set, the transition is off. The stroke colour is ink at reduced opacity, checked against the paper background so text contrast stays AA (R17).
+- **AD25 Redirects as forward pages.** The v1 `forward.html` layout already exists. Moved URLs get a forward page (`meta refresh` 0 plus `rel=canonical` to the new URL plus a visible link) and leave the sitemap.
+- **AD26 Navigation with seven items.** `validate_nav` in `src/gen/build.py` raises its limit from 6 to 7 (R1). The header must still fit at 1024 px without wrapping. If it does not, the ProefBox CTA moves into the Bestel submenu at < 1200 px. That is decided in S3 with screenshots, not guessed here.
+
+## Standard gate
+
+As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit tests, `lint_content.py`, `check_links.py`, `overflow.py`, `check.py` at 390 and 1440, `nojs.py`, `fullshot.py` at 32 px, and Lighthouse mobile ≥ 90 on all four categories for the pages a slice touches. `lint_rules.json` gains the R16 claim list and the R16b debris list in S1, so every later slice is checked against them.
+
+---
+
+## Phase 1: fixes and adjustments
+
+### S1: Pen strike-through on the shopping list, and lint rules
+
+- **Deliverable:** the "Wat chefs/… écht willen weten" checklist note (`.aud-problem-note` in `layouts/audience.html`, on the four `/voor-wie/<slug>/` pages; corrected 2026-12-08, the first draft wrongly named `paper_note`) strikes item by item in pen. The "Boodschappenlijstje" bullet lists on the tier and Zwammen pages reuse it when S10 and S11 build them. `lint_rules.json` gets the R16 and R16b patterns.
+- **R ids:** R17, R16 (lint part), R16b (lint part)
+- **Layers:** `layouts/audience.html`, `static/css/site.css`, new `static/js/strike.js`, `tools/lint_rules.json`, test in `src/gen/tests/test_template.py`
+- **Blocked by:** nothing
+- **Verification gate:** standard gate on the four `/voor-wie/<slug>/` pages.
+  - `tools/check.py` with a new `tools/strike.js` probe:
+    - motion allowed: after scrolling each item into view and waiting 1.2 s, `.is-struck` count equals the item count;
+    - `prefers-reduced-motion: reduce`: all items struck on load and `transition-duration` computes to `0s`.
+  - `tools/contrast.js` on a struck item reports AA.
+  - `lint_content.py docs` 0 hits with the new rules.
+- **Manual checks:** the line looks drawn by hand, not a CSS underline; VoiceOver reads the items normally (SVG `aria-hidden`).
+- **Size:** S. **Builder:** Opus builder agent.
+
+### S2: Audience photos on Voor wie and the homepage
+
+- **Deliverable:** the four audience cards use Anthony's photo per audience, from the "voor wie" mail, through `images.json` and `tools/images.py`.
+- **R ids:** R21
+- **Layers:** `src/data/images.json`, `src/data/audiences.json`, `src/static/img/r/` (rendered)
+- **Blocked by:** nothing (A12 only asks whether the duplicate mail hid something)
+- **Verification gate:** standard gate on `/voor-wie/` and `/`. A new test in `test_build.py` asserts each audience's `image` id exists in `images.json` and is one of the four new ids. `tools/images.py` exits 0.
+- **Size:** S. **Builder:** Opus builder agent.
+
+### S3: Navigation, redirects and "In de keuken"
+
+- **Deliverable (done 2026-12-08):** the seven-item navigation. The header CTA hides between 900 and 1279 px (it is always in the Bestel submenu); the hamburger breakpoint moves from 900 to 1024 px so 900–1023 never wraps to two rows.
+- **Original deliverable:** the seven-item navigation. `/inspiratie/` moves to `/in-de-keuken/` (recipes intact) and `/inspiratie/` becomes a temporary forward page until S14 builds the hub. Ons verhaal pages move under Kwekerij and Leveringsregio under Verkooppunten, with forward pages from every old URL. Submenu items for pages that do not exist yet are left out until their slice lands.
+- **R ids:** R1, R2, R3 (move only)
+- **Layers:** `src/data/nav.json`, `src/gen/build.py` (`validate_nav`), `templates/pages/` folder moves, `forward_pages`, `seo.py` (sitemap)
+- **Blocked by:** A4 (submenu content). The top level is settled.
+- **Verification gate:** standard gate on every page. A test in `test_build.py` lists every v1 URL from the v1 `sitemap.xml` and asserts each is a v2 page or a forward page to one. `check_links.py` 0 broken. `grep -c '/inspiratie/' docs/sitemap.xml` prints 0. Header screenshots at 1024, 1280 and 1440 with no wrap (AD26).
+- **Size:** M. **Builder:** Opus builder agent.
+
+### S4: November copy on the audience pages
+
+- **Deliverable:** Chefs, Grootkeukens, Speciaalzaken and Thuis & MushLove (which becomes the Community page) carry Anthony's new copy, edited for R16, R16b and R16c. Blocks with prices, seasonal offer cards, or links to Bestel, Maandelijks or Verkooppunten are left out and noted for S10 to S13.
+- **R ids:** R22 (these pages), R16, R16b, R16c
+- **Layers:** `templates/pages/voor-wie/*`, `src/data/audiences.json`, images via `images.json`
+- **Blocked by:** A13 (which varieties are bought in) for any "lokaal gekweekt" line. Until A13 is answered, those lines are worded about GroMush as a business ("lokaal geleverd"), not per variety.
+- **Verification gate:** standard gate on the four pages. `lint_content.py` 0 hits. An edit list `specs/2026-12-08-site-v2/edits-anthony.md` (Dutch, per page: original, new, reason) exists and is linked from `vragen-anthony.md`.
+- **Size:** M. **Builder:** Opus builder agent.
+
+### S5: November copy on Homepage, Zwammen and Buitenkweek (non-commercial blocks)
+
+- **Deliverable:**
+  - **Homepage:** blocks 3 ("Wist je dat", with a meat comparison that follows R16), 6, 7 (indoor and outdoor, with the four-step outdoor photo series) and 8.
+  - **Zwammen:** the "ambachtelijk", "vers en lokaal", "koken" and "seizoen" blocks.
+  - **Buitenkweek:** the new copy.
+  - **Mycelium:** the homepage animation plays on load, not on scroll (R18, first part).
+
+  Price, tier and carousel blocks wait for S10.
+- **R ids:** R22 (these pages), R18 (mycelium on load), R16, R16b
+- **Layers:** `templates/pages/index.html`, `zwammen.html`, `ons-verhaal/buitenkweek`, `static/js/home.js`, images
+- **Blocked by:** A12 for Buitenkweek (PDF missing), so that page waits. A7 for anything that presents the forest or logs as existing.
+- **Verification gate:** standard gate on `/`, `/zwammen/`, `/kwekerij/buitenkweek/`. `tools/scrollprobe.py` shows the mycelium fully drawn within 3 s of load with no scroll. Lighthouse LCP < 2.5 s on `/`. Edit list updated.
+- **Size:** M. **Builder:** Opus builder agent.
+
+### S6: Form adjustments (ProefBox builder, Adopteer, privacy)
+
+- **Deliverable:**
+  - **ProefBox:** becomes a builder of 100 g steps per variety from Anthony's list, max 500 g, with an inline error past the maximum.
+  - **Adopteer:** shows the bucket price and discounts, and the log option only if A7 says logs exist.
+  - **Privacy policy:** mentions the new form types.
+- **R ids:** R13, R15, R20 (form part)
+- **Layers:** `src/data/forms.json`, `partials/form.html`, `static/js/forms.js`, `templates/pages/proefbox.html`, `ons-verhaal/adopteer`, `privacy`, tests in `test_forms.py`
+- **Blocked by:** A8 (ProefBox free or paid) for the copy, A7 for the log option. The builder logic is not blocked.
+- **Verification gate:** standard gate on `/proefbox/`, `/kwekerij/adopteer/`, `/privacy/`. `tools/func.js` run:
+  - five varieties at 100 g opens the mailto with all five lines;
+  - a sixth 100 g is refused with the 500 g message (AC10);
+  - no-JS submits the plain form.
+  - AC11 asserted by a build test with `flags.json` `adopt_logs: false`.
+- **Size:** M. **Builder:** Opus builder agent.
+
+---
+
+## Phase 2: additions and new features
+
+### S7: Catalogue data and price rules
+
+- **Deliverable:** `varieties.json` holds all 39 varieties per AD21, corrected (Latin names, duplicates, seasons) and with statuses from Anthony's badges. The build derives tier ranges and consumer prices. Lint fails on hand-typed ranges.
+- **R ids:** R4 (data), R6, R7, R16a, R16c (data)
+- **Layers:** `src/data/varieties.json`, `src/gen/build.py` (`validate`, new `price_helpers`), `tools/lint_rules.json`, `test_products.py`
+- **Blocked by:** A1 (prices, tiers), A10 (names), A13 (grown or bought)
+- **Verification gate:** unit tests: range equals min and max per tier (AC5); consumer price equals excl × 1.06 rounded to cents; a `vanaf:` variety has no route. The build fails on a variety missing a required field. Standard gate.
+- **Size:** M. **Builder:** Opus builder agent.
+
+### S8: Product template v2
+
+- **Deliverable:** one product template from the Exclusive 17-block structure, rendered for every `beschikbaar` or `beperkt` variety, with price (incl. VAT), season, shelf life, a "Zet op mijn pre-order" toggle slot (wired in S9), and a cooking note where A9 asks for one. v1 variety URLs that change get forward pages.
+- **R ids:** R4, R6, R16, R16b, R16c, R2 (product URLs)
+- **Layers:** `templates/products/zwam.html`, `product_pages`, images (one per sales name from the zips)
+- **Blocked by:** S7, A15 (one template), A14 (Select copy), A9 (cooking note)
+- **Verification gate:** standard gate on three products (one per tier that has an orderable variety). A test asserts no product page exists for a `vanaf:` variety (AC3). Lighthouse ≥ 90 on one product.
+- **Size:** L, so split per tier if a session does not fit. **Builder:** Opus builder agent.
+
+### S9: Bestel: pre-order list, form and countdown
+
+- **Deliverable:**
+  - **Bestel page:** varieties grouped by tier, quantity, pick-up point, contact fields, mailto, and copy per R12.
+  - **List:** `preorder.js` (AD22) with the product-page toggle, and a counter badge on the "Bestel" nav item.
+  - **Countdown:** per AD23 on Bestel and in the "Hoe bestel je" block.
+  - **Privacy:** the policy gets its `localStorage` line.
+- **R ids:** R9, R10, R11, R12, R20
+- **Layers:** new `templates/pages/bestel.html`, `static/js/preorder.js`, `forms.json`, `site.json.order_rounds`, product template, tests
+- **Blocked by:** S8, A2 (rhythm, and whether orders go via Lekker van Hier; if only via them, R9 changes to a link and the PRD is updated first)
+- **Verification gate:** standard gate on `/bestel/`. A `tools/func_preorder.js` probe covers:
+  - AC6: two varieties, quantity, pick-up point, then submit gives a mailto body with every field;
+  - AC7: missing fields show errors and open no mail;
+  - AC8: tick on Bestel, product toggle shows the state, clear empties both;
+  - AC9: with the clock overridden to one minute before close, after 61 s the next round is shown;
+  - no-JS: close date as text.
+
+  A unit test covers the round computation across a DST change (last Sunday of March and of October).
+- **Size:** L. **Builder:** Opus builder agent.
+
+### S10: Homepage and Zwammen commercial blocks
+
+- **Deliverable:**
+  - **Homepage:**
+    - block 2 carousel of orderable varieties (flip cards: sales name, common and Latin name, price incl. VAT, shelf life, harvest season, "Zet op mijn pre-order");
+    - block 4 tier cards with derived ranges;
+    - block 9 ProefBox builder embed (from S6).
+  - **Zwammen:** tier overview and the "Hoe bestel je" block.
+  - **Audience pages:** the price and offer blocks held back in S4.
+  - **Map scatter animation** (R18 SHOULD), behind a flag. It is dropped if `/` misses its budget.
+- **R ids:** R4, R5 (overview), R6, R7, R18 (map, SHOULD), R22 (rest of these pages)
+- **Layers:** `pages/index.html`, `zwammen.html`, `partials/flip_card.html`, `static/js/cards.js`, `home.js`, `flags.json`
+- **Blocked by:** S7, S9
+- **Verification gate:** standard gate on `/`, `/zwammen/`, the four audience pages. Lighthouse mobile ≥ 90 and LCP < 2.5 s on `/` with the map flag on. If not met, the flag goes off and a decisions-log row records the dropped SHOULD. The carousel is keyboard operable and has no autoplay (WCAG 2.2.2).
+- **Size:** L. **Builder:** Opus builder agent.
+
+### S11: Tier pages Classic, Select, Exclusive
+
+- **Deliverable:** three pages from one template. Orderable varieties link to their product page; `vanaf:` varieties are non-clickable "vanaf <jaar>" cards with no price; each page has the tier intro and the shared blocks.
+- **R ids:** R5, R4
+- **Layers:** new tier template, routes, nav children under Zwammen
+- **Blocked by:** S7, A11 (Exclusive now or later), A14 (Exclusive intro)
+- **Verification gate:** standard gate on the three pages. AC3 asserted by test on the Exclusive page.
+- **Size:** M. **Builder:** Opus builder agent.
+
+### S12: Maandelijks (partner plans)
+
+- **Deliverable:** ChefBox, BistroBox and ProBox with Anthony's copy, prices excl. btw labelled, and the "Vraag je partnerformule aan" form.
+- **R ids:** R8, R14, R6 (excl. label)
+- **Blocked by:** A5 (public terms)
+- **Verification gate:** standard gate on `/bestel/maandelijks/`. A func probe checks the form mailto has plan, rhythm, business and contact. A lint rule asserts "excl. btw" appears next to every price on the page (AC4).
+- **Size:** M. **Builder:** Opus builder agent.
+
+### S13: Verkooppunten
+
+- **Deliverable:** a sales and pick-up point list from a new `src/data/points.json` (Polderveld, Lekker van Hier), the existing town pages linked under it, and the "Word verkooppunt of afhaalpunt" form. The Bestel pick-up select reads the same file.
+- **R ids:** R15a, R9 (pick-up list source)
+- **Blocked by:** A2 (Lekker van Hier role), point details (PRD content dependencies)
+- **Verification gate:** standard gate on `/verkooppunten/`. A test asserts the Bestel select options equal `points.json`. `check_links.py` allowlist gains the partners' domains only if they are linked.
+- **Size:** M. **Builder:** Opus builder agent.
+
+### S14: New content pages and the Inspiratie hub
+
+- **Deliverable:** Lekker gezond, De paddenstoel and Voedselbos (with the roots animation, R18), and the Inspiratie hub linking In de keuken, Lekker gezond, Onze soorten, De paddenstoel, Voedselbos and Community. The temporary forward on `/inspiratie/` from S3 is removed.
+- **R ids:** R3, R16, R18 (roots), R22
+- **Blocked by:** A7 (Voedselbos as current or planned)
+- **Verification gate:** standard gate on the four pages. A nutrition table test: units consistent and a source line present (R16). Reduced motion: roots fully drawn, no animation.
+- **Size:** L, so split Voedselbos off if needed. **Builder:** Opus builder agent.
+
+### S15: Site-wide pass
+
+- **Deliverable:** every page on the standard gate. The sitemap lists only v2 URLs. Every v1 URL resolves. The edit list is complete for Anthony. The newsletter is not built unless A6 changes the PRD first.
+- **R ids:** R2, R19, R20
+- **Verification gate:** `tools/qa.sh` over every page in `docs/sitemap.xml`, all green; AC2 test; AC14 (axe 0 serious or critical, Lighthouse budgets).
+- **Size:** M. **Builder:** Opus builder agent, then `craft-code-reviewer`-style review by a Sonnet reviewer per R id.
+
+## Coverage
+
+| R | Slices |
+|---|---|
+| R1 | S3 |
+| R2 | S3, S8, S15 |
+| R3 | S3, S14 |
+| R4 | S7, S8, S10, S11 |
+| R5 | S10, S11 |
+| R6 | S7, S8, S10, S12 |
+| R7 | S7, S10 |
+| R8 | S12 |
+| R9 | S9, S13 |
+| R10, R11, R12 | S9 |
+| R12a | S8 |
+| R13 | S6 |
+| R14 | S12 |
+| R15 | S6 |
+| R15a | S13 |
+| R16 | S1, S4, S5, S8, S14 |
+| R16a | S7 |
+| R16b | S1, S4, S5, S8 |
+| R16c | S4, S7, S8 |
+| R17 | S1 |
+| R18 | S5, S10, S14 |
+| R19 | every slice, S15 |
+| R20 | S6, S9, S15 |
+| R21 | S2 |
+| R22 | S4, S5, S10, S14 |
+
+## Can start once approved, without Anthony's answers
+
+S1, S2, S3 (top level; submenus follow A4), S4 (with the A13 fallback wording), S5 (Homepage and Zwammen; Buitenkweek waits for A12), and S6 (builder logic). All of Phase 1 can move. Phase 2 waits mainly on A1, A2, A10 and A13.
+
+## Risks
+
+- **Mailto length:** a full pre-order body with many varieties can exceed the ~1,800-character mailto limit (v1 AD7). The body lists slugs and quantities compactly, and the free-text message is truncated first.
+- **Seven nav items at 1024 px:** AD26 has a fallback.
+- **Image weight:** Anthony's PNGs run up to 15 MB each. Everything goes through `tools/images.py`, and only the images a page uses are rendered.
+- **Anthony's answers may change Phase 2 shape** (above all A2: if orders run through Lekker van Hier, S9 shrinks to a link). PRD first, then this plan.

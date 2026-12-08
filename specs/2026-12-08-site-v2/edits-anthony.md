@@ -1,0 +1,126 @@
+# Wat we aan je teksten hebben aangepast
+
+Anthony, hieronder staat per pagina wat we in je teksten van november veranderd hebben, en waarom. Alles wat hier niet staat, staat op de site zoals jij het schreef. Onderaan staat wat nog niet op de site staat en later komt, met de vragen die daarbij horen.
+
+De verwijzingen ("punt 2.1", "vraag 13") gaan naar `vragen-anthony.md`.
+
+## Chefs (`/voor-wie/chefs/`)
+
+De zeven vragen van je notitie "Wat chefs écht willen weten." staan op de site, elk met een link naar het blok dat ze beantwoordt (02 tot 07 uit je pdf). Vraag 01 ("Welke paddenstoelen bieden jullie aan?") gaat naar blok 5.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Lokaal gekweekt" (tekening bij 02) | "Lokaal geleverd" | "Lokaal gekweekt" zetten we alleen bij soorten die je zelf kweekt (punt 2.9, vraag 13). Tot je antwoord schrijven we het over GroMush als bedrijf. |
+| "Via ons maandaanbod ontdek je welke soorten beschikbaar zijn." (03) | weggelaten | Het maandaanbod staat nog niet op de site. Het komt met de pre-order. |
+| "Je vindt bij GroMush een transparant aanbod met duidelijke prijzen per soort. Bestellen kan eenvoudig via ons bestelsysteem. Je ontdekt het maandaanbod, geeft je gewenste hoeveelheden door en ontvangt een bevestiging van je bestelling." (04) | "Bij GroMush werken we met duidelijke prijzen per soort; je krijgt ze op aanvraag. Bestellen gaat rechtstreeks bij de kweker: je geeft je soorten en gewenste hoeveelheden door, en Anthony bevestigt je bestelling persoonlijk." | De prijzen en het bestelsysteem staan nog niet op de site. De site kan ook geen automatische bevestiging sturen (punt 2.1). |
+| "Wij werken graag met “Lekker Van Hier” onze lokale distributeur." (05) | "We werken graag met Lekker van Hier, onze lokale distributeur." | Schrijfwijze van de naam, en een komma. |
+| "met een proefbox", "Vraag een proefbox aan" (blok 10) | "met een ProefBox", "Vraag een ProefBox aan" | Op de hele site schrijven we ProefBox. |
+| "Tussen 1–4 °C · 7 dagen max" (tekening bij 06) | weggelaten | Op de Grootkeukenpagina staat jouw eerdere antwoord "Minstens een week, in de koelkast op 4 °C". Welke klopt? Dan zetten we op beide pagina's hetzelfde. |
+
+## Speciaalzaken (`/voor-wie/speciaalzaken/`)
+
+De zeven vragen van je notitie "Een nieuw product overweegt?" staan op de site, elk met een link naar hun blok. "Hoe vers blijven de producten?" en "Hoe verloopt de levering?" gaan allebei naar blok 5 ("Versheid en betrouwbare bevoorrading").
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "paddenstoelen bieden interessante mogelijkheden" en een los puntje op de volgende regel (blok 3) | "paddenstoelen bieden interessante mogelijkheden." | Typfout. |
+| CTA "Contact" (blok 4) | "Neem contact op", naar het formulier onderaan de pagina | Het formulier staat op dezelfde pagina. |
+| CTA "Verkooppartner" (blok 7) | blok 7 staat boven het bestaande formulier "Vertel ons over jouw zaak"; de zin "Vraag informatie aan over ons assortiment, onze zakelijke prijzen en de mogelijkheden voor samenwerking." staat in de slotband | Het aparte formulier voor verkooppunten komt met de pagina Verkooppunten. Tot dan komt een aanvraag via dit formulier bij jou binnen. |
+
+## Thuis & MushLove, de Communitypagina (`/voor-wie/thuis/`)
+
+De pagina wordt je Communitypagina; het adres en de naam in het menu blijven. Je notitie "Meer dan paddenstoelen, een community." staat op de site met de punten die nu al een blok hebben (1, 2, 5, 6 en 7; zie onderaan voor 3 en 4). Punt 7 ("Word deel van MushLove") gaat naar de slotband met de knoppen.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Tijdens onze kooksessies ontdekken we hoe verschillende soorten smaken, hoe je ze het best bereid en hoe je ermee kunt experimenteren." en "Wat mag je verwachten? Gezellige kooksessies. Proeverijen van verschillende paddenstoelensoorten. Nieuwe recepten en bereidingstechnieken. Inspiratie voor dagelijkse en feestelijke gerechten." (blok 2) | weggelaten; blok 2 linkt naar In de keuken | We spraken af dat de site niets te boeken aanbiedt zolang er niets te boeken is. Vraag: bestaan de kooksessies al, en hoe schrijft iemand zich in? Dan zetten we ze terug (met "bereidt" in plaats van "bereid"). |
+| "via sociale media, workshops, ontmoetingen en gezamenlijke activiteiten" (blok 6) | "via sociale media, ontmoetingen en gezamenlijke activiteiten" | Zelfde reden: geen workshops op de site zolang je er geen aanbiedt. |
+| "onze kweek wereld" (blok 5) | "onze kweekwereld" | Spelling. |
+| CTA "Facebook / Instagram / TikTok" | Facebook en Instagram | We kennen geen TikTok-account van GroMush. Heb je er een, stuur dan het adres. |
+
+Foto's: de MushLove-foto in het bos staat bovenaan (zoals in je pdf), de oesterzwammen op hout bij punt 1 en de foto in de keuken bij punt 2. Bij punt 5 (adopteer) staat de echte foto van je emmers in incubatie in plaats van de emmer in het bos: zolang vraag 7 (buitenkweek) open is, tonen we geen bosbeelden als die van GroMush.
+
+## Grootkeukens (`/voor-wie/grootkeukens/`)
+
+Geen nieuwe tekst. Je drie foto's stonden al op de site: de kok met kratten (bovenaan) en de keukenscène (bij stap 05). De kratoverdracht staat nu ook bij "Wat je wilt weten over levering en bewaring".
+
+## De kweker (`/kwekerij/`)
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Echt, puur en boordevol goede eigenschappen." | "Echt, puur en met zorg gekweekt." | "Boordevol goede eigenschappen" is een algemene gezondheidsclaim zonder goedgekeurde claim erbij (punt 2.8). |
+
+## Adopteer (`/kwekerij/adopteer/`)
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Binnenkweek – Wij kweken voor jou" | "Binnenkweek: wij kweken voor jou" | Op de site gebruiken we een dubbele punt in plaats van een streepje. "Buitenkweek – …" krijgt dezelfde schrijfwijze zodra de boomstammen op de site komen. |
+| "Vanaf 2 emmers: 10% korting" / "Meer dan 2 emmers: 20% korting" | "2 emmers: 10% korting" / "3 of meer: 20% korting" | De twee regels overlapten (vraag 16). |
+| Stap 1 "Kweekemmer of boomstam." | "Kies je oesterzwam en het aantal emmers." | De boomstammen staan nog niet op de site zolang vraag 7 open is. |
+
+## Homepage (`/`)
+
+Je blokken 3, 6, 7 en 8 staan op de homepage, en de mycelium-animatie speelt nu bij het inladen van de pagina, niet meer bij het scrollen: in een tweetal seconden groeit het netwerk vanuit de titel naar de zes soorten en verder. Wie "minder beweging" heeft ingesteld in zijn toestel, of de pagina zonder JavaScript opent, ziet het netwerk meteen volledig. Blok 6 ("Vertrouwen: over de kwekerij") kreeg van jou alleen een titel: daar staat het bestaande blok over jou en de kwekerij. Blok 8 (voor wie kweken wij) had al je foto's per doelgroep. Blok 5 (de routekaart) staat er zoals voorheen, nu met je knop naar Verkooppunten. De volgorde van de homepage blijft voorlopig die van de huidige site; blok 3 staat na het overzicht van de soorten, waar later je carrousel (blok 2) komt.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Ontdek de bijzondere voedingsstoffen en eigenschappen die paddenstoelen tot een waardevolle aanvulling op onze voeding maken." (blok 3) | "Ontdek hoe een oesterzwam zich verhoudt tot vlees." | "Bijzondere voedingsstoffen" en "waardevolle aanvulling op onze voeding" beloven een voordeel voor je voeding. Dat is een voedingsclaim, en die mag alleen met een goedgekeurde claim erbij (punt 2.8). |
+| De vergelijking uit je voorbeeld: pruikzwam naast rundvlees (steak), per 100 gram bereid, "± 35 kcal", "± 2,5 g" eiwit, "Cholesterol 0 mg / aanwezig", met de iconen "Vlezige structuur", "Rijke umami-smaak", "Van nature plantaardig", "Lichter & hartvriendelijk", "Rijk aan bioactieve stoffen" en de zin "Een natuurlijke, smaakvolle en bewuste keuze." (blok 3) | Een tabel "Oesterzwam naast vlees: per 100 gram, rauw" met energie, eiwit, vet en voedingsvezel van oesterzwam, rundergehakt en kipfilet, en de bron eronder in kleine letters: USDA FoodData Central (de voedingsdatabank van het Amerikaanse ministerie van landbouw) | Pruikzwam zit nog niet in ons aanbod; de oesterzwam wel. De cijfers in je voorbeeld hadden geen bron en mengden bereid en rauw; nu komen alle cijfers uit één databank, rauw, met de bron erbij (punt 2.8). "Hartvriendelijk", "bioactieve stoffen" en een vergelijking op cholesterol zijn gezondheidsclaims zonder goedkeuring. "Plantaardig" klopt niet: paddenstoelen zijn geen planten. De iconen "Vlezige structuur" en "Rijke umami-smaak" mogen wel; wil je ze erbij, dan zetten we ze terug. |
+| CTA "meer inspiratie" (blok 3) | "Meer inspiratie", naar In de keuken | De Inspiratiepagina met je nieuwe tekst komt later; tot dan gaat de knop naar de recepten. |
+| Blok 7: één reeks foto's, met "Buitenkweek" als titel van de tweede reeks | Twee delen onder elkaar: "Binnenkweek" met de bestaande vier stappen, en "Buitenkweek" met de vermelding "In voorbereiding, gepland voor 2027." en de zin "Later kweken we ook buiten, op hout, met het ritme van de seizoenen. Zo gaan we het aanpakken, in vier stappen." | Zolang vraag 7 open is, tonen we de buitenkweek als plan, niet als iets wat al draait. Daarom ook de bijschriften hieronder in de toekomende tijd. De foto's staan erbij als voorbeeld van hoe het gaat, niet als foto's van jouw stammen. |
+| "Met een kettingzaag verzagen we de boomstammen tot 1 meter." (Boomstammen) | "Met een kettingzaag gaan we de boomstammen verzagen tot stukken van 100 cm." | Toekomende tijd (vraag 7). "1 meter" werd "100 cm": in een zin over boomstammen houden we het woord "meter" (zoals in "peter en meter") weg, omdat we geen stammen te adopteren aanbieden zolang vraag 7 open is. |
+| "Deze zaagsnede van 2cm vullen we het oppervlak met paddenstoelen broed." (Broedplaats) | "Een zaagsnede van 2 cm vullen we dan met paddenstoelenbroed." | Zinsbouw en spelling. |
+| "We kleven het broed af met tape, zodat er van buitenaf geen insecten bij het bored kunnen komen." (Beschermen) | "Daarna kleven we het broed af met tape, zodat er van buitenaf geen insecten bij kunnen." | Typfout ("bored"). |
+| "De paddenstoelen hebben minsten 1 groei jaar nodig om te vruchten." (Vruchten) | "De paddenstoelen hebben minstens één groeijaar nodig om te vruchten." | Spelling. |
+| Foto 4 in je pdf: paddenstoelen op een bemoste stronk | De foto "Oesterzwammen op bemoste boomstammen" uit je zip | De foto uit de pdf zat niet in de zip; deze wel, en ze toont oesterzwammen. |
+| CTA "link naar buitenkweek pagina" | "Volg onze buitenkweek", naar de pagina Buitenkweek | Dezelfde knoptekst als elders op de site. De nieuwe tekst voor die pagina komt zodra we je pdf hebben (vraag 12). |
+| Blok 5: "met een CTA naar verkooppunten" | "Ontdek onze verkooppunten", onder de kaart | De pagina Verkooppunten toont voorlopig nog de leveringsregio; je nieuwe tekst komt met die pagina. |
+
+## Zwammen (`/zwammen/`)
+
+Je blokken "Ambachtelijk gekweekt", "Vers van dichtbij", "Hoe kook je met oesterzwammen?" en "Elk seizoen z'n eigen paddenstoel" staan op de pagina, onder het overzicht van onze zes oesterzwammen. Dat overzicht (zonder prijzen) blijft staan tot de Classic-lijst met prijzen er komt. Je tussentitels ("BLOK 3: Vers en lokaal geproduceerd.") zijn werktitels en staan niet op de site. Het blok over de seizoenen staat er zoals jij het schreef.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Van gecontroleerde binnenkweek tot natuurlijke buitenkweek: we kiezen bewust voor lokale productie, korte ketens en respect voor de natuurlijke groeicyclus." | "Vandaag kweken we binnen, in een gecontroleerd klimaat; buitenkweek op hout is gepland voor 2027. We kiezen bewust voor korte ketens, lokale levering en respect voor de natuurlijke groeicyclus." | De buitenkweek tonen we als plan zolang vraag 7 open is. "Lokale productie" schrijven we als "lokale levering" tot je vraag 13 beantwoordt (welke soorten je zelf kweekt; punt 2.9). |
+| CTA "Ontdek onze buitenkweek" | "Volg onze buitenkweek" | Er is nog geen buitenkweek om te ontdekken (vraag 7); dezelfde knoptekst als elders. "Ontdek onze binnenkweek" blijft. |
+| Je twee foto's bij "Ambachtelijk gekweekt", zonder bijschrift | Bijschriften "Binnenkweek in emmers." en "Buitenkweek op hout: gepland voor 2027." | De foto van paddenstoelen op een boomstam mag niet doen alsof het jouw stammen zijn (vraag 7). |
+| "Onze paddenstoelen worden lokaal gekweekt, met aandacht voor kwaliteit, versheid en smaak." | "We leveren lokaal, met aandacht voor kwaliteit, versheid en smaak." | "Lokaal gekweekt" zetten we alleen bij soorten die je zelf kweekt (punt 2.9, vraag 13). Tot je antwoord schrijven we het over GroMush als bedrijf, zoals op de Chefpagina. |
+| "Lokaal gekweekt. Vers geoogst. Met zorg geleverd." | "Vers geoogst. Lokaal en met zorg geleverd." | Zelfde reden. |
+| CTA "[ONTDEK ONZE REGIO's Knokke,Brugge,Damme,Sluis,Blankenberge]" | "Ontdek onze regio's: Knokke-Heist, Damme, Sluis, Brugge en Blankenberge", naar Verkooppunten | De naam van de gemeente, in de volgorde van het menu. |
+| CTA "[ONTDEK ONZE GERECHTEN" | "Ontdek onze gerechten", naar In de keuken | Schrijfwijze. |
+| De foto van de man met de krat bij "Vers van dichtbij", de pan met tijm bij "Hoe kook je met oesterzwammen?" | dezelfde foto's | Ze stonden al op de site; geen wijziging. |
+
+## Nog niet op de site (komt later)
+
+Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwijst bestaat, of wanneer je vraag beantwoord is.
+
+**Chefs**
+- Blok 2 "Ons seizoensaanbod" met de prijs per soort: komt met de prijzen (vraag 1). Tot dan staan onze zes oesterzwammen zonder prijs bij "Welke paddenstoelen bieden jullie aan?".
+- Blok 4 "Wanneer kan ik deze paddenstoelen bestellen?" (pre-order van de 1ste tot de 15de, abonnement met voorrang), met de knoppen Maandelijks en Pre-order: komt met de pagina's Bestel en Maandelijks (vraag 2 en 5).
+- Blok 5: de prijsvorken Classic, Select en Exclusive (vraag 1).
+- De tekeningen "Zo werkt bestellen bij GroMush" en die bij 04 ("Transparante prijzen", "Bevestiging van je bestelling"): komen met de pre-order, aangepast aan punt 2.1.
+- De tekening "Tussen 1–4 °C · 7 dagen max": zie de vraag hierboven.
+
+**Speciaalzaken**
+- "Ons seizoensaanbod" met de prijs per soort: komt met de prijzen (vraag 1). Tot dan staan onze zes oesterzwammen zonder prijs bij "Maak je assortiment bijzonder".
+- De knoppen Verkooppunt, Pre-order en Verkooppartner: komen met de pagina's Verkooppunten en Bestel.
+- Blok 8 "Proefbox formulier": tot nu bieden we winkels geen gratis proef aan. Komt zodra je vraag 8 beantwoordt (gratis of betalend, en voor wie).
+
+**Thuis & MushLove**
+- Blok 3 "Leer zelf paddenstoelen kweken" (workshops) en de kooksessies uit blok 2: zie de vraag hierboven.
+- Blok 4 "Ontdek het voedselbos", met de foto van de hangende boomstammen: komt met de pagina Voedselbos (vraag 7).
+- De knoppen Paddenstoelen, Community en Voedselbos: die pagina's bestaan nog niet.
+- TikTok: geen account bekend.
+
+**Homepage**
+- Blok 1, de productvoorstelling met links een selectie binnenkweek (roze oesterzwam, koningsoesterzwam, gele oesterzwam) en rechts een selectie buitenkweek (pruikzwam, beukenzwam, chestnut), met de CTA's: komt met de catalogus (vraag 1 en 10). De buitenkweeksoorten komen pas als iets wat je nu levert wanneer vraag 7 beantwoord is. Tot dan opent de homepage met onze zes oesterzwammen.
+- Blok 2, de seizoenskaarten in een carrousel met merknaam, prijs, bewaartijd, oogsttijd, volumes en pre-order: komt met de prijzen en de pre-order (vraag 1, 2 en 3; punt 2.2 over volumes).
+- Blok 4, "Ontdek de GroMush-formule die bij jou past" met de kaarten Classic, Select en Exclusive en hun prijsvorken: komt met de prijzen (vraag 1). "Verse, lokaal gekweekte paddenstoelen" op de Classic-kaart wacht op vraag 13.
+- Blok 5, de animatie waarbij paddenstoelen uit de kaart verspreiden tijdens het scrollen: komt met de prijzen en de carrousel, als de pagina snel genoeg blijft. De routekaart zelf staat er.
+- Blok 9, je lijst soorten voor de ProefBox (witte, Ardense, Mustang, Florida, koningsoesterzwam, Italiaanse, zilver): de ProefBox-bouwer met 100 gram per soort tot 500 gram staat er al, maar met onze zes oesterzwammen. Je lijst komt met de catalogus (vraag 10 en 13).
+
+**Zwammen**
+- De Classic-lijst met de negen soorten en hun prijs per kilo, met het boodschappenlijstje ("Vers en lokaal geproduceerd" wacht op vraag 13): komt met de prijzen en de pagina Classic (vraag 1, 10 en 13).
+- "Hoe bestel je bij GroMush?", het pre-ordersysteem met aftelling en de knop "Bekijk pre-order": komt met de pagina Bestel (vraag 2), aangepast aan punt 2.1 ("je bestelling wordt geregistreerd" en "de bestellingen worden verzameld" kan de site niet).
+- "Ontdek de wereld van GroMush", de vier formules met prijsvorken: komt met de prijzen (vraag 1; je pdf noemt twee keer SELECT, met andere prijzen dan de homepage). "Fascinerende functionele paddenstoelen" nemen we niet over (punt 2.8).
