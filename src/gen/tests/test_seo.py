@@ -115,9 +115,10 @@ class JsonLd(unittest.TestCase):
 
     def test_product_without_offers(self):
         v = self.data.varieties[0]
-        (obj,) = self.objects(self.helpers["jsonld_product"](v))
+        (obj,) = self.objects(self.helpers["jsonld_product"](v, "Een lijn uit de tekst."))
         self.assertEqual(obj["@type"], "Product")
-        self.assertEqual(obj["name"], v.name)
+        self.assertEqual(obj["name"], v.sales_name)
+        self.assertEqual(obj["alternateName"], [v.common_name, v.latin])
         self.assertEqual(obj["url"], f"{ORIGIN}/zwammen/{v.slug}/")
         self.assertEqual(seo.find_forbidden(obj), [])
 
@@ -179,7 +180,7 @@ class SeoBuild(unittest.TestCase):
         path = self.data / "varieties.json"
         vs = json.loads(path.read_text(encoding="utf-8"))
         for v in vs:
-            if v["key"] == "grijze":
+            if v.get("key") == "grijze":
                 v["in_range"] = False
         path.write_text(json.dumps(vs, ensure_ascii=False), encoding="utf-8")
 
@@ -214,30 +215,24 @@ class SeoBuild(unittest.TestCase):
         self.assertNotIn('rel="canonical"', self.read("404.html"))
         self.assertNotIn('property="og:', self.read("_dev/componenten/index.html"))
 
-    def test_forward_page_for_removed_variety(self):  # AC14, AC15, AD17
+    def test_variety_out_of_the_v1_range_keeps_its_page(self):  # v2 R4 (S8): every variety has a product page
         self.remove_grijze()
         self.build()
-        page = self.read("zwammen/grijze-oesterzwam/index.html")
-        self.assertIn('<meta name="robots" content="noindex">', page)
-        self.assertIn('<meta http-equiv="refresh" content="0; url=/gromush-site/zwammen/">', page)
-        self.assertIn(f'<link rel="canonical" href="{ORIGIN}/zwammen/">', page)
-        self.assertIn('href="/gromush-site/zwammen/"', page)
-        self.assertNotIn('property="og:', page)
-        self.assertFalse([u for u in self.sitemap() if "grijze" in u])
-        others = [p for p in self.out.rglob("*.html") if "grijze-oesterzwam" not in p.as_posix()]
-        self.assertFalse([p for p in others if "Grijze oesterzwam" in p.read_text(encoding="utf-8")])
+        page = self.read("zwammen/prince-mush/index.html")
+        self.assertNotIn('http-equiv="refresh"', page)
+        self.assertIn(f"{ORIGIN}/zwammen/prince-mush/", self.sitemap())
+        self.assertFalse(self.out.joinpath("zwammen/grijze-oesterzwam").exists())  # the v1 URL is a 301 only
 
-    def test_no_forward_page_while_in_range(self):
+    def test_product_page_is_indexable(self):
         self.build()
-        page = self.read("zwammen/grijze-oesterzwam/index.html")  # S11: the product page, not a forward page
+        page = self.read("zwammen/prince-mush/index.html")
         self.assertNotIn('http-equiv="refresh"', page)
         self.assertNotIn('content="noindex"', page)
         self.assertIn('"@type": "Product"', page)
 
-    def test_forward_page_cannot_collide_with_a_template(self):
-        self.remove_grijze()
-        self.add_page("zwammen/grijze-oesterzwam", "Grijs · GroMush", "Grijs.")
-        with self.assertRaisesRegex(b.BuildError, "out of the range"):
+    def test_product_page_cannot_collide_with_a_template(self):
+        self.add_page("zwammen/prince-mush", "Grijs · GroMush", "Grijs.")
+        with self.assertRaisesRegex(b.BuildError, "rendered by products/zwam.html and by a page template"):
             self.build()
 
     def test_duplicate_title_fails_and_writes_nothing(self):

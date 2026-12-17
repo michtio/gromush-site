@@ -11,7 +11,7 @@ from gen.template import AttrDict  # noqa: E402
 
 class HostRulesTest(unittest.TestCase):
     def rules(self, base="/"):
-        varieties = [AttrDict(slug="oude-zwam", in_range=False), AttrDict(slug="blauwe-oesterzwam", in_range=True)]
+        varieties = [AttrDict(slug="azure-mush", former_slugs=["blauwe-oesterzwam"]), AttrDict(slug="lion-mush")]
         redirects = [AttrDict({"from": "/ons-verhaal/", "to": "/kwekerij/", "label": "De kweker"})]
         return b.host_rules(varieties, redirects, base)
 
@@ -19,8 +19,9 @@ class HostRulesTest(unittest.TestCase):
         lines = self.rules()["_redirects"].splitlines()
         self.assertIn("/ons-verhaal /kwekerij/ 301", lines)
         self.assertIn("/ons-verhaal/ /kwekerij/ 301", lines)
-        self.assertIn("/zwammen/oude-zwam/ /zwammen/ 301", lines)
-        self.assertFalse(any("blauwe-oesterzwam" in line for line in lines))
+        self.assertIn("/zwammen/blauwe-oesterzwam/ /zwammen/azure-mush/ 301", lines)  # v2 S8: moved product URL
+        self.assertIn("/zwammen/blauwe-oesterzwam /zwammen/azure-mush/ 301", lines)
+        self.assertFalse(any("lion-mush" in line for line in lines))
 
     def test_redirects_follow_the_base(self):
         self.assertIn("/gromush-site/ons-verhaal/ /gromush-site/kwekerij/ 301", self.rules("/gromush-site/")["_redirects"])

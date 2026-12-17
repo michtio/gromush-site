@@ -84,7 +84,7 @@ class Homepage(unittest.TestCase):
         meds = re.findall(r'<a class="med-link" href="([^"]+)" data-variety="([a-z]+)">.*?<span class="sr-only">([^<]+)</span></a>\s*'
                           r'<a class="pill pill-link[^"]*" href="([^"]+)"', main, re.S)
         self.assertEqual(len(meds), 6)
-        names = {v["key"]: v for v in json.loads((self.tmp / "data/varieties.json").read_text(encoding="utf-8"))}
+        names = {v.get("key"): v for v in json.loads((self.tmp / "data/varieties.json").read_text(encoding="utf-8"))}
         for href, key, label, pill in meds:
             self.assertEqual(label, names[key]["name"])
             self.assertEqual(href, f"/gromush-site/zwammen/{names[key]['slug']}/")
@@ -96,7 +96,7 @@ class Homepage(unittest.TestCase):
         self.assertEqual(main.count("Proefwoord · twee · drie"), 2)  # the opening list and the flip card
 
     def test_out_of_range_variety_leaves_every_scene(self):  # R4, R17
-        self.edit("varieties", lambda vs: [v.update(in_range=False) for v in vs if v["key"] == "grijze"])
+        self.edit("varieties", lambda vs: [v.update(in_range=False) for v in vs if v.get("key") == "grijze"])
         main = self.render()
         for needle in ('data-variety="grijze"', 'data-v="grijze"', 'data-card="grijze"', "Grijze oesterzwam", "grijze-oesterzwam"):
             self.assertNotIn(needle, main)

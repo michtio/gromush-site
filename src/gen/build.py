@@ -7,6 +7,7 @@ import json
 import re
 import shutil
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from urllib.parse import quote
 
@@ -30,6 +31,22 @@ NAV_CTA_LABEL = "ProefBox"             # R5: the header CTA, word for word (v2 S
 CHEFBOX = re.compile(r"(?i)chef[\s_-]*box")  # R5/AC7: never labels the ProefBox
 FREE = re.compile(r"(?i)\b(?:gratis|kosteloos|free)\b")  # v2 R13: the ProefBox is paid
 BOX_KEYS = ("slug", "name", "price_excl_vat", "grams", "varieties")  # v2 AD28: a ProefBox in forms.json
+# v2 AD21: the catalogue in varieties.json. Every variety has VARIETY_KEYS; status_note, shelf_life, featured (v2 R24:
+# shown on the homepage, at most two per tier) and former_slugs (v1 URLs under /zwammen/ that 301 to it) are optional. The six v1 varieties also keep their v1 fields (LEGACY_KEYS)
+# for the blocks that still show the v1 range (homepage ring, Zwammen grid, nav, audience pages, recipes), marked
+# in_range true, until S10 and S11 move those blocks to the catalogue. Product copy: src/data/copy/<slug>.json.
+TIERS = ("classic", "select", "exclusive")
+STATUSES = ("beschikbaar", "beperkt", "binnenkort")       # v2 R4
+ORDERABLE = ("beschikbaar", "beperkt")                    # v2 R4: show a price, can be picked
+GROWING = ("binnen", "buiten")
+VARIETY_KEYS = ("slug", "sales_name", "common_name", "latin", "tier", "growing", "price_kg_excl", "status", "season",
+                "image")
+LEGACY_KEYS = ("key", "name", "taste_words", "taste_sentence", "in_range", "nav_order")
+COPY_DIR = "copy"
+COPY_BLOCKS = ("p", "h", "ul", "ol", "facts", "table", "big", "tip", "note", "warning")
+# v2 R7, AC5: a price range typed into a template ("€ 21–25", "21-25 €/kg", "€21 - €25"); ranges come from tier_range()
+HAND_RANGE = re.compile(r"(?:€|&euro;)\s*\d+(?:[.,]\d+)?\s*(?:[–—-]|&ndash;|tot)\s*(?:€|&euro;)?\s*\d"
+                        r"|\d+(?:[.,]\d+)?\s*(?:[–—-]|&ndash;|tot)\s*\d+(?:[.,]\d+)?\s*(?:€|&euro;|euro\b)", re.I)
 
 
 class BuildError(Exception):
@@ -47,8 +64,23 @@ def load_data(data_dir=DATA):
             raise BuildError(f"missing data file: {path}") from None
         except json.JSONDecodeError as exc:
             raise BuildError(f"{path.name}: invalid JSON: {exc}") from None
+    data["product_copy"] = load_copy(Path(data_dir) / COPY_DIR)
     validate(data)
     return data
+
+
+def load_copy(copy_dir):
+    """src/data/copy/<slug>.json: the product page copy per variety (v2 S8; format in copy/_schema.md)."""
+    out = AttrDict()
+    for path in sorted(Path(copy_dir).glob("*.json")):
+        try:
+            value = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise BuildError(f"copy/{path.name}: invalid JSON: {exc}") from None
+        value["intro"] = [{"p": b} if isinstance(b, str) else b for b in value.get("intro", [])]
+        value.setdefault("sections", [])
+        out[path.stem] = wrap(value)
+    return out
 
 
 def brand_hits(text):
@@ -68,7 +100,7 @@ def _strings(value):
 
 def validate(data):
     problems = []
-    for name in DATA_FILES:
+    for name in DATA_FILES + ("product_copy",):
         for s in _strings(data[name]):
             for hit in brand_hits(s):
                 problems.append(f"{name}.json: brand written as {hit!r} (R1: always 'GroMush')")
@@ -78,18 +110,9 @@ def validate(data):
     for key in ("certified_organic", "startup_phase", "show_future_species", "phone_published", "adopt_logs"):
         if key not in data.flags:
             problems.append(f"flags.json: missing {key}")
-    seen = set()
-    for v in data.varieties:
-        for key in ("key", "slug", "name", "latin", "taste_words", "taste_sentence", "in_range", "nav_order"):
-            if key not in v:
-                problems.append(f"varieties.json: {v.get('slug', '?')} misses {key}")
-        if len(v.get("taste_words", [])) != 3:
-            problems.append(f"varieties.json: {v.get('slug')} needs exactly three taste words (R4)")
-        if not PAGE_PATH.match(f"/{v.get('slug', '')}/"):
-            problems.append(f"varieties.json: slug {v.get('slug')!r} is not a lowercase slug (R8)")
-        if v.get("slug") in seen:
-            problems.append(f"varieties.json: duplicate slug {v.get('slug')}")
-        seen.add(v.get("slug"))
+    problems += validate_varieties(data)
+    if problems:  # the checks below read the catalogue fields
+        raise BuildError("data problems:\n  " + "\n  ".join(problems))
     for t in data.towns.towns:
         if not PAGE_PATH.match(f"/{t.slug}/"):
             problems.append(f"towns.json: slug {t.slug!r} is not a lowercase slug (R8)")
@@ -104,6 +127,66 @@ def validate(data):
         problems.append("site.json: base must start and end with '/'")
     if problems:
         raise BuildError("data problems:\n  " + "\n  ".join(problems))
+
+
+def validate_varieties(data):
+    """v2 AD21, R4, R16a: every catalogue field present and well-formed, unique slugs and former slugs, a known
+    image and a copy file per variety; the v1 fields on the varieties still shown in the v1 range blocks."""
+    problems, seen, former = [], set(), set()
+    images = {img.id for img in data.images.images}
+    for v in data.varieties:
+        slug = v.get("slug", "?")
+        missing = [k for k in VARIETY_KEYS if k not in v]
+        if missing:
+            problems.append(f"varieties.json: {slug} misses {', '.join(missing)} (v2 AD21)")
+            continue
+        if not PAGE_PATH.match(f"/{slug}/"):
+            problems.append(f"varieties.json: slug {slug!r} is not a lowercase slug (R8)")
+        if slug in seen:
+            problems.append(f"varieties.json: duplicate slug {slug}")
+        seen.add(slug)
+        for k in ("sales_name", "common_name", "latin"):
+            if not isinstance(v[k], str) or not v[k].strip():
+                problems.append(f"varieties.json: {slug} {k} must be a non-empty string")
+        if v.tier not in TIERS:
+            problems.append(f"varieties.json: {slug} tier {v.tier!r} is not one of {', '.join(TIERS)}")
+        if v.status not in STATUSES:
+            problems.append(f"varieties.json: {slug} status {v.status!r} is not one of {', '.join(STATUSES)} (v2 R4)")
+        if not v.growing or any(g not in GROWING for g in v.growing):
+            problems.append(f"varieties.json: {slug} growing must list binnen and/or buiten")
+        price = v.price_kg_excl
+        if not isinstance(price, int) or isinstance(price, bool) or price <= 0:
+            problems.append(f"varieties.json: {slug} price_kg_excl must be a positive whole number of euro (v2 AD21)")
+        if not isinstance(v.season, dict) or any(k not in GROWING or not isinstance(t, str) for k, t in v.season.items()):
+            problems.append(f"varieties.json: {slug} season holds binnen and/or buiten strings")
+        if v.image not in images:
+            problems.append(f"varieties.json: {slug} image {v.image!r} is not in images.json")
+        if slug not in data.product_copy:
+            problems.append(f"varieties.json: {slug} has no product copy (src/data/copy/{slug}.json)")
+        if "featured" in v and not isinstance(v.featured, bool):
+            problems.append(f"varieties.json: {slug} featured must be true or false (v2 R24)")
+        for old in v.get("former_slugs", []):
+            if not PAGE_PATH.match(f"/{old}/") or old in former:
+                problems.append(f"varieties.json: {slug} former slug {old!r} is not a unique lowercase slug")
+            former.add(old)
+        if v.get("in_range"):
+            problems += [f"varieties.json: {slug} misses {k} (shown in the v1 range blocks)" for k in LEGACY_KEYS
+                         if k not in v]
+            if len(v.get("taste_words", [])) != 3:
+                problems.append(f"varieties.json: {slug} needs exactly three taste words (R4)")
+    for tier in TIERS:
+        featured = [v.get("slug") for v in data.varieties if v.get("tier") == tier and v.get("featured")]
+        if len(featured) > FEATURED_PER_TIER:
+            problems.append(f"varieties.json: {tier} has {len(featured)} featured varieties ({', '.join(featured)}); "
+                            f"at most {FEATURED_PER_TIER} (v2 R24)")
+    problems += [f"varieties.json: former slug {s!r} is also a current slug" for s in sorted(former & seen)]
+    problems += [f"copy/{slug}.json: no variety with that slug" for slug in data.product_copy if slug not in seen]
+    for slug, copy in data.product_copy.items():
+        for sec in copy.get("sections", []):
+            for block in sec.get("blocks", []):
+                if len(block) != 1 or next(iter(block)) not in COPY_BLOCKS:
+                    problems.append(f"copy/{slug}.json: unknown block {sorted(block)} in {sec.get('title')!r}")
+    return problems
 
 
 def validate_boxes(data):
@@ -180,20 +263,88 @@ def resolve_nav(nav, varieties, towns):
 
 
 def in_range(varieties):
-    """Varieties currently sold, in navigation order (R13, R17)."""
-    return sorted((v for v in varieties if v.in_range), key=lambda v: v.nav_order)
+    """The six v1 varieties still shown in the v1 range blocks (homepage ring, Zwammen grid, nav, audience pages,
+    recipes), in navigation order; S10 and S11 move those blocks to the catalogue (v2 AD21)."""
+    return sorted((v for v in varieties if v.get("in_range")), key=lambda v: v.nav_order)
+
+
+def catalogue(varieties):
+    """Every variety in catalogue order: tier (Classic, Select, Exclusive), then the order of varieties.json."""
+    return sorted(varieties, key=lambda v: TIERS.index(v.tier))
+
+
+def orderable(variety):
+    """v2 R4: only beschikbaar and beperkt varieties show a price and can be picked."""
+    return variety.status in ORDERABLE
 
 
 def on_offer(varieties):
-    """The varieties a visitor can pick for a ProefBox (v2 R13, AC10), in navigation order. The one place that
-    decides it: v2 S7 switches it to the catalogue status ('beschikbaar' or 'beperkt'); until then the varieties
-    in range."""
-    return in_range(varieties)
+    """The varieties a visitor can pick for a ProefBox (v2 R13, AC10) and, from S9, the pre-order: status
+    beschikbaar or beperkt (v2 R4), in catalogue order. The one place that decides it."""
+    return [v for v in catalogue(varieties) if orderable(v)]
+
+
+FEATURED_PER_TIER = 2  # v2 R24: two featured varieties per tier on the homepage
+
+
+def featured_for_home(varieties):
+    """v2 R24: per tier (catalogue order) up to two varieties for the homepage: the featured ones (featured: true,
+    Anthony's choice) that are orderable; a featured variety that is not orderable gives its place to the next
+    orderable variety of the same tier in catalogue order (wrapping round), never one already shown. A tier with
+    fewer orderable varieties shows what it has. {'classic': [v, v], 'select': [...], 'exclusive': [...]}"""
+    out = {}
+    for tier in TIERS:
+        row = [v for v in catalogue(varieties) if v.tier == tier]
+        chosen = [v for v in row if v.get("featured") and orderable(v)][:FEATURED_PER_TIER]
+        for v in [v for v in row if v.get("featured") and not orderable(v)]:
+            if len(chosen) >= FEATURED_PER_TIER:
+                break
+            start = row.index(v)
+            nxt = next((w for w in row[start + 1:] + row[:start]
+                        if orderable(w) and w not in chosen and not w.get("featured")), None)
+            if nxt is not None:
+                chosen.append(nxt)
+        out[tier] = chosen
+    return out
+
+
+def consumer_price(price_excl, vat_percent):
+    """v2 R6, AD21: price incl. VAT, rounded to cents (half up): 21 at 6 % -> Decimal('22.26')."""
+    total = Decimal(str(price_excl)) * (100 + Decimal(str(vat_percent))) / 100
+    return total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def tier_ranges(varieties, vat_percent):
+    """v2 R7, AC5: per tier the lowest and highest price per kilo of its varieties, excl. and incl. VAT, derived
+    from varieties.json only. {'classic': {'min_excl': 21, 'max_excl': 25, 'min_incl': Decimal, 'max_incl': ...}}"""
+    out = {}
+    for tier in TIERS:
+        prices = [v.price_kg_excl for v in varieties if v.tier == tier]
+        if prices:
+            lo, hi = min(prices), max(prices)
+            out[tier] = AttrDict(min_excl=lo, max_excl=hi, min_incl=consumer_price(lo, vat_percent),
+                                 max_incl=consumer_price(hi, vat_percent))
+    return out
+
+
+def price_helpers(site, varieties):
+    """Template globals for prices (v2 R6, R7): price_incl(v) and price_excl(v) as '€ 22,26', tier_range(tier) as
+    '€ 22,26 – € 26,50' (incl. VAT; excl=True for the excl. VAT range). Only templates call these; none types a price."""
+    vat = site.catalogue.vat_percent
+    ranges = tier_ranges(varieties, vat)
+
+    def tier_range(tier, excl=False):
+        r = ranges[tier]
+        lo, hi = (r.min_excl, r.max_excl) if excl else (r.min_incl, r.max_incl)
+        return euro(lo) if lo == hi else f"{euro(lo)} – {euro(hi)}"
+
+    return {"price_incl": lambda v: euro(consumer_price(v.price_kg_excl, vat)),
+            "price_excl": lambda v: euro(v.price_kg_excl), "tier_range": tier_range, "orderable": orderable}
 
 
 def euro(amount):
     """'€ 15' or '€ 15,50' (Belgian notation)."""
-    text = f"{amount:.2f}".replace(".", ",")
+    text = f"{Decimal(str(amount)):.2f}".replace(".", ",")
     return "€ " + (text[:-3] if text.endswith(",00") else text)
 
 
@@ -296,27 +447,56 @@ def seo_helpers(data, abs_url, static):
             **seo.make_jsonld(data.site, data.flags, data.towns.towns, abs_url, image_url)}
 
 
-PRODUCT_TEMPLATE = "products/zwam.html"  # S11: one template (R14), rendered per variety; not under pages/, so not routed
-PRODUCT_COPY = ("plural", "hero_title", "intro_title", "intro_text", "appearance", "timeline", "uses", "who_title", "who",
-                "kitchen_image")  # varieties.json "page": the fields every product page needs (optional ones hide a block)
+PRODUCT_TEMPLATE = "products/zwam.html"  # v2 S8: one template, rendered per variety; not under pages/, so not routed
 
 
-def product_pages(env, varieties, targets):
-    """S11, R14: /zwammen/<slug>/ from products/zwam.html for every variety in the range (never for one out of
-    it: that path is its forward page, R17). A page template at the same path is an error."""
+def product_pages(env, varieties, copy, targets):
+    """v2 S8, R4: /zwammen/<slug>/ from products/zwam.html for every variety in varieties.json, orderable or not,
+    with its copy from src/data/copy/<slug>.json. A page template at the same path is an error."""
     out = []
-    for v in varieties:
+    for v in catalogue(varieties):
         path = f"/zwammen/{v.slug}/"
         target = path.lstrip("/") + "index.html"
         if target in targets:
             raise BuildError(f"{path}: rendered by {PRODUCT_TEMPLATE} and by a page template")
-        missing = [k for k in PRODUCT_COPY if k not in v.get("page", {})]
-        if missing or len(v.get("page", {}).get("timeline", [])) != 4:
-            raise BuildError(f"varieties.json: {v.slug} page misses {', '.join(missing) or 'four timeline steps'} (S11)")
+        cat = env.globals["site"].catalogue
+        status_label = cat.statuses[v.status] + (f" · {v.status_note}" if v.get("status_note") else "")
         html = env.get(PRODUCT_TEMPLATE).render(
-            {"page": AttrDict(path=path, template=PRODUCT_TEMPLATE, dev=False), "variety": v})
+            {"page": AttrDict(path=path, template=PRODUCT_TEMPLATE, dev=False), "variety": v, "copy": copy[v.slug],
+             "ok": orderable(v), "cat": cat, "tier_name": cat.tiers[v.tier], "status_label": status_label})
         out.append((f"{PRODUCT_TEMPLATE} ({v.slug})", target, path, html))
     return out
+
+
+# Long Dutch compounds in the copy that do not fit a 320 px column at 200 % text (R19, tools/textfit.js): a soft
+# hyphen at the compound joint, so the browser can break them with a visible hyphen.
+SOFT_HYPHENS = {"seizoensbeschikbaarheid": "seizoens\u00adbeschikbaarheid"}
+
+
+def rich(text):
+    """Copy markup (src/data/copy): the text escaped, then **bold** to <strong> and *italic* to <em lang="la">
+    (italic is only used for Latin names)."""
+    html = escape(text)
+    for word, broken in SOFT_HYPHENS.items():
+        html = html.replace(word, broken)
+    html = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html)
+    html = re.sub(r"\*(.+?)\*", r'<em lang="la">\1</em>', html)
+    return Markup(html)
+
+
+def plain_text(text):
+    """Copy markup without the markup (meta descriptions, JSON-LD)."""
+    return re.sub(r"\*+", "", text)
+
+
+def hand_typed_ranges(templates=TEMPLATES):
+    """v2 R7, AC5: (template, line, text) for every price range typed into a template."""
+    hits = []
+    for path in sorted(Path(templates).rglob("*.html")):
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for m in HAND_RANGE.finditer(re.sub(r"{#.*?#}", "", line)):
+                hits.append((path.relative_to(templates).as_posix(), n, m.group(0)))
+    return hits
 
 
 TOWN_TEMPLATE = "towns/gemeente.html"  # S19: one template (template H), rendered per delivery town; not under pages/
@@ -342,18 +522,12 @@ def town_pages(env, towns, targets):
     return out
 
 
-def forward_pages(env, all_varieties, redirects, targets):
-    """Forward pages (layouts/forward.html: noindex, meta refresh 0 and a canonical to the target, one visible link):
-    AD17, R17: /zwammen/<slug>/ for every variety out of the range, to /zwammen/; v2 R2, AD25: every moved v1 URL in
-    redirects.json, to its v2 page. A page template at a forward path, or a target no page renders, is an error."""
-    items = [(f"/zwammen/{v.slug}/", "/zwammen/", v.slug,
-              AttrDict(title=f"{v.name} · niet meer in het assortiment",
-                       description=f"De {v.name.lower()} zit niet meer in het assortiment van GroMush. "
-                                   "Bekijk alle zwammen die we nu kweken.",
-                       heading=v.name, text=f"De {v.name.lower()} zit niet meer in ons assortiment.",
-                       link="Bekijk alle zwammen"))
-             for v in all_varieties if not v.in_range]
-    items += [(r["from"], r.to, r["from"],
+def forward_pages(env, redirects, targets):
+    """Forward pages (layouts/forward.html: noindex, meta refresh 0 and a canonical to the target, one visible link)
+    for every moved v1 URL in redirects.json (v2 R2, AD25), the fallback next to its 301 in _redirects. Moved
+    product URLs (varieties.json former_slugs) get only the 301 (v2 S8). A page template at a forward path, or a
+    target no page renders, is an error."""
+    items = [(r["from"], r.to, r["from"],
                AttrDict(title=f"{r.label}: deze pagina is verhuisd",
                         description=f"Deze pagina heeft een nieuw adres: {r.label} op de site van GroMush. "
                                     "Je wordt meteen doorgestuurd.",
@@ -376,13 +550,13 @@ def forward_pages(env, all_varieties, redirects, targets):
 
 
 def host_rules(all_varieties, redirects, base):
-    """Cloudflare Pages host files (gromush.be spec R1, R3; v2 R2). `_redirects`: a 301 for every forward page (out of
-    the range and moved v1 URLs), with and without the trailing slash, so search engines get a real redirect; the
-    forward pages stay as the fallback on hosts without `_redirects`. `_headers`: noindex on the *.pages.dev copies
+    """Cloudflare Pages host files (gromush.be spec R1, R3; v2 R2). `_redirects`: a 301 for every moved v1 URL
+    (redirects.json, which also get a forward page as the fallback on hosts without `_redirects`) and for every
+    former product URL (varieties.json former_slugs, v2 S8: 301 only), with and without the trailing slash. `_headers`: noindex on the *.pages.dev copies
     (only gromush.be is indexed), long caching for fonts, one day for images, and two safe defaults.
     Docs: https://developers.cloudflare.com/pages/configuration/redirects/,
     https://developers.cloudflare.com/pages/configuration/headers/"""
-    pairs = [(f"/zwammen/{v.slug}/", "/zwammen/") for v in all_varieties if not v.in_range]
+    pairs = [(f"/zwammen/{old}/", f"/zwammen/{v.slug}/") for v in all_varieties for old in v.get("former_slugs", [])]
     pairs += [(r["from"], r.to) for r in redirects]
     prefix = base.rstrip("/")
     lines = []
@@ -478,6 +652,10 @@ def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, stat
     data = load_data(data_dir)
     base = normalize_base(base if base is not None else data.site.base)
     check_out_dir(out)
+    ranges = hand_typed_ranges(templates)
+    if ranges:
+        raise BuildError("price range typed in a template (v2 R7: use tier_range()):\n  "
+                         + "\n  ".join(f"{t}:{n}: {text}" for t, n, text in ranges))
     helpers = make_helpers(data.site, base, data.images.images, static)
     varieties = in_range(data.varieties)
     env = Environment(templates, {
@@ -486,6 +664,8 @@ def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, stat
         **seo_helpers(data, helpers["abs_url"], static),
         **home_helpers(varieties, data.towns),
         "offer_varieties": on_offer(data.varieties),
+        "catalogue": catalogue(data.varieties), "rich": rich, "plain_text": plain_text,
+        **price_helpers(data.site, data.varieties),
         "proefbox_boxes": proefbox_boxes(data.forms.forms.proefbox, data.varieties),
     })
     rendered = []
@@ -493,10 +673,10 @@ def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, stat
         html = env.get(name).render({"page": AttrDict(path=page_path, template=name, dev=page_path.startswith(DEV_PREFIX))})
         rendered.append((name, target, page_path, html))
     if (Path(templates) / PRODUCT_TEMPLATE).is_file():
-        rendered += product_pages(env, varieties, {target for _, target, _, _ in rendered})
+        rendered += product_pages(env, data.varieties, data.product_copy, {target for _, target, _, _ in rendered})
     if (Path(templates) / TOWN_TEMPLATE).is_file():
         rendered += town_pages(env, data.towns.towns, {target for _, target, _, _ in rendered})
-    rendered += forward_pages(env, data.varieties, data.redirects.redirects, {target for _, target, _, _ in rendered})
+    rendered += forward_pages(env, data.redirects.redirects, {target for _, target, _, _ in rendered})
     rendered += wip_pages(env, data.wip, {target for _, target, _, _ in rendered})
     written = write_pages(rendered, out, data.site, helpers["abs_url"], env.globals["og_image"](data.site.seo.og_image))
     for src in sorted(p for p in Path(static).rglob("*") if p.is_file() and p.name != ".DS_Store"):

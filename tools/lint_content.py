@@ -173,11 +173,16 @@ def applies(rule, path, flags):
         return False
     if rule.get("when_flag_false") and flags.get(rule["when_flag_false"]) is not False:
         return False
-    if "paths" in rule and path not in rule["paths"]:
+    if "paths" in rule and not path_in(path, rule["paths"]):
         return False
-    if "except_paths" in rule and path in rule["except_paths"]:
+    if "except_paths" in rule and path_in(path, rule["except_paths"]):
         return False
     return True
+
+
+def path_in(path, patterns):
+    """A page path matches a list entry exactly or as an fnmatch pattern ('/zwammen/*/': every product page)."""
+    return any(path == p or ("*" in p and fnmatch.fnmatch(path, p)) for p in patterns)
 
 
 def blank(text, patterns):

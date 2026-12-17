@@ -32,8 +32,8 @@ class Overview(unittest.TestCase):
 
     def test_one_card_per_variety_in_range_with_product_link(self):  # R4, R13
         main = self.render()
-        in_range = sorted((v for v in self.varieties() if v["in_range"]), key=lambda v: v["nav_order"])
-        self.assertEqual(re.findall(r'data-card="([a-z]+)"', main), [v["key"] for v in in_range])
+        in_range = sorted((v for v in self.varieties() if v.get("in_range")), key=lambda v: v["nav_order"])
+        self.assertEqual(re.findall(r'data-card="([a-z]+)"', main), [v.get("key") for v in in_range])
         links = re.findall(r'class="tc-more link-action" href="([^"]+)"', main)
         self.assertEqual(links, [f"/gromush-site/zwammen/{v['slug']}/" for v in in_range])
         for v in in_range:
@@ -43,14 +43,14 @@ class Overview(unittest.TestCase):
     def test_removed_variety_is_not_listed(self):  # R17, AC14
         vs = self.varieties()
         for v in vs:
-            if v["key"] == "grijze":
+            if v.get("key") == "grijze":
                 v["in_range"] = False
         (self.tmp / "data/varieties.json").write_text(json.dumps(vs, ensure_ascii=False), encoding="utf-8")
         main = self.render()
         self.assertNotIn('data-card="grijze"', main)
         self.assertNotIn("Grijze oesterzwam", main)
         self.assertNotIn("/zwammen/grijze-oesterzwam/", main)
-        self.assertEqual(len(re.findall(r'data-card="', main)), sum(1 for v in vs if v["in_range"]))
+        self.assertEqual(len(re.findall(r'data-card="', main)), sum(1 for v in vs if v.get("in_range")))
 
     def test_november_blocks_link_to_built_pages_and_never_claim_local_growing(self):  # v2 S5: R22, R16c, R23, AC16
         main = self.render()
@@ -62,7 +62,7 @@ class Overview(unittest.TestCase):
             self.assertTrue((self.tmp / "out" / path / "index.html").exists(), path)
         self.assertNotIn("lokaal gekweekt", main.lower())  # R16c: until A13 says which varieties GroMush grows
         self.assertIn("gepland voor 2027", main)  # R23: outdoor growing is a plan
-        for held in ("€", "pre-order", "formule", "Classic"):  # Phase 2 blocks (S10, S11)
+        for held in ("€", "pre-order", "formule"):  # Phase 2 blocks (S10, S11); v2 S8 adds the tier index (names only)
             self.assertNotIn(held, main)
 
 
