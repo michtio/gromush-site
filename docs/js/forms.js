@@ -29,6 +29,10 @@
       In the mail the box is "ProefBox: <its value>" and the varieties one "Soorten: a, b" line; a form with
       data-note-label / data-note adds that line (the settlement rule). Without JS the browser requires a box and the
       intro states the count (Anthony checks).
+   2d. Required checkbox group (v2 S9, R9, AC7): a fieldset [data-required-group] needs at least one tick; on submit
+      an empty group gets its data-error under it (#err-<name>, aria-describedby and aria-invalid on its checkboxes)
+      and its first checkbox gets focus; a tick clears it. After the mailto hand-off the form fires a
+      "gromush:handoff" event (js/preorder.js empties the pre-order list then, R10).
    Test seam: GroMushForms.navigate(url) does the navigation; tools/func.js replaces it to read the URL. */
 (function () {
   'use strict';
@@ -279,6 +283,26 @@
       return {check: function () { return [checkBox(), checkPick()]; }};
     })();
 
+    /* 2d. required checkbox groups (v2 S9, AC7): at least one tick */
+    var groups = Array.prototype.slice.call(form.querySelectorAll('fieldset[data-required-group]'));
+    function checkGroup(group, show) {
+      var boxes = Array.prototype.slice.call(group.querySelectorAll('input[type=checkbox]'));
+      var ok = boxes.some(function (c) { return c.checked; });
+      var err = document.getElementById('err-' + group.getAttribute('data-field'));
+      if (show || ok) {
+        if (err) err.textContent = ok ? '' : (group.getAttribute('data-error') || '');
+        group.classList.toggle('invalid', !ok);
+        boxes.forEach(function (c) {
+          if (ok) c.removeAttribute('aria-invalid'); else c.setAttribute('aria-invalid', 'true');
+          if (err) describe(c, err.id, !ok);
+        });
+      }
+      return ok ? null : boxes[0] || group;
+    }
+    groups.forEach(function (group) {
+      group.addEventListener('change', function () { if (group.classList.contains('invalid')) checkGroup(group, false); });
+    });
+
     /* 2a. modes (R42): the mode follows the chosen option of data-mode-field */
     var modeField = form.getAttribute('data-mode-field');
     var modeSelect = modeField ? form.elements[modeField] : null;
@@ -349,7 +373,9 @@
         if (inactive(input)) return;
         if (!validate(input) && !firstInvalid) firstInvalid = input;
       });
-      if (boxKit) boxKit.check().forEach(function (target) {
+      var targets = groups.filter(function (g) { return !inactive(g); }).map(function (g) { return checkGroup(g, true); });
+      if (boxKit) targets = targets.concat(boxKit.check());
+      targets.forEach(function (target) {
         /* the first invalid field in page order gets focus */
         if (target && (!firstInvalid || (target.compareDocumentPosition(firstInvalid) & Node.DOCUMENT_POSITION_FOLLOWING))) firstInvalid = target;
       });
@@ -360,6 +386,9 @@
         lines: lines(),
         truncatedNote: form.getAttribute('data-truncated') || ''
       });
+      var handoff;
+      try { handoff = new CustomEvent('gromush:handoff', {bubbles: true, detail: {url: result.url}}); } catch (err) { handoff = null; }
+      if (handoff) form.dispatchEvent(handoff);
       if (!note) return;
       var reopen = note.querySelector('.form-handoff-reopen');
       if (reopen) reopen.href = result.url;

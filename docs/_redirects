@@ -16,8 +16,10 @@
 /ons-verhaal/kweekproces/ /kwekerij/binnenkweek/ 301
 /ons-verhaal/buitenkweek /kwekerij/buitenkweek/ 301
 /ons-verhaal/buitenkweek/ /kwekerij/buitenkweek/ 301
-/ons-verhaal/adopteer /kwekerij/adopteer/ 301
-/ons-verhaal/adopteer/ /kwekerij/adopteer/ 301
+/ons-verhaal/adopteer /bestel/adopteer/ 301
+/ons-verhaal/adopteer/ /bestel/adopteer/ 301
+/kwekerij/adopteer /bestel/adopteer/ 301
+/kwekerij/adopteer/ /bestel/adopteer/ 301
 /leveringsregio /verkooppunten/ 301
 /leveringsregio/ /verkooppunten/ 301
 /leveringsregio/knokke-heist /verkooppunten/knokke-heist/ 301

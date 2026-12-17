@@ -95,3 +95,8 @@
   .pd-table th,.pd-table td{border:0;padding:.1rem 0}
 }
 @media (prefers-reduced-motion:reduce){.pd-other{transition:none}}
+/* v2 S9 (R10, AD22): the pre-order toggle and its state line (js/preorder.js) */
+.pd-toggle.is-on{background:transparent;color:var(--ink)}
+.pd-toggle-state{margin:.6rem 0 0;font-weight:600}
+.pd-toggle-state .icon{color:var(--form-red);stroke-width:2.4}
+.pd-toggle-state a{margin-left:.3rem}
