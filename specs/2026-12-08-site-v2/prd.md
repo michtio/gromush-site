@@ -1,10 +1,10 @@
 ---
 id: SPEC-2026-12-08-site-v2
 title: GroMush site v2 (Anthony's November 2026 feedback round)
-status: draft            # draft | approved | in-progress | done | superseded
+status: in-progress            # draft | approved | in-progress | done | superseded
 owner: Michael Thomas (Bleu Chaud)
-approved_by:
-approved_on:
+approved_by: Michael Thomas
+approved_on: 2026-12-17
 linear:
 supersedes: SPEC-2026-10-19-gromush-site (in part; see "Reversals")
 ---
@@ -236,3 +236,4 @@ OQ18 to OQ24 were answered by Anthony on 17 Dec and folded in: OQ18 (R11), OQ19 
 | 2026-12-17 | R24 initial picks (Claude, Anthony may change them): Classic Blanco Mush and Prince Mush, Select Azure Mush and King Mush, all `beschikbaar` in his product docs, with photo and complete copy. Every Exclusive variety is `binnenkort` in his 10 Dec doc, so none is featured yet and the homepage shows no Exclusive card until one becomes orderable. Statuses come only from his badges (Classic PDF of 22 Nov, Select and Exclusive docs of 10 Dec); Solar (gele) and Salmon (roze), tropical and not grown in winter (Anthony, 17 Dec chat), are `binnenkort` there too. | Claude |
 | 2026-12-17 | S7 catalogue: 39 varieties (Classic 9 from his November PDF, Select 12 and Exclusive 18 from his 10 Dec docs; his "30 soorten" are the Select and Exclusive docs). Merged as one variety each: Royal Mush into Lion Mush, Tasty Mush into Shiitake Mush, Black Pearl Mush into Zwarte Parel Mush (same common name; Select prices carried over from the November overview: € 29, € 25, € 27 excl. btw). Select and Exclusive prices come from the November overviews, since the 10 Dec docs give none; they reproduce his A1 ranges. Status from his badges (no variety is `beperkt`). Forrest Mush keeps his doc's name "Soignes Oyster Mushroom"; Black Reishi's season is "seizoensgebonden" (his availability block) instead of his header's "September – Maart"; Turkey Mush has no season; shelf life only where he states one (Prince, Solar, Salmon, Shiitake). All listed for Anthony in `edits-anthony.md`. | Claude, from Anthony's docs |
 | 2026-12-17 | S8: product URLs use the sales name (`/zwammen/azure-mush/`); the six v1 product URLs get a real 301 in `_redirects` (varieties.json `former_slugs`) and no forward page, since the site runs on Cloudflare static assets at gromush.be (plan AD25 updated). His nutrition and research sections are left out of the product pages (R16: no nutrition claim without a sourced table; S14), as are notes addressed to him; each omission is in `edits-anthony.md`. The v1 outdoor lint rules (R23-*) no longer apply to product pages, per the reversal row on Q16/Q17. | Claude |
+| 2026-12-17 | Michael approved the v2 PRD and plan in chat ("yes yes I approve, go ahead just build"); status set to in-progress, since S1–S8 and S17 are built. | Michael |
