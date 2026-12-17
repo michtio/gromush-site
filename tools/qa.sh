@@ -5,7 +5,7 @@
 #   tools/qa.sh / /zwammen/ /proefbox/     several pages
 #   tools/qa.sh --all                      every page in docs/ (every index.html but forward pages)
 #
-# Site-wide steps once: build (--base $QA_BASE, default /gromush-site/), unit tests (src/gen/tests
+# Site-wide steps once: build (--base $QA_BASE, default /), unit tests (src/gen/tests
 # and tools/tests), lint_content.py docs, check_links.py docs (pending pages from tools/pending_pages.txt
 # reported apart from broken ones, then --same-chrome), check_depth.py docs (R7), check_seo.py docs (R40). Then it serves docs/ with
 # tools/serve.sh on a free port (never 8765, which the prototype server uses) and runs per page:
@@ -20,7 +20,7 @@
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 2
-BASE="${QA_BASE:-/gromush-site/}"
+BASE="${QA_BASE:-/}"
 OUT="${QA_OUT:-$(mktemp -d "${TMPDIR:-/tmp}/gromush-qa.XXXXXX")}"
 mkdir -p "$OUT"
 FAILS=0

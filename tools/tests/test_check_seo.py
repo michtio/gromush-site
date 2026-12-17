@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import check_seo  # noqa: E402
 from gen import build as b  # noqa: E402
 
-ORIGIN = "https://michtio.github.io"
+ORIGIN = "https://gromush.be"
 
 
 class CheckSeo(unittest.TestCase):

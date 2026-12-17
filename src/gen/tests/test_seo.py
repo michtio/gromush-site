@@ -15,7 +15,7 @@ from gen import build as b  # noqa: E402
 from gen import seo  # noqa: E402
 from gen.template import wrap  # noqa: E402
 
-ORIGIN = "https://michtio.github.io/gromush-site"
+ORIGIN = "https://gromush.be/gromush-site"
 abs_url = lambda path: ORIGIN + path  # noqa: E731
 
 
@@ -203,9 +203,9 @@ class SeoBuild(unittest.TestCase):
 
     def test_domain_root_base(self):
         self.build("/")
-        self.assertIn("<loc>https://michtio.github.io/</loc>", self.read("sitemap.xml"))
-        self.assertIn("Sitemap: https://michtio.github.io/sitemap.xml", self.read("robots.txt"))
-        self.assertIn('<meta property="og:url" content="https://michtio.github.io/">', self.read("index.html"))
+        self.assertIn("<loc>https://gromush.be/</loc>", self.read("sitemap.xml"))
+        self.assertIn("Sitemap: https://gromush.be/sitemap.xml", self.read("robots.txt"))
+        self.assertIn('<meta property="og:url" content="https://gromush.be/">', self.read("index.html"))
 
     def test_open_graph_on_indexable_not_on_noindex(self):
         self.build()

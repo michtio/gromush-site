@@ -1,6 +1,6 @@
 """SEO check on a built site (plan S8; PRD R1, R8, R17, R40, AD17, AD18). Python 3 stdlib only.
 
-  python3 -I tools/check_seo.py docs --base /gromush-site/ [--origin https://michtio.github.io]
+  python3 -I tools/check_seo.py docs --base / [--origin https://gromush.be]
 
 Per page (every *.html under the folder; docs/x/index.html is /x/, docs/404.html is the 404 page):
   - a title naming GroMush and a meta description; both unique across all pages (R1, R40)

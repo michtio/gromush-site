@@ -375,6 +375,31 @@ def forward_pages(env, all_varieties, redirects, targets):
     return out
 
 
+def host_rules(all_varieties, redirects, base):
+    """Cloudflare Pages host files (gromush.be spec R1, R3; v2 R2). `_redirects`: a 301 for every forward page (out of
+    the range and moved v1 URLs), with and without the trailing slash, so search engines get a real redirect; the
+    forward pages stay as the fallback on hosts without `_redirects`. `_headers`: noindex on the *.pages.dev copies
+    (only gromush.be is indexed), long caching for fonts, one day for images, and two safe defaults.
+    Docs: https://developers.cloudflare.com/pages/configuration/redirects/,
+    https://developers.cloudflare.com/pages/configuration/headers/"""
+    pairs = [(f"/zwammen/{v.slug}/", "/zwammen/") for v in all_varieties if not v.in_range]
+    pairs += [(r["from"], r.to) for r in redirects]
+    prefix = base.rstrip("/")
+    lines = []
+    for frm, to in pairs:
+        lines.append(f"{prefix}{frm.rstrip('/')} {prefix}{to} 301")
+        lines.append(f"{prefix}{frm} {prefix}{to} 301")
+    redirects_txt = "\n".join(lines) + "\n"
+    headers_txt = (
+        "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
+        "https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
+        f"{prefix}/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+        f"{prefix}/img/*\n  Cache-Control: public, max-age=86400\n"
+        "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
+    )
+    return {"_redirects": redirects_txt, "_headers": headers_txt, ".assetsignore": ".nojekyll\n"}
+
+
 def wip_pages(env, wip, targets):
     """'In opbouw' placeholders (src/data/wip.json) for sitemap pages no template renders yet: noindex, no canonical."""
     out = []
@@ -481,6 +506,9 @@ def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, stat
         written.append(dest)
     (out / ".nojekyll").write_text("", encoding="utf-8")
     written.append(out / ".nojekyll")
+    for rel, text in host_rules(data.varieties, data.redirects.redirects, base).items():
+        (out / rel).write_text(text, encoding="utf-8")
+        written.append(out / rel)
     stale = sorted(p for p in out.rglob("*") if p.is_file() and p not in set(written) and p.name != ".DS_Store")
     return written, stale, base
 

@@ -137,7 +137,7 @@ class FullBuild(unittest.TestCase):
         root = self.run_build("/")
         self.assertNotIn("/gromush-site/", root)
         self.assertIn('href="/css/site.css"', root)
-        self.assertIn('<link rel="canonical" href="https://michtio.github.io/">', root)
+        self.assertIn('<link rel="canonical" href="https://gromush.be/">', root)
 
     def test_taste_words_change_once_shows_on_page(self):  # AC6 at S1 scope
         self.edit("varieties", lambda vs: vs[0].update(taste_words=["Proefwoord", "twee", "drie"]))
@@ -267,7 +267,7 @@ class FullBuild(unittest.TestCase):
         the sitemap, or a noindex forward page whose refresh and canonical point at one; the sitemap holds no
         forward path."""
         b.build(base="/gromush-site/", out=self.out, data_dir=self.data)
-        origin = "https://michtio.github.io/gromush-site"
+        origin = "https://gromush.be/gromush-site"
         sitemap = set(re.findall(r"<loc>([^<]+)</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8")))
         v1 = [line.strip() for line in (Path(__file__).parent / "v1_urls.txt").read_text().splitlines() if line.strip()]
         self.assertEqual(len(v1), 29)
