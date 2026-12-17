@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pre-order: bestel voor de volgende oogst · GroMush</title>
-<meta name="description" content="Bestel verse paddenstoelen van GroMush op voorhand, in een van de twee bestelrondes per maand. Kies je soorten en je afhaalpunt; Anthony bevestigt je bestelling persoonlijk.">
+<meta name="description" content="Bestel verse paddenstoelen van GroMush op voorhand, in een van de twee bestelrondes per maand. Kies je soorten en hoe je ze ontvangt; Anthony bevestigt je bestelling persoonlijk.">
 <link rel="canonical" href="https://gromush.be/bestel/">
 <meta name="theme-color" content="#ece2c8">
 <link rel="icon" href="data:,">
@@ -33,7 +33,7 @@
 <meta property="og:site_name" content="GroMush">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:title" content="Pre-order: bestel voor de volgende oogst · GroMush">
-<meta property="og:description" content="Bestel verse paddenstoelen van GroMush op voorhand, in een van de twee bestelrondes per maand. Kies je soorten en je afhaalpunt; Anthony bevestigt je bestelling persoonlijk.">
+<meta property="og:description" content="Bestel verse paddenstoelen van GroMush op voorhand, in een van de twee bestelrondes per maand. Kies je soorten en hoe je ze ontvangt; Anthony bevestigt je bestelling persoonlijk.">
 <meta property="og:url" content="https://gromush.be/bestel/">
 <meta property="og:image" content="https://gromush.be/img/r/dish-geroosterd-800.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -183,7 +183,7 @@
     </div>
     <button class="po-pause" type="button" data-cd-pause aria-pressed="false" hidden>Klok stilzetten</button>
   </div>
-  <p class="po-clock-rule">Een bestelronde sluit telkens op de 15de en de 30ste van de maand om 23:59 (in februari op de laatste dag). De levering volgt de beschikbare oogst.</p>
+  <p class="po-clock-rule">Een bestelronde sluit telkens op de 15de en de 30ste van de maand om 23:59 (in februari op de laatste dag). De levering volgt de beschikbare oogst: zodra je oogst klaar is, krijg je een bericht.</p>
   <dl class="po-rounds">
     <div class="po-round is-now"><dt>Nu bestellen tot</dt><dd data-cd-round="0">woensdag 30 december</dd></div>
     <div class="po-round"><dt>Volgende ronde</dt><dd data-cd-round="1">vrijdag 15 januari</dd></div>
@@ -200,7 +200,7 @@
       <article class="po-channel" aria-labelledby="kanaal-1">
         <p class="overline">Kanaal 1</p>
         <h3 id="kanaal-1">Pre-order</h3>
-        <p class="po-channel-lead">Reguliere verkoop om de 15 dagen, levering via onze verkooppunten.</p>
+        <p class="po-channel-lead">Reguliere verkoop om de 15 dagen. Particulieren halen af bij Polderveld; zelfstandigen krijgen een persoonlijke levering.</p>
         <p>Voor restaurants die af en toe bestellen, particulieren en nieuwe klanten.</p>
         <ul class="po-ticks">
           <li>Bestellen via het formulier op deze pagina.</li>
@@ -228,8 +228,8 @@
     </div>
     <div class="po-lvh">
       <h3>Liever via Lekker van Hier?</h3>
-      <p>Lekker van Hier is een lokaal verdeelplatform met afhaalpunten in de regio. Het regelt zijn eigen bestellingen en leveringen: daar bestel je rechtstreeks op hun platform, in hun eigen bestelronde.</p>
-      <a class="link-action" href="https://lekkervanhier.be/" rel="noopener"><span>Naar Lekker van Hier</span></a>
+      <p>Lekker van Hier helpt ons met leveringen en transport en heeft eigen afhaalpunten in de regio. GroMush heeft een eigen pagina op hun platform: daar bestel je rechtstreeks, in hun eigen bestelronde, en haal je af aan een afhaalpunt van Lekker van Hier.</p>
+      <a class="link-action" href="https://shop.lekkervanhier.be/webshop?CID%5B%5D=5329" rel="noopener"><span>Naar Lekker van Hier</span></a>
     </div>
   </div>
 </section>
@@ -374,23 +374,22 @@
       <label for="f-hoeveelheid">Gewenste hoeveelheid (totaal) <span aria-hidden="true">*</span></label>
       <select id="f-hoeveelheid" name="hoeveelheid" required aria-describedby="hint-hoeveelheid" data-error="Kies je gewenste hoeveelheid." data-prefill="hoeveelheid">
         <option value="">Kies een hoeveelheid</option>
-        <option value="250 g">250 g</option>
         <option value="500 g">500 g</option>
         <option value="1 kg">1 kg</option>
         <option value="Grotere hoeveelheid">Grotere hoeveelheid</option>
       </select>
-      <p class="field-hint" id="hint-hoeveelheid">De exacte verdeling van je bestelling bespreken we na afloop van de bestelronde, per e-mail.</p>
+      <p class="field-hint" id="hint-hoeveelheid">Minimale bestelling: 500 gram. De exacte verdeling van je bestelling bespreken we na afloop van de bestelronde, per e-mail.</p>
       <p class="err" id="err-hoeveelheid"></p>
     </div>
-    <div class="field" data-field="afhaalpunt" data-label="Afhaalpunt">
-      <label for="f-afhaalpunt">Afhaalpunt <span aria-hidden="true">*</span></label>
-      <select id="f-afhaalpunt" name="afhaalpunt" required aria-describedby="hint-afhaalpunt" data-error="Kies je afhaalpunt." data-prefill="afhaalpunt">
-        <option value="">Kies een afhaalpunt</option>
-        <option value="Polderveld">Polderveld</option>
-        <option value="Een afhaalpunt van Lekker van Hier">Een afhaalpunt van Lekker van Hier</option>
+    <div class="field" data-field="levering" data-label="Afhalen of levering">
+      <label for="f-levering">Afhalen of levering <span aria-hidden="true">*</span></label>
+      <select id="f-levering" name="levering" required aria-describedby="hint-levering" data-error="Kies hoe je je bestelling ontvangt." data-prefill="levering">
+        <option value="">Kies hoe je je bestelling ontvangt</option>
+        <option value="Afhalen bij Polderveld (particulieren)">Afhalen bij Polderveld (particulieren)</option>
+        <option value="Persoonlijke levering (zelfstandigen en zaken)">Persoonlijke levering (zelfstandigen en zaken)</option>
       </select>
-      <p class="field-hint" id="hint-afhaalpunt">Anthony spreekt het afhaalmoment en de plaats persoonlijk met je af.</p>
-      <p class="err" id="err-afhaalpunt"></p>
+      <p class="field-hint" id="hint-levering">Particulieren halen af bij Polderveld; zelfstandigen en zaken krijgen een persoonlijke levering. We leveren zodra je oogst klaar is: je krijgt dan een bericht.</p>
+      <p class="err" id="err-levering"></p>
     </div>
     <div class="field" data-field="naam" data-label="Naam">
       <label for="f-naam">Naam <span aria-hidden="true">*</span></label>
@@ -435,7 +434,8 @@
           <ul class="po-ticks">
             <li>Bestellen kan om de 15 dagen, tot de bestelronde sluit.</li>
             <li>Anthony bevestigt je bestelling persoonlijk, per mail.</li>
-            <li>We houden je op de hoogte van de exacte ophaaldatum.</li>
+            <li>Minimale bestelling: 500 gram.</li>
+            <li>We leveren zodra je oogst klaar is: je krijgt dan een bericht. Particulieren halen af bij Polderveld; zelfstandigen en zaken krijgen een persoonlijke levering.</li>
             <li>Je betaalt met een overschrijving of cash bij het afhalen. Online betaal je niets.</li>
           </ul>
         </div>
