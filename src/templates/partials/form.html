@@ -20,7 +20,12 @@
    v2 S17 (R13, AD28): "box_choice" is a fieldset of one required radio per ProefBox (proefbox_boxes, from forms.json
    "boxes": name, size and price "excl. btw · richtprijs"; the value is the mail line); "box_varieties" is a fieldset
    of one checkbox per variety on offer (offer_varieties) with the rule as intro; js/forms.js keeps the choice at
-   exactly the box's count. A form with "settlement" adds it to the mail under settlement_label (JS only). #}
+   exactly the box's count. A form with "settlement" adds it to the mail under settlement_label (JS only).
+   v2 S9 (R9, R10, AD22): "preorder_varieties" is a fieldset with one group per tier (offer_by_tier) of one checkbox
+   per variety on offer, its price incl. btw and a link to its product page (outside the label); js/preorder.js keeps
+   the ticks in localStorage. "required_group" on a checkbox fieldset: js/forms.js asks for at least one tick. A form
+   with "round_label" adds the round close to the mail (data-note, the build's next close; js/preorder.js keeps it
+   current with data-round-text). #}
 {% set form = data.forms.forms[key] %}
 {% set over = ([o for fl, o in form.get("with_flag", {}).items() if flags.get(fl)] + [{}])[0] %}
 {% set subject = over.get("subject", form.subject) + ((": " + opt("subject_extra")) if opt("subject_extra", "") else "") %}
@@ -29,7 +34,7 @@
 {% set fields = [f for f in form.fields if (not f.get("flag") or flags.get(f.flag)) and not (f.get("flag_not") and flags.get(f.flag_not))] %}
 {% set ui = data.forms.ui %}
 {% set modes = form.get("modes", {}) %}
-<form class="req-form" id="form-{{ key }}" data-form="{{ key }}" data-recipient="{{ site.form_recipient }}" data-subject="{{ subject }}"{% if subject_field %} data-subject-field="{{ subject_field }}"{% endif %}{% if form.get("settlement") %} data-note-label="{{ form.settlement_label }}" data-note="{{ form.settlement }}"{% endif %}{% if modes %} data-mode-field="{{ form.mode_field }}"{% for m, cfg in modes.items() %} data-mode-{{ m }}-announce="{{ cfg.announce }}" data-mode-{{ m }}-mail-label="{{ cfg.mail_label }}" data-mode-{{ m }}-mail="{{ cfg.mail_note }}"{% endfor %}{% endif %} data-empty="{{ ui.empty_value }}" data-truncated="{{ ui.truncated_mail }}" action="{{ mailto(subject) }}" method="post" enctype="text/plain">
+<form class="req-form" id="form-{{ key }}" data-form="{{ key }}" data-recipient="{{ site.form_recipient }}" data-subject="{{ subject }}"{% if subject_field %} data-subject-field="{{ subject_field }}"{% endif %}{% if form.get("settlement") %} data-note-label="{{ form.settlement_label }}" data-note="{{ form.settlement }}"{% endif %}{% if form.get("round_label") %} data-note-label="{{ form.round_label }}" data-round-text="{{ form.round_text }}" data-note="{{ form.round_text.replace('{date}', order_rounds(1)[0].label).replace('{time}', order_rounds(1)[0].time) }}"{% endif %}{% if modes %} data-mode-field="{{ form.mode_field }}"{% for m, cfg in modes.items() %} data-mode-{{ m }}-announce="{{ cfg.announce }}" data-mode-{{ m }}-mail-label="{{ cfg.mail_label }}" data-mode-{{ m }}-mail="{{ cfg.mail_note }}"{% endfor %}{% endif %} data-empty="{{ ui.empty_value }}" data-truncated="{{ ui.truncated_mail }}" action="{{ mailto(subject) }}" method="post" enctype="text/plain">
 {% if modes %}
   <p class="sr-only" role="status" aria-live="polite" data-mode-live></p>
 {% endif %}
@@ -100,6 +105,34 @@
       </div>
       <p class="box-status" aria-live="polite" aria-atomic="true" data-box-status hidden></p>
       <p class="box-msg" aria-live="polite" data-box-msg></p>
+      <p class="err" id="err-{{ f.name }}"></p>
+    </fieldset>
+{% elif f.type == "preorder_varieties" %}
+    <fieldset class="soorten po-pick field-wide" id="f-{{ f.name }}" tabindex="-1" data-field="{{ f.name }}" data-label="{{ mail_label }}" data-prefill="soort" data-required-group data-error="{{ f.error }}" data-preorder-pick>
+      <legend>{{ f.label }} <span aria-hidden="true">{{ ui.required_mark }}</span></legend>
+{% for tier, items in offer_by_tier %}
+      <fieldset class="po-tier po-tier--{{ tier }}">
+        <legend class="po-tier-name">{{ site.catalogue.tiers[tier] }}</legend>
+{% if items %}
+        <ul class="po-list">
+{% for v in items %}
+          <li class="po-item">
+            <label class="po-choice" for="po-{{ v.slug }}">
+              <input type="checkbox" name="{{ f.name }}" value="{{ v.sales_name }}" id="po-{{ v.slug }}" data-slug="{{ v.slug }}" data-key="{{ v.get('key') or v.slug }}">
+              <span class="po-box" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>
+              <span class="po-name">{{ v.sales_name }}</span>
+              <span class="po-price">{{ price_incl(v) }} {{ f.price_suffix }}</span>
+            </label>
+            <a class="po-more" href="{{ url('/zwammen/' + v.slug + '/') }}"><span class="sr-only">{{ f.link.replace('{name}', v.sales_name) }}</span><svg class="icon" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </li>
+{% endfor %}
+        </ul>
+{% else %}
+        <p class="po-empty">{{ f.empty_tier.replace('{tier}', site.catalogue.tiers[tier]) }} <a href="{{ url('/zwammen/') }}">Bekijk alle zwammen</a>.</p>
+{% endif %}
+      </fieldset>
+{% endfor %}
+      <p class="po-tools" data-preorder-tools hidden><span class="po-count" data-preorder-summary aria-live="polite"></span> <button class="po-clear" type="button" data-preorder-clear>Wis mijn keuze</button></p>
       <p class="err" id="err-{{ f.name }}"></p>
     </fieldset>
 {% elif f.type == "checkboxes" %}

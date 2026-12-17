@@ -23,7 +23,7 @@ RING_SHA = "7ef8ec82548765d8c0be8b00f4707225c3c3b86391e6e34a96503fa4a1b8a3d9"
 MAP_SHA = "76b3a8c4b2fbb62a02ec44ed6e4c0d2fb022ae2bf71835d482933c0479377dfe"
 SIX = {"gele": "Gele oesterzwam", "roze": "Roze oesterzwam", "witte": "Witte oesterzwam",
        "blauwe": "Blauwe oesterzwam", "italiaanse": "Italiaanse oesterzwam", "grijze": "Grijze oesterzwam"}
-SCENES = ["opening", "assortiment", "wist-je-dat", "levering", "kweker", "kweek", "tafels", "proefbox"]  # v2: Anthony's block order 1-9 (decision 2026-12-08); blocks 2 and 4 follow in Phase 2
+SCENES = ["opening", "assortiment", "wist-je-dat", "formules", "levering", "kweker", "kweek", "tafels", "proefbox"]  # v2: Anthony's block order 1-9 (decision 2026-12-08); blocks 2 and 4 follow in Phase 2
 
 
 def sha(text):
@@ -93,7 +93,7 @@ class Homepage(unittest.TestCase):
     def test_variety_copy_from_data(self):  # R4, AC6
         self.edit("varieties", lambda vs: vs[0].update(taste_words=["Proefwoord", "twee", "drie"]))
         main = self.render()
-        self.assertEqual(main.count("Proefwoord · twee · drie"), 2)  # the opening list and the flip card
+        self.assertEqual(main.count("Proefwoord · twee · drie"), 1)  # the opening list (v2 S10: the flip cards are the catalogue's)
 
     def test_out_of_range_variety_leaves_every_scene(self):  # R4, R17
         self.edit("varieties", lambda vs: [v.update(in_range=False) for v in vs if v.get("key") == "grijze"])
@@ -103,6 +103,10 @@ class Homepage(unittest.TestCase):
 
     def test_outdoor_note_is_a_plan(self):  # R23, AC22
         main = self.render()
+        # v2 S10: the seasonal offer cards show each variety's harvest season from varieties.json (Anthony's block 2;
+        # the reversal row on Q16/Q17 and A7 make outdoor growing a fact); the rest of the page keeps the v1 rule
+        offer = main[main.index('data-scene="assortiment"'):main.index('data-scene="wist-je-dat"')]
+        main = main.replace(offer, "")
         self.assertIn("gepland voor 2027", main)
         for word in ("januari", "voorjaar", "2028", "oogst verwacht"):
             self.assertNotIn(word, main)

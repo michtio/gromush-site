@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://gromush.be/</loc></url>
+<url><loc>https://gromush.be/bestel/</loc></url>
+<url><loc>https://gromush.be/bestel/adopteer/</loc></url>
 <url><loc>https://gromush.be/contact/</loc></url>
 <url><loc>https://gromush.be/cookies/</loc></url>
 <url><loc>https://gromush.be/in-de-keuken/</loc></url>
 <url><loc>https://gromush.be/kwekerij/</loc></url>
-<url><loc>https://gromush.be/kwekerij/adopteer/</loc></url>
 <url><loc>https://gromush.be/kwekerij/binnenkweek/</loc></url>
 <url><loc>https://gromush.be/kwekerij/buitenkweek/</loc></url>
 <url><loc>https://gromush.be/privacy/</loc></url>

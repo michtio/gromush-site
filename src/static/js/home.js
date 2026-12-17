@@ -171,6 +171,7 @@
     var stops = [].slice.call(root.querySelectorAll('.lv1-stop[data-x]'));
     var more = root.querySelector('.lv1-stop--more');
     var logs = [].slice.call(root.querySelectorAll('.lv1-log li'));
+    var scatter = root.querySelector('.lv1-scatter');
     /* sample the route once; the scroll loop only reads this table */
     var L = route.getTotalLength(), N = 900, px = new Float32Array(N + 1), py = new Float32Array(N + 1), i;
     for (i = 0; i <= N; i++) { var pt = route.getPointAtLength(L * i / N); px[i] = pt.x; py[i] = pt.y; }
@@ -225,6 +226,11 @@
         if (on !== stops[s].classList.contains('is-on')) stops[s].classList.toggle('is-on', on);
       }
       if (more) more.classList.toggle('is-on', cur >= (T - DE * .75) / T);
+      /* v2 R18 (SHOULD, flags.map_scatter): mushrooms scatter from the farm over the first part of the drive */
+      if (scatter) {
+        scatter.style.setProperty('--p', Math.min(1, cur / .35).toFixed(3));
+        scatter.style.setProperty('--o', Math.min(1, cur / .08).toFixed(3));
+      }
       var m1 = marks[Math.min(legs, third)], m2 = marks[Math.min(legs, 2 * third)];
       var cur3 = len < m1 - 1 ? 0 : (len < m2 - 1 ? 1 : 2);
       logs.forEach(function (l, n) { l.classList.toggle('is-on', n <= cur3); l.classList.toggle('is-cur', n === cur3); });

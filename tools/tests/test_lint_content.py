@@ -109,7 +109,8 @@ class TestR2aHealth(LintTestCase):
 class TestR3Price(LintTestCase):
     def test_prices_hit(self):
         for bad in ("€ 12", "12 euro", "12 EUR", "12,-", "vanaf 5 kg", "-20%", "20% korting", "met korting", "prijs: 12"):
-            self.assertEqual(self.hits(page(f"<p>Nu {bad}.</p>")), ["R3-price"], bad)
+            # v2 S10: the homepage shows build-derived prices (R6), so a page without prices is checked
+            self.assertEqual(self.hits(page(f"<p>Nu {bad}.</p>"), "/kwekerij/"), ["R3-price"], bad)
 
     def test_non_prices_pass(self):
         self.assertEqual(self.hits(page("<p>100% natuurlijk. Vanaf de kwekerij. Europese teelt.</p>")), [])
@@ -154,7 +155,7 @@ class TestR13(LintTestCase):
     def test_box_prices_pass_on_the_proefbox_page_only(self):
         html = page("<p>Mini Discovery. € 15 excl. btw · richtprijs. Bestel je niet, dan factureren we zonder korting.</p>")
         self.assertEqual(self.hits(html, "/proefbox/"), [])
-        self.assertIn("R3-price", self.hits(html, "/"))
+        self.assertIn("R3-price", self.hits(html, "/kwekerij/"))
 
 
 class TestR21(LintTestCase):

@@ -2,7 +2,9 @@
    "ProefBox" CTA and the mobile menu. Identical on every page (R6, AC8); only aria-current differs.
    DOM order logo, menu button, nav, CTA: with the mobile menu open, Tab goes from the button into the panel.
    An item with children is a link to its hub plus a disclosure button (aria-expanded) for the dropdown.
-   Without JS the buttons are hidden, the hubs are links and a dropdown opens on hover or keyboard focus. #}
+   Without JS the buttons are hidden, the hubs are links and a dropdown opens on hover or keyboard focus.
+   v2 S9 (AD22): the item marked preorder_count (Bestel) carries the pre-order counter badge, hidden until
+   js/preorder.js finds varieties on the list; data-orderable lists the slugs on offer, so a stale slug never counts. #}
 <header class="site-header" id="top">
   <div class="wrap header-inner">
     <a class="logo" href="{{ url('/') }}" aria-label="{{ t('logo_label') }}"{% if page.path == "/" %} aria-current="page"{% endif %}>
@@ -16,7 +18,7 @@
 {% for item in nav.main %}
 {% if item.children %}
         <li class="nav-item has-sub">
-          <a class="nav-link" href="{{ url(item.path) }}"{% if page.path == item.path %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          <a class="nav-link" href="{{ url(item.path) }}"{% if page.path == item.path %} aria-current="page"{% endif %}>{{ item.label }}{% if item.get("preorder_count") %}<span class="nav-count" data-preorder-count data-orderable="{{ ','.join([v.slug for v in offer_varieties]) }}" hidden><span data-n>0</span><span class="sr-only"> soorten op je pre-order</span></span>{% endif %}</a>
           <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-{{ loop.index }}" aria-label="{{ t('submenu') }} {{ item.label }}" hidden>
             <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
           </button>

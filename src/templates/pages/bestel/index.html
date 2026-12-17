@@ -1,0 +1,137 @@
+{% extends "layouts/base.html" %}
+{# /bestel/ (v2 S9; PRD R9, R9a, R10, R11, R12; plan AD22, AD23). The pre-order page, after Anthony's "Pre-order"
+   mockup (mail of 24 Nov) and his answer A2 (10 Dec) on the two channels. Blocks: hero (his title and intro, three
+   points), the round countdown (partials/countdown.html, R11), the two channels in his words (R9a: pre-order, and
+   vaste afname, which links to Horeca once S12 builds it; until then to the contact form) with the WhatsApp and
+   Lekker van Hier links (R9), then the pre-order form (forms.json "preorder", R9: varieties per tier from
+   offer_by_tier, each linked to its product page, quantity, pick-up point, contact fields, mailto) beside "Goed om te
+   weten" (R12: Anthony confirms personally, payment by transfer or cash; never an automatic confirmation).
+   Edited from his mockup (edits-anthony.md): "Je ontvangt na je bestelling een bevestiging per e-mail" (R12, P1) and
+   "De levering volgt een maand later" / the delivery date (R11, OQ18: delivery follows the harvest).
+   ?soort=<slug> ticks a variety (product pages link here so); js/preorder.js keeps the ticks in localStorage. #}
+{% block title %}Pre-order: bestel voor de volgende oogst · {{ site.name }}{% endblock %}
+{% block description %}Bestel verse paddenstoelen van {{ site.name }} op voorhand, in een van de twee bestelrondes per maand. Kies je soorten en je afhaalpunt; Anthony bevestigt je bestelling persoonlijk.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url('/css/bestel.css') }}">
+{% endblock %}
+{% block main %}
+{% set horeca = "/bestel/horeca/" if has_page("/bestel/horeca/") else "/contact/?reden=chef-restaurant#formulier" %}
+<section class="section po-hero" data-section="hero" aria-labelledby="bestel-title">
+  <div class="wrap po-hero-grid">
+    <div class="po-hero-text">
+      <p class="overline">Pre-order bij {{ site.name }}</p>
+      <h1 id="bestel-title">Bestel nu in voor de volgende oogst.</h1>
+      <p class="lede">Verse, lokale paddenstoelen? Bestel ze eenvoudig op voorhand tijdens onze tweewekelijkse pre-order. Zo kunnen wij gericht kweken, oogsten en jouw bestelling vers afleveren.</p>
+      <div class="po-actions">
+{% include "partials/button.html" with {"label": "Plaats je pre-order", "path": "/bestel/#formulier"} %}
+{% if flags.phone_published %}
+        <a class="link-action" href="{{ site.whatsapp }}" rel="noopener"><span>Bestel via WhatsApp</span></a>
+{% endif %}
+      </div>
+    </div>
+    <div class="po-hero-art">{{ picture("cutout-grijs-italiaans", sizes="(min-width: 900px) 360px, 60vw", loading="eager", decorative=True) }}</div>
+  </div>
+  <div class="wrap">
+    <ul class="po-points">
+      <li>
+        <h2>Waarom pre-order?</h2>
+        <p>Zo telen we gericht, vermijden we overschotten en garanderen we de beste kwaliteit.</p>
+      </li>
+      <li>
+        <h2>Voor wie?</h2>
+        <p>Voor iedereen die graag lokaal, vers en duurzaam wil genieten.</p>
+      </li>
+      <li>
+        <h2>Hoe werkt het?</h2>
+        <p><strong>Bestellen kan om de 15 dagen.</strong> De levering volgt de beschikbare oogst.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section po-round-band" data-section="ronde" aria-labelledby="ronde-title">
+  <div class="wrap">
+{% include "partials/countdown.html" with {"id": "ronde-title", "level": 2} %}
+  </div>
+</section>
+
+<section class="section po-channels" data-section="kanalen" aria-labelledby="kanalen-title">
+  <div class="wrap">
+    <h2 id="kanalen-title">Twee manieren om te bestellen.</h2>
+    <div class="po-channel-grid">
+      <article class="po-channel" aria-labelledby="kanaal-1">
+        <p class="overline">Kanaal 1</p>
+        <h3 id="kanaal-1">Pre-order</h3>
+        <p class="po-channel-lead">Reguliere verkoop om de 15 dagen, levering via onze verkooppunten.</p>
+        <p>Voor restaurants die af en toe bestellen, particulieren en nieuwe klanten.</p>
+        <ul class="po-ticks">
+          <li>Bestellen via het formulier op deze pagina.</li>
+{% if flags.phone_published %}
+          <li>Bestellen via WhatsApp.</li>
+{% endif %}
+          <li>Bestellen via sociale media.</li>
+          <li>Bestellen binnen een vooraf aangekondigde bestelperiode.</li>
+          <li>Levering volgens de beschikbare oogst.</li>
+        </ul>
+{% include "partials/button.html" with {"label": "Plaats je pre-order", "path": "/bestel/#formulier", "kind": "second"} %}
+      </article>
+      <article class="po-channel" aria-labelledby="kanaal-2">
+        <p class="overline">Kanaal 2</p>
+        <h3 id="kanaal-2">Vaste afname</h3>
+        <p class="po-channel-lead">Voor horecapartners: maandelijkse afspraken en persoonlijke levering, wekelijks of maandelijks.</p>
+        <p>Voor restaurants die structureel met {{ site.name }} willen samenwerken.</p>
+        <ul class="po-ticks">
+          <li>Persoonlijk contact met de kweker.</li>
+          <li>Afgesproken hoeveelheden.</li>
+          <li>Individuele prijsafspraken.</li>
+          <li>Gereserveerde productiecapaciteit.</li>
+          <li>Vaste lever­momenten in onderling overleg.</li>
+        </ul>
+{% include "partials/button.html" with {"label": "Meer over vaste afname" if has_page("/bestel/horeca/") else "Vraag naar vaste afname", "path": horeca, "kind": "second"} %}
+      </article>
+    </div>
+    <div class="po-lvh">
+      <h3>Liever via {{ site.lekker_van_hier.name }}?</h3>
+      <p>{{ site.lekker_van_hier.name }} is een lokaal verdeelplatform met afhaalpunten in de regio. Het regelt zijn eigen bestellingen en leveringen: daar bestel je rechtstreeks op hun platform, in hun eigen bestelronde.</p>
+      <a class="link-action" href="{{ site.lekker_van_hier.url }}" rel="noopener"><span>Naar {{ site.lekker_van_hier.name }}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section grid-paper po-form" id="formulier" data-section="formulier" aria-labelledby="formulier-title">
+  <div class="wrap">
+    <div class="knip" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-scissors"/></svg></div>
+    <div class="proefbox-grid po-form-grid">
+      <div class="pb-form-col">
+        <h2 id="formulier-title">Plaats je pre-order.</h2>
+        <p class="lede">Kies je soorten, vul je gegevens in en verstuur je bestelling. Anthony bevestigt ze persoonlijk.</p>
+{% include "partials/form.html" with {"key": "preorder"} %}
+      </div>
+      <aside class="pb-aside" aria-label="Goed om te weten">
+        <div class="pb-who">
+          <h2>Goed om te weten</h2>
+          <ul class="po-ticks">
+            <li>Bestellen kan om de 15 dagen, tot de bestelronde sluit.</li>
+            <li>Anthony bevestigt je bestelling persoonlijk, per mail.</li>
+            <li>We houden je op de hoogte van de exacte ophaaldatum.</li>
+            <li>Je betaalt met een overschrijving of cash bij het afhalen. Online betaal je niets.</li>
+          </ul>
+        </div>
+        <div class="pb-contact">
+          <h2>Liever mailen of bellen?</h2>
+          <ul>
+            <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+{% if flags.phone_published %}
+            <li><a href="tel:{{ site.phone.tel }}">{{ site.phone.display }}</a></li>
+            <li><a href="{{ site.whatsapp }}" rel="noopener">WhatsApp</a></li>
+{% endif %}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url('/js/forms.js') }}" defer></script>
+{% endblock %}

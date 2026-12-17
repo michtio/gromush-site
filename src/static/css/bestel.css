@@ -1,0 +1,29 @@
+/* /bestel/ (v2 S9; PRD R9, R9a, R11): hero, the round band, the two channels and the Lekker van Hier note. The
+   countdown and the pre-order picker live in site.css (shared with the product pages and Zwammen); the form and its
+   aside reuse the ProefBox page grid (.proefbox-grid, .pb-aside). */
+.po-hero{padding-block:clamp(2.5rem,6vw,4.5rem) clamp(1rem,3vw,2rem)}
+.po-hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+.po-hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem);margin-bottom:1.2rem;max-width:14ch}
+.po-hero .lede{margin-bottom:1.6rem}
+.po-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem}
+.po-hero-art{max-width:22rem;justify-self:center;filter:var(--shadow-cut)}
+.po-hero-art img{display:block;width:100%;height:auto}
+.po-points{list-style:none;margin:clamp(2rem,4vw,3rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.po-points li{border-left:2px solid var(--ink);padding-left:1rem}
+.po-points h2{font-size:1.3rem;margin-bottom:.35rem}
+.po-points p{margin:0;color:var(--ink-soft)}
+.po-points strong{color:var(--ink)}
+.po-round-band{padding-block:clamp(1rem,3vw,2rem)}
+.po-channels h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:1.6rem}
+.po-channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.po-channel{border:1px solid var(--ink);background:var(--paper-card);padding:1.5rem 1.6rem;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.po-channel h3{font-size:1.7rem;margin-bottom:.5rem}
+.po-channel p{margin:0 0 .8rem}
+.po-channel-lead{font-weight:600}
+.po-channel .po-ticks{margin-bottom:1.4rem}
+.po-channel .btn-second{margin-top:auto}
+.po-lvh{margin-top:1.5rem;border:var(--cut);padding:1.3rem 1.6rem;display:grid;gap:.5rem;justify-items:start}
+.po-lvh h3{font-size:1.35rem}
+.po-lvh p{margin:0;max-width:70ch}
+.po-form-grid .pb-who .po-ticks{margin:0}
+@media (max-width:899px){.po-hero-grid{grid-template-columns:minmax(0,1fr)}.po-hero-art{max-width:14rem;justify-self:start}.po-points,.po-channel-grid{grid-template-columns:minmax(0,1fr)}}

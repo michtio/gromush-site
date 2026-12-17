@@ -1,9 +1,10 @@
 {% extends "layouts/text.html" %}
-{# Privacy policy (S7, PRD R34, R41, Q22): drafted placeholder. Text in [brackets] is for GroMush to fill in. #}
+{# Privacy policy (S7, PRD R34, R41, Q22): drafted placeholder. Text in [brackets] is for GroMush to fill in.
+   v2 S9 (R20): the pre-order list in localStorage (what, where, how to clear) and the pre-order form fields. #}
 {% block title %}Privacyverklaring · {{ site.name }}{% endblock %}
-{% block description %}Hoe {{ site.name }} omgaat met je gegevens: je aanvraag gaat via je eigen mailprogramma naar {{ site.email }}, de site bewaart niets en gebruikt geen cookies.{% endblock %}
+{% block description %}Hoe {{ site.name }} omgaat met je gegevens: je aanvraag gaat via je eigen mailprogramma naar {{ site.email }}; de site bewaart niets op een server en gebruikt geen cookies.{% endblock %}
 {% block heading %}Privacyverklaring{% endblock %}
-{% block lede %}Kort gezegd: deze site bewaart niets over jou. Een aanvraag stuur je zelf, met je eigen mailprogramma, naar {{ site.email }}.{% endblock %}
+{% block lede %}Kort gezegd: deze site bewaart niets over jou. Alleen je pre-orderlijst blijft in je eigen browser staan. Een aanvraag stuur je zelf, met je eigen mailprogramma, naar {{ site.email }}.{% endblock %}
 {% block body %}
 <h2>Wie is verantwoordelijk?</h2>
 <p>{{ site.name }}, de kwekerij van Anthony Watteeuw in {{ site.locality }} ({{ site.municipality }}), is verantwoordelijk voor de gegevens die je ons stuurt.</p>
@@ -17,7 +18,7 @@
 <p>De formulieren op deze site versturen zelf niets. Als je een formulier invult, opent je eigen mailprogramma een mail aan {{ site.email }} met je antwoorden erin. Pas als jij die mail verstuurt, komt je aanvraag bij ons aan. Er zit geen formulierdienst of andere tussenpartij tussen, en de site slaat je antwoorden nergens op.</p>
 
 <h2>Welke gegevens we dan krijgen</h2>
-<p>Alleen wat in je mail staat: je naam en e-mailadres, en afhankelijk van het formulier de naam en het type van je zaak, je gemeente, je telefoonnummer (als je dat invult), de soorten die je interesseren en je bericht. Bij een ProefBox staat erin welke box en welke soorten je kiest, bij een adoptie wat je kiest en hoeveel. Je mailprogramma voegt daar zelf je afzenderadres en de naam van je mailaccount aan toe.</p>
+<p>Alleen wat in je mail staat: je naam en e-mailadres, en afhankelijk van het formulier de naam en het type van je zaak, je gemeente, je telefoonnummer (als je dat invult), de soorten die je interesseren en je bericht. Bij een ProefBox staat erin welke box en welke soorten je kiest, bij een adoptie wat je kiest en hoeveel, bij een pre-order je soorten, de gewenste hoeveelheid, je afhaalpunt en de bestelronde. Je mailprogramma voegt daar zelf je afzenderadres en de naam van je mailaccount aan toe.</p>
 
 <h2>Waarvoor we ze gebruiken</h2>
 <ul>
@@ -37,6 +38,8 @@
 
 <h2>Bij het bezoeken van de site</h2>
 <p>Deze site gebruikt geen cookies, geen statistieken of analytics en geen ingesloten inhoud van andere sites, zoals video's of berichten van sociale media. De lettertypes staan op onze eigen site. Je browser maakt dus geen verbinding met andere partijen. Meer daarover lees je op de <a href="{{ url('/cookies/') }}">cookiepagina</a>.</p>
+<h3>Je pre-orderlijst</h3>
+<p>Zet je soorten op je pre-order (op de pagina Bestel of met de knop op een productpagina), dan onthoudt je eigen browser die keuze in zijn lokale opslag (localStorage), onder de naam <code>gromush.preorder.v1</code>. Er staat alleen in welke soorten je koos, geen naam of andere gegevens. De lijst blijft in je browser tot je je pre-order verstuurt of op Bestel <strong>Wis mijn keuze</strong> kiest; je kunt hem ook wissen door de sitegegevens van {{ site.name }} in je browser te verwijderen. De site stuurt die lijst nergens heen: pas als jij de mail van je pre-order verstuurt, komen je soorten bij ons aan. Deze opslag is nodig voor wat je zelf vraagt, een lijst die je bewaart terwijl je rondkijkt, en is geen cookie.</p>
 <p>De site wordt gehost via GitHub Pages (GitHub, Inc.). Zoals bij elke webhosting registreert GitHub bij een bezoek je IP-adres, om de dienst te beveiligen. Die gegevens komen niet bij {{ site.name }} terecht. <span class="placeholder">[hosting nakijken bij de overstap naar gromush.be]</span></p>
 
 <h2>Je rechten</h2>

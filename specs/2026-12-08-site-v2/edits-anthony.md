@@ -145,20 +145,84 @@ Elke soort uit je Classic-pdf (november) en je Select- en Exclusive-documenten (
 - **Forrest Mush (beantwoord 17 dec):** Forêt de Soignes-oesterzwam (oesterzwam uit het Zoniënwoud).
 - **Prijzen Select en Exclusive:** je documenten van 10 december geven geen prijzen; we gebruiken die van je novemberoverzicht (Lion Mush = de vroegere Royal Mush € 29, Shiitake = Tasty € 25, Zwarte Parel = Black Pearl € 27, excl. btw).
 
+## Bestel en pre-order (`/bestel/`, december)
+
+De pagina volgt je ontwerp "Pre-order" (mail van 24 november) en je antwoord over de twee kanalen (10 december). De soorten staan per reeks (Classic, Select, Exclusive), elk met de prijs per kilo incl. btw en een link naar hun productpagina. Je keuze blijft bewaard in je browser, ook als je naar een productpagina gaat en terugkomt; op elke productpagina staat de knop "Zet op mijn pre-order", en in het menu toont "Bestel" hoeveel soorten je gekozen hebt. Alleen soorten die nu beschikbaar zijn, kun je kiezen; Exclusive meldt dat er nog geen soorten te bestellen zijn.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Hoe werkt het? Bestellen kan om de 15 dagen. De levering volgt een maand later." | "Bestellen kan om de 15 dagen. De levering volgt de beschikbare oogst." | Je antwoord van 17 december: geen vaste leverdatum, de levering volgt de oogst. |
+| Blok "Levering op: vr 28 feb 2025 (over ± 1 maand)" naast de aftelklok | weggelaten; onder de klok staat wanneer een ronde sluit: "telkens op de 15de en de 30ste van de maand om 23:59 (in februari op de laatste dag)" | Zelfde reden. De klok telt af tot 23:59 op de sluitdag. |
+| "Je ontvangt na je bestelling een bevestiging per e-mail." | "Anthony bevestigt je bestelling persoonlijk, per mail." | De site kan zelf geen bevestiging sturen (punt 2.1). |
+| "Bestellen kan om de 15 dagen." / "Levering telkens ± 1 maand later." | "Bestellen kan om de 15 dagen, tot de bestelronde sluit." en "Je betaalt met een overschrijving of cash bij het afhalen. Online betaal je niets." | Leverdatum: zie hierboven. De betaalwijze moet op de pagina staan. |
+| "We houden je op de hoogte van de exacte ophaal- of leverdatum." | "We houden je op de hoogte van de exacte ophaaldatum." | Bij de pre-order kies je een afhaalpunt; levering aan huis staat niet in je ontwerp. |
+| Knop "Bestelling vooruitbestellen" | "Plaats mijn pre-order" | "Vooruitbestellen" zegt twee keer hetzelfde. |
+| Kanaal 1: "Levering via verkooppunten (maandelijks)" | "Reguliere verkoop om de 15 dagen, levering via onze verkooppunten." | "Maandelijks" naast "om de 15 dagen" was verwarrend; zie de vraag hieronder. |
+
+Kanaal 2 (vaste afname) staat er in jouw woorden. De knop gaat voorlopig naar het contactformulier; zodra de pagina Horeca er is, gaat hij daarheen. Lekker van Hier staat er als apart blok met een link naar lekkervanhier.be: daar bestelt de klant op hun platform, in hun eigen ronde.
+
+Adopteer staat nu onder Bestel (`/bestel/adopteer/`); het oude adres stuurt automatisch door. Het menu Bestel toont Pre-order, ProefBox en Adopteer; Horeca komt erbij zodra die pagina er is.
+
+Vragen bij deze pagina:
+- **Afhaalpunten.** In het formulier kies je nu "Polderveld" of "Een afhaalpunt van Lekker van Hier". Klopt dat zo? Kan een klant die via de site bestelt, ophalen bij een afhaalpunt van Lekker van Hier, of alleen wie via hun platform bestelt? Zijn er andere afhaalpunten (bijvoorbeeld bij jou in Westkapelle)?
+- **Levering na een ronde.** Krijgt een afhaalpunt na elke ronde een levering, of één keer per maand (je schreef "levering via verkooppunten (maandelijks)")?
+- **Hoeveelheid.** De keuzes zijn 250 g, 500 g, 1 kg en "Grotere hoeveelheid" (zoals op het contactformulier). Wil je andere stappen?
+- **Lekker van Hier.** We linken naar lekkervanhier.be. Is dat het juiste adres, of heb je een link naar jouw pagina op hun platform?
+
+## Homepage, Zwammen, Chefs en Speciaalzaken: prijzen en aanbod (december)
+
+**Homepage, blok 2 (seizoensaanbod).** Twee soorten per reeks in kaartvorm, gekozen door jou (voorlopig: Blanco en Prince voor Classic, Azure en King voor Select). Op de achterkant: merknaam, gewone en Latijnse naam, prijs per kilo incl. btw, oogstseizoen binnen en buiten, houdbaarheid (waar je die opgaf), de knop "Zet op mijn pre-order" en een link naar de productpagina. Exclusive toont nog geen kaarten: geen enkele Exclusive-soort is nu te bestellen. Wil je andere soorten uitgelicht, laat het weten.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| Kaarten in een carrousel die verschuift | kaarten naast elkaar, die je zelf omdraait | Een carrousel die vanzelf beweegt, is voor veel bezoekers moeilijk te volgen (toegankelijkheid, WCAG 2.2.2). |
+| "volumes" en "beschrijving" op de achterkant | weggelaten | Volumes wisselen per ronde (punt 2.2); de beschrijving staat op de productpagina. |
+| Prijzen "€/kg" zonder btw | prijs incl. btw | De homepage wordt ook door particulieren gelezen: de wet vraagt de prijs met btw. |
+
+**Homepage, blok 4 (formules).** Je tekst "Ontdek de GroMush-formule die bij jou past" met Proef, Lokaal & flexibel en GroMush-partner, en de drie kaarten Classic, Select en Exclusive.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "GRO-MUSH PARTNER" | "GroMush-partner" | Schrijfwijze van de merknaam. |
+| "Classic 21€ - 25€/kg", "Prijs per kilo exclusief btw" | "€ 22,26 – € 26,50 per kg incl. btw", met daaronder "Horeca: € 21 – € 25 per kg excl. btw" | Eerst de prijs voor particulieren, dan die voor horeca. De vorken rekent de site zelf uit de prijzen per soort, zodat ze altijd kloppen. |
+| "Exclusive 29€ - 75€/kg" | "Binnenkort", zonder prijs | Geen enkele Exclusive-soort is nu te bestellen; een prijs tonen voor iets wat je niet kunt kopen, mag niet (misleidend aanbod). Zodra een soort beschikbaar is, verschijnt de vork vanzelf. |
+| Kaarten die je omdraait voor extra uitleg | de uitleg staat meteen op de kaart | Korte tekst, dus geen omdraaien nodig. |
+| "CTA - ONTDEK" | "Ontdek Classic" enz., naar de reeks op de pagina Zwammen | De aparte pagina's Classic, Select en Exclusive komen later; dan gaat de knop daarheen. |
+
+**Homepage, blok 5.** Tijdens het scrollen over de routekaart komen paddenstoelen uit de kwekerij tevoorschijn en verspreiden ze zich over de kaart. Wie in zijn toestel "minder beweging" aanzet, ziet de kaart zonder animatie.
+
+**Zwammen.** Je blok "Ontdek de wereld van GroMush" staat er als overzicht per reeks, met alle soorten, hun prijs (incl. btw, en de horecaprijs excl. btw) of "Binnenkort". Je blok "Hoe bestel je bij GroMush?" staat er met de aftelklok.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Van vertrouwde klassiekers tot bijzondere gastronomische ontdekkingen en fascinerende functionele paddenstoelen." en "vier zorgvuldig samengestelde formules" | "Van vertrouwde klassiekers tot bijzondere gastronomische ontdekkingen." en "drie reeksen: Classic, Select en Exclusive" | "Functionele paddenstoelen" is een gezondheidsclaim (punt 2.8). Je pdf noemde vier formules met twee keer SELECT; er zijn er drie. |
+| De prijsvorken "15€ - 19€/kg" enz. | weggelaten; de site rekent ze uit de prijzen per soort | Ze klopten niet meer met je prijzen van 10 december. |
+| "Je bestelling wordt geregistreerd voor de volgende geplande oogst." | "Anthony bevestigt je bestelling persoonlijk." | De site kan zelf niets registreren (punt 2.1). |
+| "Wanneer de pre-orderperiode sluit, worden de bestellingen verzameld. We weten nu precies welke soorten en hoeveelheden we moeten voorzien." | "Wanneer de pre-orderperiode sluit, weten we welke soorten en hoeveelheden we moeten voorzien." | Zelfde reden. |
+| "Onze productie wordt afgestemd op de ontvangen bestellingen." | "Onze productie wordt afgestemd op de bestellingen." | Zelfde reden. |
+| "...geleverd tijdens de aangekondigde leverronde." | aangevuld met "Je betaalt met een overschrijving of cash bij het afhalen." | De betaalwijze moet bij het bestellen staan. |
+| Knop "BEKIJK PRE-ORDER" | "Bekijk de pre-order" | |
+
+**Chefs.** Blok 2 "Ons seizoensaanbod" en blok 5 (de drie reeksen met prijsvork) staan samen bij "Welke paddenstoelen bieden jullie aan?", met prijzen per kilo excl. btw (een pagina voor horeca). Bij "04 · Wat kosten ze en hoe kan ik bestellen?":
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Bestellen kan eenvoudig via ons bestelsysteem. Je ontdekt het maandaanbod, geeft je gewenste hoeveelheden door en ontvangt een bevestiging van je bestelling." | "Bestellen kan eenvoudig via onze pre-order: twee keer per maand geef je je soorten en gewenste hoeveelheden door, en Anthony bevestigt je bestelling persoonlijk." | Twee rondes per maand (je antwoord van 17 december); geen automatische bevestiging. |
+| Blok 4 "Tussen de 1ste en 15de van elke maand ..." | weggelaten; de knoppen "Plaats je pre-order" en "Vraag naar vaste afname" staan bij 04 | De rondes sluiten op de 15de en de 30ste. Het stuk over het maandelijks abonnement (voorrang voor abonnees) komt met de pagina Horeca. |
+
+**Speciaalzaken.** "Ons seizoensaanbod" staat bij "Maak je assortiment bijzonder", met prijzen excl. btw, en de knop "Plaats je pre-order". De knoppen Verkooppunt en Verkooppartner komen met de pagina Verkooppunten.
+
 ## Nog niet op de site (komt later)
 
 Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwijst bestaat, of wanneer je vraag beantwoord is.
 
 **Chefs**
-- Blok 2 "Ons seizoensaanbod" met de prijs per soort: komt met de prijzen (vraag 1). Tot dan staan onze zes oesterzwammen zonder prijs bij "Welke paddenstoelen bieden jullie aan?".
-- Blok 4 "Wanneer kan ik deze paddenstoelen bestellen?" (pre-order van de 1ste tot de 15de, abonnement met voorrang), met de knoppen Maandelijks en Pre-order: komt met de pagina's Bestel en Maandelijks (vraag 2 en 5).
-- Blok 5: de prijsvorken Classic, Select en Exclusive (vraag 1).
+- Blok 4: het stuk over het maandelijks abonnement met voorrang voor abonnees, met de knop Maandelijks: komt met de pagina Horeca (de pre-order staat er al).
 - De tekeningen "Zo werkt bestellen bij GroMush" en die bij 04 ("Transparante prijzen", "Bevestiging van je bestelling"): komen met de pre-order, aangepast aan punt 2.1.
 - De tekening "Tussen 1–4 °C · 7 dagen max": zie de vraag hierboven.
 
 **Speciaalzaken**
-- "Ons seizoensaanbod" met de prijs per soort: komt met de prijzen (vraag 1). Tot dan staan onze zes oesterzwammen zonder prijs bij "Maak je assortiment bijzonder".
-- De knoppen Verkooppunt, Pre-order en Verkooppartner: komen met de pagina's Verkooppunten en Bestel.
+- De knoppen Verkooppunt en Verkooppartner: komen met de pagina Verkooppunten (Pre-order staat er al).
 - Blok 8 "Proefbox formulier": tot nu bieden we winkels geen gratis proef aan. Komt zodra je vraag 8 beantwoordt (gratis of betalend, en voor wie).
 
 **Thuis & MushLove**
@@ -169,12 +233,7 @@ Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwi
 
 **Homepage**
 - Blok 1, de productvoorstelling met links een selectie binnenkweek (roze oesterzwam, koningsoesterzwam, gele oesterzwam) en rechts een selectie buitenkweek (pruikzwam, beukenzwam, chestnut), met de CTA's: komt met de catalogus (vraag 1 en 10). De buitenkweeksoorten komen pas als iets wat je nu levert wanneer vraag 7 beantwoord is. Tot dan opent de homepage met onze zes oesterzwammen.
-- Blok 2, de seizoenskaarten in een carrousel met merknaam, prijs, bewaartijd, oogsttijd, volumes en pre-order: komt met de prijzen en de pre-order (vraag 1, 2 en 3; punt 2.2 over volumes).
-- Blok 4, "Ontdek de GroMush-formule die bij jou past" met de kaarten Classic, Select en Exclusive en hun prijsvorken: komt met de prijzen (vraag 1). "Verse, lokaal gekweekte paddenstoelen" op de Classic-kaart wacht op vraag 13.
-- Blok 5, de animatie waarbij paddenstoelen uit de kaart verspreiden tijdens het scrollen: komt met de prijzen en de carrousel, als de pagina snel genoeg blijft. De routekaart zelf staat er.
 - Blok 9, je lijst soorten voor de ProefBox (witte, Ardense, Mustang, Florida, koningsoesterzwam, Italiaanse, zilver): de ProefBox-bouwer met 100 gram per soort tot 500 gram staat er al, maar met onze zes oesterzwammen. Je lijst komt met de catalogus (vraag 10 en 13).
 
 **Zwammen**
 - De Classic-lijst met de negen soorten en hun prijs per kilo, met het boodschappenlijstje ("Vers en lokaal geproduceerd" wacht op vraag 13): komt met de prijzen en de pagina Classic (vraag 1, 10 en 13).
-- "Hoe bestel je bij GroMush?", het pre-ordersysteem met aftelling en de knop "Bekijk pre-order": komt met de pagina Bestel (vraag 2), aangepast aan punt 2.1 ("je bestelling wordt geregistreerd" en "de bestellingen worden verzameld" kan de site niet).
-- "Ontdek de wereld van GroMush", de vier formules met prijsvorken: komt met de prijzen (vraag 1; je pdf noemt twee keer SELECT, met andere prijzen dan de homepage). "Fascinerende functionele paddenstoelen" nemen we niet over (punt 2.8).

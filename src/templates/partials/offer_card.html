@@ -1,0 +1,39 @@
+{# Catalogue flip card (v2 S10; PRD R4, R6, R10, R24; plan S10 block 2). with: variety (an orderable variety of
+   varieties.json, from featured_for_home), number. Built on the v1 flip card (partials/flip_card.html, js/cards.js:
+   the "Draai om" button under the card turns it; the turned-away face is inert). The colour follows the tier.
+   Front: tier, photo, sales name band, common name. Back, after Anthony's homepage block 2: sales name, common and
+   Latin name, price per kg incl. btw (consumer page, R6), shelf life when known, harvest season per growing method,
+   the "Zet op mijn pre-order" toggle (js/preorder.js, R10; hidden without JS) and the link to the product page.
+   Without JS both faces show, one under the other, and the product link works. #}
+{% set v = variety %}
+<li class="cat-cell">
+  <div class="tc tc--{{ v.tier }} oc" data-card="{{ v.slug }}" data-name="{{ v.sales_name }}">
+    <div class="tc-inner">
+      <div class="tc-face tc-front">
+        <p class="tc-number">{{ site.catalogue.tiers[v.tier] }} · {{ "%02d" % number }}</p>
+        {{ picture(v.image, cls="oc-photo", sizes="(min-width: 900px) 236px, 196px", loading="lazy", decorative=True) }}
+        <div class="tc-band"><h4>{{ v.sales_name }}</h4></div>
+        <p class="tc-taste">{{ v.common_name }}</p>
+      </div>
+      <div class="tc-face tc-back">
+        <p class="tc-back-name">{{ v.sales_name }}</p>
+        <p class="tc-latin">{{ v.common_name }} · <em lang="la">{{ v.latin }}</em></p>
+        <p class="oc-price"><strong>{{ price_incl(v) }}</strong> per kg incl. btw</p>
+        <dl class="oc-facts">
+{% for g in ("binnen", "buiten") %}
+{% if v.season.get(g) %}
+          <div><dt>Oogst {{ site.catalogue.growing[g].lower() }}</dt><dd>{{ v.season[g] }}</dd></div>
+{% endif %}
+{% endfor %}
+{% if v.get("shelf_life") %}
+          <div><dt>Houdbaarheid</dt><dd>{{ v.shelf_life }}</dd></div>
+{% endif %}
+        </dl>
+        <button class="oc-toggle" type="button" data-preorder-toggle data-slug="{{ v.slug }}" data-state="oc-state-{{ v.slug }}" data-label-off="Zet op mijn pre-order" data-label-on="Haal van mijn pre-order" hidden>Zet op mijn pre-order</button>
+        <p class="oc-state" id="oc-state-{{ v.slug }}" role="status"><span data-state-body hidden>Staat op je pre-order.</span></p>
+        <a class="tc-request" href="{{ url('/zwammen/' + v.slug + '/') }}">Meer over {{ v.sales_name }}</a>
+      </div>
+    </div>
+  </div>
+  <button class="tc-flip tc-flip--under" type="button" data-flip-back="{{ t('card_flip_back') }}" hidden>{{ t('card_flip') }}</button>
+</li>

@@ -116,13 +116,14 @@
           </ul>
         </li>
         <li class="nav-item has-sub">
-          <a class="nav-link" href="/contact/?reden=bestelling-thuis#formulier">Bestel</a>
+          <a class="nav-link" href="/bestel/">Bestel<span class="nav-count" data-preorder-count data-orderable="blanco-mush,prince-mush,alba-mush,florida-mush,mustang-mush,pathfinder-mush,azure-mush,blue-brat-mush,forrest-mush,king-mush,lion-mush,zwarte-parel-mush" hidden><span data-n>0</span><span class="sr-only"> soorten op je pre-order</span></span></a>
           <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-4" aria-label="Submenu Bestel" hidden>
             <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
           </button>
           <ul class="sub" id="sub-4">
-            <li><a href="/contact/?reden=bestelling-thuis#formulier">Bestelling aanvragen</a></li>
+            <li><a href="/bestel/">Pre-order</a></li>
             <li><a href="/proefbox/">ProefBox</a></li>
+            <li><a href="/bestel/adopteer/">Adopteer</a></li>
           </ul>
         </li>
         <li class="nav-item has-sub">
@@ -134,7 +135,6 @@
             <li><a href="/kwekerij/">De kweker</a></li>
             <li><a href="/kwekerij/binnenkweek/">Binnenkweek</a></li>
             <li><a href="/kwekerij/buitenkweek/">Buitenkweek</a></li>
-            <li><a href="/kwekerij/adopteer/">Adopteer</a></li>
           </ul>
         </li>
         <li class="nav-item has-sub">
@@ -557,12 +557,19 @@
         </ul>
       </div>
       <div class="foot-col">
+        <h2 class="foot-title"><a href="/bestel/">Bestel</a></h2>
+        <ul>
+          <li><a href="/bestel/">Pre-order</a></li>
+          <li><a href="/proefbox/">ProefBox</a></li>
+          <li><a href="/bestel/adopteer/">Adopteer</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
         <h2 class="foot-title"><a href="/kwekerij/">Kwekerij</a></h2>
         <ul>
           <li><a href="/kwekerij/">De kweker</a></li>
           <li><a href="/kwekerij/binnenkweek/">Binnenkweek</a></li>
           <li><a href="/kwekerij/buitenkweek/">Buitenkweek</a></li>
-          <li><a href="/kwekerij/adopteer/">Adopteer</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -606,5 +613,6 @@
   </div>
 </dialog>
 <script src="/js/site.js" defer></script>
+<script src="/js/preorder.js" defer></script>
 </body>
 </html>

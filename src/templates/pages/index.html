@@ -7,7 +7,10 @@
    Each medallion links to its product page by its plain name (R10a) and has its own "Vraag aan" pill to the request
    form with the variety pre-selected (AD10). Delivery: variant 1, the route with the electric van (src/gen/levering.py).
    Every variety text comes from varieties.json (R4); a variety out of the range drops out of every scene.
-   js/home.js grows the network and drives the van; without it, or with reduced motion, all of it is drawn (R12). #}
+   js/home.js grows the network and drives the van; without it, or with reduced motion, all of it is drawn (R12).
+   v2 S10: block 2 is the seasonal offer (R24), block 4 the formulas and tiers (R5, R7); with flags.map_scatter
+   (R18 SHOULD) mushrooms scatter from the farm on the route map as the van drives (js/home.js; never with reduced
+   motion, never without the live map). #}
 {% block title %}{{ site.name }} · Ambachtelijke oesterzwammen uit {{ site.municipality }}{% endblock %}
 {% block description %}Ambachtelijke oesterzwammen uit {{ site.municipality }}, rechtstreeks van de kweker, met respect voor natuur, mens en smaak. Horeca vraagt een ProefBox aan en proeft het verschil.{% endblock %}
 {% block head %}
@@ -19,7 +22,7 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
 {% set towns = sorted(data.towns.towns, key=lambda t: t.nav_order) %}
 {% set origin = data.towns.map.origin %}
 {% set hero_primary = {"label": "Vraag je ProefBox aan", "path": "/proefbox/#formulier"} %}
-{% set hero_second = {"label": "Kook je thuis? Vraag een bestelling aan", "path": "/contact/?reden=bestelling-thuis#formulier"} %}
+{% set hero_second = {"label": "Kook je thuis? Plaats je pre-order", "path": "/bestel/#formulier"} %}
 {% set twigs = ["M2 12C14 6,28 18,42 12", "M2 14C14 20,26 8,42 13", "M2 13C16 7,26 19,42 12", "M2 12C12 18,30 7,42 14", "M2 14C18 8,24 20,42 11", "M2 13C14 7,28 19,42 13"] %}
 {# ---------- opening: one scene, two drawings (CSS shows one per width; both carry the same title) ---------- #}
 <section class="hero" data-scene="opening" aria-labelledby="opening-title">
@@ -77,19 +80,30 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
 </div>
 </section>
 
-{# ---------- the range: flip cards ---------- #}
+{# ---------- block 2: the seasonal offer (v2 S10, R24, R4, R6): two featured varieties per tier, Anthony's choice
+   (varieties.json featured; build.py featured_for_home: a featured variety that is not orderable gives its place to
+   the next orderable one of its tier), grouped Classic, Select, Exclusive; a tier with nothing orderable shows nothing.
+   Flip cards (partials/offer_card.html, js/cards.js): a grid, no carousel and no autoplay (WCAG 2.2.2), every card
+   turned with its own button. Prices incl. btw (consumer page). ---------- #}
 <section class="section" id="assortiment" data-scene="assortiment" aria-labelledby="assortiment-title">
   <div class="wrap">
-    <h2 id="assortiment-title">Oesterzwammen van topkwaliteit.</h2>
-    <p class="lead">Bijzondere oesterzwammen, elk met hun eigen kleur, textuur en karakter. Ambachtelijk en vers, rechtstreeks van {{ site.name }} in {{ site.municipality }}, met aandacht voor kwaliteit, versheid en smaak.</p>
-    <h3 class="cat-h">De volledige set</h3>
-    <ul class="cat-grid">
-{% for v in varieties %}
-{% include "partials/flip_card.html" with {"variety": v, "number": loop.index} %}
+    <h2 id="assortiment-title">Ons seizoensaanbod.</h2>
+    <p class="lead">Welke paddenstoelen kweken we momenteel? Een greep uit wat je nu kunt bestellen, per reeks. Draai een kaart om voor de prijs, het oogstseizoen en je pre-order.</p>
+    <div class="hf-tiers">
+{% for tier in ("classic", "select", "exclusive") %}
+{% if featured_home[tier] %}
+      <div class="hf-tier hf-tier--{{ tier }}">
+        <h3 class="cat-h">{{ site.catalogue.tiers[tier] }} <span class="hf-range">{{ offer_range(tier) }} per kg incl. btw</span></h3>
+        <ul class="cat-grid hf-grid">
+{% for v in featured_home[tier] %}
+{% include "partials/offer_card.html" with {"variety": v, "number": loop.index} %}
 {% endfor %}
-    </ul>
-    <p class="cat-note">{{ t('card_note') }}</p>
-    <p class="cat-more"><a class="hit" href="{{ url('/zwammen/') }}">Bekijk alle soorten</a></p>
+        </ul>
+      </div>
+{% endif %}
+{% endfor %}
+    </div>
+    <p class="cat-more"><a class="hit" href="{{ url('/zwammen/') }}">Ontdek alle zwammen</a></p>
   </div>
 </section>
 
@@ -126,6 +140,42 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
   </div>
 </section>
 
+{# ---------- block 4: the GroMush formulas and the three tiers (v2 S10, R5, R6, R7; Anthony's homepage block 4).
+   His three ways in (Proef, Lokaal & flexibel, GroMush-partner) link to the ProefBox, the pre-order and vaste afname
+   (Horeca once S12 builds it, else the contact form). The tier cards show the range derived from the orderable
+   varieties (offer_range; R7), consumer price first and horeca excl. btw second (R6: read by both); a tier with nothing
+   orderable says "Binnenkort" (R4). Their link goes to the tier page once S11 builds it, else to its block on Zwammen.
+   "GRO-MUSH PARTNER" is written GroMush-partner (v1 R1). ---------- #}
+{% set horeca = "/bestel/horeca/" if has_page("/bestel/horeca/") else "/contact/?reden=chef-restaurant#formulier" %}
+<section class="section grid-paper hf-formules" id="formules" data-scene="formules" aria-labelledby="formules-title">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "formules-title", "title": "Ontdek de " + site.name + "-formule die bij jou past.", "lede": "Van een eerste kennismaking tot een vaste samenwerking. Of je nu chef, restauranthouder of winkeluitbater bent: " + site.name + " biedt een formule op maat van jouw zaak."} %}
+    <ul class="hf-ways">
+      <li><h3>Proef</h3><p>Maak kennis met {{ site.name }}. Ontdek onze paddenstoelen met een ProefBox, speciaal samengesteld voor jouw zaak.</p>{% include "partials/button.html" with {"label": "Naar de ProefBox", "path": "/proefbox/", "kind": "link"} %}</li>
+      <li><h3>Lokaal &amp; flexibel</h3><p>Verse paddenstoelen op jouw ritme. Ideaal voor kleinere horecazaken en winkels die flexibel willen bestellen en lokaal willen aankopen.</p>{% include "partials/button.html" with {"label": "Naar de pre-order", "path": "/bestel/", "kind": "link"} %}</li>
+      <li><h3>{{ site.name }}-partner</h3><p>Meer dan een leverancier. Bouw een vaste samenwerking uit met gereserveerde productie, vaste leveringen en toegang tot ons bijzondere assortiment.</p>{% include "partials/button.html" with {"label": "Meer over vaste afname" if has_page("/bestel/horeca/") else "Vraag naar vaste afname", "path": horeca, "kind": "link"} %}</li>
+    </ul>
+    <ul class="hf-tiercards">
+{% for tier in ("classic", "select", "exclusive") %}
+{% set incl = offer_range(tier) %}
+      <li class="hf-tiercard hf-tiercard--{{ tier }}">
+        <h3>{{ site.catalogue.tiers[tier] }}</h3>
+{% if incl %}
+        <p class="hf-tc-price"><strong>{{ incl }}</strong> per kg incl. btw</p>
+        <p class="hf-tc-pro">Horeca: {{ offer_range(tier, excl=True) }} per kg excl. btw</p>
+{% else %}
+        <p class="hf-tc-price"><strong>{{ site.catalogue.statuses.binnenkort }}</strong></p>
+        <p class="hf-tc-pro">Nog geen soorten te bestellen.</p>
+{% endif %}
+        <p>{{ site.catalogue.tier_copy[tier] }}</p>
+        <p class="hf-tc-grow">Binnenkweek of buitenkweek.</p>
+{% include "partials/button.html" with {"label": "Ontdek " + site.catalogue.tiers[tier], "path": ("/zwammen/" + tier + "/") if has_page("/zwammen/" + tier + "/") else ("/zwammen/#reeks-" + tier), "kind": "second"} %}
+      </li>
+{% endfor %}
+    </ul>
+  </div>
+</section>
+
 {# ---------- delivery region: variant 1, the route with the van ---------- #}
 <section class="section lv1" id="levering" data-scene="levering" data-start="{{ levering_start }}" aria-labelledby="levering-title">
   <div class="wrap">
@@ -146,6 +196,9 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
           {{{ levering_map() }}}
             <div class="lv1-pins" aria-hidden="true"><span class="lv1-pin" data-t="{{ origin.key }}" style="{{ levering_pos(origin.x, origin.y) }}">{{ origin.name }}</span>{% for t in towns %}<span class="lv1-pin" data-t="{{ t.slug }}" style="{{ levering_pos(t.map.x, t.map.y) }}">{{ t.name }}</span>{% endfor %}</div>
             <div class="lv1-van" aria-hidden="true" style="{{ levering_van_style() }}">{{{ levering_van() }}}</div>
+{% if flags.map_scatter %}
+            <div class="lv1-scatter" aria-hidden="true" style="{{ levering_pos(origin.x, origin.y) }}">{% for c in ["cutout-gele", "cutout-roze", "cutout-blauwe", "cutout-witte", "cutout-grijs-italiaans", "cutout-gele"] %}<span class="lv1-spore lv1-spore--{{ loop.index }}">{{ picture(c, sizes="56px", loading="lazy", decorative=True) }}</span>{% endfor %}</div>
+{% endif %}
           </div>
           <ul class="lv1-stops" aria-label="Waar we leveren, vanuit {{ origin.name }}">
           <li class="lv1-stop lv1-stop--home is-on" data-t="{{ origin.key }}" data-x="{{ origin.x }}" data-y="{{ origin.y }}" data-pl="home" style="{{ levering_pos(origin.x, origin.y) }}"><div class="lv1-card"><span class="lv1-ph">{{ picture('fase4-kweekruimte', sizes="64px") }}</span><span class="lv1-txt"><span class="lv1-name">{{ origin.name }}</span><span class="lv1-subs">Kweek &amp; vertrekpunt.<span class="lv1-pick"> Kook je thuis? Dan haal je hier af.</span></span></span></div></li>
@@ -238,7 +291,7 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
 {% include "partials/proefbox_boxes.html" with {"level": 3, "price": False} %}
         <p class="pb-settle">De prijs en hoe we die verrekenen met je eerste bestelling, lees je op de ProefBox-pagina.</p>
         <a class="btn-primary" href="{{ url('/proefbox/#formulier') }}">Vraag je ProefBox aan</a>
-        <p class="homecook">Kook je thuis? <a href="{{ url('/contact/?reden=bestelling-thuis#formulier') }}">Vraag een bestelling aan</a> of volg <a href="{{ url('/voor-wie/thuis/') }}">MushLove</a>.</p>
+        <p class="homecook">Kook je thuis? <a href="{{ url('/bestel/#formulier') }}">Plaats je pre-order</a> of volg <a href="{{ url('/voor-wie/thuis/') }}">MushLove</a>.</p>
       </div>
 {# the ProefBox crate photo of final.html (its "ChefBox" brand mark approved for this spot by Michael, 2026-11-05) #}
 {% include "partials/coupon.html" with {"image": "proefbox", "sizes": "(min-width: 1440px) 500px, (min-width: 769px) 34vw, calc(100vw - 3.75rem)"} %}

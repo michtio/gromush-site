@@ -1,10 +1,11 @@
 {% extends "layouts/text.html" %}
 {# Cookie policy (S7, PRD R41, plan AD15, Q22): drafted placeholder. Must stay true to src/static/js/site.js:
-   no cookies, one sessionStorage key "gromush-promo" for the ProefBox promo. #}
+   no cookies, one sessionStorage key "gromush-promo" for the ProefBox promo; v2 S9 (R20): js/preorder.js keeps the
+   pre-order list in localStorage under "gromush.preorder.v1". #}
 {% block title %}Cookies · {{ site.name }}{% endblock %}
-{% block description %}{{ site.name }} gebruikt geen cookies, geen analytics en geen ingesloten inhoud van andere sites. Eén sessiewaarde onthoudt of je de ProefBox-melding al zag.{% endblock %}
+{% block description %}{{ site.name }} gebruikt geen cookies, geen analytics en geen ingesloten inhoud van andere sites. Eén sessiewaarde onthoudt of je de ProefBox-melding al zag, en je pre-orderlijst blijft in je eigen browser.{% endblock %}
 {% block heading %}Cookies{% endblock %}
-{% block lede %}Deze site zet geen cookies. Er is één kleine sessiewaarde in je browser, voor de ProefBox-melding.{% endblock %}
+{% block lede %}Deze site zet geen cookies. Er staan hooguit twee kleine waarden in je browser: voor de ProefBox-melding en voor je pre-orderlijst.{% endblock %}
 {% block body %}
 <h2>Geen cookies</h2>
 <p>{{ site.name }} plaatst geen cookies op je toestel: geen eigen cookies en geen cookies van andere partijen.</p>
@@ -22,6 +23,16 @@
   <li><strong>Wie ziet ze:</strong> alleen je eigen browser. De waarde wordt niet naar ons of naar iemand anders verstuurd.</li>
 </ul>
 <p>Dit is geen cookie en er zit niets in dat jou herkent. Daarom toont de site geen cookiemelding.</p>
+
+<h2>Je pre-orderlijst</h2>
+<p>Zet je soorten op je pre-order, dan bewaart je browser die keuze in zijn lokale opslag (localStorage):</p>
+<ul>
+  <li><strong>Naam:</strong> <code>gromush.preorder.v1</code></li>
+  <li><strong>Inhoud:</strong> de soorten die je op je pre-order zette, verder niets.</li>
+  <li><strong>Hoe lang:</strong> tot je je pre-order verstuurt of op Bestel <strong>Wis mijn keuze</strong> kiest. Je kunt de lijst ook wissen door de sitegegevens van {{ site.name }} in je browser te verwijderen.</li>
+  <li><strong>Wie ziet ze:</strong> alleen je eigen browser. De lijst wordt niet naar ons of naar iemand anders verstuurd.</li>
+</ul>
+<p>Ook dit is geen cookie: het is nodig voor wat je zelf vraagt, een lijst die je bewaart terwijl je rondkijkt.</p>
 
 <h2>Formulieren</h2>
 <p>De formulieren openen je eigen mailprogramma. De site zelf bewaart of verstuurt je antwoorden niet; meer daarover in de <a href="{{ url('/privacy/') }}">privacyverklaring</a>.</p>

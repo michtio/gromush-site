@@ -165,6 +165,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
   - no-JS: close date as text.
 
   A unit test covers the round computation across a DST change (last Sunday of March and of October) and the February close.
+- **As built (17 Dec):** the probe is `tools/func_preorder.py` (driver, one Chrome so localStorage carries across pages, plus a no-JS load) running the phases of `tools/func_preorder.js`; the unit tests are `src/gen/tests/test_preorder.py` (`build.next_closes`, the Python twin of the browser computation, which renders the no-JS text). Adopteer gets a forward page and a 301 in `_redirects` (AD25). Horeca is left out of the submenu until S12, and the vaste-afname link follows it (`has_page`, decisions log 17 Dec). The countdown is `partials/countdown.html`, reused by S10's "Hoe bestel je" block.
 - **Size:** L. **Builder:** Opus builder agent.
 
 ### S10: Homepage and Zwammen commercial blocks
@@ -181,6 +182,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 - **Layers:** `pages/index.html`, `zwammen.html`, `partials/flip_card.html`, `static/js/cards.js`, `home.js`, `flags.json`
 - **Blocked by:** S7, S9
 - **Verification gate:** standard gate on `/`, `/zwammen/`, the four audience pages. A unit test for `featured_for_home()` covers AC21 to AC23 (in place since S7) and a build test asserts the homepage shows its six. Lighthouse mobile ≥ 90 and LCP < 2.5 s on `/` with the map flag on. If not met, the flag goes off and a decisions-log row records the dropped SHOULD. The carousel is keyboard operable and has no autoplay (WCAG 2.2.2).
+- **As built (17 Dec):** block 9 stays the S17 price-less ProefBox teaser (the builder embed is superseded by S17: the ProefBox is horeca-only and its excl.-VAT prices stay off consumer pages). Block 2 is `partials/offer_card.html` from `featured_for_home()`; block 4, Zwammen's tier overview and the audience pages' seasonal offer use `partials/offer_tiers.html` and `offer_range()` (ranges over the orderable varieties; decisions log 17 Dec). The map scatter is `flags.map_scatter` (on). Tests: `src/gen/tests/test_home_offer.py`.
 - **Size:** L. **Builder:** Opus builder agent.
 
 ### S11: Tier pages Classic, Select, Exclusive
