@@ -117,7 +117,7 @@ class FeaturedForHome(unittest.TestCase):
         for tier, vs in chosen.items():
             self.assertTrue(all(v.status in ("beschikbaar", "beperkt") for v in vs), tier)
         self.assertEqual([v.slug for v in chosen["classic"]], ["blanco-mush", "prince-mush"])
-        self.assertEqual([v.slug for v in chosen["select"]], ["azure-mush", "king-mush"])
+        self.assertEqual([v.slug for v in chosen["select"]], ["azurri-mush", "king-mush"])
         self.assertEqual(chosen["exclusive"], [])  # every Exclusive variety is binnenkort for now
 
 
@@ -223,7 +223,7 @@ class ProductPages(unittest.TestCase):
         redirects = (self.out / "_redirects").read_text(encoding="utf-8").splitlines()
         sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
         moved = [(old, v["slug"]) for v in self.vs for old in v.get("former_slugs", [])]
-        self.assertEqual(len(moved), 6)
+        self.assertEqual(len(moved), 7)  # +azure-mush → azurri-mush (17 Dec)
         for old, new in moved:
             self.assertIn(f"/zwammen/{old}/ /zwammen/{new}/ 301", redirects)
             self.assertIn(f"/zwammen/{old} /zwammen/{new}/ 301", redirects)
