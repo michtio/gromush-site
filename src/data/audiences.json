@@ -282,7 +282,7 @@
     "primary_actions": [
       {
         "label": "Bestel & haal af",
-        "path": "/contact/?reden=bestelling-thuis#formulier"
+        "path": "/bestel/#formulier"
       },
       {
         "label": "Volg MushLove op Facebook & Instagram",
@@ -293,7 +293,7 @@
       },
       {
         "label": "Adopteer een emmer",
-        "path": "/kwekerij/adopteer/"
+        "path": "/bestel/adopteer/"
       }
     ],
     "card": {

@@ -145,6 +145,30 @@ Elke soort uit je Classic-pdf (november) en je Select- en Exclusive-documenten (
 - **Forrest Mush:** welke Nederlandse naam? Je document zegt "Soignes Oyster Mushroom" (je novemberlijst zei "Ardense oesterzwam").
 - **Prijzen Select en Exclusive:** je documenten van 10 december geven geen prijzen; we gebruiken die van je novemberoverzicht (Lion Mush = de vroegere Royal Mush € 29, Shiitake = Tasty € 25, Zwarte Parel = Black Pearl € 27, excl. btw).
 
+## Bestel en pre-order (`/bestel/`, december)
+
+De pagina volgt je ontwerp "Pre-order" (mail van 24 november) en je antwoord over de twee kanalen (10 december). De soorten staan per reeks (Classic, Select, Exclusive), elk met de prijs per kilo incl. btw en een link naar hun productpagina. Je keuze blijft bewaard in je browser, ook als je naar een productpagina gaat en terugkomt; op elke productpagina staat de knop "Zet op mijn pre-order", en in het menu toont "Bestel" hoeveel soorten je gekozen hebt. Alleen soorten die nu beschikbaar zijn, kun je kiezen; Exclusive meldt dat er nog geen soorten te bestellen zijn.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Hoe werkt het? Bestellen kan om de 15 dagen. De levering volgt een maand later." | "Bestellen kan om de 15 dagen. De levering volgt de beschikbare oogst." | Je antwoord van 17 december: geen vaste leverdatum, de levering volgt de oogst. |
+| Blok "Levering op: vr 28 feb 2025 (over ± 1 maand)" naast de aftelklok | weggelaten; onder de klok staat wanneer een ronde sluit: "telkens op de 15de en de 30ste van de maand om 23:59 (in februari op de laatste dag)" | Zelfde reden. De klok telt af tot 23:59 op de sluitdag. |
+| "Je ontvangt na je bestelling een bevestiging per e-mail." | "Anthony bevestigt je bestelling persoonlijk, per mail." | De site kan zelf geen bevestiging sturen (punt 2.1). |
+| "Bestellen kan om de 15 dagen." / "Levering telkens ± 1 maand later." | "Bestellen kan om de 15 dagen, tot de bestelronde sluit." en "Je betaalt met een overschrijving of cash bij het afhalen. Online betaal je niets." | Leverdatum: zie hierboven. De betaalwijze moet op de pagina staan. |
+| "We houden je op de hoogte van de exacte ophaal- of leverdatum." | "We houden je op de hoogte van de exacte ophaaldatum." | Bij de pre-order kies je een afhaalpunt; levering aan huis staat niet in je ontwerp. |
+| Knop "Bestelling vooruitbestellen" | "Plaats mijn pre-order" | "Vooruitbestellen" zegt twee keer hetzelfde. |
+| Kanaal 1: "Levering via verkooppunten (maandelijks)" | "Reguliere verkoop om de 15 dagen, levering via onze verkooppunten." | "Maandelijks" naast "om de 15 dagen" was verwarrend; zie de vraag hieronder. |
+
+Kanaal 2 (vaste afname) staat er in jouw woorden. De knop gaat voorlopig naar het contactformulier; zodra de pagina Horeca er is, gaat hij daarheen. Lekker van Hier staat er als apart blok met een link naar lekkervanhier.be: daar bestelt de klant op hun platform, in hun eigen ronde.
+
+Adopteer staat nu onder Bestel (`/bestel/adopteer/`); het oude adres stuurt automatisch door. Het menu Bestel toont Pre-order, ProefBox en Adopteer; Horeca komt erbij zodra die pagina er is.
+
+Vragen bij deze pagina:
+- **Afhaalpunten.** In het formulier kies je nu "Polderveld" of "Een afhaalpunt van Lekker van Hier". Klopt dat zo? Kan een klant die via de site bestelt, ophalen bij een afhaalpunt van Lekker van Hier, of alleen wie via hun platform bestelt? Zijn er andere afhaalpunten (bijvoorbeeld bij jou in Westkapelle)?
+- **Levering na een ronde.** Krijgt een afhaalpunt na elke ronde een levering, of één keer per maand (je schreef "levering via verkooppunten (maandelijks)")?
+- **Hoeveelheid.** De keuzes zijn 250 g, 500 g, 1 kg en "Grotere hoeveelheid" (zoals op het contactformulier). Wil je andere stappen?
+- **Lekker van Hier.** We linken naar lekkervanhier.be. Is dat het juiste adres, of heb je een link naar jouw pagina op hun platform?
+
 ## Nog niet op de site (komt later)
 
 Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwijst bestaat, of wanneer je vraag beantwoord is.

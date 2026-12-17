@@ -165,6 +165,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
   - no-JS: close date as text.
 
   A unit test covers the round computation across a DST change (last Sunday of March and of October) and the February close.
+- **As built (17 Dec):** the probe is `tools/func_preorder.py` (driver, one Chrome so localStorage carries across pages, plus a no-JS load) running the phases of `tools/func_preorder.js`; the unit tests are `src/gen/tests/test_preorder.py` (`build.next_closes`, the Python twin of the browser computation, which renders the no-JS text). Adopteer gets a forward page and a 301 in `_redirects` (AD25). Horeca is left out of the submenu until S12, and the vaste-afname link follows it (`has_page`, decisions log 17 Dec). The countdown is `partials/countdown.html`, reused by S10's "Hoe bestel je" block.
 - **Size:** L. **Builder:** Opus builder agent.
 
 ### S10: Homepage and Zwammen commercial blocks

@@ -1,9 +1,10 @@
 {# Order section of a product page (v2 S8; PRD R4, R6, R12a, R16d). with: variety, ok (orderable), status_label,
    section (Anthony's "Bestellen" section of the copy, or None), number (its section number), order_path (the current
-   order route, the contact form, until S9 builds Bestel), raw_note (the "niet rauw" line when the page has no kitchen
+   order route: the Bestel pre-order with this variety ticked, v2 S9), raw_note (the "niet rauw" line when the page has no kitchen
    section, else None).
-   Orderable: price per kg incl. VAT first and excl. VAT for horeca (R6), the "Zet op mijn pre-order" toggle slot
-   (data-preorder-toggle, hidden: S9's js/preorder.js shows and wires it, AD22) and the order link.
+   Orderable: price per kg incl. VAT first and excl. VAT for horeca (R6), the "Zet op mijn pre-order" toggle
+   (data-preorder-toggle, hidden without JS; js/preorder.js shows and wires it, R10, AD22: its text follows the list,
+   and the state line under it says "Op je pre-order" with a link to Bestel) and the order link.
    binnenkort: the status label, no price, no toggle, and the "Laat me weten" mailto request (R12a): forms.json
    "laat-me-weten", the variety in the mail subject; nothing is stored. #}
 <section class="section pd-sec pd-order" id="bestellen" data-section="bestellen" aria-labelledby="pd-bestellen-title">
@@ -18,8 +19,9 @@
       <div class="pd-order-box">
         <p class="pd-price"><span class="pd-price-amount">{{ price_incl(variety) }}</span> per kg <span class="pd-price-vat">incl. btw</span></p>
         <p class="pd-price-pro">Horeca en speciaalzaken: {{ price_excl(variety) }} per kg excl. btw</p>
-        <button class="btn-primary pd-toggle" type="button" data-preorder-toggle data-slug="{{ variety.slug }}" aria-pressed="false" hidden>Zet op mijn pre-order</button>
-        <p class="pd-order-how">Bestel via ons bestelformulier. Anthony bevestigt je bestelling persoonlijk; je betaalt met een overschrijving of cash bij het afhalen.</p>
+        <button class="btn-primary pd-toggle" type="button" data-preorder-toggle data-slug="{{ variety.slug }}" data-state="po-state-{{ variety.slug }}" data-label-off="Zet op mijn pre-order" data-label-on="Haal van mijn pre-order" hidden>Zet op mijn pre-order</button>
+        <p class="pd-toggle-state" id="po-state-{{ variety.slug }}" role="status"><span data-state-body hidden><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#i-tick"/></svg> {{ variety.sales_name }} staat op je pre-order. <a href="{{ url('/bestel/#formulier') }}">Bekijk je pre-order</a></span></p>
+        <p class="pd-order-how">Bestel in onze pre-order: twee bestelrondes per maand. Anthony bevestigt je bestelling persoonlijk; je betaalt met een overschrijving of cash bij het afhalen.</p>
 {% include "partials/button.html" with {"label": "Bestel " + variety.sales_name, "path": order_path, "kind": "second"} %}
       </div>
 {% endif %}

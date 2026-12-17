@@ -13,6 +13,11 @@
     "tel": "+32499242359"
   },
   "whatsapp": "https://wa.me/32499242359",
+  "lekker_van_hier": {
+    "_note": "v2 R9 (A2): Lekker van Hier, the local distribution platform of the Brugs Transitie Platform, with its own order round and pick-up points; it handles its own orders and deliveries, the site only links to it. URL checked 17 Dec 2026 (lekkervanhier.be); to confirm with Anthony.",
+    "name": "Lekker van Hier",
+    "url": "https://lekkervanhier.be/"
+  },
   "locality": "Westkapelle",
   "municipality": "Knokke-Heist",
   "socials": {
@@ -50,9 +55,30 @@
     "_note": "v2 AD21, R6, R7: the build derives consumer prices (price_kg_excl x (1 + vat_percent/100), rounded to cents, half up) and tier ranges from varieties.json; no template types a price or a range. Belgian VAT on fresh vegetables and mushrooms is 6 % (vat_source).",
     "vat_percent": 6,
     "vat_source": "Btw-tarief 6 % voor groenten en paddenstoelen: KB nr. 20 van 20 juli 1970, tabel A, rubriek III (FOD Financiën).",
-    "tiers": {"classic": "Classic", "select": "Select", "exclusive": "Exclusive"},
-    "statuses": {"beschikbaar": "Beschikbaar", "beperkt": "Beperkt beschikbaar", "binnenkort": "Binnenkort"},
-    "growing": {"binnen": "Binnenkweek", "buiten": "Buitenkweek"}
+    "tiers": {
+      "classic": "Classic",
+      "select": "Select",
+      "exclusive": "Exclusive"
+    },
+    "statuses": {
+      "beschikbaar": "Beschikbaar",
+      "beperkt": "Beperkt beschikbaar",
+      "binnenkort": "Binnenkort"
+    },
+    "growing": {
+      "binnen": "Binnenkweek",
+      "buiten": "Buitenkweek"
+    }
+  },
+  "order_rounds": {
+    "_note": "v2 R11, AD23 (OQ18, Anthony 17 Dec): two pre-order rounds a month, closing on the 15th and the 30th at 23:59 Brussels time; a close day past the end of the month falls on its last day (February). No delivery date is computed: delivery follows the harvest (A2). js/preorder.js computes the countdown from this rule in the browser; the build renders the next close as no-JS text.",
+    "type": "semi_monthly",
+    "close_days": [
+      15,
+      30
+    ],
+    "close_time": "23:59",
+    "timezone": "Europe/Brussels"
   },
   "strings": {
     "skip_link": "Ga naar inhoud",

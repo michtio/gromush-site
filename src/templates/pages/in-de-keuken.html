@@ -131,7 +131,7 @@
   </div>
 </section>
 
-{% include "partials/closing_banner.html" with {"id": "in-proefbox", "title": "Proef " + site.name + " in jouw keuken.", "text": "Wil je ontdekken wat je allemaal met onze oesterzwammen kunt doen? Vraag een ProefBox aan en ontdek zelf hun smaak, textuur en culinaire mogelijkheden. Voor horeca in onze leveringsregio.", "action": {"label": "Vraag je ProefBox aan", "path": "/proefbox/#formulier"}, "link": {"label": "Kook je thuis? Vraag een bestelling aan", "path": "/contact/?reden=bestelling-thuis#formulier"}} %}
+{% include "partials/closing_banner.html" with {"id": "in-proefbox", "title": "Proef " + site.name + " in jouw keuken.", "text": "Wil je ontdekken wat je allemaal met onze oesterzwammen kunt doen? Vraag een ProefBox aan en ontdek zelf hun smaak, textuur en culinaire mogelijkheden. Voor horeca in onze leveringsregio.", "action": {"label": "Vraag je ProefBox aan", "path": "/proefbox/#formulier"}, "link": {"label": "Kook je thuis? Plaats je pre-order", "path": "/bestel/#formulier"}} %}
 {% endblock %}
 {% block scripts %}
 <script src="{{ url('/js/recipes.js') }}" defer></script>

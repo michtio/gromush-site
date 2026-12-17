@@ -180,7 +180,7 @@ class AdoptPage(unittest.TestCase):
         flags["adopt_logs"] = logs
         path.write_text(json.dumps(flags), encoding="utf-8")
         b.build(base="/gromush-site/", out=self.out, data_dir=self.data)
-        return (self.out / "kwekerij" / "adopteer" / "index.html").read_text(encoding="utf-8")
+        return (self.out / "bestel" / "adopteer" / "index.html").read_text(encoding="utf-8")
 
     def form(self, html):
         return re.search(r'<form [^>]*data-form="adoptie".*?</form>', html, re.S).group(0)

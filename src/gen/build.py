@@ -7,9 +7,11 @@ import json
 import re
 import shutil
 import sys
+from datetime import datetime, timedelta, timezone
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 from . import hyphae, levering, seo
 from .picture import render as render_picture
@@ -122,6 +124,7 @@ def validate(data):
     if "promo" in data.site and FREE.search(" ".join(_strings(data.site.promo))):
         problems.append("site.json: the ProefBox promo must not call the box free (v2 R13)")
     problems += validate_boxes(data)
+    problems += validate_rounds(data.site.get("order_rounds"))
     base = data.site.base
     if not (base.startswith("/") and base.endswith("/")):
         problems.append("site.json: base must start and end with '/'")
@@ -212,6 +215,27 @@ def validate_boxes(data):
             problems.append(f"forms.json: ProefBox {box.slug} holds {box.varieties} varieties, only {offered} on offer (v2 R13)")
     if not slugs:
         problems.append("forms.json: the ProefBox needs at least one box (v2 R13)")
+    return problems
+
+
+def validate_rounds(rule):
+    """v2 R11, AD23: site.json order_rounds: {"type": "semi_monthly", "close_days": [15, 30], "close_time": "23:59",
+    "timezone": "Europe/Brussels"}. Close days 1 to 31 (past the end of a month they fall on its last day)."""
+    if rule is None:
+        return ["site.json: missing order_rounds (v2 R11, AD23)"]
+    problems = []
+    if rule.get("type") != "semi_monthly":
+        problems.append("site.json: order_rounds type must be 'semi_monthly' (v2 AD23)")
+    days = rule.get("close_days")
+    if (not isinstance(days, list) or not days or len(set(days)) != len(days)
+            or any(not isinstance(d, int) or isinstance(d, bool) or not 1 <= d <= 31 for d in days)):
+        problems.append("site.json: order_rounds close_days must list distinct days 1 to 31")
+    if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", str(rule.get("close_time", ""))):
+        problems.append("site.json: order_rounds close_time must be HH:MM")
+    try:
+        ZoneInfo(str(rule.get("timezone", "")))
+    except (ValueError, KeyError, OSError):
+        problems.append("site.json: order_rounds timezone must be an IANA zone such as Europe/Brussels")
     return problems
 
 
@@ -346,6 +370,70 @@ def euro(amount):
     """'€ 15' or '€ 15,50' (Belgian notation)."""
     text = f"{Decimal(str(amount)):.2f}".replace(".", ",")
     return "€ " + (text[:-3] if text.endswith(",00") else text)
+
+
+DAYS_NL = ("maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag")
+MONTHS_NL = ("januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober",
+             "november", "december")
+
+
+def _month_closes(rule, year, month):
+    """The close moments of one month as aware datetimes in the rule's zone, in order. A close day past the end of
+    the month falls on its last day (February); two days that fall together count once."""
+    zone = ZoneInfo(rule.timezone)
+    last = ((datetime(year + month // 12, month % 12 + 1, 1)) - timedelta(days=1)).day
+    hour, minute = (int(x) for x in rule.close_time.split(":"))
+    days = sorted({min(d, last) for d in rule.close_days})
+    return [datetime(year, month, d, hour, minute, tzinfo=zone) for d in days]
+
+
+def next_closes(rule, now, count=3):
+    """v2 R11, AD23: the next `count` round closes strictly after `now` (an aware datetime), as aware datetimes in
+    the rule's zone (Europe/Brussels: wall-clock time, so a close keeps its 23:59 across the DST changes).
+    The same computation runs in the browser in js/preorder.js; this one renders the no-JS text."""
+    local = now.astimezone(ZoneInfo(rule.timezone))
+    year, month, out = local.year, local.month, []
+    while len(out) < count:
+        out += [c for c in _month_closes(rule, year, month) if c > now][:count - len(out)]
+        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+    return out
+
+
+def close_label(moment, year=True):
+    """'dinsdag 30 december 2026' (the no-JS text; js/preorder.js writes the same with Intl nl-BE)."""
+    text = f"{DAYS_NL[moment.weekday()]} {moment.day} {MONTHS_NL[moment.month - 1]}"
+    return f"{text} {moment.year}" if year else text
+
+
+def ordinal_nl(n):
+    """Dutch ordinal: 1ste, 8ste, 15de, 20ste, 30ste (ste after 1, 8 and from 20 on, else de)."""
+    return f"{n}ste" if n in (1, 8) or n >= 20 else f"{n}de"
+
+
+def round_rule_text(rule):
+    """'Een bestelronde sluit telkens op de 15de en de 30ste van de maand om 23:59 (in februari op de laatste dag).'"""
+    days = sorted(rule.close_days)
+    names = " en de ".join([", de ".join(ordinal_nl(d) for d in days[:-1]), ordinal_nl(days[-1])] if len(days) > 1
+                           else [ordinal_nl(days[0])])
+    feb = " (in februari op de laatste dag)" if max(days) > 28 else ""
+    return f"Een bestelronde sluit telkens op de {names} van de maand om {rule.close_time}{feb}."
+
+
+def round_helpers(rule, now):
+    """Template global order_rounds(): the next three closes as {iso (UTC, for js/preorder.js), label, short,
+    time}, computed at build time for the no-JS text (AD23). The browser recomputes them from the rule."""
+    def order_rounds(count=3):
+        return [AttrDict(iso=c.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), label=close_label(c),
+                         short=close_label(c, year=False), time=rule.close_time)
+                for c in next_closes(rule, now, count)]
+    return {"order_rounds": order_rounds, "round_rule": rule, "round_rule_text": round_rule_text(rule)}
+
+
+def offer_by_tier(varieties):
+    """v2 R9: the varieties on offer (on_offer) grouped per tier in catalogue order: [(tier, [v, ...]), ...] with
+    every tier, also one with nothing on offer (the pre-order picker says so)."""
+    offer = on_offer(varieties)
+    return [(tier, [v for v in offer if v.tier == tier]) for tier in TIERS]
 
 
 def proefbox_boxes(form, varieties):
@@ -648,8 +736,9 @@ def home_helpers(varieties, towns_data):
             "levering_route_order": lambda towns: sorted(towns, key=lambda t: levering.route_pos(t.map.x, t.map.y))}
 
 
-def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, static=STATIC):
+def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, static=STATIC, now=None):
     out = Path(out)
+    now = now or datetime.now(timezone.utc)
     data = load_data(data_dir)
     base = normalize_base(base if base is not None else data.site.base)
     check_out_dir(out)
@@ -659,6 +748,8 @@ def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, stat
                          + "\n  ".join(f"{t}:{n}: {text}" for t, n, text in ranges))
     helpers = make_helpers(data.site, base, data.images.images, static)
     varieties = in_range(data.varieties)
+    page_routes = routes(templates)
+    built_paths = {p for _, _, p in page_routes}
     env = Environment(templates, {
         **helpers, "site": data.site, "flags": data.flags, "data": data,
         "varieties": varieties, "base": base, "nav": resolve_nav(data.nav, varieties, data.towns.towns),
@@ -668,9 +759,13 @@ def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, stat
         "catalogue": catalogue(data.varieties), "rich": rich, "plain_text": plain_text,
         **price_helpers(data.site, data.varieties),
         "proefbox_boxes": proefbox_boxes(data.forms.forms.proefbox, data.varieties),
+        **round_helpers(data.site.order_rounds, now),
+        "offer_by_tier": offer_by_tier(data.varieties),
+        # v2 R1, R22: a link to a page a later slice builds (Horeca, S12) is only rendered once that page exists
+        "has_page": lambda path: path in built_paths,
     })
     rendered = []
-    for name, target, page_path in routes(templates):
+    for name, target, page_path in page_routes:
         html = env.get(name).render({"page": AttrDict(path=page_path, template=name, dev=page_path.startswith(DEV_PREFIX))})
         rendered.append((name, target, page_path, html))
     if (Path(templates) / PRODUCT_TEMPLATE).is_file():

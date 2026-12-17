@@ -1,0 +1,32 @@
+{# Pre-order round countdown (v2 S9; PRD R11, AC9; plan AD23). with: id (heading id), level (heading level, default
+   2), rounds (show the next three closes, default true). The rule comes from site.json order_rounds (data-close-days,
+   data-close-time, data-tz); js/preorder.js computes the current close in the browser, ticks the digits every
+   second, rolls over to the next round without a reload and fills the dates. Without JS the build's next closes
+   show as text and the digits stay hidden. No delivery date: delivery follows the harvest (A2). The digits are
+   aria-hidden (the close date is the text a screen reader reads); a pause button stops the ticking (WCAG 2.2.2). #}
+{% set rounds = order_rounds(3) %}
+{% set level = opt("level", 2) %}
+<div class="po-clock" data-countdown data-close-days="{{ ','.join([str(d) for d in round_rule.close_days]) }}" data-close-time="{{ round_rule.close_time }}" data-tz="{{ round_rule.timezone }}" data-cd-close="{{ rounds[0].iso }}">
+  <div class="po-clock-main">
+    <svg class="icon po-clock-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none"/></svg>
+    <div class="po-clock-text">
+      <h{{ level }} class="po-clock-title" id="{{ opt('id', 'ronde-title') }}">Huidige bestelronde</h{{ level }}>
+      <p class="po-clock-close">Bestel nog tot <strong data-cd-date>{{ rounds[0].label }}</strong> om {{ rounds[0].time }}.</p>
+    </div>
+    <div class="po-digits" data-cd-digits aria-hidden="true" hidden>
+      <span class="po-digit"><b data-cd="d">00</b><small>dagen</small></span><span class="po-sep">:</span>
+      <span class="po-digit"><b data-cd="h">00</b><small>uren</small></span><span class="po-sep">:</span>
+      <span class="po-digit"><b data-cd="m">00</b><small>minuten</small></span><span class="po-sep">:</span>
+      <span class="po-digit"><b data-cd="s">00</b><small>seconden</small></span>
+    </div>
+    <button class="po-pause" type="button" data-cd-pause aria-pressed="false" hidden>Klok stilzetten</button>
+  </div>
+  <p class="po-clock-rule">{{ round_rule_text }} De levering volgt de beschikbare oogst.</p>
+{% if opt("rounds", True) %}
+  <dl class="po-rounds">
+    <div class="po-round is-now"><dt>Nu bestellen tot</dt><dd data-cd-round="0">{{ rounds[0].short }}</dd></div>
+    <div class="po-round"><dt>Volgende ronde</dt><dd data-cd-round="1">{{ rounds[1].short }}</dd></div>
+    <div class="po-round"><dt>Daarna</dt><dd data-cd-round="2">{{ rounds[2].short }}</dd></div>
+  </dl>
+{% endif %}
+</div>

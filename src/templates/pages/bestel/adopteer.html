@@ -1,5 +1,5 @@
 {% extends "layouts/process.html" %}
-{# /kwekerij/adopteer/ (S16, template F; PRD R23, R24, R33, R34, R37, R38). Bucket adoption by request form.
+{# /bestel/adopteer/ (v2 S9, R1, R2: moved from /kwekerij/adopteer/, which 301s here; S16, template F; PRD R23, R24, R33, R34, R37, R38). Bucket adoption by request form.
    v2 S6 (v2 PRD R15, the Q4 reversal): the "Kies je traject" section shows Anthony's adoption options with his price
    and volume discounts (copy: his Adopteer-pagina mail of 2026-11-22; dashes and "Vanaf 2 / Meer dan 2" made
    unambiguous: 2 = 10%, 3 or more = 20%). The log card, and every mention of logs, renders only with flags.adopt_logs
@@ -21,8 +21,8 @@
 {% block hero_text %}
       <p class="lede">Met een adoptie-emmer haal je een stukje {{ site.name }} in huis. Je kiest jouw favoriete oesterzwam en adopteert een 20-literemmer in onze binnenkweek. Wij begeleiden de kweek; jij volgt hoe jouw oesterzwammen groeien, tot aan de oogst.</p>
       <div class="pf-actions">
-{% include "partials/button.html" with {"label": "Vraag je emmer aan", "path": "/kwekerij/adopteer/#formulier"} %}
-{% include "partials/button.html" with {"label": "Hoe werkt het?", "path": "/kwekerij/adopteer/#stappen", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Vraag je emmer aan", "path": "/bestel/adopteer/#formulier"} %}
+{% include "partials/button.html" with {"label": "Hoe werkt het?", "path": "/bestel/adopteer/#stappen", "kind": "link"} %}
       </div>
 {% endblock %}
 {% block hero_aside %}
@@ -38,7 +38,7 @@
   <div class="wrap pf-options-grid{{ ' pf-options-grid--one' if not flags.adopt_logs else '' }}">
     <div class="pf-options-head">
 {% include "partials/section_head.html" with {"id": "traject-title", "title": "Adopteer jouw paddenstoeltraject.", "lede": "Wij laten het voor jou groeien. Jij volgt de groei van dichtbij via regelmatige foto's en video's, tot aan de oogst."} %}
-      <p class="pf-options-cta">{% include "partials/button.html" with {"label": "Vraag je adoptie aan" if flags.adopt_logs else "Vraag je emmer aan", "path": "/kwekerij/adopteer/#formulier"} %}</p>
+      <p class="pf-options-cta">{% include "partials/button.html" with {"label": "Vraag je adoptie aan" if flags.adopt_logs else "Vraag je emmer aan", "path": "/bestel/adopteer/#formulier"} %}</p>
     </div>
     <ul class="pf-option-list">
       <li class="pf-option" data-option="emmer">

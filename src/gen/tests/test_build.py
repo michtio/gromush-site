@@ -158,12 +158,16 @@ class FullBuild(unittest.TestCase):
     def test_nav_from_data(self):  # S4: R5, R6, AD19; v2 S3: R1 (seven items in order)
         html = self.run_build()
         header = html.split('<header class="site-header"', 1)[1].split("</header>", 1)[0]
-        top = re.findall(r'<a class="nav-link" href="[^"]*"[^>]*>([^<]+)</a>', header)
+        top = re.findall(r'<a class="nav-link" href="[^"]*"[^>]*>([^<]+)(?:<span class="nav-count".*?</span></span>)?</a>', header)
         self.assertEqual(top, ["Zwammen", "Voor wie", "Inspiratie", "Bestel", "Kwekerij", "Verkooppunten", "Contact"])
         for label in ("Alle zwammen", "Thuis &amp; MushLove", "In de keuken", "ProefBox", "De kweker",
                       "Binnenkweek", "Buitenkweek", "Adopteer", "Brugge", "Italiaanse oesterzwam"):
             self.assertIn(f">{label}</a>", header)
-        self.assertIn('href="/gromush-site/contact/?reden=bestelling-thuis#formulier">Bestel</a>', header)
+        self.assertIn('href="/gromush-site/bestel/">Bestel<span class="nav-count" data-preorder-count', header)  # v2 S9
+        bestel = header.split('>Bestel<span', 1)[1].split("</ul>", 1)[0]  # v2 S9, R1: Pre-order, ProefBox, Adopteer
+        self.assertEqual(re.findall(r'<li><a href="([^"]+)"', bestel),
+                         ["/gromush-site/bestel/", "/gromush-site/proefbox/", "/gromush-site/bestel/adopteer/"])
+        self.assertNotIn("/kwekerij/adopteer/", header)
         self.assertIn('<a class="btn-cta" href="/gromush-site/proefbox/">ProefBox</a>', header)
         self.assertEqual(header.count('class="nav-item'), 7)
         self.assertEqual(header.count('class="sub-toggle"'), 6)
@@ -189,7 +193,7 @@ class FullBuild(unittest.TestCase):
                        "Westkapelle", 'href="https://www.instagram.com/gromush.be/"',
                        'href="https://www.facebook.com/profile.php?id=61590322125848"',
                        'href="/gromush-site/privacy/"', 'href="/gromush-site/cookies/"', 'href="/gromush-site/voorwaarden/"',
-                       'href="/gromush-site/verkooppunten/blankenberge/"', 'href="/gromush-site/kwekerij/adopteer/"'):
+                       'href="/gromush-site/verkooppunten/blankenberge/"', 'href="/gromush-site/bestel/adopteer/"'):
             self.assertIn(needle, footer)
         self.assertNotIn("61594707453474", footer)  # the MushLove page belongs on Thuis (S14), not the footer
 

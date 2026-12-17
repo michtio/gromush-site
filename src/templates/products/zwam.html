@@ -8,7 +8,7 @@
    Bestellen, Bewaren, Schoonmaken, Binnen- en buitenkweek), the other varieties of the tier, his closing vision.
    Prices only from the build (price_incl / price_excl, v2 R6, R7): consumer price incl. VAT first, excl. VAT for
    horeca second. Orderable (beschikbaar, beperkt): price, season, shelf life and the "Zet op mijn pre-order" toggle
-   slot (hidden; S9 wires and shows it, AD22) plus the current order route. binnenkort: the status label (with its
+   (js/preorder.js, v2 S9, AD22) plus the order link to the Bestel pre-order. binnenkort: the status label (with its
    status_note), no price, no toggle, and the "Laat me weten" mailto request (R12a). The "niet rauw" note (R16d) sits
    in the first kitchen section, or in the order section when the variety has none. Sections carry data-section. #}
 {% block title %}{{ variety.sales_name }} ({{ variety.common_name }}) · {{ site.name }}{% endblock %}
@@ -26,7 +26,7 @@
 {% set first_kitchen = kitchen_titles[0] if kitchen_titles else None %}
 {% set others_lead = ([b.p for s in copy.sections if s.role == "others" for b in s.blocks if "p" in b] + [None])[0] %}
 {% set others = [v for v in catalogue if v.tier == variety.tier and v.slug != variety.slug] %}
-{% set order_path = '/contact/?reden=bestelling-thuis&soort=' + variety.slug + '#formulier' %}
+{% set order_path = '/bestel/?soort=' + variety.slug + '#formulier' %}
 {% set raw_note = "Niet rauw eten: verhit " + variety.sales_name + " altijd goed voor je ze eet of verwerkt." %}
 <div class="pd pd--{{ variety.tier }}" data-template="product" data-product="{{ variety.slug }}" data-status="{{ variety.status }}">
 

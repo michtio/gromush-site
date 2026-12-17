@@ -19,7 +19,7 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
 {% set towns = sorted(data.towns.towns, key=lambda t: t.nav_order) %}
 {% set origin = data.towns.map.origin %}
 {% set hero_primary = {"label": "Vraag je ProefBox aan", "path": "/proefbox/#formulier"} %}
-{% set hero_second = {"label": "Kook je thuis? Vraag een bestelling aan", "path": "/contact/?reden=bestelling-thuis#formulier"} %}
+{% set hero_second = {"label": "Kook je thuis? Plaats je pre-order", "path": "/bestel/#formulier"} %}
 {% set twigs = ["M2 12C14 6,28 18,42 12", "M2 14C14 20,26 8,42 13", "M2 13C16 7,26 19,42 12", "M2 12C12 18,30 7,42 14", "M2 14C18 8,24 20,42 11", "M2 13C14 7,28 19,42 13"] %}
 {# ---------- opening: one scene, two drawings (CSS shows one per width; both carry the same title) ---------- #}
 <section class="hero" data-scene="opening" aria-labelledby="opening-title">
@@ -238,7 +238,7 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
 {% include "partials/proefbox_boxes.html" with {"level": 3, "price": False} %}
         <p class="pb-settle">De prijs en hoe we die verrekenen met je eerste bestelling, lees je op de ProefBox-pagina.</p>
         <a class="btn-primary" href="{{ url('/proefbox/#formulier') }}">Vraag je ProefBox aan</a>
-        <p class="homecook">Kook je thuis? <a href="{{ url('/contact/?reden=bestelling-thuis#formulier') }}">Vraag een bestelling aan</a> of volg <a href="{{ url('/voor-wie/thuis/') }}">MushLove</a>.</p>
+        <p class="homecook">Kook je thuis? <a href="{{ url('/bestel/#formulier') }}">Plaats je pre-order</a> of volg <a href="{{ url('/voor-wie/thuis/') }}">MushLove</a>.</p>
       </div>
 {# the ProefBox crate photo of final.html (its "ChefBox" brand mark approved for this spot by Michael, 2026-11-05) #}
 {% include "partials/coupon.html" with {"image": "proefbox", "sizes": "(min-width: 1440px) 500px, (min-width: 769px) 34vw, calc(100vw - 3.75rem)"} %}

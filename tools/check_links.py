@@ -43,7 +43,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_JSON = os.path.join(HERE, "..", "src", "data", "site.json")
 IMAGES_JSON = os.path.join(HERE, "..", "src", "data", "images.json")
 ALLOWED_SCHEMES = {"mailto", "tel", "data"}
-ALLOWED_HOSTS = ("wa.me", "instagram.com", "facebook.com", "gegevensbeschermingsautoriteit.be")
+ALLOWED_HOSTS = ("wa.me", "instagram.com", "facebook.com", "gegevensbeschermingsautoriteit.be",
+                 "lekkervanhier.be")  # v2 S9 (R9): the Lekker van Hier platform, linked from Bestel
 URL_ATTRS = {"href", "src", "action", "poster", "formaction", "data"}
 SRCSET_ATTRS = {"srcset", "imagesrcset"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
