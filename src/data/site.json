@@ -46,6 +46,14 @@
       "path": "/voorwaarden/"
     }
   ],
+  "catalogue": {
+    "_note": "v2 AD21, R6, R7: the build derives consumer prices (price_kg_excl x (1 + vat_percent/100), rounded to cents, half up) and tier ranges from varieties.json; no template types a price or a range. Belgian VAT on fresh vegetables and mushrooms is 6 % (vat_source).",
+    "vat_percent": 6,
+    "vat_source": "Btw-tarief 6 % voor groenten en paddenstoelen: KB nr. 20 van 20 juli 1970, tabel A, rubriek III (FOD Financiën).",
+    "tiers": {"classic": "Classic", "select": "Select", "exclusive": "Exclusive"},
+    "statuses": {"beschikbaar": "Beschikbaar", "beperkt": "Beperkt beschikbaar", "binnenkort": "Binnenkort"},
+    "growing": {"binnen": "Binnenkweek", "buiten": "Buitenkweek"}
+  },
   "strings": {
     "skip_link": "Ga naar inhoud",
     "logo_label": "GroMush, naar de beginpagina",

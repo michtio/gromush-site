@@ -1,0 +1,261 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een Japanse delicatesse uit het hout",
+  "labels": [
+    "Houtteelt"
+  ],
+  "intro": [
+    {
+      "p": "Nameko Mush is een bijzondere Japanse paddenstoel die geliefd is om haar zachte textuur en karakteristieke glanzende hoed. De kleine amberkleurige vruchtlichamen groeien in compacte bundels op dood loofhout."
+    },
+    {
+      "p": "In Japan is Nameko een vertrouwde ingrediënt in misosoep en andere warme gerechten. De natuurlijke gel-laag op de hoed geeft bouillons en soepen een aangename, licht gebonden structuur."
+    },
+    {
+      "p": "Bij GroMush onderzoeken we de mogelijkheden om deze bijzondere soort via buitenkweek op hout een plaats te geven in ons lokale assortiment."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Nameko Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Kleine, amberkleurige tot oranjebruine hoedjes met een opvallende, glanzende en gelachtige laag. De zwammen groeien vaak in compacte bundels op een gemeenschappelijke houtbasis."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een houtbewonende soort die groeit op dood loofhout, zoals beuk en eik. De vruchtvorming gebeurt voornamelijk in de herfst en vroege winter, wanneer het weer koeler en vochtig wordt."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild, licht nootachtig en subtiel aards. De hoed heeft een kenmerkende gladde, geleiachtige buitenlaag die tijdens het koken een mooie binding aan soepen geeft."
+            ],
+            [
+              "Teeltkarakter",
+              "Nameko is een houtafbrekende schimmel die zich ontwikkelt op dood loofhout. Ze kan buiten op ingeënte stammen worden geteeld en vraagt een vochtige, beschutte omgeving."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Seizoensgebonden, met de belangrijkste oogstkansen in de herfst en vroege winter. De opbrengst is afhankelijk van de kolonisatie van het hout en de weersomstandigheden."
+        },
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Niet opgenomen in het huidige GroMush-aanbod."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Hoed",
+              "Klein, bolvormig tot vlak"
+            ],
+            [
+              "Kleur",
+              "Amber tot oranjebruin"
+            ],
+            [
+              "Hoedoppervlak",
+              "Glanzend en gelatineus"
+            ],
+            [
+              "Lamellen",
+              "Eerst lichtgeel, later oker- tot kaneelbruin"
+            ],
+            [
+              "Steel",
+              "Slank, geelbruin tot bruinachtig"
+            ],
+            [
+              "Groeiwijze",
+              "In compacte bundels"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild en licht nootachtig"
+            ],
+            [
+              "Aroma",
+              "Subtiel aards"
+            ],
+            [
+              "Textuur",
+              "Zacht en licht geleiachtig"
+            ],
+            [
+              "Bijzonderheid",
+              "Natuurlijke gel-laag op de hoed"
+            ],
+            [
+              "Bereiding",
+              "Soepen, miso, hotpot en roerbakgerechten"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van bos tot bord",
+      "blocks": [
+        {
+          "p": "Nameko Mush is bijzonder geschikt voor de Japanse keuken. De gelachtige laag op de hoed is geen gebrek, maar net een van haar meest gewaardeerde eigenschappen."
+        },
+        {
+          "p": "Verwerk de zwammen in misosoep, bouillon of hotpot. Ook kort gebakken met sojasaus, gember en lente-ui komen ze goed tot hun recht."
+        },
+        {
+          "tip": "voeg Nameko op het einde toe aan een kom misosoep. Zo blijft de zachte structuur behouden en krijgt de bouillon een natuurlijke, licht gebonden textuur."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush kiezen we voor een kleinschalige en ambachtelijke aanpak. Nameko Mush wordt voor onze buitenkweek onderzocht als houtbewonende soort."
+        },
+        {
+          "p": "Het mycelium groeit door het hout en breekt het geleidelijk af. Wanneer de omstandigheden geschikt zijn, kunnen de vruchtlichamen in bundels verschijnen."
+        },
+        {
+          "p": "De natuurlijke groeicyclus vraagt geduld. Daarom is Nameko Mush een seizoensproduct waarvan de beschikbaarheid niet vooraf gegarandeerd kan worden."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Voor chefs die graag Japanse smaken en bijzondere paddenstoelensoorten verwerken in hun gerechten."
+            ],
+            [
+              "Grootkeukens",
+              "Een interessante toevoeging aan soepen, bouillons en plantaardige warme bereidingen."
+            ],
+            [
+              "Speciaalzaken",
+              "Een onderscheidende paddenstoel voor klanten die de Japanse keuken en minder bekende soorten ontdekken."
+            ],
+            [
+              "MushLove community",
+              "Voor liefhebbers die meer willen leren over houtteelt, mycelium en bijzondere eetbare zwammen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 g",
+            "Beschikbaarheid: afhankelijk van de oogst",
+            "Afhaling of levering: op afspraak",
+            "Pre-order: mogelijk volgens beschikbaarheid"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar Nameko Mush gekoeld in een papieren zak of geschikte verpakking met voldoende luchtuitwisseling. Gebruik de zwammen bij voorkeur zo vers mogelijk."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten hout of substraat voorzichtig. Spoel indien nodig kort af en laat goed uitlekken. De natuurlijke gel-laag op de hoed hoort bij deze soort."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten teelt",
+      "blocks": [
+        {
+          "p": "Nameko Mush is een houtafbrekende soort die van nature voorkomt op dood loofhout. In de buitenkweek kan gewerkt worden met ingeënte stammen van geschikte loofhoutsoorten."
+        },
+        {
+          "p": "Beuk en eik zijn interessante houtsoorten om mee te experimenteren. De stammen worden ingeënt met broed en op een beschutte, vochtige plek geplaatst."
+        },
+        {
+          "note": "Indicatieve teeltinformatie:"
+        },
+        {
+          "ul": [
+            "Houtsoorten: beuk, eik en andere geschikte loofhoutsoorten",
+            "Teeltmethode: ingeënte houtstammen",
+            "Standplaats: schaduwrijk en vochtig",
+            "Vruchtvorming: voornamelijk herfst en vroege winter",
+            "Eerste oogst: afhankelijk van houtsoort, stamdiameter, broed en kolonisatie; bij stamteelt duurt dit doorgaans langer dan bij gecontroleerde zaagselblokken"
+          ]
+        },
+        {
+          "p": "Nameko wordt ook commercieel geteeld op gesteriliseerde houtzaagselblokken met voedingssupplementen. Dat is een andere teeltmethode dan de buitenkweek op stammen. Een succesvolle stamteelt hangt sterk af van de kwaliteit van het broed, de houtsoort en de vochtomstandigheden."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere zwammen",
+      "blocks": [
+        {
+          "p": "Van klassieke oesterzwammen tot bijzondere soorten uit binnen- en buitenkweek: ontdek het assortiment van GroMush."
+        }
+      ]
+    }
+  ]
+}

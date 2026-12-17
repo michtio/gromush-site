@@ -1,0 +1,273 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een paarse verschijning uit de bosbodem",
+  "labels": [
+    "Bodemteelt"
+  ],
+  "intro": [
+    {
+      "p": "Pied Blue Mush is een bijzondere paddenstoel die opvalt door haar prachtige paarse tot violetblauwe tinten. Van de hoed tot de lamellen en steel: jonge exemplaren hebben een opvallende kleur die tijdens het ouder worden geleidelijk vervaagt."
+    },
+    {
+      "p": "De paarse schijnridderzwam is geliefd bij paddenstoelenkenners en gastronomische liefhebbers. Haar aromatische karakter en stevige structuur maken haar bijzonder interessant voor de keuken."
+    },
+    {
+      "p": "Bij GroMush onderzoeken we de mogelijkheden om deze bijzondere soort lokaal in de buitenlucht te kweken, met aandacht voor bodemleven, organisch materiaal en natuurlijke groei."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Pied Blue Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een stevige paddenstoel met een bolvormige tot vlakke hoed. Jonge exemplaren zijn intens violet tot lila. De lamellen en steel hebben eveneens paarse tinten, die bij oudere exemplaren geleidelijk naar beige en bruin verkleuren."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een bodembewonende saprofyt die groeit op humusrijk, afbrekend organisch materiaal. Je vindt de soort onder meer in bossen, tuinen, composthopen en tussen afgevallen bladeren. De vruchtvorming gebeurt voornamelijk in de herfst en soms tot in de winter."
+            ],
+            [
+              "Smaak & textuur",
+              "Een aromatische, licht kruidige smaak met een stevige en sappige structuur. Het aroma wordt soms als fruitig of licht bloemig omschreven."
+            ],
+            [
+              "Teeltkarakter",
+              "Pied Blue Mush breekt organisch materiaal af in de bodem. In tegenstelling tot houtzwammen koloniseert deze soort geen boomstammen, maar ontwikkelt ze zich in een rijk organisch teeltbed."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Seizoensgebonden, voornamelijk in de herfst en vroege winter. De oogst is afhankelijk van de ontwikkeling van het mycelium, bodemvocht en temperatuur."
+        },
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Niet opgenomen in het huidige GroMush-aanbod."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Hoed",
+              "Bolvormig tot vlak, later soms golvend"
+            ],
+            [
+              "Kleur hoed",
+              "Violet, lila tot violetbruin"
+            ],
+            [
+              "Lamellen",
+              "Dicht opeen, aanvankelijk lila"
+            ],
+            [
+              "Steel",
+              "Stevig, vezelig en paars"
+            ],
+            [
+              "Vruchtvlees",
+              "Licht violet tot lila"
+            ],
+            [
+              "Geur",
+              "Aangenaam, fruitig en aromatisch"
+            ],
+            [
+              "Groeiwijze",
+              "Alleenstaand, in groepjes of soms in heksenkringen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Aromatisch en licht kruidig"
+            ],
+            [
+              "Aroma",
+              "Fruitig en bloemig"
+            ],
+            [
+              "Textuur",
+              "Stevig en sappig"
+            ],
+            [
+              "Culinaire toepassing",
+              "Bakken, grillen, risotto en sauzen"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Bijzonder en seizoensgebonden"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van bos tot bord",
+      "blocks": [
+        {
+          "p": "Pied Blue Mush is een veelzijdige paddenstoel voor de keuken. Haar aromatische karakter combineert mooi met boter, room, knoflook en verse kruiden."
+        },
+        {
+          "p": "Je kan de zwam bakken, verwerken in risotto of combineren met seizoensgroenten. Ook in een romige saus komt haar smaak goed tot zijn recht."
+        },
+        {
+          "tip": "bak de jonge exemplaren goudbruin met boter, sjalot en tijm. Werk af met een beetje room en serveer bij verse pasta of een herfstgerecht."
+        },
+        {
+          "warning": "eet deze paddenstoel nooit rauw. Grondig verhitten is noodzakelijk. Sommige mensen kunnen bovendien allergisch of gevoelig reageren, ook na bereiding."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush willen we bijzondere paddenstoelen niet alleen ontdekken, maar ook onderzoeken hoe ze lokaal kunnen worden geproduceerd."
+        },
+        {
+          "p": "Pied Blue Mush vraagt een andere aanpak dan onze houtbewonende soorten. Het mycelium ontwikkelt zich in een organisch teeltbed, waarin afgebroken bladeren en ander geschikt organisch materiaal de basis vormen."
+        },
+        {
+          "p": "Het vraagt geduld om een stabiele ontwikkeling en vruchtvorming te verkrijgen. De natuurlijke omstandigheden spelen hierbij een belangrijke rol."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Voor chefs die graag werken met aromatische, seizoensgebonden paddenstoelen met een bijzondere kleur."
+            ],
+            [
+              "Grootkeukens",
+              "Een interessante aanvulling op herfstgerechten, sauzen en vegetarische bereidingen."
+            ],
+            [
+              "Speciaalzaken",
+              "Een opvallende paddenstoel voor klanten die bijzondere lokale soorten willen ontdekken."
+            ],
+            [
+              "MushLove community",
+              "Voor iedereen die meer wil leren over bodemschimmels, mycelium en de natuurlijke kringloop."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 g",
+            "Beschikbaarheid: afhankelijk van de oogst",
+            "Afhaling of levering: op afspraak",
+            "Pre-order: mogelijk volgens beschikbaarheid"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar Pied Blue Mush gekoeld in een papieren zak of een geschikte verpakking met voldoende luchtuitwisseling. Gebruik de zwammen bij voorkeur zo vers mogelijk."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder voorzichtig aarde en organische resten met een borsteltje of een licht vochtig doekje. Snijd het onderste, eventueel vervuilde deel van de steel weg. Vermijd langdurig weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten teelt",
+      "blocks": [
+        {
+          "p": "Pied Blue Mush is een bodembewonende saprofyt. Ze groeit op plaatsen waar organisch materiaal zoals bladeren, plantenresten en compost geleidelijk wordt afgebroken."
+        },
+        {
+          "p": "Voor GroMush ligt de mogelijkheid in het ontwikkelen van een speciaal teeltbed in een beschutte zone van het voedselbos."
+        },
+        {
+          "note": "Indicatieve teeltprincipes:"
+        },
+        {
+          "ul": [
+            "Teeltmethode: buitenbed op organisch materiaal",
+            "Substraat: goed verteerd blad- en compostmateriaal",
+            "Omgeving: humusrijk en luchtig",
+            "Standplaats: halfschaduw tot schaduw",
+            "Vocht: gelijkmatig vochtig, zonder waterverzadiging",
+            "Vruchtvorming: voornamelijk herfst en vroege winter",
+            "Eerste oogst: afhankelijk van broed, substraat, kolonisatie en weersomstandigheden"
+          ]
+        },
+        {
+          "p": "De soort kan worden gekweekt op geschikte organische bedden, maar de opbrengst en timing zijn niet eenvoudig te voorspellen. Een vaste commerciële productieplanning vraagt eerst een eigen teeltproef."
+        },
+        {
+          "warning": "Pied Blue Mush is geen houtzwam. Gebruik voor deze soort dus geen ingeënte stammen zoals bij Shiitake, Reishi of Judas Mush."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere zwammen",
+      "blocks": [
+        {
+          "p": "Van klassieke oesterzwammen tot bijzondere gastronomische soorten uit binnen- en buitenkweek: ontdek de veelzijdigheid van het GroMush-assortiment."
+        }
+      ]
+    }
+  ]
+}

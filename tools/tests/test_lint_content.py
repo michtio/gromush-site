@@ -90,11 +90,11 @@ class TestR2Organic(LintTestCase):
 
 class TestR2aHealth(LintTestCase):
     def test_superfood_on_professional_pages(self):
-        for path in ("/voor-wie/chefs/", "/voor-wie/grootkeukens/", "/voor-wie/speciaalzaken/", "/zwammen/gele-oesterzwam/", "/verkooppunten/brugge/", "/"):
+        for path in ("/voor-wie/chefs/", "/voor-wie/grootkeukens/", "/voor-wie/speciaalzaken/", "/zwammen/", "/verkooppunten/brugge/", "/"):
             self.assertEqual(self.hits(page("<p>Een gezonde, voedzame zwam.</p>"), path), ["R2a-health"], path)
 
     def test_health_allowed_on_consumer_pages(self):
-        for path in ("/voor-wie/thuis/", "/in-de-keuken/", "/kwekerij/"):
+        for path in ("/voor-wie/thuis/", "/in-de-keuken/", "/kwekerij/", "/zwammen/azure-mush/"):  # v2 S8: product pages
             self.assertEqual(self.hits(page("<p>Een gezonde, voedzame zwam.</p>"), path), [], path)  # v2 R16 bans "superfood" here too
 
     def test_medical_claims_hit_everywhere(self):

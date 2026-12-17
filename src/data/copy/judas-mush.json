@@ -1,0 +1,274 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een bijzonder oor uit het bos",
+  "labels": [
+    "Houtteelt",
+    "Gastronomische zwam"
+  ],
+  "intro": [
+    {
+      "p": "Judas Mush is een opvallende houtzwam met een unieke, gelatineachtige structuur. De bruine vruchtlichamen hebben de vorm van een menselijk oor en groeien in groepjes op dood of verzwakt hout."
+    },
+    {
+      "p": "Het Judasoor is vooral bekend uit de Aziatische keuken, waar verwante houtoren veel worden gebruikt in soepen, wokgerechten en andere warme bereidingen."
+    },
+    {
+      "p": "Bij GroMush krijgt deze bijzondere soort een plaats binnen onze buitenkweek. Een paddenstoel die niet alleen opvalt door haar uiterlijk, maar ook door haar verrassende textuur."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Judas Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Oorvormige, onregelmatige vruchtlichamen met een roodbruine tot donkerbruine kleur. De buitenzijde voelt vaak licht fluweelachtig aan, terwijl de binnenzijde gladder en geplooid kan zijn."
+            ],
+            [
+              "Teelt & seizoen",
+              "Groeit van nature op dood en verzwakt loofhout. Vooral vlier is een bekende gastheer, maar ook beuk, es en andere loofbomen kunnen geschikt zijn. De zwam kan bij vochtige omstandigheden gedurende een groot deel van het jaar verschijnen."
+            ],
+            [
+              "Smaak & textuur",
+              "Een milde, subtiele smaak met weinig uitgesproken aroma. De bijzondere eigenschap is de elastische, kraakbeenachtige en licht knapperige structuur."
+            ],
+            [
+              "Teeltkarakter",
+              "Een houtbewonende schimmel die zich ontwikkelt op dood hout. Het mycelium koloniseert het hout en vormt bij voldoende vocht de karakteristieke gelatineachtige vruchtlichamen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Kan gedurende verschillende seizoenen vruchtlichamen vormen wanneer temperatuur en vocht gunstig zijn. De oogst is afhankelijk van de kolonisatie van het hout en de weersomstandigheden."
+        },
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Niet opgenomen in het huidige GroMush-aanbod."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Vruchtlichaam",
+              "Oorvormig, komvormig tot gelobd"
+            ],
+            [
+              "Kleur",
+              "Roodbruin tot donkerbruin"
+            ],
+            [
+              "Bovenzijde",
+              "Fluweelachtig tot fijn behaard"
+            ],
+            [
+              "Binnenzijde",
+              "Glad tot geplooid"
+            ],
+            [
+              "Steel",
+              "Geen duidelijke steel"
+            ],
+            [
+              "Structuur",
+              "Gelatineachtig en elastisch"
+            ],
+            [
+              "Groeiwijze",
+              "In groepjes op hout"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild en subtiel"
+            ],
+            [
+              "Aroma",
+              "Licht aards"
+            ],
+            [
+              "Textuur",
+              "Elastisch, kraakbeenachtig en knapperig"
+            ],
+            [
+              "Culinaire toepassing",
+              "Soepen, wokgerechten, salades en Aziatische bereidingen"
+            ],
+            [
+              "Bijzonderheid",
+              "Neemt gemakkelijk smaken en kruiden op"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van bos tot bord",
+      "blocks": [
+        {
+          "p": "Judas Mush is vooral geliefd om haar bijzondere textuur. In tegenstelling tot veel andere paddenstoelen heeft ze geen uitgesproken smaak, waardoor ze uitstekend samengaat met krachtige smaakmakers."
+        },
+        {
+          "p": "Gebruik de zwam in Aziatische soepen, noedelgerechten of wokbereidingen. Combineer met sojasaus, gember, knoflook, lente-ui en sesamolie."
+        },
+        {
+          "tip": "snijd Judas Mush in fijne reepjes en wok kort met groenten, gember en sojasaus. Zo behoud je de aangename beet en krijgt de zwam alle ruimte om de smaken van het gerecht op te nemen."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush kiezen we voor een kleinschalige en ambachtelijke aanpak. Judas Mush wordt buiten gekweekt op geschikte loofhoutstammen."
+        },
+        {
+          "p": "Het mycelium groeit door het hout en vormt bij voldoende vocht de typische bruine vruchtlichamen. De zwam kan na droge periodes opnieuw vocht opnemen en haar elastische structuur terugkrijgen."
+        },
+        {
+          "p": "De natuurlijke groeicyclus maakt Judas Mush een interessante soort voor onze buitenkweek en voedselbosprojecten."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Voor chefs die graag werken met bijzondere texturen en Aziatisch geïnspireerde bereidingen."
+            ],
+            [
+              "Grootkeukens",
+              "Een interessante aanvulling op soepen, wokgerechten en plantaardige maaltijden."
+            ],
+            [
+              "Speciaalzaken",
+              "Een bijzondere paddenstoel voor klanten die nieuwe ingrediënten en internationale keukens ontdekken."
+            ],
+            [
+              "MushLove community",
+              "Voor iedereen die nieuwsgierig is naar houtbewonende zwammen en de veelzijdigheid van paddenstoelen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 g",
+            "Beschikbaarheid: afhankelijk van de oogst",
+            "Afhaling of levering: op afspraak",
+            "Pre-order: mogelijk volgens beschikbaarheid"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar verse Judas Mush gekoeld in een geschikte verpakking die voldoende luchtuitwisseling toelaat."
+        },
+        {
+          "p": "Gedroogde Judas Mush kan langer worden bewaard in een luchtdichte verpakking op een donkere, droge plaats. Na het weken moet de zwam gekoeld worden bewaard en tijdig worden bereid."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele houtresten en vuil voorzichtig. Spoel indien nodig kort af onder koud water."
+        },
+        {
+          "p": "Gedroogde exemplaren kunnen voor gebruik worden geweekt. Laat ze niet langdurig op kamertemperatuur staan. Bewaar geweekte paddenstoelen gekoeld en bereid ze tijdig."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten teelt",
+      "blocks": [
+        {
+          "p": "Judas Mush is een houtbewonende soort die van nature vooral op vlierhout voorkomt. Ook andere loofhoutsoorten kunnen als gastheer dienen."
+        },
+        {
+          "p": "Voor de buitenkweek kan gewerkt worden met ingeënte stammen of geschikte houtblokken. Vlier is een bijzonder interessante keuze voor een kleinschalig teeltproject."
+        },
+        {
+          "note": "Indicatieve teeltinformatie:"
+        },
+        {
+          "ul": [
+            "Voorkeurshout: vlier",
+            "Andere mogelijke houtsoorten: beuk, es en andere geschikte loofbomen",
+            "Teeltmethode: ingeënte stammen of houtblokken",
+            "Standplaats: beschut en schaduwrijk",
+            "Vocht: voldoende vocht om uitdroging te beperken",
+            "Vruchtvorming: mogelijk gedurende een groot deel van het jaar",
+            "Eerste oogst: afhankelijk van houtsoort, stamdiameter, broed en kolonisatie"
+          ]
+        },
+        {
+          "p": "De exacte kolonisatie- en vruchtvormingstijd is afhankelijk van de gebruikte stam, het broed en de lokale omstandigheden. Een vaste oogst of opbrengst kan bij buitenkweek niet worden gegarandeerd."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere zwammen",
+      "blocks": [
+        {
+          "p": "Van klassieke oesterzwammen tot bijzondere soorten uit de buitenkweek: ontdek de veelzijdigheid van het GroMush-assortiment."
+        }
+      ]
+    }
+  ]
+}

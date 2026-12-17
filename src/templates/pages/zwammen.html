@@ -32,6 +32,26 @@
   </div>
 </section>
 
+{# ---------- v2 S8: every variety's product page, by tier, so each is two clicks from the homepage (R7 depth). A plain
+   index: name, common name and status, no price; S10 and S11 replace it with the tier overview and tier pages. ---------- #}
+<section class="section zw-all" aria-labelledby="zwammen-alle">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "zwammen-alle", "title": "Het volledige assortiment.", "lede": "Alle soorten die " + site.name + " kweekt of binnenkort kweekt, per reeks. Elke soort heeft een eigen pagina met seizoen, bereiding en bestelinformatie."} %}
+    <div class="zw-all-grid">
+{% for tier, tier_label in site.catalogue.tiers.items() %}
+      <div class="zw-all-tier">
+        <h3>{{ tier_label }}</h3>
+        <ul>
+{% for v in [x for x in catalogue if x.tier == tier] %}
+          <li><a href="{{ url('/zwammen/' + v.slug + '/') }}">{{ v.sales_name }}</a> <span>{{ v.common_name }} · {{ site.catalogue.statuses[v.status] }}</span></li>
+{% endfor %}
+        </ul>
+      </div>
+{% endfor %}
+    </div>
+  </div>
+</section>
+
 {# ---------- v2 S5: Anthony's Zwammen blocks 2 to 4 (Drive zwammen.pdf), edited for R16c and R23 (edits-anthony.md).
    Held back for Phase 2: the Classic list with prices, "Hoe bestel je" (pre-order), the four formules (S10, S11). ---------- #}
 {% set towns = sorted(data.towns.towns, key=lambda t: t.nav_order) %}

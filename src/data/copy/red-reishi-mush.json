@@ -1,0 +1,375 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "labels": [
+    "Houtteelt",
+    "Voedselbos",
+    "Bijzonder"
+  ],
+  "intro": [
+    {
+      "p": "Een indrukwekkende boszwam met een glanzend rood oppervlak, een bijzondere groeivorm en een lange geschiedenis in de traditionele Aziatische paddenstoelencultuur."
+    },
+    {
+      "p": "Red Reishi Mush, internationaal bekend als Reishi of Lingzhi, herken je aan zijn karakteristieke lakachtige oppervlak. De vruchtlichamen ontwikkelen zich op hout en kunnen verschillende vormen aannemen: van een brede, waaiervormige hoed tot een sierlijke gewei-achtige structuur."
+    },
+    {
+      "p": "Bij GroMush geven we deze bijzondere zwam de ruimte om buiten te groeien, op een geschikte houtige voedingsbodem en in harmonie met het natuurlijke ritme van het voedselbos."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Red Reishi Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een glanzende, roodbruine tot mahoniekleurige paddenstoel. De hoed heeft een lakachtige glans en een lichte groeirand wanneer het vruchtlichaam zich verder ontwikkelt."
+            ],
+            [
+              "Teelt & seizoen",
+              "Red Reishi wordt bij GroMush uitsluitend buiten geteeld. De soort groeit op geschikt loofhout, zoals eik en beuk. De ontwikkeling verloopt langzaam en de vruchtvorming is afhankelijk van temperatuur en vochtigheid."
+            ],
+            [
+              "Smaak & textuur",
+              "De vruchtlichamen zijn hard, houtachtig en bitter. Reishi wordt daarom doorgaans niet als gewone verse eetpaddenstoel bereid, maar gedroogd en verder verwerkt."
+            ],
+            [
+              "Teeltkarakter",
+              "Een houtafbrekende zwam die lignine en cellulose uit hout kan afbreken. De teelt vraagt een lange kolonisatieperiode en een beschutte, vochtige omgeving."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek — lente · zomer · herfst"
+        },
+        {
+          "p": "Red Reishi ontwikkelt zich tijdens de warmere maanden. Voldoende vocht, geschikte temperaturen en een beschutte standplaats ondersteunen de groei."
+        },
+        {
+          "p": "De vruchtlichamen kunnen zich ontwikkelen als platte, glanzende hoeden of als vertakte gewei-achtige structuren. De uiteindelijke vorm hangt onder andere af van de stam, de luchtcirculatie en de groeiomstandigheden."
+        },
+        {
+          "p": "De oogst is seizoensgebonden en afhankelijk van de natuurlijke ontwikkeling."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Kleur",
+              "Roodbruin, mahonie tot donkerrood"
+            ],
+            [
+              "Oppervlak",
+              "Glanzend en lakachtig"
+            ],
+            [
+              "Hoed",
+              "Waaiervormig tot niervormig"
+            ],
+            [
+              "Groeirand",
+              "Vaak lichtgeel tot wit tijdens actieve groei"
+            ],
+            [
+              "Onderzijde",
+              "Fijne poriën"
+            ],
+            [
+              "Steel",
+              "Soms aanwezig, afhankelijk van de groeivorm"
+            ],
+            [
+              "Structuur",
+              "Hard, kurkachtig en houtachtig"
+            ],
+            [
+              "Groeiwijze",
+              "Afzonderlijk of in groepen op hout"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Bitter en intens"
+            ],
+            [
+              "Aroma",
+              "Houtachtig en aards"
+            ],
+            [
+              "Textuur",
+              "Hard en houtachtig"
+            ],
+            [
+              "Gebruik",
+              "Vooral voor drogen en verdere verwerking"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Niet bedoeld als klassieke eetpaddenstoel"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van natuur tot verwerking",
+      "blocks": [
+        {
+          "p": "Red Reishi is geen gewone culinaire paddenstoel. Door de harde structuur en uitgesproken bittere smaak wordt hij meestal gedroogd en verwerkt tot poeder, thee of extract."
+        },
+        {
+          "h": "Mogelijke toepassingen"
+        },
+        {
+          "ul": [
+            "Gedroogde vruchtlichamen als grondstof.",
+            "Fijn gemalen paddenstoelpoeder.",
+            "Traditionele infusies en thee.",
+            "Grondstof voor verdere verwerking door gespecialiseerde producenten."
+          ]
+        },
+        {
+          "tip": "Laat de vruchtlichamen volledig uitrijpen en oogst ze wanneer de groeirand verdwenen is en de hoed zijn karakteristieke glans en kleur heeft ontwikkeld. Droog ze zorgvuldig en bewaar ze volledig droog."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush begint de teelt met geschikt loofhout of een houtgebaseerd substraat."
+        },
+        {
+          "p": "Het hout wordt geïnoculeerd met Reishi-broed. Daarna krijgt het mycelium voldoende tijd om het hout te koloniseren."
+        },
+        {
+          "p": "Wanneer het mycelium voldoende ontwikkeld is, kan de vruchtvorming onder geschikte buitenomstandigheden op gang komen. De vruchtlichamen ontwikkelen langzaam hun kenmerkende lakachtige oppervlak."
+        },
+        {
+          "p": "Na de oogst worden de vruchtlichamen zorgvuldig gedroogd en voorbereid voor verdere verwerking."
+        },
+        {
+          "p": "Zo bak je paddenstoelen op hun best"
+        },
+        {
+          "h": "Ontdek onze favoriete bakstijlen"
+        },
+        {
+          "h": "✓ Krokant gebakken"
+        },
+        {
+          "p": "✓ Sappig in sauzen & pasta"
+        },
+        {
+          "p": "✓ Gastronomisch op je bord"
+        },
+        {
+          "p": "✓ Goudbruin gegrild"
+        },
+        {
+          "p": "✓ Verrassend in warme gerechten"
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is Red Reishi Mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & Horeca",
+              "Een bijzondere zwam voor culinaire experimenten met gedroogde paddenstoelen, infusies en decoratieve toepassingen. Door de harde structuur is hij niet bedoeld als gewone verse eetpaddenstoel."
+            ],
+            [
+              "Grootkeukens",
+              "Interessant als grondstof voor gespecialiseerde toepassingen, mits de verwerking en productveiligheid goed zijn geregeld."
+            ],
+            [
+              "Speciaalzaken",
+              "Een herkenbare en bijzondere soort voor klanten die geïnteresseerd zijn in paddenstoelen, traditionele toepassingen en mycologie."
+            ],
+            [
+              "MushLove Community",
+              "Een fascinerende soort om de wereld van houtafbrekende schimmels, mycelium en traditionele paddenstoelenculturen te ontdekken."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 gram",
+            "Levering: op afspraak binnen ons leveringsgebied.",
+            "Afhaling: mogelijk op afspraak.",
+            "Beschikbaarheid: afhankelijk van de natuurlijke oogst en verwerking."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar gedroogde Reishi volledig droog, koel en donker in een goed afgesloten verpakking."
+        },
+        {
+          "p": "Bescherm het product tegen vocht, warmte en rechtstreeks zonlicht."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten van hout, aarde of ander vuil vóór het drogen. Gebruik een borsteltje of een licht vochtige doek."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten- en houtteelt",
+      "blocks": [
+        {
+          "h": "Teelt in het voedselbos"
+        },
+        {
+          "p": "Red Reishi is een interessante soort voor buitenkweek op hout. In de natuur groeit hij op dood of verzwakt loofhout en op boomstronken."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Eik",
+            "Beuk",
+            "Tamme kastanje",
+            "Andere geschikte loofhoutsoorten"
+          ]
+        },
+        {
+          "p": "Eik is een interessante keuze voor een eerste teeltproject."
+        },
+        {
+          "h": "Teeltmethode"
+        },
+        {
+          "p": "Voor buitenkweek kan worden gewerkt met ingeënte loofhoutstammen of geschikte houtblokken die vooraf met Reishi-mycelium zijn gekoloniseerd."
+        },
+        {
+          "h": "Werkwijze"
+        },
+        {
+          "ol": [
+            "Selecteer geschikt loofhout.",
+            "Inoculeer het hout met Reishi-broed.",
+            "Bescherm het hout tegen uitdroging.",
+            "Laat het mycelium het hout koloniseren.",
+            "Plaats de stammen op een beschutte, vochtige plek.",
+            "Volg de ontwikkeling van het vruchtlichaam op.",
+            "Oogst wanneer de vruchtlichamen voldoende ontwikkeld zijn."
+          ]
+        },
+        {
+          "p": "8."
+        },
+        {
+          "h": "Teeltverloop"
+        },
+        {
+          "p": "Kolonisatie"
+        },
+        {
+          "p": "Het mycelium groeit langzaam door het hout. De kolonisatie kan meerdere maanden duren."
+        },
+        {
+          "p": "Vruchtvorming"
+        },
+        {
+          "p": "Wanneer het hout voldoende gekoloniseerd is, kan de vruchtvorming onder gunstige omstandigheden starten. Temperatuur, vochtigheid en luchtcirculatie beïnvloeden de uiteindelijke groeivorm."
+        },
+        {
+          "p": "Oogst"
+        },
+        {
+          "p": "De eerste oogst kan bij houtteelt ongeveer zes maanden tot twee jaar na inoculatie volgen. Dit is sterk afhankelijk van de gebruikte stam, houtsoort en omstandigheden."
+        },
+        {
+          "p": "Goed beheerde stammen kunnen gedurende meerdere jaren vruchtlichamen produceren."
+        },
+        {
+          "h": "Seizoen"
+        },
+        {
+          "p": "De ontwikkeling van Reishi vindt vooral plaats tijdens de warmere maanden. De vruchtlichamen kunnen gedurende de zomer en herfst verder uitgroeien."
+        },
+        {
+          "p": "Buitenproductie blijft afhankelijk van het klimaat en de kolonisatiegraad van het hout. Een vaste oogstfrequentie kan niet worden gegarandeerd."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten ontdekken",
+      "blocks": [
+        {
+          "p": "Ontdek ook de andere bijzondere paddenstoelen uit het GroMush-assortiment. Van klassieke oesterzwammen tot exclusieve gastronomische soorten en bijzondere houtzwammen."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush — Ambachtelijk gekweekt",
+      "blocks": [
+        {
+          "p": "Wij geloven in de kracht van fungi. In lokale productie, korte ketens, biodiversiteit en de verrassende mogelijkheden van paddenstoelen."
+        },
+        {
+          "p": "Van het eerste mycelium tot de laatste verwerking: bij GroMush brengen we de wereld van paddenstoelen dichter bij mensen."
+        },
+        {
+          "p": "GroMush — Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

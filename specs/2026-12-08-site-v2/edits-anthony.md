@@ -91,6 +91,60 @@ Je blokken "Ambachtelijk gekweekt", "Vers van dichtbij", "Hoe kook je met oester
 | CTA "[ONTDEK ONZE GERECHTEN" | "Ontdek onze gerechten", naar In de keuken | Schrijfwijze. |
 | De foto van de man met de krat bij "Vers van dichtbij", de pan met tijm bij "Hoe kook je met oesterzwammen?" | dezelfde foto's | Ze stonden al op de site; geen wijziging. |
 
+## Productpagina's (`/zwammen/<soort>/`, december)
+
+Elke soort uit je Classic-pdf (november) en je Select- en Exclusive-documenten (10 december) heeft nu een eigen pagina, in de volgorde van je documenten. Het adres gebruikt de verkoopnaam, bijvoorbeeld `/zwammen/azure-mush/`; de zes oude adressen (zoals `/zwammen/blauwe-oesterzwam/`) sturen automatisch door.
+
+**Op elke pagina**
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| Badge "BESCHIKBAAR" / "NIET BESCHIKBAAR" | "Beschikbaar" of "Binnenkort" (uit je statuslijst) | Eén statuslijst voor de hele site (vraag 3). Geen enkele soort heeft nu "Beperkt beschikbaar". |
+| Knoppen "PRE-ORDER", "PRE-ORDER DEZE ZWAM" | prijs per kg incl. btw, de horecaprijs excl. btw, en de knop "Zet op mijn pre-order" (die werkt zodra de bestelpagina af is) | Particulieren moeten de prijs incl. btw zien. |
+| Knoppen "HOU/BRENG ME OP DE HOOGTE" en "RESERVEER" | het formuliertje "Laat me weten wanneer ze er zijn" | De site kan niets reserveren of een lijst bijhouden; het formulier opent een mail aan jou. |
+| Zinnen met "reserveer" in het bestelblok ("Pre-order: reserveer vooraf om jouw oogst te plannen.", "Reserveer tijdig en ontdek ...", "... en reserveer jouw verse oogst.") | weggelaten | Het bestelblok van de pagina zegt nu zelf hoe je bestelt. |
+| Blok "Voedingswaarde" / "Voeding" en "Onderzoek en voedingswaarde", "Bioactieve bestanddelen" (alle soorten; ook de tabel per 100 gram bij Prince) | weggelaten | Voedingsclaims ("bron van", "vetarm", "bevat van nature ...") mogen alleen met een tabel met bron (punt 2.11). Dat komt op de pagina Lekker gezond. |
+| Strook "Zo bak je paddenstoelen op hun best" | één keer per pagina, na het keukenblok, met een link naar In de keuken | Zelfde tekst als bij jou. |
+| — | nieuw in het keukenblok: "Niet rauw eten: verhit ... altijd goed voor je ze eet of verwerkt." | Jouw antwoord op vraag 23. Ook één keer op In de keuken. |
+| "Herkomst: GroMush, Knokke-Heist" | "Lokaal gekweekt door GroMush" (en "in Knokke-Heist" alleen bij soorten die enkel binnen groeien) | Je kweekt alles zelf (vraag 13); buitensoorten groeien niet in de kweekruimte in Knokke-Heist. |
+| "Leverancier: La Mycosphère", opmerkingen over de leverancier en de teeltfiche | weggelaten | Interne informatie. |
+| Lijsten "Ontdek onze andere oesterzwammen" met namen als "Grijze oesterzwam — Hartig · umami · stevig", "Pink Mush", "Blue Mush" | de pagina toont zelf de andere soorten van dezelfde reeks | Die namen bestaan niet meer in je assortiment. |
+| "Medical mushroom" (label), "Medical Mushrooms-collectie", "Ontdek onze Medical Mushrooms", doelgroep "Medical mushroom-liefhebbers" (Turkey, Reishi, Lingzhi) | weggelaten; de titel wordt "Andere variëteiten ontdekken" | Gezondheidsclaims zijn niet toegelaten (punt 2.11); "medical" suggereert er een. |
+
+**Per soort**
+
+| Soort | Origineel | Nieuw | Waarom |
+|---|---|---|---|
+| Blanco | "Gezondheid eerst – Echte voeding. Puur en boordevol goede eigenschappen." | weggelaten | Geen toegelaten claim. |
+| Blanco | blok "Alles over Blanco Mush" stond onderaan | bovenaan, zoals bij de andere soorten | Eén opbouw voor alle pagina's (vraag 15). |
+| Prince | "Kleine opmerking voor je website: ik zou hier niet vermelden ..." | weggelaten | Notitie, geen tekst voor klanten. |
+| Alba | "Voor ALBA Mush voorzien we voorlopig geen buitenkweek in het productaanbod van GroMush." | weggelaten | Je verbetering van 10 december: Alba heeft wel buitenkweek (juni – augustus). |
+| Alba, Florida | "Dit blok komt na het schoonmaakblok ...", "Voor FLORIDA Mush behouden we dezelfde productstructuur ..." | weggelaten | Notities voor de webdesigner. |
+| Mustang | "De kenmerken ... zijn gebaseerd op de leveranciersbeschrijving van La Mycosphère.", "La Mycosphère beschrijft Mustang als een agressief groeiende stam.", "... moet nog bij La Mycosphère worden bevestigd." | weggelaten | Notities en open vraag aan de leverancier. |
+| Pearl, King Pearl | "Polder oesterzwam" | "Pareloesterzwam", "Koning pareloesterzwam" | Je verbetering van 10 december. |
+| King Pearl | "Kleine naamgevingsnuance: ..." en "... voor jouw specifieke King Pearl-stam. De leverancier vermeldt ..." | weggelaten, en "voor de specifieke King Pearl-stam" | Notities voor jou. |
+| Indi, Pearl, King Pearl, Prince | "catalogimages.wiley.com+1", "Kew+1", "West Coast Mycology+1", "USU+1" | weggelaten | Restjes van bronverwijzingen. |
+| Blue Brat, Solar | "Een mooie kans voor GroMush: ... past uitstekend in een ... buitenkweekproject." | weggelaten | Advies aan jou, geen tekst voor klanten. |
+| Solar | "Voor de commerciële stam van jouw leverancier is een eigen testbatch daarom verstandig." | weggelaten | Advies aan jou. |
+| Azure, Blue Brat | "Voor (jouw GroMush-seizoensindeling past) ... vooral jouw winterseizoen ..." | weggelaten | Notitie aan jou. |
+| Lion | het blok "Voor wie" stopt bij "MushLove Community: Voor iedereen die meer wil ontdekken over" | dat onvolledige punt weggelaten | Je document stopt daar: de blokken Bestellen, Bewaren, Schoonmaken en Teelt ontbreken voor Lion Mush. Stuur je ze nog? |
+| Nuty | "Nut y Mush" | "Nuty Mush" | Tikfout. |
+| Nuty | "<Cite refs={[\"turn559070search9\", ...]}/>" (na "... houtsoort, stamdiameter en omstandigheden.") | weggelaten | Restje van een bronverwijzing. |
+| Smokey | "Mokey Mush", "dennenswavelkop" | "Smokey Mush", "dennenzwavelkop" | Tikfouten. |
+| Smokey | "De soort is vooral interessant vanuit ecologisch en mycologisch perspectief." | "... vanuit natuurlijk en mycologisch perspectief." | "Ecologisch" mag alleen met een bio-certificaat (punt 2.2). |
+| Volvaire | "GroMush-tip: Deze soort zou ik voorlopig niet als regulier culinair product aanbieden. ..." | weggelaten | Notitie aan jou. Volvaire blijft "Binnenkort" tot jij de status wijzigt. |
+| Black Reishi | "De aanwezigheid van natuurlijke bioactieve stoffen betekent niet automatisch ... GroMush doet daarom geen medische of therapeutische claims ..." | weggelaten | De zin noemt zelf de claim; zonder de zin maakt de pagina er ook geen. |
+| Reishi, Lingzhi, Turkey | "GroMush-tip: presenteer ... als gedroogde grondstof voor verdere verwerking." | weggelaten | Advies aan jou. |
+| Turkey | "Voor verkoop als voedingsmiddel of supplement zijn de toepasselijke voedselveiligheids- en wettelijke vereisten belangrijk." | weggelaten | Notitie aan jou. |
+
+**Vragen bij de productpagina's**
+
+- **Houdbaarheid:** je documenten geven per soort geen houdbaarheid, behalve Prince ("ongeveer vijf dagen") en een algemene zin bij Solar, Salmon en Shiitake. Hoeveel dagen blijft elke soort goed?
+- **Turkey Mush:** er staat geen seizoen in je document.
+- **Black Reishi:** bovenaan staat "September – Maart", in het blok Beschikbaarheid "we communiceren geen vast oogstseizoen". We tonen "seizoensgebonden". Klopt dat?
+- **Forrest Mush:** welke Nederlandse naam? Je document zegt "Soignes Oyster Mushroom" (je novemberlijst zei "Ardense oesterzwam").
+- **Prijzen Select en Exclusive:** je documenten van 10 december geven geen prijzen; we gebruiken die van je novemberoverzicht (Lion Mush = de vroegere Royal Mush € 29, Shiitake = Tasty € 25, Zwarte Parel = Black Pearl € 27, excl. btw).
+
 ## Nog niet op de site (komt later)
 
 Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwijst bestaat, of wanneer je vraag beantwoord is.

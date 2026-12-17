@@ -1,0 +1,365 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een bijzondere bosbewoner met een indrukwekkende vorm, een diepe umamismaak en een karaktervolle structuur.",
+  "labels": [
+    "Houtteelt",
+    "Voedselbos",
+    "Gastronomisch",
+    "Houtzaagsel"
+  ],
+  "intro": [
+    {
+      "p": "Mai Take Mush, internationaal bekend als Maitake of Hen of the Woods, groeit in grote, vertakte trossen die bestaan uit talrijke overlappende waaiervormige hoeden. De grijsbruine tot donkerbruine kleur en de sierlijke groeiwijze maken deze paddenstoel tot een opvallende verschijning. De naam Eikhaas verwijst naar :"
+    },
+    {
+      "ul": [
+        "**Eik:** De zwam groeit in het wild meestal aan de voet of wortels van oude eikenbomen.",
+        "**Haas:** Een grote, grijsbruine toef met overlappende hoedjes doet in het bos soms denken aan een neerhurkende haas"
+      ]
+    },
+    {
+      "p": "Bij GroMush kiezen we voor een natuurlijke buitenkweek, waarbij hout, bodem, schaduw en vocht samenkomen."
+    }
+  ],
+  "bakstijlen": true,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Mai Take Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een grote, vertakte tros met talrijke overlappende hoeden. De kleur varieert van lichtgrijs en beige tot grijsbruin en donkerbruin."
+            ],
+            [
+              "Teelt & seizoen",
+              "Mai Take Mush wordt bij GroMush buiten en binnen geteeld. De paddenstoel groeit op of bij geschikt loofhout. De natuurlijke vruchtvorming vindt voornamelijk plaats in de late zomer en herfst. Binnenkweek wordt het op gepasteuriseerd houtzaagsel gekweekt in de zomer."
+            ],
+            [
+              "Smaak & textuur",
+              "Een uitgesproken hartige, aardse en nootachtige smaak. De structuur is stevig en licht vezelig, met verschillende texturen binnen één tros."
+            ],
+            [
+              "Teeltkarakter",
+              "Een houtafbrekende paddenstoel die vooral geassocieerd wordt met eik. De teelt vraagt een lange kolonisatieperiode en een geschikte, vochtige buitenomgeving."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek — late zomer · herfst"
+        },
+        {
+          "p": "De natuurlijke oogst van Mai Take Mush vindt voornamelijk plaats tijdens de late zomer en herfst."
+        },
+        {
+          "p": "Koelere nachten, voldoende bodemvocht en geschikte temperaturen kunnen de vruchtvorming ondersteunen. De exacte oogstperiode is afhankelijk van de weersomstandigheden en de ontwikkeling van het mycelium."
+        },
+        {
+          "p": "Bij GroMush is dit een seizoensgebonden specialiteit die het ritme van het voedselbos volgt."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Kleur",
+              "Grijsbruin, beige tot donkerbruin"
+            ],
+            [
+              "Vorm",
+              "Grote, vertakte tros"
+            ],
+            [
+              "Hoed",
+              "Kleine, overlappende waaiervormen"
+            ],
+            [
+              "Onderzijde",
+              "Fijne poriën, geen lamellen"
+            ],
+            [
+              "Steel",
+              "Vertakte, lichte basis"
+            ],
+            [
+              "Groeiwijze",
+              "Grote rozetachtige vruchtlichamen"
+            ],
+            [
+              "Formaat",
+              "Kan uitgroeien tot een omvangrijke tros"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Hartig, aards en nootachtig"
+            ],
+            [
+              "Aroma",
+              "Bosachtig en intens"
+            ],
+            [
+              "Textuur",
+              "Stevig en licht vezelig"
+            ],
+            [
+              "Mondgevoel",
+              "Vol en karaktervol"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Uitgesproken en veelzijdig"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "Mai Take Mush is een bijzondere paddenstoel voor chefs die graag met natuurlijke vormen, structuren en diepe smaken werken."
+        },
+        {
+          "h": "In de keuken"
+        },
+        {
+          "ul": [
+            "Gebakken in boter met look en tijm.",
+            "In grove stukken geroosterd in de oven.",
+            "Als krokante topping bij herfstgerechten.",
+            "In risotto en romige pasta.",
+            "In bouillons en krachtige sauzen.",
+            "Als vegetarisch hoofdgerecht met geroosterde groenten."
+          ]
+        },
+        {
+          "tip": "Verdeel de tros in kleinere rozetten en bak ze rustig goudbruin in een ruime pan. Voeg op het einde boter, look en verse tijm toe. Door de verschillende kleine hoedjes ontstaan krokante randjes en een heerlijke volle smaak."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "De teelt van Mai Take Mush vraagt geduld en een goede voorbereiding."
+        },
+        {
+          "p": "We vertrekken vanuit geschikt loofhout, bij voorkeur eik, waarop het mycelium zich kan ontwikkelen. Afhankelijk van het teeltsysteem kan gewerkt worden met ingeënte stammen of met een ingeënt houtsubstraat dat buiten in de bodem wordt geplaatst."
+        },
+        {
+          "p": "Na inoculatie krijgt het mycelium voldoende tijd om het hout te koloniseren. Vervolgens worden de omstandigheden afgestemd op de natuurlijke vruchtvorming."
+        },
+        {
+          "p": "De oogst is seizoensgebonden en afhankelijk van de ontwikkeling van het mycelium, de bodemvochtigheid en het weer."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is Mai Take Mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & Horeca",
+              "Een exclusieve boszwam met een opvallende vorm en een diepe smaak. Ideaal voor verfijnde herfstgerechten."
+            ],
+            [
+              "Grootkeukens",
+              "Een bijzonder seizoensproduct voor vegetarische menu's en gerechten waarin paddenstoelen centraal staan."
+            ],
+            [
+              "Speciaalzaken",
+              "Een opvallende en minder bekende soort voor klanten die graag bijzondere paddenstoelen ontdekken."
+            ],
+            [
+              "MushLove Community",
+              "Een prachtige soort om de relatie tussen paddenstoelen, hout, bodem en voedselbossen te ontdekken."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 gram",
+            "Levering: op afspraak binnen ons leveringsgebied.",
+            "Afhaling: mogelijk op afspraak.",
+            "Beschikbaarheid: seizoensgebonden en afhankelijk van de natuurlijke oogst."
+          ]
+        },
+        {
+          "p": "Mai Take Mush groeit op het ritme van de natuur."
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar verse Maitake gekoeld in de koelkast. Gebruik bij voorkeur een papieren zak of een verpakking die voldoende luchtuitwisseling toelaat."
+        },
+        {
+          "p": "Voor de beste smaak en textuur verwerk je de paddenstoel zo vers mogelijk."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten van aarde, hout of ander vuil met een zacht borsteltje. Snijd de harde basis weg en verdeel de tros voorzichtig in kleinere delen."
+        },
+        {
+          "p": "Vermijd langdurig weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten- en houtteelt",
+      "blocks": [
+        {
+          "h": "Teelt in het voedselbos"
+        },
+        {
+          "p": "Mai Take Mush is een interessante soort voor een voedselbos of een schaduwrijke bosrand. In de natuur groeit hij vooral aan de voet van eiken en op ondergronds of bovengronds dood hout."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Eik",
+            "Tamme kastanje",
+            "Iep",
+            "Andere geschikte loofhoutsoorten"
+          ]
+        },
+        {
+          "p": "Eik is de belangrijkste keuze voor een eerste teeltproject."
+        },
+        {
+          "h": "Mogelijke teeltmethodes"
+        },
+        {
+          "h": "1. Houtteelt"
+        },
+        {
+          "ul": [
+            "Gebruik geschikte loofhoutstammen.",
+            "Inoculeer het hout met Maitakebroed.",
+            "Bescherm het hout tegen uitdroging.",
+            "Plaats het op een beschutte, vochtige plek.",
+            "Geef het mycelium voldoende tijd om het hout te koloniseren."
+          ]
+        },
+        {
+          "p": "2. Ingeënte stammen in de bodem"
+        },
+        {
+          "p": "Een andere methode is het gebruik van volledig gekoloniseerde stammen die gedeeltelijk in de bodem worden ingegraven. Dit bootst de natuurlijke groeisituatie beter na."
+        },
+        {
+          "h": "Zorg voor"
+        },
+        {
+          "ul": [
+            "Een schaduwrijke omgeving.",
+            "Een vochtige, maar niet permanent drassige bodem.",
+            "Goede bescherming tegen uitdroging.",
+            "Voldoende ruimte voor de ontwikkeling van de vruchtlichamen."
+          ]
+        },
+        {
+          "h": "Teeltverloop"
+        },
+        {
+          "ol": [
+            "Geschikt loofhout selecteren.",
+            "Het hout inoculeren met Maitakebroed.",
+            "Het mycelium laten koloniseren.",
+            "De gekoloniseerde stammen op een geschikte plaats ingraven of positioneren.",
+            "De bodemvochtigheid opvolgen.",
+            "De natuurlijke vruchtvorming afwachten.",
+            "De ontwikkelde trossen oogsten."
+          ]
+        },
+        {
+          "p": "Bij buitenkweek moet je rekening houden met een lange voorbereiding. Een eerste oogst kan ongeveer zes maanden of langer na inoculatie volgen, afhankelijk van de teeltmethode en omstandigheden."
+        },
+        {
+          "h": "Seizoen"
+        },
+        {
+          "p": "De natuurlijke vruchtvorming vindt vooral plaats in de late zomer en herfst. In onze regio is de oogst sterk afhankelijk van neerslag, bodemvochtigheid en temperatuur."
+        },
+        {
+          "p": "Buitenproductie blijft onvoorspelbaar. Een vaste wekelijkse oogst kan niet worden gegarandeerd."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten ontdekken",
+      "blocks": [
+        {
+          "p": "Ontdek ook de andere bijzondere paddenstoelen uit het GroMush-assortiment. Van klassieke oesterzwammen tot exclusieve gastronomische soorten."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush — Ambachtelijk gekweekt",
+      "blocks": [
+        {
+          "p": "Wij geloven in de kracht van fungi. In lokale productie, korte ketens, biodiversiteit en de verrassende mogelijkheden van paddenstoelen."
+        },
+        {
+          "p": "Van het eerste mycelium tot de laatste bereiding op het bord: bij GroMush brengen we de wereld van paddenstoelen dichter bij mensen."
+        },
+        {
+          "p": "GroMush — Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

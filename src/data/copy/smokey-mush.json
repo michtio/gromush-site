@@ -1,0 +1,240 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een karaktervolle boszwam die groeit in compacte bundels op afstervend en rottend naaldhout.",
+  "labels": [
+    "Naaldhout",
+    "Boscultuur",
+    "Bijzonder"
+  ],
+  "intro": [
+    {
+      "p": "Smokey Mush, de dennenzwavelkop, is een houtafbrekende paddenstoel die vooral voorkomt op oude dennen- en sparrenstronken. De warme okergele tot oranjebruine hoeden contrasteren met de grijsachtige tot paarsbruine lamellen."
+    },
+    {
+      "p": "Bij GroMush ontdekken we met deze soort opnieuw de bijzondere relatie tussen paddenstoelen, dood hout en de natuurlijke kringloop van het bos."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Smokey Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Kleine tot middelgrote paddenstoelen die in compacte bundels groeien. De hoeden zijn okergeel tot oranjebruin, met een donkerder centrum. De lamellen veranderen tijdens de ontwikkeling van lichtgrijs naar paarsbruin."
+            ],
+            [
+              "Teelt & seizoen",
+              "Smokey Mush groeit op rottend naaldhout, vooral dennen- en sparrenhout. De natuurlijke vruchtvorming kan plaatsvinden tijdens koelere en vochtige periodes."
+            ],
+            [
+              "Smaak & textuur",
+              "De soort wordt in sommige mycologische bronnen als mild van smaak beschreven. De paddenstoel heeft een relatief dun vruchtvlees en een vezelige steel."
+            ],
+            [
+              "Teeltkarakter",
+              "Een saprotrofe houtzwam die dood naaldhout afbreekt. De soort is vooral interessant vanuit natuurlijk en mycologisch perspectief."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek — herfst · winter · voorjaar"
+        },
+        {
+          "p": "De natuurlijke vruchtvorming is afhankelijk van vochtigheid, temperatuur en de toestand van het hout."
+        },
+        {
+          "p": "Smokey Mush verschijnt in bundels op geschikte naaldhoutstronken. De precieze oogstperiode kan variëren volgens locatie en weersomstandigheden."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Kleur hoed",
+              "Okergeel tot oranjebruin"
+            ],
+            [
+              "Hoedvorm",
+              "Bolvormig tot vlakker bij rijping"
+            ],
+            [
+              "Lamellen",
+              "Lichtgrijs tot paarsbruin"
+            ],
+            [
+              "Steel",
+              "Lichtgeel tot bruinachtig"
+            ],
+            [
+              "Groeiwijze",
+              "In compacte bundels"
+            ],
+            [
+              "Substraat",
+              "Rottend naaldhout"
+            ],
+            [
+              "Formaat",
+              "Kleine tot middelgrote vruchtlichamen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild volgens soortbeschrijvingen"
+            ],
+            [
+              "Aroma",
+              "Subtiel houtachtig"
+            ],
+            [
+              "Textuur",
+              "Dun vruchtvlees, vezelige steel"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Beperkt onderzocht voor commerciële toepassingen"
+            ]
+          ]
+        },
+        {
+          "warning": "deze beschrijving is geen aanbeveling om wilde exemplaren te eten. De soort heeft gevaarlijke dubbelgangers."
+        }
+      ]
+    },
+    {
+      "role": "other",
+      "title": "Van natuur tot voedselbos",
+      "blocks": [
+        {
+          "p": "Smokey Mush is vooral interessant als onderdeel van een natuurlijke houtkringloop."
+        },
+        {
+          "p": "De schimmel koloniseert dood naaldhout en helpt het hout geleidelijk af te breken. Daarbij draagt het mycelium bij aan de omzetting van organisch materiaal in het bosecosysteem."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is Smokey Mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Voedselbossen",
+              "Een interessante soort om de rol van houtafbrekende schimmels te ontdekken."
+            ],
+            [
+              "Mycologie",
+              "Een mooie soort voor observatie, determinatie en educatieve projecten."
+            ],
+            [
+              "MushLove Community",
+              "Een gelegenheid om te leren over dood hout, mycelium en de biodiversiteit van bossen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "p": "Deze soort wordt voorlopig niet aangeboden als verse consumptiepaddenstoel."
+        },
+        {
+          "big": "MushLove — ontdek de wereld van fungi"
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten- en houtteelt",
+      "blocks": [
+        {
+          "h": "Teelt op naaldhout"
+        },
+        {
+          "p": "In de natuur groeit *Hypholoma capnoides* voornamelijk op afstervend of rottend naaldhout."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Den",
+            "Spar",
+            "Andere geschikte naaldhoutsoorten"
+          ]
+        },
+        {
+          "h": "Mogelijke aanpak"
+        },
+        {
+          "ol": [
+            "Selecteer geschikte naaldhoutstronken of stammen.",
+            "Gebruik uitsluitend correct geïdentificeerd broed.",
+            "Plaats het hout op een beschutte, vochtige locatie.",
+            "Laat het mycelium het hout koloniseren.",
+            "Observeer de ontwikkeling van de vruchtlichamen."
+          ]
+        },
+        {
+          "p": "De exacte commerciële teeltparameters en opbrengsten zijn onvoldoende onderbouwd om hier betrouwbare cijfers voor te geven."
+        },
+        {
+          "h": "Seizoen"
+        },
+        {
+          "p": "De vruchtvorming is afhankelijk van de natuurlijke vochtigheid en temperatuur. In geschikte omstandigheden kan de soort tijdens verschillende koelere periodes verschijnen."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush — Ambachtelijk gekweekt",
+      "blocks": [
+        {
+          "p": "Wij geloven in de kracht van fungi. In lokale productie, korte ketens, biodiversiteit en de verrassende mogelijkheden van paddenstoelen."
+        },
+        {
+          "p": "Van het eerste mycelium tot de afbraak van dood hout: bij GroMush brengen we de wereld van paddenstoelen dichter bij mensen."
+        },
+        {
+          "p": "GroMush — Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

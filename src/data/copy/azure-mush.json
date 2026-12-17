@@ -1,0 +1,372 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "intro": [
+    {
+      "p": "Azure Mush is de blauw getinte variant van de klassieke oesterzwam. Deze bijzondere verschijning valt op door haar blauwgrijze tot blauwgroene hoeden, vooral tijdens de jonge groeifase. Naarmate de paddenstoel verder ontwikkelt, wordt de kleur doorgaans lichter en grijzer."
+    },
+    {
+      "p": "Het is een echte liefhebber van koelere omstandigheden. Daardoor is Azure Mush bijzonder interessant voor de winterteelt, zowel in een gecontroleerde binnenruimte als op geschikte houtstammen buiten."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Azure Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Blauwgrijze tot blauwgroene hoeden, die bij het ouder worden lichter kleuren."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een koelteminnende variëteit, geschikt voor binnen- en buitenkweek."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild en hartig, met een stevige, sappige structuur."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "lead": "Wanneer is Azure Mush beschikbaar?",
+      "blocks": [
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "big": "Jaarrond"
+        },
+        {
+          "p": "Met gecontroleerde temperatuur, luchtvochtigheid en ventilatie. Ideale vruchtvorming bij koelere temperaturen."
+        },
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "big": "Herfst · winter · vroege lente"
+        },
+        {
+          "p": "Natuurlijke vruchtvorming bij koel weer en voldoende vocht."
+        },
+        {
+          "note": "*Indicatieve seizoensbeschikbaarheid. De buitenoogst is afhankelijk van temperatuur, vochtigheid, houtsoort en ontwikkeling van het mycelium.*"
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "Azure Mush onderscheidt zich door haar bijzondere kleur. De jonge hoeden hebben vaak een blauwgroene tot donker blauwgrijze tint. Tijdens de verdere ontwikkeling vervaagt die kleur geleidelijk naar grijs of zilvergrijs."
+        },
+        {
+          "p": "De zwammen groeien in overlappende waaiervormige trossen. De witte lamellen lopen vanaf de hoed door naar de steel."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Vorm",
+              "Schelp- tot waaiervormig"
+            ],
+            [
+              "Jonge kleur",
+              "Blauwgroen tot blauwgrijs"
+            ],
+            [
+              "Oudere kleur",
+              "Grijs tot zilvergrijs"
+            ],
+            [
+              "Groei",
+              "In overlappende trossen"
+            ],
+            [
+              "Steel",
+              "Kort en zijdelings aangehecht"
+            ],
+            [
+              "Structuur",
+              "Stevig en vlezig"
+            ]
+          ]
+        },
+        {
+          "p": "De kleurintensiteit is afhankelijk van de genetische stam, temperatuur en leeftijd van de paddenstoel."
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "De blauwe oesterzwam heeft een toegankelijk, mild en hartig smaakprofiel. De stevige structuur maakt haar geschikt voor verschillende warme bereidingen."
+        },
+        {
+          "table": [
+            [
+              "Smaakeigenschap",
+              "Profiel"
+            ],
+            [
+              "Smaak",
+              "Mild en hartig"
+            ],
+            [
+              "Aroma",
+              "Subtiel aards"
+            ],
+            [
+              "Textuur",
+              "Stevig en sappig"
+            ],
+            [
+              "Bereiding",
+              "Bakken, grillen, wokken en stoven"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "In de keuken",
+      "blocks": [
+        {
+          "p": "Azure Mush is niet alleen een visuele blikvanger, maar ook een veelzijdige keukenpaddenstoel."
+        },
+        {
+          "ul": [
+            "**Gebakken:** goudbruin in boter of olijfolie met look en tijm.",
+            "**Gegrild:** in grote stukken als vegetarisch hoofdingrediënt.",
+            "**In pasta en risotto:** voor een zachte, hartige toets.",
+            "**In wokgerechten:** met gember, sojasaus en sesam.",
+            "**In stoofgerechten:** voor extra structuur en diepte."
+          ]
+        },
+        {
+          "tip": "bak Azure Mush op een goed voorverwarmde pan. Laat de zwammen eerst voldoende vocht verliezen en geef ze daarna de tijd om goudbruin te kleuren."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kwekerij tot keuken",
+      "blocks": [
+        {
+          "p": "De binnenkweek van Azure Mush verloopt in verschillende fases:"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding – stro of ander geschikt plantaardig materiaal wordt versnipperd en gepasteuriseerd.",
+            "Enten – het afgekoelde substraat wordt gemengd met graanbroed.",
+            "Incubatie – het mycelium groeit door het substraat en koloniseert het volledig.",
+            "Vruchtvorming – na kolonisatie wordt het substraat naar de vruchtkamer gebracht. Een lagere temperatuur, voldoende verse lucht en licht stimuleren de vorming van vruchtlichamen.",
+            "Oogst – de volledige tros wordt geoogst wanneer de hoeden voldoende ontwikkeld zijn, maar nog mooi stevig staan."
+          ]
+        },
+        {
+          "p": "Onder geschikte omstandigheden kan de eerste oogst bij binnenkweek na ongeveer drie tot vijf weken volgen. De werkelijke duur is afhankelijk van de stam, het substraat en het klimaat."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Interessant voor verschillende keukens",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs",
+              "Een opvallende wintervariëteit die kleur, karakter en een stevige beet toevoegt aan gastronomische gerechten."
+            ],
+            [
+              "Grootkeukens",
+              "Veelzijdig inzetbaar in warme bereidingen, sauzen, ovenschotels en vegetarische menu's."
+            ],
+            [
+              "Speciaalwinkels",
+              "Een bijzondere kleurvariant die meteen opvalt tussen de klassieke witte en grijze oesterzwammen."
+            ],
+            [
+              "MushLove community",
+              "Ontdek hoe je deze bijzondere all season mush verwerkt in verrassende gerechten en nieuwe recepten."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Beschikbaarheid en bestelling",
+      "blocks": [
+        {
+          "ul": [
+            "**Verpakking:** vanaf 500 g",
+            "**Teelt:** binnenkweek en buitenkweek",
+            "**Levering horeca:** op afspraak",
+            "**Particulieren:** afhaling via verkooppunt",
+            "**Beschikbaarheid:** afhankelijk van de oogst"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar Azure Mush gekoeld in de koelkast, bij voorkeur in een ademende verpakking. Vermijd condens en afgesloten plastic zakken. Reinig de paddenstoelen pas vlak voor gebruik."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten substraat met een zacht borsteltje of keukenpapier. Snijd het onderste, eventueel verharde deel van de steel weg. Indien nodig kan je de zwammen kort afspoelen. Laat ze niet weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnen- en buitenkweek",
+      "blocks": [
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Azure Mush is bijzonder interessant voor de gecontroleerde binnenkweek. De blauwe oesterzwam houdt van koelere vruchtomstandigheden. Met een goede klimaatregeling kan je de soort het hele jaar door produceren."
+        },
+        {
+          "h": "Teeltomstandigheden"
+        },
+        {
+          "table": [
+            [
+              "Teeltfase",
+              "Algemene richtwaarde"
+            ],
+            [
+              "Incubatie",
+              "22–25 °C"
+            ],
+            [
+              "Knopvorming",
+              "10–15 °C"
+            ],
+            [
+              "Vruchtontwikkeling",
+              "13–18 °C"
+            ],
+            [
+              "Luchtvochtigheid vruchtkamer",
+              "85–95%"
+            ],
+            [
+              "CO₂ tijdens vruchtvorming",
+              "Bij voorkeur onder 1.000 ppm"
+            ]
+          ]
+        },
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "De blauwe oesterzwam is bijzonder geschikt voor buitenkweek. In de natuur groeit deze koelteminnende oesterzwam op dood of verzwakt loofhout. Ook in een voedselbos of beschutte boomgaard kan je een geschikte plek creëren voor de teelt."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Beuk",
+            "Wilg",
+            "Populier",
+            "Berk",
+            "Els"
+          ]
+        },
+        {
+          "p": "Wij gebruiken bij voorkeur verse, gezonde loofhoutstammen. De stammen worden geïnoculeerd met broed en vervolgens op een beschutte, vochtige plaats gelegd of gestapeld."
+        },
+        {
+          "h": "Hoe verloopt de buitenkweek?"
+        },
+        {
+          "ol": [
+            "Hout selecteren – kies geschikte loofhoutstammen zonder tekenen van verregaande houtrot.",
+            "Enten – breng het broed aan in geboorde gaten of tussen houtdelen.",
+            "Kolonisatie – het mycelium groeit door het hout. Houd de stammen voldoende vochtig.",
+            "Vruchtvorming – bij koelere temperaturen en voldoende vocht verschijnen de eerste knoppen.",
+            "Oogst – oogst de trossen wanneer de hoeden voldoende ontwikkeld zijn."
+          ]
+        },
+        {
+          "h": "Seizoen en timing"
+        },
+        {
+          "table": [
+            [
+              "Periode",
+              "Activiteit"
+            ],
+            [
+              "September – november",
+              "Geschikt seizoen voor natuurlijke vruchtvorming"
+            ],
+            [
+              "November – maart",
+              "Belangrijkste winterperiode"
+            ],
+            [
+              "April – mei",
+              "Mogelijke laatste voorjaarsvruchtvorming"
+            ],
+            [
+              "Juni – augustus",
+              "Meestal rustperiode bij buitenkweek"
+            ]
+          ]
+        },
+        {
+          "p": "Bij sommige methodes kan de eerste oogst na ongeveer 3 tot 8 maanden volgen. Bij traditionele houtstammen kan het langer duren. Daarna kan een goed gekoloniseerde stam meerdere jaren vruchtlichamen produceren."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten",
+      "blocks": [
+        {
+          "p": "Ontdek ook onze andere oesterzwammen en bijzondere soorten binnen het GroMush-assortiment."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "De GroMush-visie",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in de veelzijdigheid van paddenstoelen. Van vertrouwde klassiekers tot bijzondere variëteiten: we brengen nieuwe smaken, toepassingen en verhalen naar de keuken."
+        },
+        {
+          "p": "Ambachtelijk gekweekt. Met liefde voor zwammen."
+        }
+      ]
+    }
+  ]
+}

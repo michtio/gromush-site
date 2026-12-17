@@ -1,0 +1,254 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een bijzonder geweivormig kunstwerk uit het bos",
+  "labels": [
+    "Houtteelt"
+  ],
+  "intro": [
+    {
+      "p": "Reishi Mush is een indrukwekkende houtzwam met een lange geschiedenis in de traditionele Oost-Aziatische paddenstoelencultuur. De naam Reishi wordt vooral geassocieerd met de glanzende, roodbruine vruchtlichamen van Ganoderma."
+    },
+    {
+      "p": "De Antler-vorm onderscheidt zich door haar rechtopstaande, vertakte groei. In plaats van een brede waaiervormige hoed ontstaan lange uitlopers die doen denken aan een hertengewei."
+    },
+    {
+      "p": "Een bijzondere soort die natuur, teelt en mycologie samenbrengt."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Reishi Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "De Antler-vorm bestaat uit rechtopstaande, vertakte uitlopers. Jonge groeipunten zijn vaak wit tot geelachtig en kleuren tijdens de ontwikkeling geleidelijk roodbruin. Het oppervlak krijgt uiteindelijk een harde, glanzende afwerking."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een houtbewonende soort die groeit op dood loofhout. Voor buitenkweek zijn geschikte stammen van onder meer eik en beuk interessant. De ontwikkeling is traag en afhankelijk van temperatuur, vocht en kolonisatie."
+            ],
+            [
+              "Structuur",
+              "De vruchtlichamen zijn stevig, houtachtig en leerachtig. Ze zijn niet geschikt als gewone verse eetbare paddenstoel en worden doorgaans gedroogd en verder verwerkt."
+            ],
+            [
+              "Teeltkarakter",
+              "Reishi breekt houtig materiaal af en vormt een dicht myceliumnetwerk in het substraat. De uiteindelijke vorm van de vruchtlichamen wordt mede beïnvloed door de teeltomgeving, waaronder de beschikbaarheid van verse lucht."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Seizoensgebonden en afhankelijk van de ontwikkeling van het mycelium en de weersomstandigheden. De vruchtlichamen kunnen bij geschikte omstandigheden in de warmere periode ontwikkelen."
+        },
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Niet opgenomen in het huidige GroMush-aanbod."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Groeiwijze",
+              "Rechtopstaand en vertakt"
+            ],
+            [
+              "Vorm",
+              "Geweiachtig bij Antler-groei"
+            ],
+            [
+              "Jonge groeipunten",
+              "Wit tot geelachtig"
+            ],
+            [
+              "Rijpe kleur",
+              "Roodbruin tot donker rood"
+            ],
+            [
+              "Oppervlak",
+              "Glanzend en lakachtig"
+            ],
+            [
+              "Structuur",
+              "Hard en houtachtig"
+            ],
+            [
+              "Groeiomgeving",
+              "Dood loofhout"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Smaak en verwerking",
+      "blocks": [
+        {
+          "p": "Reishi Mush is geen gewone culinaire paddenstoel. Het vruchtlichaam is hard, taai en bitter. Daarom wordt het doorgaans niet vers gegeten."
+        },
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Bitter en uitgesproken"
+            ],
+            [
+              "Aroma",
+              "Houtachtig en aards"
+            ],
+            [
+              "Textuur",
+              "Hard en houtachtig"
+            ],
+            [
+              "Traditionele verwerking",
+              "Drogen, snijden en extractbereiding"
+            ],
+            [
+              "Verse consumptie",
+              "Niet geschikt als gewone eetbare zwam"
+            ]
+          ]
+        },
+        {
+          "tip": "De harde structuur maakt drogen en versnijden praktischer dan verse culinaire bereiding."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot natuurproduct",
+      "blocks": [
+        {
+          "p": "Bij GroMush kijken we verder dan de klassieke eetbare paddenstoel. Reishi Mush is een soort waarbij het groeiproces minstens even fascinerend is als het eindresultaat."
+        },
+        {
+          "p": "Het mycelium koloniseert het hout en vormt uiteindelijk de karakteristieke vruchtlichamen. Bij de Antler-vorm groeien deze rechtopstaande vertakkingen uit het substraat."
+        },
+        {
+          "p": "De ontwikkeling vraagt tijd en de uiteindelijke vorm is afhankelijk van de omstandigheden waarin de zwam groeit."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Mycologieliefhebbers",
+              "Een fascinerende soort om de groei en ontwikkeling van houtbewonende schimmels te ontdekken."
+            ],
+            [
+              "Voedselbosbouwers",
+              "Een interessante houtzwam voor projecten rond dood hout, biodiversiteit en natuurlijke afbraakprocessen."
+            ],
+            [
+              "MushLove community",
+              "Voor iedereen die meer wil leren over mycelium, buitenkweek en de wereld van bijzondere paddenstoelen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen",
+      "blocks": [
+        {
+          "ul": [
+            "Productvorm: gedroogd vruchtlichaam, afhankelijk van beschikbaarheid",
+            "Minimumafname: 500 g indien beschikbaar",
+            "Beschikbaarheid: afhankelijk van de oogst",
+            "Afhaling of levering: op afspraak",
+            "Pre-order: mogelijk volgens beschikbaarheid"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar volledig gedroogde Reishi Mush luchtdicht, donker en droog. Bescherm het product tegen vocht om kwaliteitsverlies en schimmelvorming te voorkomen."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele hout- en substraatrestjes voorzichtig met een borsteltje. Reinig de vruchtlichamen vóór het drogen en verwerken."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten teelt",
+      "blocks": [
+        {
+          "p": "Reishi is een houtafbrekende schimmel die zich ontwikkelt op dood loofhout. Voor de buitenkweek kan gewerkt worden met ingeënte stammen van geschikte houtsoorten."
+        },
+        {
+          "p": "Eik en beuk zijn interessante houtsoorten om mee te experimenteren. De stammen worden ingeënt met broed en op een beschutte, schaduwrijke plek geplaatst."
+        },
+        {
+          "note": "Indicatieve teeltinformatie:"
+        },
+        {
+          "ul": [
+            "Houtsoorten: eik, beuk en andere geschikte loofhoutsoorten",
+            "Teeltmethode: ingeënte houtstammen",
+            "Standplaats: beschut en schaduwrijk",
+            "Vocht: voldoende vocht, zonder langdurige waterverzadiging",
+            "Groeiwijze: kolonisatie van het hout door mycelium",
+            "Eerste oogst: afhankelijk van houtsoort, stamdiameter en kolonisatie; bij stamteelt kan dit ongeveer 9 tot 12 maanden of langer duren"
+          ]
+        },
+        {
+          "p": "Over de Antler-vorm: de typische geweivorm ontstaat onder specifieke omstandigheden, onder meer bij een hogere CO₂-concentratie en beperkte verse-luchttoevoer. In een open buitenomgeving kan Reishi ook de klassieke hoedvorm ontwikkelen. De Antler-vorm is bij buitenkweek op stammen dus niet gegarandeerd."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten ontdekken",
+      "blocks": [
+        {
+          "p": "Van Turkey Mush tot Reishi Mush: ontdek de bijzondere wereld van houtbewonende paddenstoelen en hun rol in natuur, mycologie en wetenschappelijk onderzoek."
+        }
+      ]
+    }
+  ]
+}

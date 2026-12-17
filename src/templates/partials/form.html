@@ -1,5 +1,5 @@
 {# Request form (S5; plan AD7, AD9, AD10; PRD R33, R34, R38): the grid-paper order form of final.html, built from forms.json.
-   with: key (a form in forms.json "forms", e.g. "proefbox").
+   with: key (a form in forms.json "forms", e.g. "proefbox"), subject_extra (optional: added to the mail subject after ": ", v2 S8).
    No JS: the form posts natively to action="mailto:<form_recipient>?subject=<subject>" with enctype="text/plain"; the
    browser checks the required fields and hands the "name=value" lines to the mail app (AC28a).
    With js/forms.js: inline validation (aria-invalid + aria-describedby, focus on the first invalid field), then one
@@ -23,7 +23,7 @@
    exactly the box's count. A form with "settlement" adds it to the mail under settlement_label (JS only). #}
 {% set form = data.forms.forms[key] %}
 {% set over = ([o for fl, o in form.get("with_flag", {}).items() if flags.get(fl)] + [{}])[0] %}
-{% set subject = over.get("subject", form.subject) %}
+{% set subject = over.get("subject", form.subject) + ((": " + opt("subject_extra")) if opt("subject_extra", "") else "") %}
 {% set subject_field = over.get("subject_field", form.get("subject_field")) %}
 {% set submit_text = over.get("submit", form.submit) %}
 {% set fields = [f for f in form.fields if (not f.get("flag") or flags.get(f.flag)) and not (f.get("flag_not") and flags.get(f.flag_not))] %}
@@ -95,7 +95,7 @@
       <p class="box-rule" id="rule-{{ f.name }}">{{ rule }}</p>
       <div class="chips">
 {% for v in offer_varieties %}
-{% include "partials/variety_chip.html" with {"variety": v, "letter": "ABCDEFGHIJ"[loop.index0], "name": f.name, "id_prefix": "chk"} %}
+{% include "partials/variety_chip.html" with {"variety": v, "letter": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[loop.index0 % 26], "name": f.name, "id_prefix": "chk"} %}
 {% endfor %}
       </div>
       <p class="box-status" aria-live="polite" aria-atomic="true" data-box-status hidden></p>
@@ -108,7 +108,7 @@
       <div class="chips">
 {% if f.get("options_from") == "varieties" %}
 {% for v in varieties %}
-{% include "partials/variety_chip.html" with {"variety": v, "letter": "ABCDEFGHIJ"[loop.index0], "name": f.name, "id_prefix": "chk"} %}
+{% include "partials/variety_chip.html" with {"variety": v, "letter": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[loop.index0 % 26], "name": f.name, "id_prefix": "chk"} %}
 {% endfor %}
 {% endif %}
 {% for o in f.get("extra_options", []) %}

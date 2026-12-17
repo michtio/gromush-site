@@ -1,0 +1,244 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een zomerse oesterzwam met karakter",
+  "labels": [
+    "Lokale productie"
+  ],
+  "intro": [
+    {
+      "p": "Vin Rouge Mush is een bijzondere buitengekweekte oesterzwam met een verfijnd en mild karakter. Deze warmteminnende soort staat ook bekend als bleke oesterzwam of zomeroesterzwam."
+    },
+    {
+      "p": "In het voedselbos en op geschikte houtsoorten krijgt Vin Rouge Mush de ruimte om op een natuurlijke manier te groeien. Een bijzondere verschijning, rechtstreeks uit de buitenkweek."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Vin Rouge Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "De hoeden groeien in overlappende trossen en hebben doorgaans een waaiervorm. De kleur varieert van wit tot crème of lichtgrijs. De lamellen lopen door over de steel."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een warmteminnende oesterzwam die van nature op dood loofhout groeit. De soort past goed bij een buitenproject op geschikte stammen, zoals populier, wilg of beuk."
+            ],
+            [
+              "Smaak & textuur",
+              "Een zachte, milde smaak met een subtiel paddenstoelenaroma. De textuur is doorgaans wat fijner en zachter dan die van sommige andere oesterzwammen."
+            ],
+            [
+              "Teeltkarakter",
+              "Vin Rouge Mush breekt houtig organisch materiaal af en draagt zo bij aan de natuurlijke kringloop in het voedselbos."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Seizoensgebonden, afhankelijk van temperatuur, neerslag en ontwikkeling van het mycelium."
+        },
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Niet opgenomen in het huidige GroMush-aanbod."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Hoed",
+              "Waaiervormig tot schelpvormig"
+            ],
+            [
+              "Kleur",
+              "Wit, crème tot lichtgrijs"
+            ],
+            [
+              "Lamellen",
+              "Wit tot crème, aflopend op de steel"
+            ],
+            [
+              "Steel",
+              "Kort, zijdelings of excentrisch"
+            ],
+            [
+              "Groeiwijze",
+              "In overlappende trossen of afzonderlijk"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild en verfijnd"
+            ],
+            [
+              "Aroma",
+              "Zacht paddenstoelenaroma"
+            ],
+            [
+              "Textuur",
+              "Fijn en mals"
+            ],
+            [
+              "Bereiding",
+              "Bakken, grillen, roerbakken en verwerken in sauzen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van bos tot bord",
+      "blocks": [
+        {
+          "p": "Vin Rouge Mush komt bijzonder goed tot zijn recht wanneer je hem eenvoudig bereidt. Bak de zwammen rustig in een hete pan tot het vocht verdampt en de randen licht goudbruin kleuren. Werk af met boter of olijfolie, peper, zout en verse kruiden."
+        },
+        {
+          "tip": "combineer met knoflook, tijm en een scheutje witte wijn. Heerlijk bij pasta, risotto of een verfijnd groentegerecht."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush kiezen we bewust voor een kleinschalige en ambachtelijke aanpak. Vin Rouge Mush wordt buiten gekweekt op houtige substraten, waarbij het mycelium de tijd krijgt om het hout te koloniseren."
+        },
+        {
+          "p": "De uiteindelijke oogst is afhankelijk van de ontwikkeling van het mycelium en de weersomstandigheden. Dat maakt deze zwam seizoensgebonden en beperkt beschikbaar."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Voor chefs die graag werken met bijzondere seizoensproducten en lokale paddenstoelen."
+            ],
+            [
+              "Grootkeukens",
+              "Een smaakvolle aanvulling op vegetarische en plantaardige gerechten."
+            ],
+            [
+              "Speciaalzaken",
+              "Een onderscheidend product voor klanten die graag nieuwe soorten ontdekken."
+            ],
+            [
+              "MushLove community",
+              "Voor iedereen die interesse heeft in paddenstoelen, buitenkweek en de wereld van mycelium."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 g",
+            "Beschikbaarheid: afhankelijk van de oogst",
+            "Afhaling of levering: op afspraak",
+            "Pre-order: mogelijk volgens beschikbaarheid"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar Vin Rouge Mush in de koelkast, bij voorkeur in een papieren zak of een verpakking die voldoende luchtuitwisseling toelaat. Gebruik de zwammen zo vers mogelijk."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten hout of substraat met een borsteltje of een licht vochtig doekje. Vermijd langdurig weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten teelt",
+      "blocks": [
+        {
+          "p": "Vin Rouge Mush is een soort die van nature voorkomt op dood loofhout. Voor buitenkweek zijn onder meer populier, wilg en beuk geschikte houtsoorten."
+        },
+        {
+          "p": "De stammen worden ingeënt met broed en vervolgens op een beschutte, vochtige plek geplaatst. Schaduw en voldoende vocht zijn belangrijk om uitdroging te beperken."
+        },
+        {
+          "note": "Indicatieve teeltinformatie:"
+        },
+        {
+          "ul": [
+            "Houtsoorten: populier, wilg en beuk",
+            "Teeltmethode: ingeënte houtstammen",
+            "Plaats: beschut en schaduwrijk",
+            "Oogst: seizoensgebonden, afhankelijk van kolonisatie en weersomstandigheden",
+            "Eerste oogst: vaak pas na één tot twee jaar bij stamteelt"
+          ]
+        },
+        {
+          "p": "De exacte doorlooptijd en opbrengst hangen af van houtsoort, stamdiameter, broed, klimaat en onderhoud."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere zwammen",
+      "blocks": [
+        {
+          "p": "Van klassieke oesterzwammen tot bijzondere soorten uit binnen- en buitenkweek: ontdek het assortiment van GroMush."
+        }
+      ]
+    }
+  ]
+}

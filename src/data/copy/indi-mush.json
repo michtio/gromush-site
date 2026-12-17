@@ -1,0 +1,260 @@
+{
+  "_source": "productpagina-classic.pdf (22 Nov 2026), Indi Mush (blocks 01-13); edits: see specs/2026-12-08-site-v2/edits-anthony.md",
+  "labels": [
+    "Binnenkweek"
+  ],
+  "bakstijlen": true,
+  "intro": [
+    "Indi Mush is een warmteminnende oesterzwam met een tropisch karakter. Deze soort is bijzonder interessant voor de binnenkweek, omdat ze bij hogere temperaturen kan fructificeren dan de klassieke grijze oesterzwam. Een mooie aanvulling voor kwekers die ook tijdens warmere periodes willen produceren."
+  ],
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Indi Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Waaiervormige hoeden die in trossen groeien. De kleur kan variëren van lichtgrijs tot grijsbruin."
+            ],
+            [
+              "Teelt & seizoen",
+              "Warmteminnende soort. Geschikt voor gecontroleerde binnenkweek bij hogere temperaturen."
+            ],
+            [
+              "Smaak & textuur",
+              "Zachte, aangename beet met een milde, hartige paddenstoelensmaak."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "De Indi Mush vormt karakteristieke oesterzwamhoeden die vanuit een gemeenschappelijke basis groeien. De hoeden zijn doorgaans waaiervormig en kunnen een zachte grijze tot grijsbruine tint hebben."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Vorm",
+              "Waaiervormige hoeden"
+            ],
+            [
+              "Groei",
+              "In trossen"
+            ],
+            [
+              "Kleur",
+              "Lichtgrijs tot grijsbruin"
+            ],
+            [
+              "Steel",
+              "Relatief kort tot middelmatig"
+            ],
+            [
+              "Structuur",
+              "Zacht en soepel"
+            ]
+          ]
+        },
+        {
+          "note": "De precieze kleur en vorm zijn afhankelijk van de stam en de groeiomstandigheden."
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "Indi Mush heeft een milde, hartige smaak en een eerder zachte textuur. Daardoor is ze breed inzetbaar in warme gerechten."
+        },
+        {
+          "table": [
+            [
+              "Smaakeigenschap",
+              "Profiel"
+            ],
+            [
+              "Smaak",
+              "Mild en hartig"
+            ],
+            [
+              "Aroma",
+              "Subtiel paddenstoelachtig"
+            ],
+            [
+              "Textuur",
+              "Zacht en soepel"
+            ],
+            [
+              "Bereiding",
+              "Bakken, grillen en stoven"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "In de keuken",
+      "blocks": [
+        {
+          "p": "Indi Mush is geschikt voor zowel eenvoudige bereidingen als creatieve gerechten."
+        },
+        {
+          "ul": [
+            "Gebakken: kort aanbakken met boter, olijfolie en verse kruiden.",
+            "Gegrild: ideaal als smaakvolle groentebereiding.",
+            "In curry's: combineert goed met kokosmelk, gember en Aziatische kruiden.",
+            "In pasta: lekker met look, room en Parmezaanse kaas.",
+            "In wokgerechten: past uitstekend bij Aziatische smaken."
+          ]
+        },
+        {
+          "tip": "Scheur de zwammen in natuurlijke stukken en bak ze op een goed voorverwarmde pan. Zo krijgen ze een mooi gebakken oppervlak zonder onnodig veel vocht af te geven."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kwekerij tot keuken",
+      "blocks": [
+        {
+          "p": "De binnenkweek verloopt in verschillende fases:"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding – geschikt plantaardig materiaal, zoals stro, wordt voorbereid en gepasteuriseerd.",
+            "Enten – het afgekoelde substraat wordt met graanbroed geïnoculeerd.",
+            "Incubatie – het mycelium groeit door het substraat en neemt het geleidelijk over.",
+            "Vruchtvorming – na volledige kolonisatie wordt het substraat naar de vruchtkamer gebracht.",
+            "Oogst – de gevormde trossen worden op het juiste moment geoogst."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Interessant voor verschillende keukens",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs",
+              "Een interessante warme-teeltsoort voor creatieve gerechten en seizoensgebonden menu's."
+            ],
+            [
+              "Grootkeukens",
+              "Breed inzetbaar in warme bereidingen, wokgerechten, sauzen en vegetarische menu's."
+            ],
+            [
+              "Speciaalwinkels",
+              "Een minder klassieke oesterzwam voor klanten die graag nieuwe soorten ontdekken."
+            ],
+            [
+              "MushLove community",
+              "Ontdek nieuwe smaken, bereidingswijzen en de veelzijdigheid van paddenstoelen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Verpakking: vanaf 500 g",
+            "Variëteit: Indi Mush",
+            "Latijnse naam: *Pleurotus sajor-caju*",
+            "Teelt: binnenkweek",
+            "Levering horeca: op afspraak",
+            "Particulieren: afhaling via verkooppunt",
+            "Beschikbaarheid: afhankelijk van de oogst"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar Indi Mush gekoeld in de koelkast. Gebruik bij voorkeur een ademende verpakking en vermijd afgesloten, vochtige plastic zakken. Reinig de zwammen pas vlak voor gebruik."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "Borstel eventueel substraat of vuil voorzichtig weg met een zacht borsteltje of keukenpapier. Indien nodig kan je ze kort afspoelen, maar laat ze niet in water liggen."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek",
+      "lead": "Warmte als troef",
+      "blocks": [
+        {
+          "p": "Indi Mush is een warmteminnende oesterzwam. Dat maakt haar interessant voor een gecontroleerde binnenkweek en productie bij hogere temperaturen."
+        },
+        {
+          "h": "Richtwaarden voor de teelt"
+        },
+        {
+          "table": [
+            [
+              "Teeltfase",
+              "Richttemperatuur"
+            ],
+            [
+              "Myceliumgroei",
+              "23–28 °C"
+            ],
+            [
+              "Vruchtvorming",
+              "18–24 °C"
+            ]
+          ]
+        },
+        {
+          "p": "Voor vruchtvorming zijn daarnaast een hoge luchtvochtigheid, voldoende verse lucht en diffuus licht belangrijk. Een studie- en handboekreferentie beschrijft deze temperatuurbereiken voor *P. sajor-caju*. De exacte instellingen kunnen per stam verschillen."
+        },
+        {
+          "p": "**Praktisch aandachtspunt:** controleer ook de temperatuur ín de emmers of substraatblokken. Tijdens de kolonisatie kan het substraat warmer worden dan de omgevingslucht."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten",
+      "lead": "Ontdek ook onze andere oesterzwammen en bijzondere soorten binnen het GroMush-assortiment.",
+      "blocks": []
+    },
+    {
+      "role": "vision",
+      "title": "De GroMush-visie",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in de veelzijdigheid van paddenstoelen. Van klassieke oesterzwammen tot minder bekende variëteiten: we willen mensen laten kennismaken met nieuwe smaken, toepassingen en mogelijkheden."
+        },
+        {
+          "p": "Ambachtelijk gekweekt. Met liefde voor zwammen."
+        }
+      ]
+    }
+  ]
+}

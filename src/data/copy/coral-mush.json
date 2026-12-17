@@ -1,0 +1,217 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een natuurlijk kunstwerk uit het bos",
+  "labels": [
+    "Voedselbos",
+    "Experimenteel"
+  ],
+  "intro": [
+    {
+      "p": "Coral Mush is een opvallende verschijning op de bosbodem. Met haar fijne, vertakte structuur doet deze witte koraalzwam denken aan een miniatuurkoraal uit de onderwaterwereld."
+    },
+    {
+      "p": "Deze bijzondere zwam hoort thuis in een natuurlijke bosomgeving. Bij GroMush onderzoeken we hoe we dergelijke minder bekende soorten een plaats kunnen geven binnen onze visie op biodiversiteit, voedselbossen en paddenstoelen."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Coral Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een vertakt vruchtlichaam met talrijke fijne zijtakken en karakteristieke kamvormige uiteinden. De kleur varieert van wit tot crème en soms licht okergeel."
+            ],
+            [
+              "Teelt & seizoen",
+              "Komt voor op humusrijke bosbodems, onder loofbomen en soms in naaldbossen. De vruchtlichamen verschijnen doorgaans in de zomer en herfst."
+            ],
+            [
+              "Smaak & textuur",
+              "De soort heeft een broze, tere structuur en een weinig uitgesproken smaak. Ze is vooral bijzonder door haar vorm en natuurlijke verschijning."
+            ],
+            [
+              "Teeltkarakter",
+              "Een bosgebonden soort waarvan de ecologie complexer is dan die van gewone houtzwammen. De mogelijke relatie met boomwortels maakt gecontroleerde teelt bijzonder uitdagend."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Experimenteel onderzoek in een natuurlijke bosomgeving. Geen gegarandeerde oogst of vaste beschikbaarheid."
+        },
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Niet opgenomen in het huidige GroMush-aanbod."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Vruchtlichaam",
+              "Koraalvormig en sterk vertakt"
+            ],
+            [
+              "Kleur",
+              "Wit tot crème"
+            ],
+            [
+              "Uiteinden",
+              "Kamvormig, fijn getand of gekroesd"
+            ],
+            [
+              "Hoogte",
+              "Doorgaans enkele centimeters"
+            ],
+            [
+              "Structuur",
+              "Teer en broos"
+            ],
+            [
+              "Groeiwijze",
+              "Alleenstaand of in groepjes op de bosbodem"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild en weinig uitgesproken"
+            ],
+            [
+              "Aroma",
+              "Nauwelijks uitgesproken"
+            ],
+            [
+              "Textuur",
+              "Broos en delicaat"
+            ],
+            [
+              "Culinaire waarde",
+              "Beperkt en niet het voornaamste kenmerk"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "other",
+      "title": "Van bos tot biodiversiteit",
+      "blocks": [
+        {
+          "p": "Coral Mush is vooral een fascinerende soort om te ontdekken. Haar bijzondere vorm maakt haar interessant voor natuurobservatie en mycologisch onderzoek."
+        },
+        {
+          "p": "Bij GroMush kijken we verder dan alleen de oogst. Ook de rol van schimmels in de bodem, hun relatie met bomen en hun bijdrage aan het bosecosysteem verdienen aandacht."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Een bijzondere soort om kennis mee te maken, maar momenteel niet als regulier culinair product aangeboden."
+            ],
+            [
+              "Voedselbosbouwers",
+              "Een interessante soort om de relatie tussen schimmels, bomen en bosbodems te bestuderen."
+            ],
+            [
+              "Speciaalzaken",
+              "Een bijzondere verschijning voor educatieve en mycologische doeleinden, niet voor reguliere verkoop als eetbare zwam."
+            ],
+            [
+              "MushLove community",
+              "Voor iedereen die de verborgen wereld van schimmels en hun rol in ecosystemen wil ontdekken."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "p": "Coral Mush maakt momenteel deel uit van onze experimentele interesse in buitenkweek en biodiversiteit."
+        },
+        {
+          "p": "Er is geen standaardteeltprotocol of betrouwbare commerciële productieplanning beschikbaar."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buitenonderzoek",
+      "blocks": [
+        {
+          "p": "*Clavulina coralloides* groeit voornamelijk op humusrijke bosbodems. De soort wordt vaak aangetroffen onder loofbomen en in sommige naaldbossen."
+        },
+        {
+          "p": "Voor GroMush ligt de uitdaging in het onderzoeken van geschikte bosbodems en de mogelijke relatie met aanwezige bomen."
+        },
+        {
+          "h": "Onderzoeksrichting"
+        },
+        {
+          "ul": [
+            "Locatie: natuurlijke bosbodem of voedselbos",
+            "Omgeving: humusrijk en voldoende vochtig",
+            "Standplaats: beschut, met strooisel en organisch bodemmateriaal",
+            "Onderzoek: aanwezigheid van geschikte bomen en bodemschimmels",
+            "Oogst: niet voorspelbaar of gegarandeerd"
+          ]
+        },
+        {
+          "p": "Het is belangrijk om te benadrukken dat het aanbrengen van hout, stro of substraat op zichzelf geen betrouwbare methode is om deze soort te kweken."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek de wereld van GroMush",
+      "blocks": [
+        {
+          "p": "Niet elke paddenstoel is bedoeld voor productie. Sommige soorten leren ons vooral hoe bijzonder de samenwerking tussen schimmels, bomen en bodem kan zijn."
+        }
+      ]
+    }
+  ]
+}

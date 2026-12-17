@@ -1,0 +1,456 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "De tropische blikvanger met een zalmroze kleur",
+  "intro": [
+    {
+      "p": "SALMON MUSH is een opvallende oesterzwam met een levendige zalmroze tot koraalroze kleur. Deze tropische soort groeit in karaktervolle trossen en brengt niet alleen kleur, maar ook een bijzonder culinair karakter naar de keuken."
+    },
+    {
+      "p": "In tegenstelling tot de klassieke grijze winteroesterzwam houdt SALMON MUSH van warmte. Dankzij haar snelle groei en uitgesproken uiterlijk is deze variëteit bijzonder interessant voor de warmere maanden en voor gecontroleerde binnenkweek."
+    },
+    {
+      "p": "Een kleurrijke verschijning voor chefs, creatieve koks en iedereen die graag buiten de klassieke paddenstoelensoorten denkt."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over salmon mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Opvallende zalmroze tot koraalroze hoeden die in compacte trossen groeien. De kleur is doorgaans het intensiefst bij jonge paddenstoelen."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een tropische, warmteminnende soort. Ideaal voor de zomermaanden en geschikt voor binnenkweek met gecontroleerde temperatuur."
+            ],
+            [
+              "Smaak & textuur",
+              "Een mild, hartig smaakprofiel met een relatief stevige structuur. De fijne hoeden kunnen bij het bakken mooi krokant worden."
+            ],
+            [
+              "Teeltkarakter",
+              "Een snelle groeier die goed gedijt op geschikt organisch substraat. Heeft tijdens de vruchtvorming warmte, hoge luchtvochtigheid en voldoende verse lucht nodig."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "p": "SALMON MUSH is van nature een zomerse paddenstoel. Bij GroMush kunnen we de productie binnen beter spreiden door de temperatuur gecontroleerd te regelen."
+        },
+        {
+          "table": [
+            [
+              "BINNENKWEEK",
+              "BUITENKWEEK"
+            ],
+            [
+              "JAARROND",
+              "ZOMER"
+            ],
+            [
+              "Klimaatgestuurde productie met voldoende warmte.",
+              "Natuurlijke teelt tijdens warme periodes, bij voorkeur van juni tot en met augustus."
+            ]
+          ]
+        },
+        {
+          "p": "De buitenkweek is afhankelijk van de temperatuur en het weer. Koude nachten kunnen de groei afremmen of beschadigen."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "SALMON MUSH herken je onmiddellijk aan haar opvallende kleur. De hoeden variëren van zacht zalmroze tot intens koraalroze."
+        },
+        {
+          "p": "De paddenstoelen groeien meestal in trossen. De hoeden zijn relatief dun en waaieren uit naarmate de zwam verder ontwikkelt."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Wetenschappelijke naam",
+              "*Pleurotus djamor*"
+            ],
+            [
+              "Nederlandse naam",
+              "Roze oesterzwam"
+            ],
+            [
+              "Kleur",
+              "Zalmroze tot koraalroze"
+            ],
+            [
+              "Groeiwijze",
+              "In trossen"
+            ],
+            [
+              "Hoed",
+              "Waaiervormig en relatief dun"
+            ],
+            [
+              "Groeikarakter",
+              "Snelgroeiend"
+            ],
+            [
+              "Klimaattype",
+              "Tropisch en warmteminnend"
+            ]
+          ]
+        },
+        {
+          "p": "De kleur kan variëren door leeftijd, temperatuur, licht en teeltomstandigheden. Bij het ouder worden kan de roze kleur lichter worden."
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "De roze oesterzwam heeft een mild en hartig smaakprofiel. Haar relatief fijne, stevige structuur maakt haar geschikt voor bereidingen waarbij de hoeden mooi kunnen bakken en krokant worden."
+        },
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Karakter"
+            ],
+            [
+              "Smaak",
+              "Mild en hartig"
+            ],
+            [
+              "Aroma",
+              "Subtiel, paddenstoelachtig"
+            ],
+            [
+              "Textuur",
+              "Stevig, relatief fijn"
+            ],
+            [
+              "Bereiding",
+              "Bakken, grillen en roosteren"
+            ],
+            [
+              "Culinaire rol",
+              "Bijgerecht, topping of plantaardig hoofdingrediënt"
+            ]
+          ]
+        },
+        {
+          "p": "Een belangrijk verschil met de klassieke grijze oesterzwam is de relatief korte houdbaarheid na de oogst. SALMON MUSH wordt daarom het best zo vers mogelijk verwerkt."
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "SALMON MUSH is een bijzonder interessante soort voor creatieve gerechten. Haar kleur maakt haar geschikt als opvallend accent, terwijl haar structuur zich goed leent voor bakken en roosteren."
+        },
+        {
+          "h": "Ideaal voor"
+        },
+        {
+          "ul": [
+            "Krokant gebakken roze oesterzwammen.",
+            "Plantaardige baconachtige bereidingen.",
+            "Toppings voor burgers en broodjes.",
+            "Aziatische wokgerechten.",
+            "Pasta's en risotto's.",
+            "Gegrilde trossen met kruiden en boter.",
+            "Gastronomische gerechten waarin kleur en presentatie belangrijk zijn."
+          ]
+        },
+        {
+          "tip": "Scheur de zwammen in kleinere stukken en bak ze in een hete pan met voldoende ruimte. Laat ze eerst goed kleuren en krokant worden. Werk af met een beetje boter, knoflook, peper en zout."
+        },
+        {
+          "p": "De roze kleur wordt tijdens het bakken doorgaans minder intens. Gebruik de zwam daarom ook als visueel accent in combinatie met andere kleurrijke ingrediënten."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush begint alles bij het mycelium: het netwerk van schimmeldraden dat de basis vormt van iedere paddenstoel."
+        },
+        {
+          "p": "SALMON MUSH heeft een uitgesproken warmteminnend karakter. Daarom stemmen we de teeltomgeving af op haar tropische oorsprong."
+        },
+        {
+          "h": "Ons teeltproces"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding"
+          ]
+        },
+        {
+          "p": "We bereiden een geschikt organisch substraat voor, bijvoorbeeld stro, en behandelen het om ongewenste organismen zoveel mogelijk te beperken."
+        },
+        {
+          "ol": [
+            "Inoculatie"
+          ]
+        },
+        {
+          "p": "Het voorbereide substraat wordt vermengd met het mycelium van *Pleurotus djamor*."
+        },
+        {
+          "ol": [
+            "Incubatie"
+          ]
+        },
+        {
+          "p": "Het mycelium groeit door het substraat en vormt een dicht netwerk van schimmeldraden. Deze soort groeit graag bij hogere temperaturen."
+        },
+        {
+          "ol": [
+            "Vruchtvorming"
+          ]
+        },
+        {
+          "p": "Met voldoende warmte, luchtvochtigheid, licht en verse lucht stimuleren we de vorming van de roze vruchtlichamen."
+        },
+        {
+          "ol": [
+            "Oogst"
+          ]
+        },
+        {
+          "p": "We oogsten de zwammen wanneer de hoeden voldoende ontwikkeld zijn, maar nog jong en stevig zijn."
+        },
+        {
+          "p": "Door de relatief korte houdbaarheid besteden we extra aandacht aan een goede planning tussen oogst en levering."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is salmon mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Een opvallende gastronomische variëteit voor chefs die graag met kleur, textuur en presentatie spelen. Ideaal voor creatieve seizoensgerechten en plantaardige menu's."
+            ],
+            [
+              "Grootkeukens",
+              "Een originele aanvulling op vegetarische en plantaardige gerechten. Vooral interessant wanneer je eens iets anders wilt aanbieden dan de klassieke oesterzwam."
+            ],
+            [
+              "Speciaalzaken",
+              "Een kleurrijke verschijning in het paddenstoelenschap. De opvallende roze kleur maakt SALMON MUSH meteen herkenbaar."
+            ],
+            [
+              "MushLove community",
+              "Ontdek hoe je deze bijzondere paddenstoel zelf kunt bereiden. Experimenteer met krokante bereidingen, verrassende combinaties en kleurrijke gerechten."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "p": "SALMON MUSH wordt zo vers mogelijk geoogst en aangeboden volgens de productie en beschikbaarheid."
+        },
+        {
+          "ul": [
+            "Minimale bestelling: 500 gram.",
+            "Horeca: levering op afspraak.",
+            "Particulieren: afhaling op afspraak.",
+            "Beschikbaarheid: afhankelijk van de oogst."
+          ]
+        },
+        {
+          "p": "Door de beperkte houdbaarheid is een goede afstemming tussen oogst en levering belangrijk."
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "SALMON MUSH is gevoeliger voor kwaliteitsverlies dan veel klassieke oesterzwammen."
+        },
+        {
+          "ul": [
+            "Bewaar de zwammen koel.",
+            "Gebruik bij voorkeur een papieren zak of een geventileerde verpakking.",
+            "Vermijd condensatie en afgesloten plastic.",
+            "Bewaar ze niet langer dan nodig.",
+            "Verwerk ze bij voorkeur zo snel mogelijk na aankoop."
+          ]
+        },
+        {
+          "p": "De roze oesterzwam heeft doorgaans een korte houdbaarheid. Plan daarom bij voorkeur een snelle verwerking na de oogst."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "SALMON MUSH hoeft niet geschild te worden."
+        },
+        {
+          "ul": [
+            "Verwijder eventuele resten van het substraat aan de voet.",
+            "Borstel vuil voorzichtig weg.",
+            "Verdeel grotere trossen in kleinere stukken.",
+            "Vermijd langdurig weken in water.",
+            "Bereid de zwammen bij voorkeur kort na het schoonmaken."
+          ]
+        },
+        {
+          "p": "Door hun relatief fijne structuur zijn de hoeden gemakkelijk te scheuren en te verdelen."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek & buitenkweek",
+      "blocks": [
+        {
+          "p": "SALMON MUSH is een tropische paddenstoel die warmte nodig heeft om goed te groeien. Dat maakt deze variëteit bijzonder geschikt voor de zomerproductie en voor een verwarmde, gecontroleerde kweekruimte."
+        },
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "p": "Tropische omstandigheden onder controle"
+        },
+        {
+          "p": "Binnen kunnen we de omstandigheden aanpassen aan de behoeften van *Pleurotus djamor*. Vooral de temperatuur is belangrijk: deze soort voelt zich veel beter in een warme kweekruimte dan klassieke winteroesterzwammen."
+        },
+        {
+          "h": "Teeltomgeving"
+        },
+        {
+          "ul": [
+            "Substraat: geschikt gepasteuriseerd stro of een ander geschikt lignocelluloserijk substraat.",
+            "Incubatie: ongeveer 24–30 °C als praktische richtwaarde.",
+            "Vruchtvorming: ongeveer 20–30 °C.",
+            "Luchtvochtigheid: ongeveer 85–90% tijdens de vruchtvorming.",
+            "Ventilatie: een ruime toevoer van verse lucht is noodzakelijk.",
+            "Licht: indirect licht ondersteunt een goede vruchtvorming."
+          ]
+        },
+        {
+          "p": "Deze waarden zijn algemene richtlijnen voor *Pleurotus djamor*. De optimale instellingen kunnen verschillen per stam, substraat en kweekinstallatie."
+        },
+        {
+          "h": "Waarom binnen kweken?"
+        },
+        {
+          "ul": [
+            "Productie mogelijk buiten het natuurlijke zomerseizoen.",
+            "Betere controle over temperatuur en luchtvochtigheid.",
+            "Minder afhankelijkheid van wisselende weersomstandigheden.",
+            "Mogelijkheid om de oogst beter af te stemmen op bestellingen."
+          ]
+        },
+        {
+          "h": "Buitenkweek"
+        },
+        {
+          "p": "Een zomerse paddenstoel voor warme omstandigheden"
+        },
+        {
+          "p": "In België is SALMON MUSH vooral geschikt voor buitenkweek tijdens warme periodes. Een beschutte, vochtige en goed verluchte omgeving is belangrijk."
+        },
+        {
+          "h": "Geschikt substraat"
+        },
+        {
+          "ul": [
+            "Gepasteuriseerd stro.",
+            "Geschikte houtchips.",
+            "Andere geschikte organische substraten."
+          ]
+        },
+        {
+          "p": "Voor deze tropische soort is buitenkweek op substraat in zakken of geschikte teeltblokken doorgaans praktischer dan klassieke houtstamteelt. Langdurige koude periodes kunnen het mycelium beschadigen."
+        },
+        {
+          "h": "Standplaats"
+        },
+        {
+          "ul": [
+            "Warme, beschutte plek.",
+            "Geen langdurige rechtstreekse middagzon.",
+            "Voldoende luchtcirculatie.",
+            "Bescherming tegen uitdroging.",
+            "Een vochtige omgeving zonder voortdurende waterverzadiging."
+          ]
+        },
+        {
+          "p": "Seizoen"
+        },
+        {
+          "p": "De beste natuurlijke periode in België is doorgaans de zomer, vooral juni tot en met augustus. In een warme lente of nazomer kan buitenkweek eventueel langer mogelijk zijn."
+        },
+        {
+          "p": "Eerste oogst"
+        },
+        {
+          "p": "Bij een goed ontwikkelde teeltblok kan de eerste oogst relatief snel volgen. Onder geschikte omstandigheden wordt bij sommige teeltmethodes binnen ongeveer twee à drie weken na inoculatie geoogst. De werkelijke duur is afhankelijk van de stam, het substraat en de omstandigheden."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere variëteiten",
+      "blocks": [
+        {
+          "p": "Binnen GroMush ontdek je oesterzwammen met elk hun eigen kleur, smaak en teeltseizoen."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush – gekweekt met aandacht",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in lokale productie, biodiversiteit en de veelzijdigheid van paddenstoelen."
+        },
+        {
+          "p": "Van klassieke oesterzwammen tot bijzondere tropische variëteiten: we brengen de wereld van fungi dichter bij de mensen."
+        },
+        {
+          "p": "We kweken met respect voor het natuurlijke ritme van de zwam, met aandacht voor kwaliteit, versheid en een korte keten."
+        },
+        {
+          "p": "GroMush – Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

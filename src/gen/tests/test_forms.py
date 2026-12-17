@@ -62,9 +62,9 @@ class ProefBoxPage(unittest.TestCase):
         self.assertIn("Voor horeca in onze leveringsregio", html)
 
     def test_options_from_data(self):  # towns and the varieties on offer come from data (R17, AD2)
-        self.edit("varieties", lambda vs: [v.update(in_range=False) for v in vs if v["key"] == "grijze"])
-        html = self.page()
-        self.assertNotIn("Grijze oesterzwam", html)
+        self.edit("varieties", lambda vs: [v.update(status="binnenkort") for v in vs if v.get("key") == "grijze"])
+        html = self.page()  # v2 S7: on offer = beschikbaar or beperkt (R4)
+        self.assertNotIn("Prince Mush", html)
         self.assertNotIn('id="chk-grijze"', html)
         self.assertIn('data-key="blauwe"', html)
         for town in ("Knokke-Heist", "Damme", "Sluis", "Brugge", "Blankenberge"):
@@ -121,9 +121,8 @@ class ProefBoxPage(unittest.TestCase):
         self.assertIn('<p class="box-status" aria-live="polite" aria-atomic="true" data-box-status hidden></p>', pick)
         self.assertIn('<p class="box-msg" aria-live="polite" data-box-msg></p>', pick)
         self.assertIn('<p class="err" id="err-soorten"></p>', pick)
-        keys = re.findall(r'<input type="checkbox" name="soorten" value="[^"]+" data-key="([a-z]+)"', pick)
-        varieties = [v for v in json.loads((self.data / "varieties.json").read_text(encoding="utf-8")) if v["in_range"]]
-        self.assertEqual(keys, [v["key"] for v in sorted(varieties, key=lambda v: v["nav_order"])])
+        slugs = re.findall(r'<input type="checkbox" name="soorten" value="[^"]+" data-key="[a-z-]+" data-slug="([a-z-]+)"', pick)
+        self.assertEqual(slugs, [v.slug for v in b.on_offer(b.load_data(self.data).varieties)])  # v2 S7: by status
 
     def test_only_varieties_on_offer(self):  # AC10: one place decides what is on offer (S7 switches it to the status)
         real = b.on_offer
@@ -139,8 +138,8 @@ class ProefBoxPage(unittest.TestCase):
         self.assertIn(f'data-note-label="Verrekening" data-note="{rule}"', html)
 
     def test_box_data_is_checked(self):  # AD28: a box needs every field and cannot hold more than is on offer
-        self.edit("forms", lambda f: f["forms"]["proefbox"]["boxes"]["items"][1].update(varieties=9))
-        with self.assertRaisesRegex(b.BuildError, "chef-discovery holds 9 varieties"):
+        self.edit("forms", lambda f: f["forms"]["proefbox"]["boxes"]["items"][1].update(varieties=99))
+        with self.assertRaisesRegex(b.BuildError, "chef-discovery holds 99 varieties"):
             self.page()
         self.edit("forms", lambda f: f["forms"]["proefbox"]["boxes"]["items"][1].pop("price_excl_vat"))
         with self.assertRaisesRegex(b.BuildError, "misses price_excl_vat"):

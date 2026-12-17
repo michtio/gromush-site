@@ -169,11 +169,12 @@ def make_jsonld(site, flags, towns, abs_url, image_url):
             out = Markup(out + _script(biz))
         return out
 
-    def jsonld_product(v):
-        """Product for a variety page: name, Latin name, taste sentence, photo, brand. Never offers or price."""
-        return _script({"@context": SCHEMA, "@type": "Product", "name": v.name, "alternateName": v.latin,
-                        "description": v.taste_sentence, "image": image_url(v.photo),
-                        "url": abs_url(f"/zwammen/{v.slug}/"), "brand": {"@id": org_id}})
+    def jsonld_product(v, description):
+        """Product for a variety page (v2 S8): sales name, common and Latin name, a line of its copy, photo, brand.
+        No offers: prices per kilo are shown on the page, not marked up as an Offer."""
+        return _script({"@context": SCHEMA, "@type": "Product", "name": v.sales_name,
+                        "alternateName": [v.common_name, v.latin], "description": description,
+                        "image": image_url(v.image), "url": abs_url(f"/zwammen/{v.slug}/"), "brand": {"@id": org_id}})
 
     def jsonld_recipe(r):
         """Recipe from recipes.json; only the fields the recipe actually has."""

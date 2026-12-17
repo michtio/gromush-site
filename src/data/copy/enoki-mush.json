@@ -1,0 +1,519 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Fijne witte steeltjes, kleine hoedjes en een knapperige beet",
+  "intro": [
+    {
+      "p": "ENOKI MUSH is een elegante paddenstoel met lange, fijne witte steeltjes en kleine ronde hoedjes. De compacte bundels hebben een verfijnde uitstraling en zijn bijzonder geliefd in de Japanse en Aziatische keuken."
+    },
+    {
+      "p": "De witte Enoki staat bekend om haar delicate smaak en knapperige textuur. Ze is een uitstekende aanvulling op ramen, noedelsoepen, wokgerechten en hotpot."
+    },
+    {
+      "p": "Haar typische lange, witte vorm ontstaat door een gecontroleerde teelt met weinig licht, aangepaste luchtverversing en een koele vruchtomgeving."
+    },
+    {
+      "p": "Een verfijnde paddenstoel die eenvoud en elegantie samenbrengt."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over enoki mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Lange, slanke witte steeltjes met kleine ronde hoedjes. De paddenstoelen groeien in compacte bundels."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een koelminnende soort die vooral geschikt is voor gecontroleerde binnenkweek. Buiten is de teelt minder voorspelbaar."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild en subtiel van smaak, met een fijne, knapperige beet. Bij verhitting behoudt Enoki haar karakteristieke structuur."
+            ],
+            [
+              "Teeltkarakter",
+              "Groeit op een gesteriliseerd hardhoutzaagselsubstraat. De typische witte vorm ontstaat door weinig licht en gecontroleerde groeiomstandigheden."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "p": "ENOKI MUSH kan bij gecontroleerde binnenkweek het hele jaar door worden geproduceerd. De buitenkweek van de witte commerciële vorm is minder geschikt en wordt niet als standaardproductiemethode beschouwd."
+        },
+        {
+          "table": [
+            [
+              "BINNENKWEEK",
+              "BUITENKWEEK"
+            ],
+            [
+              "JAARROND",
+              "EXPERIMENTEEL"
+            ],
+            [
+              "Gecontroleerde productie met koele vruchtvorming.",
+              "Mogelijk onderzoek op hout of geschikte teeltblokken, maar de typische witte handelsvorm is niet gegarandeerd."
+            ]
+          ]
+        },
+        {
+          "p": "De binnenkweek is de aangewezen methode voor een constante kwaliteit en de herkenbare lange, witte steeltjes."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "ENOKI MUSH heeft een heel eigen verschijning binnen de wereld van paddenstoelen."
+        },
+        {
+          "p": "De fijne witte steeltjes groeien dicht bij elkaar en eindigen in kleine ronde hoedjes. De lange vorm wordt bewust gestimuleerd tijdens de commerciële teelt."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Wetenschappelijke naam",
+              "*Flammulina filiformis*"
+            ],
+            [
+              "Nederlandse naam",
+              "Witte Enoki"
+            ],
+            [
+              "Japanse naam",
+              "Enokitake"
+            ],
+            [
+              "Kleur",
+              "Wit tot ivoorkleurig"
+            ],
+            [
+              "Hoed",
+              "Klein en rond"
+            ],
+            [
+              "Steel",
+              "Lang, fijn en slank"
+            ],
+            [
+              "Groeiwijze",
+              "Compacte bundels"
+            ],
+            [
+              "Structuur",
+              "Fijn en knapperig"
+            ]
+          ]
+        },
+        {
+          "p": "De wilde verwanten van Enoki kunnen een heel ander uiterlijk hebben, met donkerdere hoeden en kortere steeltjes. De witte commerciële vorm is het resultaat van specifieke teeltomstandigheden."
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "ENOKI MUSH heeft een subtiele smaak en een fijne, knapperige textuur. De kleine hoedjes en lange steeltjes zorgen samen voor een aangename beet."
+        },
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Karakter"
+            ],
+            [
+              "Smaak",
+              "Mild en subtiel"
+            ],
+            [
+              "Aroma",
+              "Licht aards"
+            ],
+            [
+              "Textuur",
+              "Knapperig en fijn"
+            ],
+            [
+              "Steel",
+              "Slank en beetvast"
+            ],
+            [
+              "Hoed",
+              "Klein en zacht"
+            ],
+            [
+              "Bereiding",
+              "Koken, wokken, bakken en stoven"
+            ]
+          ]
+        },
+        {
+          "p": "Enoki wordt vaak gebruikt om gerechten extra structuur te geven zonder de andere smaken te overheersen."
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "ENOKI MUSH is bijzonder geliefd in de Japanse en bredere Aziatische keuken. De fijne bundels geven gerechten een elegante uitstraling en combineren goed met bouillons, sauzen en groenten."
+        },
+        {
+          "h": "Ideaal voor"
+        },
+        {
+          "ul": [
+            "Japanse ramen en noedelsoepen.",
+            "Koreaanse en Japanse hotpot.",
+            "Wokgerechten met groenten.",
+            "Gebakken Enoki met sojasaus.",
+            "Tempura en krokante bereidingen.",
+            "Sushi- en rijstgerechten.",
+            "Gastronomische garnituren."
+          ]
+        },
+        {
+          "tip": "Snijd het onderste samengegroeide stukje van de bundel weg. Verdeel de steeltjes voorzichtig en voeg ze op het einde toe aan een hete bouillon of wokgerecht."
+        },
+        {
+          "p": "Zo behoud je de fijne structuur en de aangename beet."
+        },
+        {
+          "p": "BELANGRIJK: eet Enoki niet rauw. Verhit de paddenstoelen grondig voor consumptie. Dat is belangrijk voor de voedselveiligheid."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush begint alles bij het mycelium: het netwerk van schimmeldraden dat de basis vormt van iedere paddenstoel."
+        },
+        {
+          "p": "ENOKI MUSH vraagt een gespecialiseerde teeltmethode. De commerciële witte vorm wordt doorgaans geproduceerd in flessen of filterzakken met een gesteriliseerd hardhoutzaagselsubstraat."
+        },
+        {
+          "h": "Ons teeltproces"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding"
+          ]
+        },
+        {
+          "p": "We bereiden een geschikt hardhoutzaagselsubstraat voor, eventueel aangevuld met voedingsrijke bestanddelen zoals tarwezemelen."
+        },
+        {
+          "ol": [
+            "Sterilisatie"
+          ]
+        },
+        {
+          "p": "Het substraat wordt zorgvuldig gesteriliseerd om ongewenste micro-organismen zoveel mogelijk uit te schakelen."
+        },
+        {
+          "ol": [
+            "Inoculatie"
+          ]
+        },
+        {
+          "p": "Na afkoeling wordt het substraat onder hygiënische omstandigheden geïnoculeerd met het mycelium van *Flammulina filiformis*."
+        },
+        {
+          "ol": [
+            "Incubatie"
+          ]
+        },
+        {
+          "p": "Het mycelium groeit door het substraat bij gematigd warme temperaturen, doorgaans in een donkere omgeving."
+        },
+        {
+          "ol": [
+            "Initiatie van vruchtvorming"
+          ]
+        },
+        {
+          "p": "Na volledige doorgroei wordt de temperatuur verlaagd. De koelere omstandigheden stimuleren de vorming van jonge vruchtlichamen."
+        },
+        {
+          "ol": [
+            "Vormgeving"
+          ]
+        },
+        {
+          "p": "Door gecontroleerde lichtinval, luchtverversing en het gebruik van een kraag rond de groeibundel worden lange, rechte en witte steeltjes gestimuleerd."
+        },
+        {
+          "ol": [
+            "Oogst"
+          ]
+        },
+        {
+          "p": "We oogsten wanneer de steeltjes voldoende lang zijn en de kleine hoedjes nog compact blijven."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is enoki mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Een verfijnde paddenstoel voor chefs die graag met Aziatische smaken en bijzondere texturen werken. Ideaal voor ramen, hotpot, wokgerechten en gastronomische presentaties."
+            ],
+            [
+              "Grootkeukens",
+              "Een originele aanvulling op warme maaltijden, noedelgerechten en plantaardige menu's."
+            ],
+            [
+              "Speciaalzaken",
+              "Een herkenbare Aziatische specialiteit met een elegante uitstraling en een breed culinair toepassingsgebied."
+            ],
+            [
+              "MushLove community",
+              "Ontdek de veelzijdigheid van Enoki en experimenteer met Japanse kooktechnieken, bouillons en verrassende combinaties."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "p": "ENOKI MUSH wordt vers geoogst en aangeboden volgens de productie en beschikbaarheid."
+        },
+        {
+          "ul": [
+            "Minimale bestelling: 500 gram.",
+            "Horeca: levering op afspraak.",
+            "Particulieren: afhaling op afspraak.",
+            "Beschikbaarheid: afhankelijk van de oogst."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar ENOKI MUSH koel in de koelkast."
+        },
+        {
+          "ul": [
+            "Ideale bewaartemperatuur: ongeveer 2–4 °C.",
+            "Bewaar in een geschikte verpakking.",
+            "Vermijd condensatie en overtollig vocht.",
+            "Houd de bundels zo intact mogelijk tot gebruik.",
+            "Verwerk de paddenstoelen bij voorkeur zo vers mogelijk."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "ENOKI MUSH is eenvoudig schoon te maken."
+        },
+        {
+          "ul": [
+            "Snijd het onderste, samengegroeide deel van de bundel weg.",
+            "Verdeel de steeltjes voorzichtig.",
+            "Verwijder eventuele substraatrestjes.",
+            "Borstel vuil voorzichtig weg.",
+            "Vermijd langdurig weken in water."
+          ]
+        },
+        {
+          "p": "De fijne steeltjes kunnen in hun geheel worden bereid. Grondig verhitten is belangrijk voor consumptie."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek & buitenkweek",
+      "blocks": [
+        {
+          "p": "ENOKI MUSH is een koelminnende houtafbrekende paddenstoel. De bekende witte commerciële vorm vraagt echter specifieke teeltomstandigheden om haar lange, fijne steeltjes en kleine hoedjes te ontwikkelen."
+        },
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "p": "Gecontroleerde productie van witte Enoki"
+        },
+        {
+          "p": "De binnenkweek is de meest geschikte methode voor de witte commerciële Enoki. Er wordt doorgaans gewerkt met flessen of filterzakken gevuld met gesteriliseerd hardhoutzaagsel."
+        },
+        {
+          "h": "Substraat"
+        },
+        {
+          "ul": [
+            "Hardhoutzaagsel, bijvoorbeeld beuk of eik.",
+            "Aanvulling met tarwezemelen of rijstzemelen.",
+            "Vochtgehalte doorgaans ongeveer 58–65%.",
+            "Zorgvuldige sterilisatie vóór inoculatie."
+          ]
+        },
+        {
+          "h": "Teeltomgeving"
+        },
+        {
+          "table": [
+            [
+              "Teeltfase",
+              "Richttemperatuur"
+            ],
+            [
+              "Incubatie",
+              "18–25 °C"
+            ],
+            [
+              "Initiatie vruchtvorming",
+              "4–10 °C"
+            ],
+            [
+              "Vruchtvorming",
+              "8–16 °C"
+            ],
+            [
+              "Luchtvochtigheid vruchtvorming",
+              "85–95%"
+            ]
+          ]
+        },
+        {
+          "p": "Deze waarden zijn algemene richtlijnen. De precieze instellingen verschillen per stam en productiemethode."
+        },
+        {
+          "h": "Belangrijke aandachtspunten"
+        },
+        {
+          "ul": [
+            "Werk met gesteriliseerd hardhoutzaagsel.",
+            "Laat het mycelium volledig doorgroeien.",
+            "Stimuleer vruchtvorming met een sterke temperatuurdaling.",
+            "Houd de luchtvochtigheid hoog.",
+            "Gebruik weinig licht om de witte vorm te behouden.",
+            "Pas luchtverversing en CO₂ aan om de gewenste steellengte te verkrijgen.",
+            "Gebruik een geschikte kraag rond de bundels om de groei te begeleiden."
+          ]
+        },
+        {
+          "h": "Waarom binnen kweken?"
+        },
+        {
+          "ul": [
+            "Constante temperatuur en luchtvochtigheid.",
+            "Controle over kleur en steellengte.",
+            "Betere beheersing van de groeicyclus.",
+            "Productie mogelijk gedurende het hele jaar.",
+            "Geschikt voor een herkenbaar premiumproduct."
+          ]
+        },
+        {
+          "h": "Buitenkweek"
+        },
+        {
+          "p": "Natuurlijke groei op hout"
+        },
+        {
+          "p": "Enoki behoort tot de houtafbrekende paddenstoelen. Verwante vormen kunnen in de natuur op dood loofhout groeien en bij koudere temperaturen vruchtlichamen vormen."
+        },
+        {
+          "p": "De witte commerciële Enoki is echter niet dezelfde verschijningsvorm als de wilde, vaak donkergekleurde fluweelpootjes. De typische lange, witte handelsvorm wordt in de praktijk vooral binnen geproduceerd."
+        },
+        {
+          "h": "Mogelijke experimentele aanpak"
+        },
+        {
+          "ul": [
+            "Gebruik geschikte, verse loofhoutstammen.",
+            "Werk met correct geïdentificeerd en geschikt mycelium.",
+            "Plaats de stammen op een schaduwrijke, vochtige plek.",
+            "Bescherm tegen uitdroging en directe zon.",
+            "Geef het mycelium voldoende tijd om het hout te koloniseren."
+          ]
+        },
+        {
+          "p": "Geschikte houtsoorten"
+        },
+        {
+          "p": "Populier en andere geschikte loofhoutsoorten kunnen worden onderzocht, afhankelijk van de gebruikte stam en de beschikbare teeltinformatie."
+        },
+        {
+          "p": "Seizoen"
+        },
+        {
+          "p": "De natuurlijke vruchtvorming van buiten groeiende fluweelpootjes gebeurt vooral tijdens koelere periodes. In België zijn herfst en winter daarom de interessantste periodes om buiten te experimenteren."
+        },
+        {
+          "p": "Eerste oogst"
+        },
+        {
+          "p": "Bij houtteelt kan de kolonisatie vele maanden duren. Een eerste oogst na ongeveer zes tot tien maanden wordt in sommige teeltbeschrijvingen vermeld, maar is geen garantie voor iedere stam of locatie."
+        },
+        {
+          "p": "Belangrijk voor GroMush"
+        },
+        {
+          "p": "Voor de herkenbare witte Enoki raden we binnenkweek aan. Buiten kan je experimenteren met houtteelt van geschikte *Flammulina*-vormen, maar verwacht niet automatisch dezelfde lange, witte paddenstoelen als bij de commerciële binnenkweek."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere variëteiten",
+      "blocks": [
+        {
+          "p": "Binnen GroMush ontdek je verschillende paddenstoelen met elk hun eigen kleur, smaak en teeltkarakter."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush – gekweekt met aandacht",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in lokale productie, biodiversiteit en de veelzijdigheid van paddenstoelen."
+        },
+        {
+          "p": "Van klassieke oesterzwammen tot bijzondere gastronomische soorten: we brengen de wereld van fungi dichter bij de mensen."
+        },
+        {
+          "p": "We kweken met respect voor het natuurlijke ritme van de zwam, met aandacht voor kwaliteit, versheid en een korte keten."
+        },
+        {
+          "p": "GroMush – Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "_source": "productpagina-classic.pdf (22 Nov 2026), Pathfinder Mush (blocks 01-13); edits: see specs/2026-12-08-site-v2/edits-anthony.md",
+  "labels": [
+    "Binnenkweek",
+    "Buitenkweek"
+  ],
+  "bakstijlen": true,
+  "intro": [
+    "Pathfinder Mush is een bijzondere variëteit van de klassieke oesterzwam, met grote beige hoeden en opvallende trossen. De soort combineert een verfijnd uiterlijk met een zachte structuur en een subtiele, nootachtige smaak. Een interessante keuze voor chefs die graag met minder alledaagse oesterzwamvariëteiten werken."
+  ],
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Pathfinder Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Grote beige tot lichtbruine hoeden, vaak in royale trossen."
+            ],
+            [
+              "Teelt & seizoen",
+              "Geschikt voor binnenkweek op plantaardig substraat. Ook buiten te kweken op geschikt hout."
+            ],
+            [
+              "Smaak & textuur",
+              "Zachte, brede stelen met een fijne, licht amandelachtige smaak."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "Pathfinder Mush onderscheidt zich door haar grote, beige hoeden en brede, zachte stelen. De paddenstoelen groeien in opvallende bundels en hebben een elegante, natuurlijke uitstraling."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Vorm",
+              "Waaiervormige hoeden"
+            ],
+            [
+              "Kleur",
+              "Beige tot lichtbruin"
+            ],
+            [
+              "Groei",
+              "In bundels en trossen"
+            ],
+            [
+              "Steel",
+              "Breed en zacht"
+            ],
+            [
+              "Structuur",
+              "Fijn en soepel"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "De Pathfinder heeft een verfijnd smaakprofiel. De smaak wordt omschreven als licht nootachtig, met een subtiel amandelachtig accent. De zachte stelen maken haar bijzonder geschikt voor bereidingen waarbij de paddenstoel zelf centraal staat."
+        },
+        {
+          "table": [
+            [
+              "Smaakeigenschap",
+              "Profiel"
+            ],
+            [
+              "Smaak",
+              "Mild en licht nootachtig"
+            ],
+            [
+              "Aroma",
+              "Subtiel amandelachtig"
+            ],
+            [
+              "Textuur",
+              "Zacht en mals"
+            ],
+            [
+              "Bereiding",
+              "Bakken, grillen en stoven"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "In de keuken",
+      "blocks": [
+        {
+          "p": "Pathfinder Mush is veelzijdig inzetbaar:"
+        },
+        {
+          "ul": [
+            "Gebakken: in brede stukken, goudbruin gebakken in boter of olijfolie.",
+            "Gegrild: als opvallend vegetarisch hoofdcomponent.",
+            "In pasta en risotto: voor een zachte, aardse toets.",
+            "Bij visgerechten: als verfijnde begeleider.",
+            "In sauzen: combineert goed met room, look en verse kruiden."
+          ]
+        },
+        {
+          "tip": "Bak de hoeden en stelen samen in grote stukken. Zo behoud je de natuurlijke vorm en krijg je een mooi contrast tussen de zachte binnenkant en het gebakken oppervlak."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kwekerij tot keuken",
+      "blocks": [
+        {
+          "p": "De binnenkweek van Pathfinder Mush volgt de klassieke teeltcyclus van *Pleurotus ostreatus*:"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding – stro of een ander geschikt plantaardig materiaal wordt voorbereid en gepasteuriseerd.",
+            "Enten – het afgekoelde substraat wordt gemengd met graanbroed.",
+            "Incubatie – het mycelium groeit door het substraat en koloniseert het volledig.",
+            "Vruchtvorming – na kolonisatie worden de omstandigheden aangepast met onder meer voldoende verse lucht, licht en een geschikte temperatuur.",
+            "Oogst – de trossen worden geoogst wanneer de hoeden voldoende ontwikkeld zijn, maar nog mooi stevig staan."
+          ]
+        },
+        {
+          "p": "Bij klassieke *P. ostreatus*-teelt wordt vaak gerekend op ongeveer 12–21 dagen kolonisatie, gevolgd door enkele dagen voor knopvorming en verdere ontwikkeling. De totale duur varieert met stam, substraat en klimaat."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Interessant voor verschillende keukens",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs",
+              "De grote beige hoeden en zachte stelen geven gerechten een verfijnde uitstraling."
+            ],
+            [
+              "Grootkeukens",
+              "Een veelzijdige paddenstoel voor warme bereidingen, sauzen en vegetarische gerechten."
+            ],
+            [
+              "Speciaalwinkels",
+              "Een onderscheidende variëteit voor klanten die graag nieuwe soorten ontdekken."
+            ],
+            [
+              "MushLove community",
+              "Een mooie soort om thuis mee te experimenteren en nieuwe recepten te ontdekken."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Verpakking: vanaf 500 g",
+            "Variëteit: Pathfinder Mush",
+            "Nederlandse naam: Washington oesterzwam",
+            "Latijnse naam: *Pleurotus ostreatus*",
+            "Teelt: binnenkweek en buitenkweek",
+            "Levering horeca: op afspraak",
+            "Particulieren: afhaling via verkooppunt",
+            "Beschikbaarheid: afhankelijk van de oogst"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar Pathfinder Mush gekoeld in de koelkast, bij voorkeur in een ademende verpakking. Vermijd condens en afgesloten plastic zakken. Reinig de paddenstoelen pas vlak voor gebruik."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten substraat met een zacht borsteltje of keukenpapier. Indien nodig kan je ze kort afspoelen. Laat de paddenstoelen niet weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnen- en buitenkweek",
+      "blocks": [
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "p": "Pathfinder Mush kan binnen worden gekweekt op gepasteuriseerd plantaardig substraat, zoals stro. De temperatuur, luchtvochtigheid, luchtverversing en belichting worden tijdens de vruchtvorming gecontroleerd."
+        },
+        {
+          "h": "Richtwaarden voor klassieke *Pleurotus ostreatus*"
+        },
+        {
+          "table": [
+            [
+              "Teeltfase",
+              "Richtwaarde"
+            ],
+            [
+              "Incubatie",
+              "ongeveer 22–25 °C"
+            ],
+            [
+              "Knopvorming",
+              "ongeveer 10–15 °C"
+            ],
+            [
+              "Vruchtontwikkeling",
+              "ongeveer 10–21 °C"
+            ],
+            [
+              "Luchtvochtigheid vruchtkamer",
+              "ongeveer 85–95%"
+            ]
+          ]
+        },
+        {
+          "note": "Dit zijn algemene literatuurrichtwaarden voor *P. ostreatus*, geen gevalideerde instellingen voor de specifieke Pathfinder-stam."
+        },
+        {
+          "h": "Buitenkweek"
+        },
+        {
+          "p": "Ook op hout kan *Pleurotus ostreatus* worden gekweekt. Hiervoor worden geschikte loofhoutstammen geënt met broed. Het mycelium groeit vervolgens door het hout en kan later, bij geschikte vocht- en weersomstandigheden, paddenstoelen vormen."
+        },
+        {
+          "h": "Geschikt hout"
+        },
+        {
+          "ul": [
+            "Beuk",
+            "Wilg",
+            "Populier",
+            "Berk",
+            "Els"
+          ]
+        },
+        {
+          "h": "Timing en oogst"
+        },
+        {
+          "p": "Bij houtteelt moet je geduld hebben: de eerste oogst volgt doorgaans pas na ongeveer 1 à 2 jaar. Daarna kunnen de stammen gedurende meerdere jaren oogst opleveren. De vruchtvorming gebeurt vaak in de koelere maanden, afhankelijk van houtsoort, stamdiameter en weersomstandigheden. Dit zijn algemene richtlijnen voor oesterzwamteelt op hout, geen specifieke garantie voor Pathfinder Mush."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten",
+      "lead": "Ontdek ook onze andere oesterzwammen en bijzondere soorten binnen het GroMush-assortiment.",
+      "blocks": []
+    },
+    {
+      "role": "vision",
+      "title": "De GroMush-visie",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in de veelzijdigheid van paddenstoelen. Van vertrouwde klassiekers tot bijzondere variëteiten: we brengen nieuwe smaken, toepassingen en verhalen naar de keuken."
+        },
+        {
+          "p": "Ambachtelijk gekweekt. Met liefde voor zwammen."
+        }
+      ]
+    }
+  ]
+}

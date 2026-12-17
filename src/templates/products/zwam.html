@@ -1,232 +1,165 @@
 {% extends "layouts/base.html" %}
-{# Product page, template C (S11; PRD R2a, R3, R4, R14, R15, R16, R17, R40). One template, rendered by the build
-   (gen/build.py product_pages) at /zwammen/<slug>/ for every variety in the range, never for one with in_range false
-   (that path is the AD17 forward page). Context: variety (one entry of varieties.json).
-   Sections in R14 order, each marked data-section for tools/check_sections.py (AC16):
-   hero, intro, smaak, tijdlijn, kweker, keuken, voor-wie, product, bewaren, andere, slot.
-   Copy: the canonical fields (R4: name, latin, taste_words, taste_sentence, pips) and variety.page (Anthony's
-   product briefs, content-inventory 2.8 to 2.13, sentences that contradict the Q10 taste table left out); the shared
-   blocks below are the master copy of the Gele brief (2.8), the same on every page. A field a variety does not have
-   hides its block (R3): page.kitchen, quote, kitchen_text, highlight, profile_title (falls back to the Gele title).
-   Colour (R15): the variety colour reaches only the hero plate's edge, the stat pips and the other varieties' own
-   cards; witte takes its darker stand-ins (witte-edge, pip-witte) as on the flip card. No price, ever (R3). #}
-{% block title %}{{ variety.name }}: {{ ", ".join(w.lower() for w in variety.taste_words) }} · {{ site.name }}{% endblock %}
-{% block description %}{{ variety.name }} ({{ variety.latin }}), vers van {{ site.name }} uit {{ site.municipality }}. {{ variety.page.hero_title }} Bestel voor thuis of vraag als horecazaak een ProefBox aan.{% endblock %}
+{# Product page v2 (plan S8; PRD R4, R6, R12a, R16, R16b, R16c, R16d). One template, rendered by the build
+   (gen/build.py product_pages) at /zwammen/<slug>/ for EVERY variety in varieties.json. Context: variety (the
+   catalogue entry: sales name, common and Latin name, tier, growing, price, status, season, shelf life, image) and
+   copy (src/data/copy/<slug>.json: Anthony's product page in his section order, cleaned per R16 and R16b).
+   Structure, after Anthony's product docs (10 Dec): hero (name, status, intro, photo, status card), his numbered
+   sections (Alles over, Beschikbaarheid, Uiterlijk, Smaakprofiel, In de keuken, Van kwekerij tot keuken, Voor wie,
+   Bestellen, Bewaren, Schoonmaken, Binnen- en buitenkweek), the other varieties of the tier, his closing vision.
+   Prices only from the build (price_incl / price_excl, v2 R6, R7): consumer price incl. VAT first, excl. VAT for
+   horeca second. Orderable (beschikbaar, beperkt): price, season, shelf life and the "Zet op mijn pre-order" toggle
+   slot (hidden; S9 wires and shows it, AD22) plus the current order route. binnenkort: the status label (with its
+   status_note), no price, no toggle, and the "Laat me weten" mailto request (R12a). The "niet rauw" note (R16d) sits
+   in the first kitchen section, or in the order section when the variety has none. Sections carry data-section. #}
+{% block title %}{{ variety.sales_name }} ({{ variety.common_name }}) · {{ site.name }}{% endblock %}
+{% block description %}{{ variety.sales_name }}, {{ variety.common_name[0].lower() + variety.common_name[1:] }} ({{ variety.latin }}) uit de {{ tier_name }}-reeks van {{ site.name }}, lokaal gekweekt. {% if ok %}{{ price_incl(variety) }} per kg incl. btw.{% else %}Binnenkort: laat je verwittigen wanneer ze er is.{% endif %}{% endblock %}
 {% block head %}
-{{{ og_image(variety.photo) }}}
-{{{ jsonld_product(variety) }}}
+<link rel="stylesheet" href="{{ url('/css/product.css') }}">
+{{{ og_image(variety.image) }}}
+{{{ jsonld_product(variety, plain_text(copy.get("tagline") or (copy.intro[0].p if copy.intro and "p" in copy.intro[0] else variety.common_name))) }}}
 {% endblock %}
 {% block main %}
-{% set p = variety.page %}
-{% set others = [v for v in varieties if v.key != variety.key] %}
+{% set intro = copy.intro %}
+{% set main_sections = [s for s in copy.sections if s.role not in ("others", "vision")] %}
+{% set has_order = any(s.role == "order" for s in main_sections) %}
+{% set kitchen_titles = [s.title for s in main_sections if s.role == "kitchen"] %}
+{% set first_kitchen = kitchen_titles[0] if kitchen_titles else None %}
+{% set others_lead = ([b.p for s in copy.sections if s.role == "others" for b in s.blocks if "p" in b] + [None])[0] %}
+{% set others = [v for v in catalogue if v.tier == variety.tier and v.slug != variety.slug] %}
 {% set order_path = '/contact/?reden=bestelling-thuis&soort=' + variety.slug + '#formulier' %}
-{% set proefbox_path = '/proefbox/?soort=' + variety.key + '#formulier' %}
-{% set order_label = 'Bestel ' + p.plural %}
-{% set proefbox_label = 'Vraag je ProefBox aan' %}
-{% set audiences = dict((a.key, a) for a in data.audiences) %}
-<div class="zw zw--{{ variety.key }}" data-template="product" data-product="{{ variety.key }}" style="--accent:var({{ variety.accent }});--accent-tint:var({{ variety.tint }})">
+{% set raw_note = "Niet rauw eten: verhit " + variety.sales_name + " altijd goed voor je ze eet of verwerkt." %}
+<div class="pd pd--{{ variety.tier }}" data-template="product" data-product="{{ variety.slug }}" data-status="{{ variety.status }}">
 
-<section class="section zw-hero" data-section="hero" aria-labelledby="zw-title">
-  <div class="wrap zw-hero-grid">
-    <div class="zw-hero-text">
+<section class="section pd-hero" data-section="hero" aria-labelledby="pd-title">
+  <div class="wrap pd-hero-grid">
+    <div class="pd-hero-text">
       <nav class="crumbs" aria-label="Kruimelpad">
         <ol>
           <li><a href="{{ url('/zwammen/') }}">Zwammen</a></li>
-          <li><span aria-current="page">{{ variety.name }}</span></li>
+          <li><span aria-current="page">{{ variety.sales_name }}</span></li>
         </ol>
       </nav>
-      <h1 id="zw-title">{{ variety.name }}</h1>
-      <p class="zw-latin" lang="la">{{ variety.latin }}</p>
-      <p class="zw-slogan">{{ p.hero_title }}</p>
-      <p class="lede">Ambachtelijk en vers, rechtstreeks van {{ site.name }} in {{ site.municipality }}. Voor jouw keuken.</p>
-      <div class="zw-actions">
-        <a class="btn-primary" href="{{ url(order_path) }}">{{ order_label }}</a>
-        <a class="btn-second" href="{{ url(proefbox_path) }}">{{ proefbox_label }}</a>
-      </div>
-      <p class="zw-action-note">De ProefBox is er voor horeca in onze leveringsregio. Kook je thuis, dan haal je je bestelling af.</p>
-    </div>
-    <figure class="zw-plate">
-      {{ picture(variety.photo, sizes="(min-width: 1440px) 520px, (min-width: 900px) 36vw, min(92vw, 30rem)", loading="eager") }}
-    </figure>
-    <ul class="zw-usps" aria-label="Waarom GroMush">
-      <li><strong>Lokaal gekweekt</strong> <span>In {{ site.municipality }}</span></li>
-      <li><strong>Vers geoogst</strong> <span>Rechtstreeks uit onze kwekerij</span></li>
-      <li><strong>Ambachtelijk</strong> <span>Met zorg gekweekt</span></li>
-      <li><strong>Korte keten</strong> <span>Van kweker naar keuken</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section zw-intro" data-section="intro" aria-labelledby="zw-intro-title">
-  <div class="wrap zw-intro-grid">
-    <div class="zw-cutout">{{ picture(variety.cutout, sizes="(min-width: 900px) 40vw, min(86vw, 30rem)", decorative=True) }}</div>
-    <div>
-      <h2 id="zw-intro-title">{{ p.intro_title }}</h2>
-      <p class="zw-intro-text">{{ p.intro_text }}</p>
-      <dl class="zw-traits">
-        <div><dt>Smaak</dt><dd>{{ ", ".join([variety.taste_words[0]] + [w.lower() for w in variety.taste_words[1:]]) }}</dd></div>
-        <div><dt>Uiterlijk</dt><dd>{{ p.appearance }}</dd></div>
-{% if p.get("kitchen") %}
-        <div><dt>Keuken</dt><dd>{{ p.kitchen }}</dd></div>
-{% endif %}
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="section zw-profile" data-section="smaak" aria-labelledby="zw-smaak-title">
-  <div class="wrap zw-profile-grid">
-    <div>
-      <h2 id="zw-smaak-title">{{ p.get("profile_title") or "Hoe smaakt hij?" }}</h2>
-      <p class="lede">{{ variety.taste_sentence }}</p>
-{% if p.get("quote") %}
-      <blockquote class="zw-quote"><p>“{{ p.quote }}”</p></blockquote>
-{% endif %}
-    </div>
-    <div class="zw-card">
-      <p class="zw-card-name">{{ variety.name }}</p>
-      <p class="zw-card-words">{{ " · ".join(variety.taste_words) }}</p>
-{% include "partials/pips.html" with {"variety": variety} %}
-      <p class="zw-card-note">{{ t('card_note') }}</p>
-    </div>
-  </div>
-</section>
-
-<section class="section zw-steps" data-section="tijdlijn" aria-labelledby="zw-tijdlijn-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="zw-tijdlijn-title">Van kwekerij tot keuken</h2>
-      <p class="lede">Lokaal gekweekt. Lokaal verbonden.</p>
-    </div>
-    <div class="zw-steps-wrap">
-      <svg class="zw-steps-line" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 22C150 8 260 34 400 20S640 8 800 24 1050 34 1192 18"/></svg>
-      <ol class="zw-step-list">
-{% for title, text in zip(["Groeien", "Vruchten", "Oogsten", "Leveren"], p.timeline) %}
-        <li><span class="zw-step-num" aria-hidden="true">{{ "%02d" % loop.index }}</span><h3>{{ title }}</h3><p>{{ text }}</p></li>
+      <ul class="pd-labels" aria-label="Kenmerken">
+        <li class="pd-label pd-label--tier">{{ tier_name }}</li>
+{% for g in variety.growing %}
+        <li class="pd-label">{{ cat.growing[g] }}</li>
 {% endfor %}
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="section zw-kweker" data-section="kweker" aria-labelledby="zw-kweker-title">
-  <div class="wrap zw-kweker-grid">
-    {{ picture("anthony-krat", cls="zw-kweker-photo", sizes="(min-width: 1440px) 500px, (min-width: 900px) 36vw, min(92vw, 34rem)") }}
-    <div>
-      <h2 id="zw-kweker-title">{{ site.name }}: lokaal gekweekt, met passie en vakmanschap</h2>
-      <p class="zw-story">{{ site.name }} is een kleinschalige kwekerij waar we met veel zorg onze oesterzwammen kweken. Kwaliteit, duurzaamheid en een korte keten staan bij ons centraal. We geloven in de kracht van lokaal en de puurheid van een natuurlijk product.</p>
-      <figure class="zw-kweker-quote">
-        <blockquote><p>“We willen mensen laten genieten van eerlijke, kwaliteitsvolle oesterzwammen, rechtstreeks van bij ons.”</p></blockquote>
-        <figcaption>{{ site.name }}</figcaption>
-      </figure>
-{% include "partials/button.html" with {"label": "Lees meer over onze kwekerij", "path": "/kwekerij/", "kind": "link"} %}
-    </div>
-  </div>
-</section>
-
-<section class="section zw-kitchen" data-section="keuken" aria-labelledby="zw-keuken-title">
-  <div class="wrap zw-kitchen-grid">
-    <div>
-      <h2 id="zw-keuken-title">{{ variety.name }} in de keuken</h2>
-{% if p.get("kitchen_text") %}
-      <p class="zw-kitchen-text">{{ p.kitchen_text }}</p>
+{% for label in copy.get("labels", []) %}
+{% if label.lower() not in ("binnenkweek", "buitenkweek", tier_name.lower()) %}
+        <li class="pd-label">{{ label }}</li>
 {% endif %}
-      <h3 class="zw-uses-title">Perfect voor:</h3>
-{% if any(u.get("text") for u in p.uses) %}
-      <dl class="zw-uses zw-uses--tiles">
-{% for u in p.uses %}
-        <div><dt>{{ u.label }}</dt><dd>{{ u.get("text", "") }}</dd></div>
-{% endfor %}
-      </dl>
-{% else %}
-      <ul class="zw-uses">
-{% for u in p.uses %}
-        <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#i-tick"/></svg>{{ u.label }}</li>
 {% endfor %}
       </ul>
+      <h1 id="pd-title">{{ variety.sales_name }}</h1>
+      <p class="pd-names">{{ variety.common_name }} · <em lang="la">{{ variety.latin }}</em></p>
+      <p class="pd-status pd-status--{{ variety.status }}" data-status-label>{{ status_label }}</p>
+{% if copy.get("tagline") %}
+      <p class="pd-tagline">{{ rich(copy.tagline) }}</p>
 {% endif %}
-{% include "partials/button.html" with {"label": "Bekijk meer inspiratie", "path": "/in-de-keuken/", "kind": "link"} %}
-    </div>
-    <div class="zw-kitchen-media">
-{% include "partials/coupon.html" with {"image": p.kitchen_image, "sizes": "(min-width: 1440px) 560px, (min-width: 900px) 40vw, 92vw"} %}
-{% if p.get("highlight") %}
-      <div class="zw-highlight">
-        <p class="zw-highlight-title">{{ p.highlight.title }}</p>
-{% if p.highlight.get("text") %}
-        <p>{{ p.highlight.text }}</p>
-{% endif %}
+      <div class="pd-intro">
+{% include "partials/copy_blocks.html" with {"blocks": intro} %}
       </div>
-{% endif %}
+      <p class="pd-origin">Lokaal gekweekt door {{ site.name }}{% if variety.growing == ["binnen"] %} in {{ site.municipality }}{% endif %}.</p>
     </div>
-  </div>
-</section>
-
-<section class="section grid-paper zw-who" data-section="voor-wie" aria-labelledby="zw-wie-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="zw-wie-title">{{ p.who_title }}</h2>
-    </div>
-    <div class="zw-who-grid">
-{% for key, name, audience_key in [("chefs", "Chefs", "chefs"), ("thuis", "Thuiskeuken", "thuis"), ("vegetarisch", "Vegetarische keuken", None)] %}
-{% if p.who.get(key) %}
-      <article class="version">
-        <div class="version-head"><span class="view-letter" aria-hidden="true">{{ "ABC"[loop.index0] }}</span><h3>{{ name }}</h3></div>
-        <p>{{ p.who[key] }}</p>
-{% if audience_key and audience_key in audiences %}
-        <a class="link-action" href="{{ url(audiences[audience_key].path) }}"><span>{{ audiences[audience_key].card.explore }}</span> <svg class="icon" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+    <div class="pd-hero-side">
+      <figure class="pd-photo">
+        {{ picture(variety.image, sizes="(min-width: 1440px) 560px, (min-width: 900px) 40vw, 92vw", loading="eager") }}
+      </figure>
+      <div class="pd-card">
+{% if ok %}
+        <p class="pd-price" data-price><span class="pd-price-amount">{{ price_incl(variety) }}</span> per kg <span class="pd-price-vat">incl. btw</span></p>
+        <p class="pd-price-pro">Horeca: {{ price_excl(variety) }} per kg excl. btw</p>
+{% else %}
+        <p class="pd-card-status">{{ status_label }}</p>
+        <p class="pd-card-text">Nog niet te bestellen. Laat je naam achter en Anthony laat je weten wanneer {{ variety.sales_name }} er is.</p>
 {% endif %}
-      </article>
+        <dl class="pd-card-facts">
+{% for g in ("binnen", "buiten") %}
+{% if variety.season.get(g) %}
+          <div><dt>{{ cat.growing[g] }}</dt><dd>{{ variety.season[g] }}</dd></div>
 {% endif %}
 {% endfor %}
+{% if variety.get("shelf_life") %}
+          <div><dt>Houdbaarheid</dt><dd>{{ variety.shelf_life }}</dd></div>
+{% endif %}
+        </dl>
+        <a class="{{ 'btn-primary' if ok else 'btn-second' }} pd-card-action" href="#bestellen">{{ "Bestellen" if ok else "Laat me weten wanneer ze er is" }}</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section zw-product" data-section="product" aria-labelledby="zw-product-title">
-  <div class="wrap zw-product-grid">
-    <div>
-      <h2 id="zw-product-title">Beschikbaar bij {{ site.name }}</h2>
-      <p class="zw-product-name">{{ variety.name }}</p>
-      <p>Vers gekweekt in België.</p>
-      <dl class="zw-facts">
-        <div><dt>Verpakking</dt><dd>{{ t('card_packs') }}</dd></div>
-        <div><dt>Beschikbaarheid</dt><dd>Volgens oogst en seizoen.</dd></div>
-        <div><dt>Herkomst</dt><dd>{{ site.name }}, {{ site.municipality }}</dd></div>
-        <div><dt>Voor horeca</dt><dd>Voor horeca en professionele keukens is levering binnen onze lokale regio mogelijk.</dd></div>
-        <div><dt>Voor thuis</dt><dd>Je haalt je bestelling af. Anthony bevestigt persoonlijk wanneer en waar; de oogstdagen wisselen.</dd></div>
-      </dl>
+{% for s in main_sections %}
+{% if s.role == "order" and s.title == [x.title for x in main_sections if x.role == "order"][0] %}
+{% include "partials/product_order.html" with {"variety": variety, "ok": ok, "status_label": status_label, "section": s, "number": loop.index, "order_path": order_path, "raw_note": raw_note if not first_kitchen else None} %}
+{% else %}
+<section class="section pd-sec pd-sec--{{ s.role }}" data-section="{{ s.role }}" aria-labelledby="pd-s{{ loop.index }}">
+  <div class="wrap pd-sec-grid">
+    <div class="pd-sec-head">
+      <p class="pd-num" aria-hidden="true">{{ "%02d" % loop.index }}</p>
+      <h2 id="pd-s{{ loop.index }}">{{ rich(s.title) }}</h2>
+{% if s.get("lead") %}
+      <p class="pd-lead">{{ rich(s.lead) }}</p>
+{% endif %}
     </div>
-{% include "partials/slip.html" with {"primary": {"label": order_label, "path": order_path}, "second": {"label": proefbox_label, "path": proefbox_path}} %}
+    <div class="pd-sec-body">
+{% include "partials/copy_blocks.html" with {"blocks": s.blocks} %}
+{% if s.role == "kitchen" and s.title == first_kitchen %}
+      <p class="pd-raw" data-raw-note>{{ raw_note }}</p>
+{% endif %}
+    </div>
   </div>
 </section>
-
-<section class="section zw-store" data-section="bewaren" aria-labelledby="zw-bewaren-title">
-  <div class="wrap zw-store-grid">
-    <div>
-      <h2 id="zw-bewaren-title">Zo bewaar je ze het best</h2>
-      <p>Bewaar oesterzwammen gekoeld en gebruik ze bij voorkeur zo vers mogelijk.</p>
-    </div>
-{% include "partials/paper_note.html" with {"title": "Tip van " + site.name, "text": "Bewaar ze niet luchtdicht afgesloten wanneer er veel condens kan ontstaan. Een ademende verpakking helpt de kwaliteit te behouden."} %}
-  </div>
-</section>
-
-{% if others %}
-<section class="section zw-others" data-section="andere" aria-labelledby="zw-andere-title">
-  <div class="wrap">
-    <div class="zw-others-head">
-      <h2 id="zw-andere-title">Ontdek onze andere oesterzwammen</h2>
-{% include "partials/button.html" with {"label": "Bekijk alle soorten", "path": "/zwammen/", "kind": "link"} %}
-    </div>
-    <ul class="zw-other-list">
-{% for v in others %}
-      <li><a class="zw-other zw-other--{{ v.key }}" href="{{ url('/zwammen/' + v.slug + '/') }}" style="--accent:var({{ v.accent }})">{{ picture(v.cutout, cls="zw-other-cutout", sizes="(min-width: 1100px) 220px, 200px", decorative=True) }}<span class="zw-other-name">{{ v.name }}</span><span class="zw-other-words">{{ " · ".join(v.taste_words) }}</span></a></li>
+{% if s.role == "kitchen" and s.title == first_kitchen and copy.get("bakstijlen") %}
+<section class="section pd-bak" data-section="bakstijlen" aria-labelledby="pd-bak-title">
+  <div class="wrap pd-bak-inner">
+    <h2 id="pd-bak-title">Zo bak je paddenstoelen op hun best</h2>
+    <p class="pd-lead">Ontdek onze favoriete bakstijlen</p>
+    <ul class="pd-bak-list">
+{% for style in ["Krokant gebakken", "Sappig in sauzen & pasta", "Gastronomisch op je bord", "Goudbruin gegrild", "Verrassend in warme gerechten"] %}
+      <li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#i-tick"/></svg>{{ style }}</li>
 {% endfor %}
     </ul>
+{% include "partials/button.html" with {"label": "Naar In de keuken", "path": "/in-de-keuken/", "kind": "link"} %}
+  </div>
+</section>
+{% endif %}
+{% endif %}
+{% endfor %}
+{% if not has_order %}
+{% include "partials/product_order.html" with {"variety": variety, "ok": ok, "status_label": status_label, "section": None, "number": len(main_sections) + 1, "order_path": order_path, "raw_note": raw_note if not first_kitchen else None} %}
+{% endif %}
+
+{% if others %}
+<section class="section pd-others" data-section="andere" aria-labelledby="pd-andere-title">
+  <div class="wrap">
+    <div class="pd-others-head">
+      <h2 id="pd-andere-title">Andere {{ tier_name }}-soorten</h2>
+{% if others_lead %}
+      <p class="pd-lead">{{ rich(others_lead) }}</p>
+{% endif %}
+    </div>
+    <ul class="pd-other-list">
+{% for v in others %}
+      <li><a class="pd-other" href="{{ url('/zwammen/' + v.slug + '/') }}">{{ picture(v.image, cls="pd-other-img", sizes="(min-width: 1100px) 200px, 40vw", loading="lazy", decorative=True) }}<span class="pd-other-name">{{ v.sales_name }}</span><span class="pd-other-meta">{{ v.common_name }} · {{ cat.statuses[v.status] }}</span></a></li>
+{% endfor %}
+    </ul>
+{% include "partials/button.html" with {"label": "Bekijk alle zwammen", "path": "/zwammen/", "kind": "link"} %}
   </div>
 </section>
 {% endif %}
 
-{% include "partials/closing_banner.html" with {"section": "slot", "id": "zw-slot-title", "title": "Van onze kwekerij naar jouw bord.", "text": "Geen lange keten. Geen onnodige tussenstappen. Gewoon verse paddenstoelen, lokaal gekweekt.", "action": {"label": order_label, "path": order_path}, "link": {"label": "Ontdek " + site.name, "path": "/kwekerij/"}} %}
+{% set vision = [s for s in copy.sections if s.role == "vision"] %}
+{% if vision %}
+<section class="section pd-vision" data-section="visie" aria-labelledby="pd-visie-title">
+  <div class="wrap pd-vision-inner">
+    <h2 id="pd-visie-title">{{ rich(vision[0].title) }}</h2>
+{% for s in vision %}
+{% include "partials/copy_blocks.html" with {"blocks": s.blocks} %}
+{% endfor %}
+  </div>
+</section>
+{% endif %}
 
 </div>
 {% endblock %}

@@ -1,0 +1,341 @@
+{
+  "_source": "productpagina-classic.pdf (22 Nov 2026), FLORIDA Mush (blocks 1-14); edits: see specs/2026-12-08-site-v2/edits-anthony.md",
+  "labels": [
+    "Binnenkweek",
+    "Buitenkweek"
+  ],
+  "bakstijlen": true,
+  "intro": [
+    "FLORIDA Mush is een lichtgekleurde oesterzwam die bekendstaat om haar snelle groei, hoge productiviteit en zachte, veelzijdige karakter. Ze is bijzonder geschikt voor gecontroleerde binnenteelt en commerciële productie."
+  ],
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over FLORIDA Mush",
+      "lead": "Amerikaanse oesterzwam – commercieel bekend als *Pleurotus florida*",
+      "blocks": [
+        {
+          "p": "Een productieve oesterzwam met een lichte kleur en een zachte, aangename structuur. De Florida-variant wordt traditioneel geassocieerd met warmere teeltomstandigheden en is daardoor interessant voor productie in een gecontroleerde kweekruimte."
+        },
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Lichtgekleurde hoeden die variëren van wit tot crème. De hoeden hebben een waaiervormige uitstraling en groeien vaak in overlappende trossen."
+            ],
+            [
+              "Teelt & seizoen",
+              "FLORIDA Mush wordt binnen gekweekt op gepasteuriseerd stro. Door de gecontroleerde omstandigheden kan de productie het hele jaar doorgaan."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild en aangenaam van smaak, met een zachte maar stevige structuur. Geschikt voor uiteenlopende warme bereidingen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Het uiterlijk van FLORIDA Mush",
+      "lead": "Een lichte verschijning met een natuurlijke vorm.",
+      "blocks": [
+        {
+          "ul": [
+            "Hoed: waaiervormig tot schelpvormig.",
+            "Kleur: wit tot licht crème.",
+            "Plaatjes: lichtgekleurd en aflopend naar de steel.",
+            "Steel: kort tot zijdelings geplaatst.",
+            "Groeiwijze: in groepen of overlappende trossen."
+          ]
+        },
+        {
+          "p": "De uiteindelijke kleur en vorm zijn afhankelijk van de gebruikte commerciële stam, temperatuur, licht en luchtvochtigheid."
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Hoe smaakt hij?",
+      "lead": "Mild, veelzijdig en aangenaam.",
+      "blocks": [
+        {
+          "p": "FLORIDA Mush heeft een subtiele paddenstoelensmaak en een zachte, vlezige structuur."
+        },
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild"
+            ],
+            [
+              "Textuur",
+              "Zacht en stevig"
+            ],
+            [
+              "Aroma",
+              "Subtiel"
+            ],
+            [
+              "Umami",
+              "Aangenaam"
+            ],
+            [
+              "Keukengebruik",
+              "Veelzijdig"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Gebruik in de keuken",
+      "lead": "Een veelzijdige zwam voor elke keuken.",
+      "blocks": [
+        {
+          "ul": [
+            "Gebakken met look en verse kruiden.",
+            "In pasta's en risotto.",
+            "Gegrild als bijgerecht.",
+            "In vegetarische wokgerechten.",
+            "Als vleesvervanger in warme bereidingen.",
+            "In soepen en hartige sauzen."
+          ]
+        },
+        {
+          "tip": "Bak de zwammen op voldoende hoge temperatuur zodat ze mooi goudbruin kleuren en hun structuur behouden."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kwekerij tot keuken",
+      "lead": "Van mycelium tot een verse oogst.",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Substraat",
+              "Een geschikte voedingsbodem, bijvoorbeeld gepasteuriseerd stro, vormt de basis."
+            ],
+            [
+              "Enten",
+              "Het substraat wordt ingeënt met het mycelium van FLORIDA Mush."
+            ],
+            [
+              "Incubatie",
+              "Het mycelium groeit door het substraat en vormt een volledig gekoloniseerde voedingsbodem."
+            ],
+            [
+              "Vruchtvorming",
+              "De omstandigheden worden aangepast om de eerste paddenstoelen te laten verschijnen."
+            ],
+            [
+              "Oogsten",
+              "De trossen worden geoogst wanneer de hoeden voldoende ontwikkeld zijn."
+            ],
+            [
+              "Vers aanbieden",
+              "Na de oogst worden de paddenstoelen gekoeld en klaargemaakt voor distributie."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "FLORIDA Mush in de keuken",
+      "lead": "Voor iedere keuken die houdt van veelzijdigheid.",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs",
+              "Een veelzijdige paddenstoel voor warme bereidingen, creatieve smaakcombinaties en gastronomische gerechten."
+            ],
+            [
+              "Grootkeukens",
+              "Een interessant ingrediënt voor dagelijkse maaltijden, vegetarische gerechten en grootkeukenbereidingen."
+            ],
+            [
+              "Speciaalwinkels",
+              "Een bijzondere aanvulling voor klanten die graag verschillende oesterzwamvariëteiten ontdekken."
+            ],
+            [
+              "Community",
+              "Voor iedereen die graag experimenteert met paddenstoelen, lokale voeding en plantaardige gerechten."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Beschikbaar bij GroMush",
+      "lead": "FLORIDA Mush — Amerikaanse oesterzwam",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Informatie"
+            ],
+            [
+              "Productnaam",
+              "FLORIDA Mush"
+            ],
+            [
+              "Wetenschappelijke handelsnaam",
+              "*Pleurotus florida*"
+            ],
+            [
+              "Verpakking",
+              "Vanaf 500 g"
+            ],
+            [
+              "Beschikbaarheid",
+              "Volgens oogst"
+            ],
+            [
+              "Seizoen",
+              "Het hele jaar"
+            ],
+            [
+              "Teelt",
+              "Binnenkweek / Buitenkweek"
+            ],
+            [
+              "Voor horeca",
+              "Levering op afspraak"
+            ],
+            [
+              "Voor thuis",
+              "Ophalen bij verkooppunt"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Zo bewaar je ze het best",
+      "lead": "Versheid begint bij bewaren.",
+      "blocks": [
+        {
+          "p": "Bewaar FLORIDA Mush gekoeld in de koelkast, bij voorkeur in een ademende verpakking. Vermijd vochtophoping en gebruik de paddenstoelen zo vers mogelijk."
+        }
+      ]
+    },
+    {
+      "role": "tip",
+      "title": "Tip van GroMush",
+      "lead": "Eenvoudig bereiden, maximaal genieten.",
+      "blocks": [
+        {
+          "p": "FLORIDA Mush heeft een zachte smaak die goed samengaat met look, tijm, peterselie en boter. Laat de paddenstoelen mooi kleuren in de pan en gebruik ze als basis voor een smaakvol vegetarisch gerecht."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "lead": "Met zorg klaarmaken.",
+      "blocks": [
+        {
+          "p": "Maak FLORIDA Mush voorzichtig schoon met een borsteltje of vochtig keukenpapier. Verwijder eventuele substraatrestjes en snijd de uiteinden van de stelen weg."
+        },
+        {
+          "p": "Indien nodig kort afspoelen en daarna goed droogdeppen."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek & buitenkweek",
+      "blocks": [
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "big": "Het hele jaar"
+        },
+        {
+          "p": "FLORIDA Mush wordt binnen gekweekt op een geschikt organisch substraat, zoals gepasteuriseerd stro. Door temperatuur, luchtvochtigheid en ventilatie te controleren, kunnen we het hele jaar door produceren."
+        },
+        {
+          "p": "Indicatieve duurtijd:"
+        },
+        {
+          "ul": [
+            "Incubatie: ongeveer 2–4 weken.",
+            "Vruchtvorming: enkele dagen tot ongeveer 2 weken.",
+            "Eerste oogst: indicatief 4–6 weken na het enten."
+          ]
+        },
+        {
+          "h": "Buitenkweek"
+        },
+        {
+          "big": "Voorjaar · Zomer · Najaar"
+        },
+        {
+          "p": "FLORIDA Mush kan ook buiten gekweekt worden op geschikte loofhoutstammen. Het mycelium groeit langzaam door het hout en vormt bij gunstige temperatuur en voldoende vocht nieuwe vruchtlichamen."
+        },
+        {
+          "p": "Indicatieve duurtijd:"
+        },
+        {
+          "ul": [
+            "Enten van de stammen: bij voorkeur in het voorjaar.",
+            "Incubatie: ongeveer 6–12 maanden, afhankelijk van houtsoort en omstandigheden.",
+            "Eerste oogst: mogelijk vanaf het volgende groeiseizoen.",
+            "Oogstperiode: doorgaans voorjaar tot najaar, afhankelijk van temperatuur en neerslag."
+          ]
+        },
+        {
+          "h": "Onze aanpak bij GroMush"
+        },
+        {
+          "p": "We geven deze soort ook een plaats in onze buitenkweek, tussen de boomstammen van het voedselbos. Zo combineren we gecontroleerde binnenproductie met een natuurlijke teelt op hout."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek onze andere oesterzwammen",
+      "lead": "Iedere zwam heeft zijn eigen karakter.",
+      "blocks": []
+    },
+    {
+      "role": "vision",
+      "title": "Waar GroMush voor staat",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Natuurlijk",
+              "Met respect voor de natuur en de kracht van mycelium."
+            ],
+            [
+              "Lokaal & eerlijk",
+              "Bijzondere paddenstoelen toegankelijk maken voor lokale klanten."
+            ],
+            [
+              "Kwaliteit eerst",
+              "Aandacht voor smaak, versheid en bijzondere variëteiten."
+            ],
+            [
+              "Duurzaam denken",
+              "Bouwen aan een toekomst waarin voeding, mens en natuur samen groeien."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

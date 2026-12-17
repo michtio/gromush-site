@@ -1,0 +1,376 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een elegante paddenstoel met kastanjebruine hoeden, ivoorkleurige stelen en een uitgesproken gastronomisch karakter.",
+  "labels": [
+    "Houtteelt",
+    "Voedselbos",
+    "Gastronomisch"
+  ],
+  "intro": [
+    {
+      "p": "Poplar Mush, internationaal bekend als Pioppino of Black Poplar Mushroom, groeit van nature in compacte bundels op populieren en ander loofhout. De combinatie van een stevige steel, een bruine hoed en een verfijnde nootachtige smaak maakt deze paddenstoel bijzonder geliefd bij chefs."
+    },
+    {
+      "p": "Bij GroMush kiezen we voor een natuurlijke buitenkweek op hout, waarbij we de kracht van mycelium en de kringloop van het voedselbos centraal stellen."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Poplar Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Elegante trossen met kastanjebruine tot lichtbruine hoeden en lange, lichte stelen. De hoeden worden bij het ouder worden vlakker en kunnen naar beige verkleuren."
+            ],
+            [
+              "Teelt & seizoen",
+              "Buiten groeit deze soort op dood of verzwakt loofhout, vooral populier en wilg. De natuurlijke vruchtvorming kan plaatsvinden tijdens het voorjaar en de herfst, afhankelijk van temperatuur en vochtigheid."
+            ],
+            [
+              "Smaak & textuur",
+              "Een uitgesproken nootachtige, aardse smaak met een subtiel umamikarakter. De steel is stevig en vezelig, terwijl de hoed een zachte maar compacte structuur heeft."
+            ],
+            [
+              "Teeltkarakter",
+              "Een houtafbrekende paddenstoel die geschikt is voor teelt op populierenhout en andere geschikte loofhoutsoorten. De soort groeit in compacte bundels en kan bij gunstige omstandigheden meerdere keren per jaar vruchtlichamen vormen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek — voorjaar · zomer · herfst"
+        },
+        {
+          "p": "Poplar Mush kan tijdens verschillende periodes van het jaar vruchtlichamen ontwikkelen wanneer temperatuur en vochtigheid gunstig zijn."
+        },
+        {
+          "p": "Vooral het voorjaar en de herfst zijn interessante oogstperiodes. Tijdens warme, droge periodes kan de vruchtvorming tijdelijk afnemen."
+        },
+        {
+          "p": "De oogst is afhankelijk van de natuurlijke omstandigheden en de kolonisatiegraad van het hout."
+        },
+        {
+          "big": "Binnenkweek — voorjaar · herfst"
+        },
+        {
+          "p": "Poplar Mush kan binnenshuis onder gecontroleerde omstandigheden worden gekweekt. Door temperatuur, luchtvochtigheid en ventilatie nauwkeurig te regelen, kan de ontwikkeling van de vruchtlichamen optimaal worden ondersteund."
+        },
+        {
+          "p": "Vooral het voorjaar en de herfst zijn interessante teeltperiodes. In deze seizoenen sluiten de natuurlijke temperaturen doorgaans goed aan bij de gewenste groeiomstandigheden."
+        },
+        {
+          "p": "Dankzij binnenkweek is de productie minder afhankelijk van weersomstandigheden. Met een aangepaste klimaatregeling kan de teelt bovendien buiten deze seizoenen worden voortgezet."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Kleur hoed",
+              "Kastanjebruin tot beige"
+            ],
+            [
+              "Hoedvorm",
+              "Bolvormig tot vlakker bij rijping"
+            ],
+            [
+              "Oppervlak",
+              "Glad, soms licht gebarsten"
+            ],
+            [
+              "Lamellen",
+              "Eerst crème, later grijsbruin tot tabaksbruin"
+            ],
+            [
+              "Steel",
+              "Ivoorwit tot lichtbruin"
+            ],
+            [
+              "Steelstructuur",
+              "Stevig en vezelig"
+            ],
+            [
+              "Ring",
+              "Duidelijke, vliezige ring"
+            ],
+            [
+              "Groeiwijze",
+              "Compacte bundels op hout"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Nootachtig, aards en hartig"
+            ],
+            [
+              "Aroma",
+              "Subtiel houtachtig"
+            ],
+            [
+              "Hoed",
+              "Zacht en compact"
+            ],
+            [
+              "Steel",
+              "Stevig en vezelig"
+            ],
+            [
+              "Mondgevoel",
+              "Volle, aangename beet"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Verfijnd en uitgesproken"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "Poplar Mush is een veelzijdige gastronomische paddenstoel die bijzonder goed tot zijn recht komt in warme bereidingen."
+        },
+        {
+          "h": "In de keuken"
+        },
+        {
+          "ul": [
+            "Gebakken met boter, look en tijm.",
+            "In risotto met Parmezaanse kaas.",
+            "In pasta met roomsaus.",
+            "In Aziatische wokgerechten.",
+            "In soepen en krachtige bouillons.",
+            "Als gebakken garnituur bij herfstgerechten."
+          ]
+        },
+        {
+          "tip": "Bak de hoeden en stelen samen in een hete pan met olijfolie. Laat ze mooi kleuren en voeg op het einde boter, look en verse tijm toe. De stevige structuur maakt deze paddenstoel bijzonder geschikt voor gerechten waarin de paddenstoel zelf centraal staat."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush begint de teelt met de selectie van geschikte loofhoutstammen."
+        },
+        {
+          "p": "Het hout wordt ingeënt met Poplar Mush-broed. Het mycelium groeit vervolgens langzaam door het hout en breekt daarbij de houtige bestanddelen af."
+        },
+        {
+          "p": "Wanneer het hout voldoende gekoloniseerd is, kan de vruchtvorming onder geschikte buitenomstandigheden op gang komen."
+        },
+        {
+          "p": "De paddenstoelen ontwikkelen zich in compacte bundels. Na de oogst krijgt het hout opnieuw tijd om te herstellen voor een volgende vruchtvormingsperiode."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is Poplar Mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & Horeca",
+              "Een verfijnde paddenstoel met een stevige structuur en een uitgesproken smaak. Ideaal voor risotto, pasta, sauzen en gastronomische herfstgerechten."
+            ],
+            [
+              "Grootkeukens",
+              "Een smaakvolle aanvulling op warme gerechten en vegetarische menu's."
+            ],
+            [
+              "Speciaalzaken",
+              "Een bijzondere paddenstoel voor klanten die graag nieuwe soorten ontdekken. De opvallende kastanjebruine hoeden maken hem visueel aantrekkelijk."
+            ],
+            [
+              "MushLove Community",
+              "Een interessante soort om de relatie tussen loofhout, mycelium en natuurlijke paddenstoelenteelt te ontdekken."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 gram",
+            "Levering: op afspraak binnen ons leveringsgebied.",
+            "Afhaling: mogelijk op afspraak.",
+            "Beschikbaarheid: seizoensgebonden en afhankelijk van de natuurlijke oogst."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar verse Poplar Mush gekoeld in de koelkast. Gebruik bij voorkeur een papieren zak of een verpakking die voldoende luchtuitwisseling toelaat."
+        },
+        {
+          "p": "Verwerk de paddenstoel zo vers mogelijk voor de beste smaak en textuur."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten van hout of vuil voorzichtig met een zacht borsteltje of een licht vochtige doek."
+        },
+        {
+          "p": "Snijd de harde uiteinden van de stelen weg. Vermijd langdurig weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten- en houtteelt",
+      "blocks": [
+        {
+          "h": "Teelt in het voedselbos"
+        },
+        {
+          "p": "Poplar Mush is een interessante soort voor een voedselbos met voldoende beschikbaar loofhout."
+        },
+        {
+          "p": "In de natuur groeit deze soort vooral op populieren, maar ook op wilgen, iepen en andere loofbomen."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Populier",
+            "Wilg",
+            "Iep",
+            "Esdoorn",
+            "Andere geschikte loofhoutsoorten"
+          ]
+        },
+        {
+          "p": "Populier is de meest voor de hand liggende keuze voor een eerste teeltproject."
+        },
+        {
+          "h": "Teeltmethode"
+        },
+        {
+          "h": "Houtteelt op stammen"
+        },
+        {
+          "ol": [
+            "Selecteer geschikte, recent gevelde loofhoutstammen.",
+            "Zaag het hout in hanteerbare lengtes.",
+            "Boor verdeelde inoculatiegaten.",
+            "Breng het Poplar Mush-broed aan.",
+            "Sluit de gaten af met geschikte was.",
+            "Plaats de stammen op een beschutte, vochtige locatie.",
+            "Laat het mycelium het hout koloniseren."
+          ]
+        },
+        {
+          "p": "Kolonisatie"
+        },
+        {
+          "p": "Het mycelium heeft meerdere maanden nodig om het hout voldoende te koloniseren. De exacte duur is afhankelijk van houtsoort, stamdiameter, temperatuur en vochtigheid."
+        },
+        {
+          "p": "Vruchtvorming"
+        },
+        {
+          "p": "Wanneer het mycelium voldoende ontwikkeld is, kan de natuurlijke vruchtvorming plaatsvinden."
+        },
+        {
+          "h": "Zorg voor"
+        },
+        {
+          "ul": [
+            "Een schaduwrijke omgeving.",
+            "Voldoende vocht.",
+            "Goede luchtcirculatie.",
+            "Bescherming tegen uitdroging."
+          ]
+        },
+        {
+          "h": "Seizoen"
+        },
+        {
+          "p": "De natuurlijke vruchtvorming kan plaatsvinden vanaf het voorjaar tot in de late herfst. Vooral het voorjaar en de herfst zijn interessante periodes."
+        },
+        {
+          "p": "Onder gunstige omstandigheden kan dezelfde stam meerdere oogstgolven produceren."
+        },
+        {
+          "p": "De eerste oogst op stammen kan meerdere maanden na inoculatie volgen. Reken op een variabele kolonisatieperiode en beschouw de eerste oogst niet als gegarandeerd."
+        },
+        {
+          "p": "Buitenproductie blijft afhankelijk van de natuurlijke omstandigheden."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten ontdekken",
+      "blocks": [
+        {
+          "p": "Ontdek ook de andere bijzondere paddenstoelen uit het GroMush-assortiment. Van klassieke oesterzwammen tot exclusieve houtgeteelde soorten."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush — Ambachtelijk gekweekt",
+      "blocks": [
+        {
+          "p": "Wij geloven in de kracht van fungi. In lokale productie, korte ketens, biodiversiteit en de verrassende mogelijkheden van paddenstoelen."
+        },
+        {
+          "p": "Van het eerste mycelium tot de laatste bereiding op het bord: bij GroMush brengen we de wereld van paddenstoelen dichter bij mensen."
+        },
+        {
+          "p": "GroMush — Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

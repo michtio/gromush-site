@@ -89,7 +89,8 @@ class DataRules(unittest.TestCase):
     def test_real_data_loads_and_validates(self):
         data = b.load_data()
         self.assertEqual(data.site.name, "GroMush")
-        self.assertEqual(len(data.varieties), 6)
+        self.assertEqual(len(data.varieties), 39)  # v2 S7: Classic 9, Select 12, Exclusive 18
+        self.assertEqual(len(b.in_range(data.varieties)), 6)  # the v1 range blocks
 
     def test_in_range_filters_and_orders(self):
         vs = wrap([{"slug": "b", "in_range": True, "nav_order": 2}, {"slug": "grijze", "in_range": False, "nav_order": 1},
@@ -144,7 +145,7 @@ class FullBuild(unittest.TestCase):
         self.assertIn("Proefwoord · twee · drie", self.run_build())
 
     def test_out_of_range_variety_disappears(self):  # R17 at S1 scope
-        self.edit("varieties", lambda vs: [v.update(in_range=False) for v in vs if v["key"] == "grijze"])
+        self.edit("varieties", lambda vs: [v.update(in_range=False) for v in vs if v.get("key") == "grijze"])
         self.assertNotIn("Grijze oesterzwam", self.run_build())
 
     def test_phone_flag(self):  # AC5
@@ -166,9 +167,9 @@ class FullBuild(unittest.TestCase):
         self.assertIn('<a class="btn-cta" href="/gromush-site/proefbox/">ProefBox</a>', header)
         self.assertEqual(header.count('class="nav-item'), 7)
         self.assertEqual(header.count('class="sub-toggle"'), 6)
-        self.assertIn('href="/gromush-site/zwammen/grijze-oesterzwam/"', header)
-        self.edit("varieties", lambda vs: [v.update(in_range=False) for v in vs if v["key"] == "grijze"])
-        self.assertNotIn("grijze-oesterzwam", self.run_build())  # header and footer follow the range (R17)
+        self.assertIn('href="/gromush-site/zwammen/prince-mush/">Grijze oesterzwam</a>', header)
+        self.edit("varieties", lambda vs: [v.update(in_range=False) for v in vs if v.get("key") == "grijze"])
+        self.assertNotIn(">Grijze oesterzwam</a>", self.run_build())  # header and footer follow the range (R17)
 
     def test_nav_rules(self):  # R5, R6; v2 R1: at most seven items
         self.edit("nav", lambda n: n["main"].append({"label": "X", "path": "/x/"}))
@@ -271,8 +272,16 @@ class FullBuild(unittest.TestCase):
         sitemap = set(re.findall(r"<loc>([^<]+)</loc>", (self.out / "sitemap.xml").read_text(encoding="utf-8")))
         v1 = [line.strip() for line in (Path(__file__).parent / "v1_urls.txt").read_text().splitlines() if line.strip()]
         self.assertEqual(len(v1), 29)
-        forwards = 0
+        forwards = moved = 0
+        redirects = (self.out / "_redirects").read_text(encoding="utf-8").splitlines()
         for path in v1:
+            three01 = [line.split()[1] for line in redirects if line.split()[0] == "/gromush-site" + path]
+            if three01 and not (self.out / path.lstrip("/") / "index.html").exists():
+                # v2 S8: a moved product URL is a real 301 only (varieties.json former_slugs)
+                moved += 1
+                self.assertIn("https://gromush.be" + three01[0], sitemap, f"{path} 301s to {three01[0]}, not a v2 page")
+                self.assertNotIn(origin + path, sitemap, path)
+                continue
             html = (self.out / path.lstrip("/") / "index.html").read_text(encoding="utf-8")
             refresh = re.search(r'<meta http-equiv="refresh" content="0; url=/gromush-site(/[^"]*)">', html)
             if refresh is None:
@@ -287,6 +296,7 @@ class FullBuild(unittest.TestCase):
             self.assertNotIn(origin + path, sitemap, path)
             self.assertNotIn('http-equiv="refresh"', (self.out / target.lstrip("/") / "index.html").read_text(encoding="utf-8"))
         self.assertEqual(forwards, 11)  # ons-verhaal (4), leveringsregio (6), inspiratie
+        self.assertEqual(moved, 6)  # the six v1 product pages (v2 S8: /zwammen/<sales-name>/)
         self.assertFalse([u for u in sitemap if re.search(r"/(?:ons-verhaal|leveringsregio|inspiratie)/", u)])
 
     def test_audience_checklist_strike_hooks(self):  # v2 R17, AD24 (S1)

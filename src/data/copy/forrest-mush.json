@@ -1,0 +1,428 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "intro": [
+    {
+      "p": "Een karaktervolle winteroesterzwam met een grijsbruine kleur en een bijzonder krachtig mycelium. De Soignes-variëteit is afkomstig uit het Zoniënwoud in België en voelt zich bijzonder goed bij lagere temperaturen en een ruime toevoer van verse lucht."
+    },
+    {
+      "p": "FORREST MUSH brengt een stukje Belgisch boskarakter naar de keuken. Een robuuste oesterzwam die het natuurlijke ritme van de koudere seizoenen volgt."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over forrest mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Grijsbruine hoeden met een natuurlijke, aardse uitstraling. De zwammen groeien in karaktervolle trossen."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een uitgesproken wintervariëteit. Houdt van koude omstandigheden en voldoende verse lucht. Geschikt voor binnen- en buitenkweek."
+            ],
+            [
+              "Smaak & textuur",
+              "Een typische oesterzwam met een stevige, sappige beet en een mild, hartig smaakprofiel."
+            ],
+            [
+              "Teeltkarakter",
+              "Een zeer krachtig en agressief mycelium dat snel en vitaal doorgroeit. Een interessante variëteit voor de winterteelt."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "p": "FORREST MUSH is een echte wintervariëteit. Dankzij gecontroleerde binnenkweek kunnen we de productie beter plannen. Buiten volgt de zwam het natuurlijke seizoen en de weersomstandigheden."
+        },
+        {
+          "table": [
+            [
+              "BINNENKWEEK",
+              "BUITENKWEEK"
+            ],
+            [
+              "JAARROND",
+              "HERFST – WINTER"
+            ],
+            [
+              "Klimaatgestuurde productie, met aangepaste temperatuur en ventilatie.",
+              "Natuurlijke vruchtvorming bij koelere temperaturen en voldoende vocht."
+            ]
+          ]
+        },
+        {
+          "p": "Beste natuurlijke seizoen: november tot en met maart."
+        },
+        {
+          "p": "De exacte beschikbaarheid blijft afhankelijk van de teeltomstandigheden en de oogst."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "FORREST MUSH onderscheidt zich door zijn grijsbruine kleur en typische oesterzwamvorm."
+        },
+        {
+          "p": "De hoeden ontwikkelen zich in overlappende trossen. De kleur kan variëren naargelang de temperatuur, de lichtinval en de omstandigheden tijdens de vruchtvorming."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Wetenschappelijke naam",
+              "*Pleurotus ostreatus*"
+            ],
+            [
+              "Variëteit",
+              "Soignes Oyster Mushroom"
+            ],
+            [
+              "Kleur",
+              "Grijsbruin"
+            ],
+            [
+              "Groeiwijze",
+              "In trossen"
+            ],
+            [
+              "Mycelium",
+              "Zeer krachtig en agressief"
+            ],
+            [
+              "Type",
+              "Winteroesterzwam"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "FORREST MUSH heeft het herkenbare karakter van de klassieke oesterzwam: mild, hartig en veelzijdig in de keuken."
+        },
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Karakter"
+            ],
+            [
+              "Smaak",
+              "Mild en hartig"
+            ],
+            [
+              "Aroma",
+              "Subtiel, aards"
+            ],
+            [
+              "Textuur",
+              "Stevig en sappig"
+            ],
+            [
+              "Bereiding",
+              "Bakken, grillen, roosteren"
+            ],
+            [
+              "Culinaire rol",
+              "Bijgerecht, vleesvervanger of hoofdingrediënt"
+            ]
+          ]
+        },
+        {
+          "p": "De stevige structuur maakt deze zwam geschikt voor bereidingen waarbij je een mooie goudbruine korst en een beetvaste textuur wilt ontwikkelen."
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "FORREST MUSH is bijzonder veelzijdig. Door de trossen in kleinere stukken te verdelen of de hoeden volledig te laten, kun je verschillende culinaire resultaten bereiken."
+        },
+        {
+          "h": "Ideaal voor"
+        },
+        {
+          "ul": [
+            "Gebakken oesterzwammen met boter, knoflook en verse kruiden.",
+            "Gegrilde trossen met een krokant randje.",
+            "Romige pasta's en risotto's.",
+            "Soepen, sauzen en stoofgerechten.",
+            "Plantaardige gerechten waarin een stevige beet gewenst is.",
+            "Als alternatief voor vlees in burgers, wraps en warme bereidingen."
+          ]
+        },
+        {
+          "tip": "Bak de zwammen eerst in een hete pan zonder ze voortdurend te bewegen. Laat het vocht verdampen en geef de hoeden daarna voldoende ruimte om mooi te kleuren. Werk af met boter, peper, zout en verse tijm."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush begint alles bij het mycelium: het ondergrondse netwerk van schimmeldraden dat de basis vormt van iedere paddenstoel."
+        },
+        {
+          "p": "Voor FORREST MUSH gebruiken we een krachtige Soignes-variëteit die bijzonder geschikt is voor koudere teeltomstandigheden."
+        },
+        {
+          "h": "Ons teeltproces"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding"
+          ]
+        },
+        {
+          "p": "We bereiden een geschikt organisch substraat voor en behandelen het om ongewenste organismen zoveel mogelijk te beperken."
+        },
+        {
+          "ol": [
+            "Inoculatie"
+          ]
+        },
+        {
+          "p": "Het substraat wordt vermengd met het mycelium van de Soignes-variëteit."
+        },
+        {
+          "ol": [
+            "Incubatie"
+          ]
+        },
+        {
+          "p": "Het mycelium groeit door het substraat en vormt een dicht netwerk van schimmeldraden."
+        },
+        {
+          "ol": [
+            "Vruchtvorming"
+          ]
+        },
+        {
+          "p": "Door de temperatuur, luchtvochtigheid en ventilatie aan te passen, stimuleren we de vorming van nieuwe paddenstoelen."
+        },
+        {
+          "ol": [
+            "Oogst"
+          ]
+        },
+        {
+          "p": "We oogsten de zwammen op het juiste moment, wanneer hun structuur en hoedontwikkeling optimaal zijn."
+        },
+        {
+          "p": "Vanuit onze lokale kweekruimte leveren we verse paddenstoelen met aandacht voor kwaliteit, versheid en korte keten."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is forrest mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Een karaktervolle winteroesterzwam voor gastronomische bereidingen. Geschikt om te bakken, grillen en verwerken in creatieve seizoensgerechten."
+            ],
+            [
+              "Grootkeukens",
+              "Een veelzijdige plantaardige keuze voor warme maaltijden, vegetarische menu's en seizoensgebonden gerechten."
+            ],
+            [
+              "Speciaalzaken",
+              "Een onderscheidende Belgische wintervariëteit met een eigen verhaal en een herkenbaar seizoenskarakter."
+            ],
+            [
+              "MushLove community",
+              "Ontdek de wereld van paddenstoelen, experimenteer met nieuwe bereidingen en leer meer over de bijzondere rol van mycelium in onze voedselproductie."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "p": "FORREST MUSH wordt vers geoogst en aangeboden volgens de productie en beschikbaarheid."
+        },
+        {
+          "ul": [
+            "Minimale bestelling: 500 gram.",
+            "Horeca: levering op afspraak.",
+            "Particulieren: afhaling op afspraak.",
+            "Beschikbaarheid: afhankelijk van de oogst."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar verse FORREST MUSH bij voorkeur in de koelkast, idealiter rond 2–4 °C."
+        },
+        {
+          "ul": [
+            "Bewaar de zwammen in een papieren zak of een geschikte geventileerde verpakking.",
+            "Vermijd afgesloten plastic waarin condensatie kan ontstaan.",
+            "Bewaar ze droog en koel.",
+            "Gebruik ze bij voorkeur zo vers mogelijk."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "Oesterzwammen hoef je doorgaans niet te schillen."
+        },
+        {
+          "ul": [
+            "Verwijder eventuele resten van het substraat aan de voet.",
+            "Borstel vuil voorzichtig weg.",
+            "Scheur of snijd grotere trossen in kleinere stukken.",
+            "Vermijd langdurig weken in water."
+          ]
+        },
+        {
+          "p": "Zo behouden de zwammen hun stevige structuur en nemen ze tijdens het bakken minder overtollig vocht op."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek & buitenkweek",
+      "blocks": [
+        {
+          "p": "FORREST MUSH is een wintervariëteit die zich onderscheidt door haar voorkeur voor koude temperaturen en verse lucht. Dat maakt deze soort interessant voor zowel gecontroleerde binnenproductie als natuurlijke buitenkweek."
+        },
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "p": "Gecontroleerde productie met winterse omstandigheden"
+        },
+        {
+          "p": "Binnen kunnen we de omstandigheden nauwkeurig afstemmen op de behoeften van de zwam. Vooral temperatuur, luchtvochtigheid en voldoende luchtverversing spelen een belangrijke rol."
+        },
+        {
+          "h": "Teeltomgeving"
+        },
+        {
+          "ul": [
+            "Substraat: geschikt gepasteuriseerd organisch substraat, zoals stro.",
+            "Incubatie: algemene richtwaarde voor *Pleurotus ostreatus* is ongeveer 20–24 °C omgevingstemperatuur.",
+            "Vruchtvorming: een lagere temperatuur, doorgaans ongeveer 10–18 °C als praktische richtzone voor winteroesterzwammen.",
+            "Luchtvochtigheid: hoog tijdens de vorming van jonge vruchtlichamen.",
+            "Ventilatie: voldoende verse lucht om een goede hoedontwikkeling te ondersteunen."
+          ]
+        },
+        {
+          "p": "De precieze instellingen moeten worden afgestemd op de Soignes-stam en de reactie van het substraat. De leverancier bevestigt de voorkeur voor koude en verse lucht, maar geeft geen afzonderlijke technische temperatuurfiche voor deze variëteit."
+        },
+        {
+          "h": "Buitenkweek"
+        },
+        {
+          "p": "Natuurlijk groeien op hout"
+        },
+        {
+          "p": "De winteroesterzwam is bijzonder interessant voor buitenkweek op geschikte loofhoutstammen. Het mycelium groeit door het hout en kan onder gunstige omstandigheden later vruchtlichamen vormen."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Beuk",
+            "Wilg",
+            "Populier",
+            "Berk",
+            "Els"
+          ]
+        },
+        {
+          "p": "Deze houtsoorten worden algemeen gebruikt voor de buitenkweek van oesterzwammen."
+        },
+        {
+          "h": "Standplaats"
+        },
+        {
+          "ul": [
+            "Schaduwrijke of halfbeschaduwde plek.",
+            "Beschut tegen uitdrogende wind.",
+            "Voldoende natuurlijke vochtigheid.",
+            "Geen langdurige rechtstreekse zon."
+          ]
+        },
+        {
+          "p": "Seizoen"
+        },
+        {
+          "p": "De natuurlijke vruchtvorming vindt vooral plaats in de herfst en winter, wanneer de temperaturen dalen en de omstandigheden voldoende vochtig zijn."
+        },
+        {
+          "p": "Eerste oogst"
+        },
+        {
+          "p": "Bij de teelt op stammen moet je geduld hebben. Afhankelijk van de houtsoort, stamdiameter, inoculatiemethode en omstandigheden kan de eerste oogst vele maanden tot ongeveer één à twee jaar op zich laten wachten."
+        },
+        {
+          "p": "De buitenkweek maakt FORREST MUSH bijzonder geschikt voor een natuurlijke verbinding tussen paddenstoelenteelt en voedselbos."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere variëteiten",
+      "blocks": [
+        {
+          "p": "Binnen GroMush ontdek je verschillende oesterzwammen met elk hun eigen kleur, karakter en teeltseizoen."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush – gekweekt met aandacht",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in lokale productie, biodiversiteit en de veelzijdigheid van paddenstoelen."
+        },
+        {
+          "p": "Van klassieke oesterzwammen tot bijzondere variëteiten: we brengen de wereld van fungi dichter bij de mensen."
+        },
+        {
+          "p": "We kweken met respect voor het natuurlijke ritme van de zwam, met aandacht voor kwaliteit, versheid en een korte keten."
+        },
+        {
+          "p": "GroMush – Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

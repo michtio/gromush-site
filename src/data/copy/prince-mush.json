@@ -1,0 +1,306 @@
+{
+  "_source": "productpagina-classic.pdf (22 Nov 2026), Prince Mush (blocks 1-14); edits: see specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Zilvergrijs. Karaktervol. Veelzijdig.",
+  "labels": [
+    "Binnenkweek",
+    "Buitenkweek"
+  ],
+  "bakstijlen": true,
+  "intro": [],
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Prince Mush",
+      "blocks": [
+        {
+          "p": "Een klassieke commerciële oesterzwam met opvallende trossen kleine, zilvergrijze hoeden. Prince Mush combineert een elegante uitstraling met een stevige, veelzijdige structuur. Een betrouwbare keuze voor zowel professionele keukens als creatieve thuiskoks."
+        },
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Compacte trossen met kleine, zilvergrijze hoeden. Korte, fijne steeltjes. Bij temperaturen onder 15 °C krijgt de hoed een donkerdere grijstint."
+            ],
+            [
+              "Teelt & seizoen",
+              "Binnen het hele jaar te kweken onder gecontroleerde omstandigheden. Buiten groeit deze soort vooral tijdens koelere periodes, afhankelijk van seizoen en omstandigheden."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild en aangenaam van smaak, met een zachte maar stevige beet. Veelzijdig inzetbaar en geschikt om mooi goudbruin te bakken."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Het uiterlijk van Prince Mush",
+      "lead": "Een zilvergrijze verschijning met karakter.",
+      "blocks": [
+        {
+          "p": "Prince Mush vormt karakteristieke watervallen van kleine, zilvergrijze hoeden. De hoeden groeien dicht bij elkaar in overlappende trossen. De onderzijde heeft witte tot crèmeachtige plaatjes die aflopen richting de steel."
+        },
+        {
+          "p": "De kleur kan variëren van lichtgrijs tot donker zilvergrijs. Bij lagere temperaturen, onder 15 °C, wordt de kleur doorgaans donkerder."
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Hoe smaakt hij?",
+      "lead": "Mild van smaak. Stevig van karakter.",
+      "blocks": [
+        {
+          "p": "Prince Mush heeft een aangename, milde paddenstoelensmaak. De stevige structuur maakt hem bijzonder geschikt voor bereidingen waarbij de zwam mooi mag kleuren en zijn vorm moet behouden."
+        },
+        {
+          "h": "Culinaire smaakkaart"
+        },
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Indicatie"
+            ],
+            [
+              "Smaak",
+              "Mild"
+            ],
+            [
+              "Textuur",
+              "Stevig"
+            ],
+            [
+              "Aardsheid",
+              "Subtiel"
+            ],
+            [
+              "Geur",
+              "Aangenaam, typisch paddenstoelachtig"
+            ]
+          ]
+        },
+        {
+          "note": "Culinaire indicatie, geen wetenschappelijke smaakmeting."
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Gebruik in de keuken",
+      "lead": "Een klassieker met veel mogelijkheden.",
+      "blocks": [
+        {
+          "ul": [
+            "Gebakken in boter of olijfolie.",
+            "Gegrild als vegetarisch hoofdgerecht.",
+            "Ideaal voor pasta's, risotto en sauzen.",
+            "Heerlijk op toast of in hartige gerechten.",
+            "Geschikt als plantaardig alternatief voor vlees.",
+            "Mooi te verwerken in gastronomische bereidingen."
+          ]
+        },
+        {
+          "tip": "Bak de trossen op voldoende hoog vuur en geef ze ruimte in de pan. Zo krijgen de hoeden een mooi goudbruin korstje."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kwekerij tot keuken",
+      "lead": "Een natuurlijk groeiproces. Van mycelium tot oogst.",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Substraat",
+              "Het stro of hout vormt de voedingsbodem waarop het mycelium zich kan ontwikkelen."
+            ],
+            [
+              "Enten",
+              "Het substraat wordt ingeënt met het mycelium van Prince Mush."
+            ],
+            [
+              "Incubatie",
+              "Het mycelium groeit door het substraat tot het volledig gekoloniseerd is."
+            ],
+            [
+              "Vruchtvorming",
+              "Wanneer temperatuur, luchtvochtigheid en ventilatie gunstig zijn, verschijnen de eerste paddenstoelen."
+            ],
+            [
+              "Oogsten",
+              "De zilvergrijze trossen worden geoogst wanneer de hoeden op hun best zijn."
+            ],
+            [
+              "Vers aanbieden",
+              "Na de oogst worden de paddenstoelen gekoeld en klaargemaakt voor distributie."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Prince Mush in de keuken",
+      "lead": "Voor elke keuken die iets bijzonders wil.",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs",
+              "Voor creatieve gerechten waar smaak, structuur en presentatie samenkomen."
+            ],
+            [
+              "Grootkeukens",
+              "Een veelzijdig ingrediënt voor dagelijkse bereidingen, warme maaltijden en vegetarische menu's."
+            ],
+            [
+              "Speciaalwinkels",
+              "Een onderscheidende paddenstoel voor klanten die graag nieuwe smaken ontdekken."
+            ],
+            [
+              "Community",
+              "Voor iedereen die graag experimenteert met lokale voeding, plantaardige gerechten en bijzondere paddenstoelen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Beschikbaar bij GroMush",
+      "lead": "Prince Mush — Zilvergrijze oesterzwam",
+      "blocks": [
+        {
+          "p": "Een bijzondere klassieker uit het assortiment van GroMush."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Informatie"
+            ],
+            [
+              "Verpakking",
+              "Vanaf 500 g"
+            ],
+            [
+              "Beschikbaarheid",
+              "Volgens oogst en aanvoer"
+            ],
+            [
+              "Soort",
+              "*Pleurotus ostreatus*"
+            ],
+            [
+              "Variëteit",
+              "Prince"
+            ],
+            [
+              "Voor horeca",
+              "Levering op afspraak"
+            ],
+            [
+              "Voor thuis",
+              "Ophalen bij verkooppunt"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Zo bewaar je ze het best",
+      "lead": "Versheid begint bij bewaren.",
+      "blocks": [
+        {
+          "p": "Bewaar Prince Mush gekoeld in de koelkast, bij voorkeur in een ademende verpakking. Vermijd een volledig luchtdichte verpakking waarin condens kan ontstaan."
+        },
+        {
+          "p": "Gebruik ze bij voorkeur zo vers mogelijk. Als algemene richtlijn behouden verse oesterzwammen onder goede koelomstandigheden ongeveer vijf dagen hun kwaliteit."
+        }
+      ]
+    },
+    {
+      "role": "tip",
+      "title": "Tip van GroMush",
+      "lead": "Geef ze voldoende ruimte in de pan.",
+      "blocks": [
+        {
+          "p": "Bak Prince Mush op middelhoog tot hoog vuur en vermijd een overvolle pan. Zo kan het vocht verdampen en krijgen de zilvergrijze hoeden een mooi goudbruin korstje."
+        },
+        {
+          "p": "Probeer de kleinere hoeden eventueel in hun natuurlijke trosvorm te bakken. Dat zorgt voor een mooie presentatie op het bord."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "lead": "Met zorg klaarmaken.",
+      "blocks": [
+        {
+          "p": "Maak Prince Mush voorzichtig schoon met een borsteltje of een stukje vochtig keukenpapier. Verwijder eventuele substraatrestjes aan de onderzijde en snijd het taaie uiteinde weg."
+        },
+        {
+          "p": "Indien nodig kun je de paddenstoelen kort afspoelen met koud water. Laat ze daarna goed uitlekken en dep ze droog. Maak ze bij voorkeur pas schoon vlak voor gebruik."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek & buitenkweek",
+      "blocks": [
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "p": "Het hele jaar door te kweken onder gecontroleerde omstandigheden. Prince Mush groeit op stro in een geschikt substraat. Reken vanaf het enten op ongeveer 4–6 weken tot de eerste oogst, afhankelijk van de omstandigheden."
+        },
+        {
+          "h": "Buitenkweek"
+        },
+        {
+          "p": "Op geschikte loofhoutstammen kan Prince Mush ook buiten worden gekweekt. De doorgroei duurt doorgaans 4–12 maanden. De vruchtvorming vindt bij oesterzwammen vooral plaats tijdens koelere periodes, met name in de herfst en winter en soms in het voorjaar."
+        },
+        {
+          "p": "Na volledige kolonisatie kunnen houtblokken meerdere seizoenen vrucht dragen."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek onze andere oesterzwammen",
+      "lead": "Iedere zwam heeft zijn eigen karakter.",
+      "blocks": []
+    },
+    {
+      "role": "vision",
+      "title": "Waar GroMush voor staat",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Natuurlijk",
+              "We werken met respect voor de natuur en waarderen de kracht van schimmels en mycelium."
+            ],
+            [
+              "Lokaal & eerlijk",
+              "We verbinden lokale consumenten, keukens en verkooppunten met bijzondere paddenstoelen."
+            ],
+            [
+              "Kwaliteit eerst",
+              "We selecteren bijzondere soorten met aandacht voor smaak, versheid en kwaliteit."
+            ],
+            [
+              "Duurzaam denken",
+              "We bouwen aan een toekomst waarin mens, voeding en natuur samen groeien."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

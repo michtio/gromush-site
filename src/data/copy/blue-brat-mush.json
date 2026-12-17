@@ -1,0 +1,397 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "intro": [
+    {
+      "p": "*Bratislava oesterzwam · Pleurotus columbinus*"
+    },
+    {
+      "p": "Blue Brat Mush is een bijzondere blauwe oesterzwamvariëteit met een oorsprong in Bratislava. Deze winterharde stam vormt kleine, zilvergrijze hoeden."
+    },
+    {
+      "p": "Blue Brat is een variëteit met een gemiddelde productiviteit, maar een uitstekende winterhardheid. Dat maakt haar een interessante aanvulling op het winterassortiment van GroMush."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Blue Brat Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Kleine, blauwgrijze tot zilvergrijze hoeden die in trossen groeien."
+            ],
+            [
+              "Teelt & seizoen",
+              "Koelteminnende wintervariëteit, geschikt voor binnen- en buitenkweek."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild en hartig, met een stevige, sappige structuur."
+            ],
+            [
+              "Teeltkarakter",
+              "Gemiddelde productiviteit en uitstekende winterhardheid volgens de leverancier."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "lead": "Wanneer is Blue Brat beschikbaar?",
+      "blocks": [
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "big": "Jaarrond"
+        },
+        {
+          "p": "Met gecontroleerde temperatuur, luchtvochtigheid en ventilatie. Koelere vruchtomstandigheden zijn aangewezen."
+        },
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "big": "Herfst · winter · vroege lente"
+        },
+        {
+          "p": "Natuurlijke vruchtvorming bij koelere temperaturen en voldoende vocht."
+        },
+        {
+          "note": "*Indicatieve seizoensbeschikbaarheid. De buitenoogst is afhankelijk van weersomstandigheden, houtsoort en ontwikkeling van het mycelium.*"
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "Blue Brat onderscheidt zich door haar kleine, zilvergrijze hoeden met een subtiele blauwe tint. Vooral jonge vruchtlichamen kunnen een uitgesproken blauwgrijze kleur vertonen. Naarmate de paddenstoel verder groeit, wordt de kleur doorgaans lichter."
+        },
+        {
+          "p": "De hoeden groeien in bundels en hebben de typische schelpvorm van de oesterzwam."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Vorm",
+              "Schelp- tot waaiervormig"
+            ],
+            [
+              "Kleur",
+              "Blauwgrijs tot zilvergrijs"
+            ],
+            [
+              "Groei",
+              "In compacte trossen"
+            ],
+            [
+              "Hoedgrootte",
+              "Eerder klein"
+            ],
+            [
+              "Lamellen",
+              "Wit tot crème"
+            ],
+            [
+              "Structuur",
+              "Stevig en vlezig"
+            ]
+          ]
+        },
+        {
+          "p": "De kleurintensiteit is afhankelijk van de stam, temperatuur, licht en leeftijd van de paddenstoel."
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "Blue Brat heeft het typische toegankelijke smaakprofiel van de blauwe oesterzwam. De smaak is mild en hartig, met een aangename paddenstoelachtige toets."
+        },
+        {
+          "table": [
+            [
+              "Smaakeigenschap",
+              "Profiel"
+            ],
+            [
+              "Smaak",
+              "Mild en hartig"
+            ],
+            [
+              "Aroma",
+              "Subtiel aards"
+            ],
+            [
+              "Textuur",
+              "Stevig en sappig"
+            ],
+            [
+              "Bereiding",
+              "Bakken, grillen, wokken en stoven"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "In de keuken",
+      "blocks": [
+        {
+          "p": "Dankzij haar stevige structuur en kleine hoeden is Blue Brat veelzijdig inzetbaar."
+        },
+        {
+          "ul": [
+            "Gebakken: kort en krachtig aanbakken met boter, look en peterselie.",
+            "Gegrild: als bijgerecht of vegetarisch alternatief.",
+            "In pasta en risotto: voor een hartige, aardse smaak.",
+            "In wokgerechten: met gember, sojasaus en sesam.",
+            "In winterse gerechten: heerlijk in stoofpotjes, soepen en sauzen."
+          ]
+        },
+        {
+          "tip": "bak de kleine hoeden zoveel mogelijk in hun natuurlijke vorm. Zo behoud je hun mooie zilvergrijze uitstraling en krijg je een aantrekkelijk resultaat op het bord."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kwekerij tot keuken",
+      "blocks": [
+        {
+          "p": "De binnenkweek van Blue Brat verloopt in verschillende fases:"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding – stro of ander geschikt plantaardig materiaal wordt versnipperd en gepasteuriseerd.",
+            "Enten – het afgekoelde substraat wordt gemengd met graanbroed.",
+            "Incubatie – het mycelium groeit door het substraat en koloniseert het volledig.",
+            "Vruchtvorming – na kolonisatie wordt het substraat naar de vruchtkamer gebracht. Koelere temperaturen, voldoende verse lucht en diffuus licht stimuleren de ontwikkeling.",
+            "Oogst – de trossen worden geoogst wanneer de hoeden voldoende ontwikkeld zijn en nog mooi stevig staan."
+          ]
+        },
+        {
+          "p": "De exacte teeltduur is afhankelijk van de broedstam, het substraat en de klimaatregeling."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Interessant voor verschillende keukens",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs",
+              "Een bijzondere wintervariëteit met een opvallende kleur en een mooie presentatie op het bord."
+            ],
+            [
+              "Grootkeukens",
+              "Veelzijdig inzetbaar in warme bereidingen, sauzen, soepen en vegetarische gerechten."
+            ],
+            [
+              "Speciaalwinkels",
+              "Een opvallende blauwe oesterzwam voor klanten die graag bijzondere variëteiten ontdekken."
+            ],
+            [
+              "MushLove community",
+              "Ontdek de mogelijkheden van deze winterzwam en experimenteer met nieuwe recepten."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Beschikbaarheid en bestelling",
+      "blocks": [
+        {
+          "ul": [
+            "Verpakking: vanaf 500 g",
+            "Herkomst van de stam: Bratislava",
+            "Teelt: binnenkweek en buitenkweek",
+            "Productiviteit: gemiddeld volgens de leverancier",
+            "Winterhardheid: uitstekend volgens de leverancier",
+            "Levering horeca: op afspraak",
+            "Particulieren: afhaling via verkooppunt",
+            "Beschikbaarheid: afhankelijk van de oogst"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar Blue Brat gekoeld in de koelkast, bij voorkeur in een ademende verpakking. Vermijd condens en afgesloten plastic zakken. Reinig de paddenstoelen pas vlak voor gebruik."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten substraat met een zacht borsteltje of keukenpapier. Snijd het onderste, eventueel verharde deel van de steel weg. Indien nodig kan je de zwammen kort afspoelen. Laat ze niet weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnen- en buitenkweek",
+      "blocks": [
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Blue Brat is bijzonder interessant voor de gecontroleerde winterteelt. De stam heeft een uitstekende winterhardheid en vormt kleine zilvergrijze hoeden. Met een goed geregelde vruchtkamer kan je ook buiten het natuurlijke winterseizoen produceren."
+        },
+        {
+          "h": "Teeltomstandigheden"
+        },
+        {
+          "table": [
+            [
+              "Teeltfase",
+              "Algemene richtwaarde"
+            ],
+            [
+              "Incubatie",
+              "20–26 °C"
+            ],
+            [
+              "Knopvorming",
+              "14–18 °C"
+            ],
+            [
+              "Vruchtontwikkeling",
+              "15–19 °C"
+            ],
+            [
+              "Luchtvochtigheid vruchtkamer",
+              "85–95%"
+            ]
+          ]
+        },
+        {
+          "p": "Dit zijn algemene richtwaarden voor blauwe oesterzwamculturen, geen gevalideerde parameters van de specifieke Blue Brat-stam. De leverancier bevestigt de winterhardheid en gemiddelde productiviteit, maar publiceert geen volledige technische teeltfiche voor deze stam."
+        },
+        {
+          "h": "Belangrijke aandachtspunten"
+        },
+        {
+          "ul": [
+            "Houd de temperatuur tijdens de incubatie stabiel.",
+            "Voorkom oververhitting van het substraat.",
+            "Voorzie voldoende verse lucht tijdens de vruchtvorming.",
+            "Behoud een hoge, maar gecontroleerde luchtvochtigheid.",
+            "Gebruik diffuus licht voor een gelijkmatige ontwikkeling.",
+            "Controleer de hoedvorming en oogst tijdig."
+          ]
+        },
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Blue Brat is dankzij haar uitstekende winterhardheid een interessante kandidaat voor buitenkweek. Je kan de stam enten op geschikte loofhoutstammen en deze op een beschutte, vochtige plek laten koloniseren."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Beuk",
+            "Wilg",
+            "Populier",
+            "Berk",
+            "Els"
+          ]
+        },
+        {
+          "p": "Gebruik vers, gezond loofhout zonder verregaande houtrot. De stammen worden met broed geïnoculeerd en vervolgens op een beschutte plaats gestapeld."
+        },
+        {
+          "h": "Hoe verloopt de buitenkweek?"
+        },
+        {
+          "ol": [
+            "Hout selecteren – kies geschikte loofhoutstammen met voldoende vocht.",
+            "Enten – breng broed aan in geboorde gaten of tussen houtdelen.",
+            "Kolonisatie – het mycelium groeit door het hout. Bescherm de stammen tegen uitdroging.",
+            "Vruchtvorming – bij koelere temperaturen en voldoende vocht kunnen de eerste trossen verschijnen.",
+            "Oogst – oogst de volledige tros wanneer de hoeden voldoende ontwikkeld zijn."
+          ]
+        },
+        {
+          "h": "Seizoen en timing"
+        },
+        {
+          "table": [
+            [
+              "Periode",
+              "Activiteit"
+            ],
+            [
+              "September – november",
+              "Geschikt voor aanleg en natuurlijke vruchtvorming"
+            ],
+            [
+              "November – maart",
+              "Belangrijkste winterperiode"
+            ],
+            [
+              "April – mei",
+              "Mogelijke voorjaars vruchtvorming"
+            ],
+            [
+              "Juni – augustus",
+              "Meestal rustperiode"
+            ]
+          ]
+        },
+        {
+          "p": "Bij traditionele houtstamteelt kan de eerste oogst één tot twee jaar op zich laten wachten. Daarna kunnen goed gekoloniseerde stammen meerdere jaren oogst opleveren. De precieze timing is afhankelijk van de houtsoort, stamdiameter, entmethode en weersomstandigheden."
+        },
+        {
+          "p": "Denk aan een reeks beuken- en wilgenstammen in een voedselbos, waar je op termijn natuurlijke winteroogsten kan realiseren."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten",
+      "blocks": [
+        {
+          "p": "Ontdek ook onze andere oesterzwammen en bijzondere soorten binnen het GroMush-assortiment."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "De GroMush-visie",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in de veelzijdigheid van paddenstoelen. Van vertrouwde klassiekers tot bijzondere variëteiten: we brengen nieuwe smaken, toepassingen en verhalen naar de keuken."
+        },
+        {
+          "p": "Ambachtelijk gekweekt. Met liefde voor zwammen."
+        }
+      ]
+    }
+  ]
+}

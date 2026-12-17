@@ -59,8 +59,9 @@ run "check_links docs" "^0 broken, 0 off-base(, [0-9]+ pending)?$" \
   python3 -I tools/check_links.py docs --base "$BASE" --pending tools/pending_pages.txt
 run "check_links --same-chrome" "^0 broken, 0 off-base, 0 chrome differences" \
   python3 -I tools/check_links.py docs --base "$BASE" --pending tools/pending_pages.txt --same-chrome
-# v2 S3: the built sitemap.xml (v2 URLs only) is the page list; the v1 sitemap.md page tree names URLs that moved
-run "check_depth (R7, AC9)" "^29 of 29 sitemap pages within 2 clicks" \
+# v2 S3: the built sitemap.xml (v2 URLs only) is the page list; the v1 sitemap.md page tree names URLs that moved.
+# v2 S8: no fixed page count (the catalogue grows); check_depth.py exits 1 unless every page is within 2 clicks
+run "check_depth (R7, AC9)" "^[0-9]+ of [0-9]+ sitemap pages within 2 clicks" \
   python3 -I tools/check_depth.py docs --base "$BASE" --sitemap docs/sitemap.xml
 run "check_seo (R40)" "^0 problems$" python3 -I tools/check_seo.py docs --base "$BASE"
 
