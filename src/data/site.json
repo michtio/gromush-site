@@ -68,6 +68,12 @@
     "growing": {
       "binnen": "Binnenkweek",
       "buiten": "Buitenkweek"
+    },
+    "tier_copy": {
+      "_note": "v2 S10 (R5): one line per tier, Anthony's words: Classic from his Zwammen brief (block 1), Select and Exclusive from his homepage brief (block 4 cards). Shown on the homepage tier cards and the Zwammen tier overview.",
+      "classic": "Betrouwbare, veelzijdige paddenstoelen met een uitstekende culinaire inzetbaarheid. Een toegankelijk assortiment voor dagelijks gebruik.",
+      "select": "Voor chefs en winkels die zich willen onderscheiden met kleurrijke, bijzondere paddenstoelen en hun klanten iets extra willen bieden.",
+      "exclusive": "Exclusieve en minder courante paddenstoelensoorten: bijzondere smaken, kleuren en structuren, voor gastronomische toepassingen."
     }
   },
   "order_rounds": {

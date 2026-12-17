@@ -4,9 +4,8 @@
    from audiences.json ("speciaalzaken"); the sections below are his blocks 2 to 7, each with the id its note question
    links to (the pen strike, v2 R17, follows those links). Block 7 carries the v1 intake form (forms.json
    "speciaalzaak", v1 R33, R34) with the contact details beside it (v1 AC29).
-   Held back until their slices land (v2 R22, edits-anthony.md "Nog niet op de site"): the seasonal offer with prices
-   (S10; until then block 2 shows the six varieties of varieties.json without prices), the Verkooppunt, Pre-order and
-   Verkooppartner CTAs (S9, S13), and block 8 "Proefbox formulier": v1 R21 (no free trial for shops, lint
+   v2 S10 (R6, R22): block 2 shows his seasonal offer through partials/offer_tiers.html, excl. btw (a professional-only
+   page, R6), with the Pre-order CTA. Still held back: the Verkooppunt and Verkooppartner CTAs (S13), and block 8 "Proefbox formulier": v1 R21 (no free trial for shops, lint
    R21-speciaalzaken inside <main>) stands until Anthony answers A8 (who the ProefBox is for). No prices (lint R3-price),
    no health language (v1 R2a). #}
 {% block title %}Voor speciaalzaken: verse oesterzwammen uit de regio · {{ site.name }}{% endblock %}
@@ -25,18 +24,13 @@
       <p>Bij GroMush ontdek je een gevarieerd assortiment met verschillende kleuren, vormen, smaken en texturen.</p>
       <p>Van toegankelijke soorten voor dagelijks gebruik tot bijzondere variëteiten waarmee je klanten iets nieuws laat ontdekken.</p>
     </div>
-    <ul class="aud-varieties">
-{% for v in varieties %}
-      <li class="aud-variety" style="--accent:var({{ v.accent }})">
-        <a href="{{ url('/zwammen/' + v.slug + '/') }}">
-          <span class="aud-variety-photo">{{ picture(v.photo, sizes="(min-width: 1100px) 300px, (min-width: 600px) 30vw, 4.5rem", decorative=True) }}</span>
-          <span class="aud-variety-name"><span class="aud-swatch" aria-hidden="true"></span>{{ v.name }}</span>
-        </a>
-        <p class="aud-variety-words">{{ ", ".join(v.taste_words) }}</p>
-      </li>
-{% endfor %}
-    </ul>
-    <p class="aud-more">{% include "partials/button.html" with {"label": "Bekijk het volledige assortiment", "path": "/zwammen/", "kind": "link"} %}</p>
+    <h3 class="aud-offer-title">Ons seizoensaanbod</h3>
+    <p class="aud-offer-lede">Welke paddenstoelen kweken we momenteel? Per reeks, met de prijs per kilo excl. btw.</p>
+{% include "partials/offer_tiers.html" with {"vat": "excl", "level": 4, "id_prefix": "aanbod"} %}
+    <div class="aud-actions">
+{% include "partials/button.html" with {"label": "Plaats je pre-order", "path": "/bestel/#formulier"} %}
+{% include "partials/button.html" with {"label": "Bekijk het volledige assortiment", "path": "/zwammen/", "kind": "link"} %}
+    </div>
   </div>
 </section>
 <section class="section sz-zaken" id="zaken" data-section="zaken" aria-labelledby="zaken-title">

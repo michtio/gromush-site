@@ -3,5 +3,6 @@
   "startup_phase": true,
   "show_future_species": true,
   "phone_published": true,
-  "adopt_logs": false
+  "adopt_logs": false,
+  "map_scatter": true
 }

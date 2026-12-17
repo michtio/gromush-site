@@ -3,10 +3,9 @@
    the offer (02 · Wat maakt jullie paddenstoelen bijzonder?) and the closing come from audiences.json ("chefs"); the
    sections below answer the other questions of the note, one section per question, in the note's order. Each note
    question links to its section by id, so the pen strike (v2 R17) follows the copy.
-   Held back until their slices land (v2 R22, edits-anthony.md "Nog niet op de site"): the seasonal offer with prices
-   and the Classic/Select/Exclusive price ranges (S10), the monthly pre-order block "Wanneer kan ik deze paddenstoelen
-   bestellen?" and its Maandelijks and Pre-order CTAs (S9, S12). Until then 01 shows the six varieties of
-   varieties.json without prices (v1 R4) and 04 sends the chef to the contact form; no price is shown (lint R3-price).
+   v2 S10 (R6, R7, R22): 01 shows his seasonal offer (block 2) and tier ranges (block 5) through
+   partials/offer_tiers.html, excl. btw (a professional-only page, R6); 04 sends the chef to the pre-order and to vaste
+   afname (Horeca once S12 builds it). Still held back: the monthly subscription paragraph of block 4 (S12, R14).
    "Lokaal gekweekt" becomes "Lokaal geleverd" (v2 R16c fallback). No health language (v1 R2a). #}
 {% block title %}Voor chefs: verse oesterzwammen uit Knokke-Heist · {{ site.name }}{% endblock %}
 {% block description %}Zes oesterzwammen met karakter, ambachtelijk gekweekt in {{ site.locality }} en persoonlijk geleverd aan restaurants in de regio. Vraag een ProefBox aan.{% endblock %}
@@ -14,18 +13,9 @@
 <section class="section aud-soorten" id="soorten" data-section="soorten" aria-labelledby="soorten-title">
   <div class="wrap">
 {% include "partials/section_head.html" with {"id": "soorten-title", "title": "Welke paddenstoelen bieden jullie aan?", "lede": "Bij GroMush ontdek je een gevarieerd aanbod van ambachtelijk gekweekte paddenstoelen. Van klassieke oesterzwammen tot bijzondere gastronomische soorten. We bieden verschillende kleuren, smaken en texturen die jouw keuken nieuwe mogelijkheden geven."} %}
-    <ul class="aud-varieties">
-{% for v in varieties %}
-      <li class="aud-variety" style="--accent:var({{ v.accent }})">
-        <a href="{{ url('/zwammen/' + v.slug + '/') }}">
-          <span class="aud-variety-photo">{{ picture(v.photo, sizes="(min-width: 1100px) 300px, (min-width: 600px) 30vw, 42vw", decorative=True) }}</span>
-          <span class="aud-variety-name"><span class="aud-swatch" aria-hidden="true"></span>{{ v.name }}</span>
-        </a>
-        <p class="aud-variety-words">{{ ", ".join(v.taste_words) }}</p>
-        <p class="aud-variety-sentence">{{ v.taste_sentence }}</p>
-      </li>
-{% endfor %}
-    </ul>
+    <h3 class="aud-offer-title">Ons seizoensaanbod</h3>
+    <p class="aud-offer-lede">Welke paddenstoelen kweken we momenteel? Per reeks, met de prijs per kilo excl. btw.</p>
+{% include "partials/offer_tiers.html" with {"vat": "excl", "level": 4, "id_prefix": "aanbod"} %}
     <p class="aud-more">{% include "partials/button.html" with {"label": "Bekijk alle soorten", "path": "/zwammen/", "kind": "link"} %}</p>
   </div>
 </section>
@@ -46,8 +36,12 @@
   <div class="wrap aud-answer-grid">
     <div class="aud-answer-text">
       <h2 id="bestellen-title">Wat kosten ze en hoe kan ik bestellen?</h2>
-      <p>Bij GroMush werken we met duidelijke prijzen per soort; je krijgt ze op aanvraag. Bestellen gaat rechtstreeks bij de kweker: je geeft je soorten en gewenste hoeveelheden door, en Anthony bevestigt je bestelling persoonlijk.</p>
-      <p class="aud-more">{% include "partials/button.html" with {"label": "Vraag prijzen en bestel", "path": "/contact/?reden=chef-restaurant#formulier", "kind": "second"} %}</p>
+      <p>Je vindt bij GroMush een transparant aanbod met duidelijke prijzen per soort: ze staan hierboven bij ons seizoensaanbod, per kilo excl. btw. Bestellen kan eenvoudig via onze pre-order: twee keer per maand geef je je soorten en gewenste hoeveelheden door, en Anthony bevestigt je bestelling persoonlijk.</p>
+      <p>Wil je structureel samenwerken, met afgesproken hoeveelheden en vaste levermomenten? Dan spreken we een vaste afname af.</p>
+      <div class="aud-actions">
+{% include "partials/button.html" with {"label": "Plaats je pre-order", "path": "/bestel/#formulier"} %}
+{% include "partials/button.html" with {"label": "Meer over vaste afname" if has_page("/bestel/horeca/") else "Vraag naar vaste afname", "path": "/bestel/horeca/" if has_page("/bestel/horeca/") else "/contact/?reden=chef-restaurant#formulier", "kind": "second"} %}
+      </div>
     </div>
   </div>
 </section>

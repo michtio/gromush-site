@@ -62,7 +62,7 @@ class Overview(unittest.TestCase):
             self.assertTrue((self.tmp / "out" / path / "index.html").exists(), path)
         self.assertNotIn("lokaal gekweekt", main.lower())  # R16c: until A13 says which varieties GroMush grows
         self.assertIn("gepland voor 2027", main)  # R23: outdoor growing is a plan
-        for held in ("€", "formule"):  # Phase 2 blocks (S10, S11); v2 S8 adds the tier index (names only); v2 S9 builds the pre-order
+        for held in ("formule",):  # v2 S10 adds the tier overview with prices (test_home_offer.py); the formules stay out
             self.assertNotIn(held, main)
 
 

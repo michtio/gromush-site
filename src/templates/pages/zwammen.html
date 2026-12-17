@@ -32,28 +32,47 @@
   </div>
 </section>
 
-{# ---------- v2 S8: every variety's product page, by tier, so each is two clicks from the homepage (R7 depth). A plain
-   index: name, common name and status, no price; S10 and S11 replace it with the tier overview and tier pages. ---------- #}
-<section class="section zw-all" aria-labelledby="zwammen-alle">
+{# ---------- v2 S10 (R5 overview, R4, R6, R7): the range per tier, every variety linked to its product page (two
+   clicks from the homepage, R7 depth), consumer price first and horeca excl. btw second (R6: read by both), binnenkort
+   varieties with their status and no price (R4). Ranges come from the orderable varieties (offer_range). The tier
+   pages themselves are S11. ---------- #}
+<section class="section zw-all" id="reeksen" aria-labelledby="zwammen-alle">
   <div class="wrap">
-{% include "partials/section_head.html" with {"id": "zwammen-alle", "title": "Het volledige assortiment.", "lede": "Alle soorten die " + site.name + " kweekt of binnenkort kweekt, per reeks. Elke soort heeft een eigen pagina met seizoen, bereiding en bestelinformatie."} %}
-    <div class="zw-all-grid">
-{% for tier, tier_label in site.catalogue.tiers.items() %}
-      <div class="zw-all-tier">
-        <h3>{{ tier_label }}</h3>
-        <ul>
-{% for v in [x for x in catalogue if x.tier == tier] %}
-          <li><a href="{{ url('/zwammen/' + v.slug + '/') }}">{{ v.sales_name }}</a> <span>{{ v.common_name }} · {{ site.catalogue.statuses[v.status] }}</span></li>
-{% endfor %}
-        </ul>
-      </div>
-{% endfor %}
+{% include "partials/section_head.html" with {"id": "zwammen-alle", "title": "Ontdek de wereld van " + site.name + ".", "lede": "Van vertrouwde klassiekers tot bijzondere gastronomische ontdekkingen. Bij " + site.name + " brengen we ons assortiment samen in drie reeksen: Classic, Select en Exclusive. Elke soort heeft een eigen pagina met seizoen, bereiding en bestelinformatie."} %}
+{% include "partials/offer_tiers.html" with {"vat": "both", "all": True, "copy": True, "level": 3, "id_prefix": "reeks"} %}
+  </div>
+</section>
+
+{# ---------- v2 S10 (R11, R12): "Hoe bestel je bij GroMush?", Anthony's Zwammen block 3, with the round countdown
+   (partials/countdown.html, the same rule as Bestel). Edited per R12 and R11 (edits-anthony.md): no "je bestelling
+   wordt geregistreerd" or "de bestellingen worden verzameld"; Anthony confirms personally. ---------- #}
+<section class="section grid-paper zw-order" id="hoe-bestel-je" aria-labelledby="zwammen-bestel">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "zwammen-bestel", "title": "Hoe bestel je bij " + site.name + "?", "lede": "Jouw bestelling bepaalt onze oogst. We werken met een pre-ordersysteem: zo weten we vooraf welke paddenstoelen en hoeveelheden onze klanten wensen. Dat laat ons toe om gericht te kweken, verspilling te beperken en zo vers mogelijk te leveren."} %}
+    <ol class="zw-steps">
+      <li><h3><span>01</span> Onze pre-order</h3><p>Twee keer per maand krijg je de kans om je favoriete paddenstoelen te reserveren. Iedere 15 dagen start een nieuwe pre-orderperiode, met een zichtbaar aftelsysteem op onze website.</p></li>
+      <li><h3><span>02</span> Ontdek en reserveer</h3><p>Bekijk het beschikbare assortiment, kies je favoriete soorten en geef de gewenste hoeveelheden door. Anthony bevestigt je bestelling persoonlijk.</p></li>
+      <li><h3><span>03</span> Het aftellen stopt</h3><p>Wanneer de pre-orderperiode sluit, weten we welke soorten en hoeveelheden we moeten voorzien.</p></li>
+      <li><h3><span>04</span> Wij kweken en oogsten</h3><p>Onze productie wordt afgestemd op de bestellingen. We plannen de oogst zorgvuldig, zodat jouw paddenstoelen op het juiste moment klaar zijn.</p></li>
+      <li><h3><span>05</span> Vers geleverd</h3><p>Je bestelling wordt vers geoogst, verpakt en geleverd tijdens de aangekondigde leverronde. Je betaalt met een overschrijving of cash bij het afhalen.</p></li>
+    </ol>
+{% include "partials/countdown.html" with {"id": "zw-ronde-title", "level": 3, "rounds": False} %}
+    <div class="zw-order-why">
+      <h3>Waarom werken we met pre-orders?</h3>
+      <ul class="po-ticks">
+        <li>Maximale versheid: oogsten afgestemd op de vraag.</li>
+        <li>Minder verspilling: we produceren gerichter.</li>
+        <li>Meer keuze: ontdek regelmatig wisselende soorten.</li>
+        <li>Lokale productie: rechtstreeks van de kweker naar jouw keuken.</li>
+      </ul>
+      <p class="zw-kicker">Twee keer per maand een nieuwe oogst om naar uit te kijken.</p>
+{% include "partials/button.html" with {"label": "Bekijk de pre-order", "path": "/bestel/"} %}
     </div>
   </div>
 </section>
 
 {# ---------- v2 S5: Anthony's Zwammen blocks 2 to 4 (Drive zwammen.pdf), edited for R16c and R23 (edits-anthony.md).
-   Held back for Phase 2: the Classic list with prices, "Hoe bestel je" (pre-order), the four formules (S10, S11). ---------- #}
+   The tier overview and "Hoe bestel je" are above (v2 S10); the Classic list with its shopping list is the tier page (S11). ---------- #}
 {% set towns = sorted(data.towns.towns, key=lambda t: t.nav_order) %}
 {% set town_names = [t.name for t in towns] %}
 <section class="section zw-craft" aria-labelledby="zwammen-ambacht">

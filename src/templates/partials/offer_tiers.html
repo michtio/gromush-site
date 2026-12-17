@@ -1,0 +1,45 @@
+{# The range per tier (v2 S10; PRD R4, R5, R6, R7). with: vat ("incl" for consumer pages, "excl" for professional-only
+   pages, "both": consumer price first, then horeca excl. btw; R6), level (heading level, default 3), id_prefix
+   (default "reeks": each tier block gets id="<prefix>-<tier>"), all (true: binnenkort varieties are listed too, with
+   their status and no price, R4; false: only what is on offer), copy (true: the tier's line from site.json
+   catalogue.tier_copy).
+   Each tier: its name, its range (offer_range: derived from the prices of its orderable varieties, R7; a tier with
+   nothing orderable shows "Binnenkort" and no price, R4) and its varieties, each linking to its product page. No
+   price is typed here (AC5). #}
+{% set vat = opt("vat", "incl") %}
+{% set level = opt("level", 3) %}
+{% set prefix = opt("id_prefix", "reeks") %}
+{% set cat = site.catalogue %}
+<div class="ot-grid">
+{% for tier in ("classic", "select", "exclusive") %}
+{% set items = [v for v in catalogue if v.tier == tier and (opt("all", False) or orderable(v))] %}
+{% set incl = offer_range(tier) %}
+  <div class="ot-tier ot-tier--{{ tier }}" id="{{ prefix }}-{{ tier }}">
+    <h{{ level }} class="ot-name">{{ cat.tiers[tier] }}</h{{ level }}>
+{% if incl %}
+{% if vat == "excl" %}
+    <p class="ot-range">{{ offer_range(tier, excl=True) }} <span>per kg excl. btw</span></p>
+{% else %}
+    <p class="ot-range">{{ incl }} <span>per kg incl. btw</span></p>
+{% if vat == "both" %}
+    <p class="ot-range-pro">Horeca en speciaalzaken: {{ offer_range(tier, excl=True) }} per kg excl. btw</p>
+{% endif %}
+{% endif %}
+{% else %}
+    <p class="ot-range ot-range--soon">{{ cat.statuses.binnenkort }}</p>
+{% endif %}
+{% if opt("copy", False) %}
+    <p class="ot-copy">{{ cat.tier_copy[tier] }}</p>
+{% endif %}
+{% if items %}
+    <ul class="ot-list">
+{% for v in items %}
+      <li><a href="{{ url('/zwammen/' + v.slug + '/') }}"><span class="ot-v-name">{{ v.sales_name }}</span> <span class="ot-v-meta">{{ v.common_name }}</span></a> <span class="ot-v-price">{% if orderable(v) %}{% if vat == "excl" %}{{ price_excl(v) }} per kg excl. btw{% else %}{{ price_incl(v) }} per kg incl. btw{% endif %}{% else %}{{ cat.statuses[v.status] }}{% if v.get("status_note") %} · {{ v.status_note }}{% endif %}{% endif %}</span></li>
+{% endfor %}
+    </ul>
+{% else %}
+    <p class="ot-empty">Nog geen {{ cat.tiers[tier] }}-soorten te bestellen. <a href="{{ url('/zwammen/#' + prefix + '-' + tier) if opt('all', False) else url('/zwammen/#reeks-' + tier) }}">Bekijk wat eraan komt</a>.</p>
+{% endif %}
+  </div>
+{% endfor %}
+</div>

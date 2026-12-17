@@ -362,8 +362,20 @@ def price_helpers(site, varieties):
         lo, hi = (r.min_excl, r.max_excl) if excl else (r.min_incl, r.max_incl)
         return euro(lo) if lo == hi else f"{euro(lo)} – {euro(hi)}"
 
+    offer = tier_ranges([v for v in varieties if orderable(v)], vat)
+
+    def offer_range(tier, excl=False):
+        """v2 R7 with R4: the range over the tier's orderable varieties only, or None when the tier has none
+        (a binnenkort variety shows no price, so a tier of binnenkort varieties shows none either; S10)."""
+        if tier not in offer:
+            return None
+        r = offer[tier]
+        lo, hi = (r.min_excl, r.max_excl) if excl else (r.min_incl, r.max_incl)
+        return euro(lo) if lo == hi else f"{euro(lo)} – {euro(hi)}"
+
     return {"price_incl": lambda v: euro(consumer_price(v.price_kg_excl, vat)),
-            "price_excl": lambda v: euro(v.price_kg_excl), "tier_range": tier_range, "orderable": orderable}
+            "price_excl": lambda v: euro(v.price_kg_excl), "tier_range": tier_range, "offer_range": offer_range,
+            "orderable": orderable}
 
 
 def euro(amount):
@@ -761,6 +773,7 @@ def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, stat
         "proefbox_boxes": proefbox_boxes(data.forms.forms.proefbox, data.varieties),
         **round_helpers(data.site.order_rounds, now),
         "offer_by_tier": offer_by_tier(data.varieties),
+        "featured_home": featured_for_home(data.varieties),  # v2 R24, S10: the homepage's six (or fewer)
         # v2 R1, R22: a link to a page a later slice builds (Horeca, S12) is only rendered once that page exists
         "has_page": lambda path: path in built_paths,
     })
