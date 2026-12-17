@@ -397,7 +397,7 @@ def host_rules(all_varieties, redirects, base):
         f"{prefix}/img/*\n  Cache-Control: public, max-age=86400\n"
         "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
     )
-    return {"_redirects": redirects_txt, "_headers": headers_txt}
+    return {"_redirects": redirects_txt, "_headers": headers_txt, ".assetsignore": ".nojekyll\n"}
 
 
 def wip_pages(env, wip, targets):
