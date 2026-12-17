@@ -25,17 +25,20 @@ Within each phase, slices that are not blocked by an open question go first. The
   - `sales_name`, `common_name`, `latin`, `tier` (`classic`, `select` or `exclusive`)
   - `growing` (`binnen`, `buiten` or both), `price_kg_excl` (integer euro), `status` (`beschikbaar`, `beperkt` or `binnenkort`), optional `status_note` ("vanaf voorjaar 2027")
   - `season` (per growing method), `shelf_life`, `image`
+  - `featured` (boolean, R24): one of the two varieties per tier on the homepage, Anthony's choice; the build fails when a tier has more than two
 
-  `grown_by` is dropped: Anthony grows every variety himself (A13). `status`, `status_note` and `season` are the only fields the R23 sheet may overwrite.
+  `grown_by` is dropped: Anthony grows every variety himself (A13). `status`, `status_note`, `season` and `featured` are the only fields the R23 sheet may overwrite.
 
   The v1 fields (taste scores and the like) stay where they exist. The build derives the tier ranges (R7) and consumer prices (×1.06, Belgian VAT on fresh vegetables and mushrooms; the rate gets a source line in `site.json`). A template that types a price range by hand fails a lint rule. `future_species.json` folds into this file.
+
+  As built (S7, S8, 17 Dec): `growing` is a list (`["binnen", "buiten"]`), `season` an object with `binnen` and/or `buiten`, `image` an `images.json` id; `former_slugs` lists v1 product slugs that 301 to the variety. The six v1 varieties keep their v1 fields with `in_range: true` for the blocks that still show the v1 range (homepage ring, Zwammen grid, nav, audience pages, recipes) until S10 and S11 move them to the catalogue. Product page copy lives in `src/data/copy/<slug>.json` (one file per variety, format in `copy/_schema.md`), imported from Anthony's docs by `tools/import_copy.py` and cleaned per R16 and R16b. VAT rate, tier, status and growing labels: `site.json` `catalogue`. The hand-typed range check is a build check over `src/templates` (AC5 asks for a build failure), not a lint rule over `docs/`, where derived ranges and typed ones cannot be told apart. `future_species.json` stays until S14 rewrites Buitenkweek, which still reads it.
 - **AD22 Pre-order list in `localStorage` under one key (`gromush.preorder.v1`), JSON list of variety slugs.** `preorder.js` owns it. Product pages and Bestel read and write it, and nothing leaves the browser except through the `mailto:`. A `storage` event keeps two open tabs in sync. Without JS the toggle buttons are not rendered and the Bestel form is a plain checkbox list.
 - **AD23 Rounds from a rule, not a list.** `site.json.order_rounds` holds the rhythm: two rounds a month (A2), for example `{"type": "semi_monthly", "close_days": [15, 30], "close_time": "23:59"}` (OQ18). A close day past the end of the month falls on its last day (February). No delivery date is computed: delivery follows the harvest. `preorder.js` computes the current close and delivery date in Europe/Brussels (`Intl.DateTimeFormat` with `timeZone`), so the countdown never needs a rebuild. The build also renders the next close date as text for no-JS.
 - **AD24 Pen strike as SVG, not text-decoration.** Each list item gets an absolutely positioned inline SVG path: a slightly wavy hand line, `stroke-dasharray` drawn by CSS transition. An `IntersectionObserver` on each question's target section (threshold ~0.5 or the section filling most of the viewport, 1 s dwell) adds `is-struck` to that question; questions without a target fall back to observing the item itself. With `prefers-reduced-motion` and the `is-struck` class set, the transition is off. The stroke colour is ink at reduced opacity, checked against the paper background so text contrast stays AA (R17).
-- **AD25 Redirects as forward pages.** The v1 `forward.html` layout already exists. Moved URLs get a forward page (`meta refresh` 0 plus `rel=canonical` to the new URL plus a visible link) and leave the sitemap.
+- **AD25 Redirects: real 301s, forward pages as fallback.** The v1 `forward.html` layout already exists. Moved URLs get a forward page (`meta refresh` 0 plus `rel=canonical` to the new URL plus a visible link) and leave the sitemap. Since the site runs on Cloudflare static assets at gromush.be (spec 2026-12-17-gromush-be), `host_rules()` in `src/gen/build.py` also writes every moved URL as a 301 into `docs/_redirects`: the `redirects.json` entries (301 plus forward page) and, from S8, the moved product URLs from `varieties.json` `former_slugs` (301 only, no forward page; decisions log 17 Dec).
 - **AD26 Navigation with seven items.** `validate_nav` in `src/gen/build.py` raises its limit from 6 to 7 (R1). The header must still fit at 1024 px without wrapping. If it does not, the ProefBox CTA moves into the Bestel submenu at < 1200 px. That is decided in S3 with screenshots, not guessed here.
 
-- **AD27 Status sheet synced at build time (R23).** Anthony owns a Google Sheet with one row per variety slug and columns `status`, `status_note`, `season_binnen`, `season_buiten`, published as CSV. A scheduled GitHub Action (daily at 05:00 Europe/Brussels, plus `workflow_dispatch`) fetches the CSV with `curl`, runs `tools/sync_sheet.py` (stdlib, `-I`), which validates every row against `varieties.json` (known slugs only, every slug present, status in the R4 set) and writes only those fields. On any error it exits non-zero and nothing is committed. If the data changed, the Action rebuilds `docs/` and commits to `main` as a bot commit; Pages redeploys as now. No secret is needed for a published CSV. The sheet URL lives in `site.json`, not in the workflow.
+- **AD27 Status sheet synced at build time (R23).** Anthony owns a Google Sheet with one row per variety slug and columns `status`, `status_note`, `season_binnen`, `season_buiten`, `uitgelicht` (R24: `featured`, ja/nee), published as CSV. A scheduled GitHub Action (daily at 05:00 Europe/Brussels, plus `workflow_dispatch`) fetches the CSV with `curl`, runs `tools/sync_sheet.py` (stdlib, `-I`), which validates every row against `varieties.json` (known slugs only, every slug present, status in the R4 set) and writes only those fields. On any error it exits non-zero and nothing is committed. If the data changed, the Action rebuilds `docs/` and commits to `main` as a bot commit; Pages redeploys as now. No secret is needed for a published CSV. The sheet URL lives in `site.json`, not in the workflow.
 - **AD28 ProefBox as a box choice, not a gram builder (R13).** `forms.json` describes the two boxes (`slug`, name, price excl. VAT, grams, number of varieties). The S6 gram logic in `forms.js` is replaced by "pick a box, then exactly N varieties from the orderable list". Prices come from `forms.json`, never typed in the template.
 
 ## Standard gate
@@ -130,12 +133,12 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 - **R ids:** R4 (data), R6, R7, R16a, R16c (data)
 - **Layers:** `src/data/varieties.json`, `src/gen/build.py` (`validate`, new `price_helpers`), `tools/lint_rules.json`, `test_products.py`
 - **Blocked by:** nothing. All answers are in (10 and 17 Dec).
-- **Verification gate:** unit tests: range equals min and max per tier (AC5); consumer price equals excl × 1.06 rounded to cents; a `vanaf:` variety has no route. The build fails on a variety missing a required field. Standard gate.
+- **Verification gate:** unit tests: range equals min and max per tier (AC5); consumer price equals excl × 1.06 rounded to cents; a `vanaf:` variety has no route (superseded by A11: a `binnenkort` variety has a page, no price and is not on offer; tested that way). The build fails on a variety missing a required field. Standard gate.
 - **Size:** M. **Builder:** Opus builder agent.
 
 ### S8: Product template v2
 
-- **Deliverable:** one product template from Anthony's 14-section structure (Select and Exclusive docs, 10 Dec), rendered for **every** variety. Orderable ones show price (incl. VAT), season, shelf life and a "Zet op mijn pre-order" toggle slot (wired in S9). `binnenkort` ones show the status label, no price, no toggle, and the R12a notify request. Every page gets the "niet rauw eten" note (R16d). The softened origin lines go back to "lokaal gekweekt" (R16c). v1 variety URLs that change get forward pages.
+- **Deliverable:** one product template from Anthony's 14-section structure (Select and Exclusive docs, 10 Dec), rendered for **every** variety. Orderable ones show price (incl. VAT), season, shelf life and a "Zet op mijn pre-order" toggle slot (wired in S9). `binnenkort` ones show the status label, no price, no toggle, and the R12a notify request. Every page gets the "niet rauw eten" note (R16d). The softened origin lines go back to "lokaal gekweekt" (R16c). v1 variety URLs that change get a 301 in `_redirects` (AD25, as built).
 - **R ids:** R4, R6, R12a, R16, R16b, R16c, R16d, R2 (product URLs)
 - **Layers:** `templates/products/zwam.html`, `product_pages`, images (one per sales name from the zips)
 - **Blocked by:** S7.
@@ -168,16 +171,16 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 
 - **Deliverable:**
   - **Homepage:**
-    - block 2 carousel of orderable varieties (flip cards: sales name, common and Latin name, price incl. VAT, shelf life, harvest season, "Zet op mijn pre-order");
+    - block 2: the six featured varieties, two per tier grouped Classic, Select, Exclusive (R24: `featured_for_home()` in `src/gen/build.py`, with the fallback to the next orderable variety of the tier), as flip cards (sales name, common and Latin name, price incl. VAT, shelf life, harvest season, "Zet op mijn pre-order"), plus a link to /zwammen/;
     - block 4 tier cards with derived ranges;
     - block 9 ProefBox builder embed (from S6).
   - **Zwammen:** tier overview and the "Hoe bestel je" block.
   - **Audience pages:** the price and offer blocks held back in S4.
   - **Map scatter animation** (R18 SHOULD), behind a flag. It is dropped if `/` misses its budget.
-- **R ids:** R4, R5 (overview), R6, R7, R18 (map, SHOULD), R22 (rest of these pages)
+- **R ids:** R4, R5 (overview), R6, R7, R18 (map, SHOULD), R22 (rest of these pages), R24
 - **Layers:** `pages/index.html`, `zwammen.html`, `partials/flip_card.html`, `static/js/cards.js`, `home.js`, `flags.json`
 - **Blocked by:** S7, S9
-- **Verification gate:** standard gate on `/`, `/zwammen/`, the four audience pages. Lighthouse mobile ≥ 90 and LCP < 2.5 s on `/` with the map flag on. If not met, the flag goes off and a decisions-log row records the dropped SHOULD. The carousel is keyboard operable and has no autoplay (WCAG 2.2.2).
+- **Verification gate:** standard gate on `/`, `/zwammen/`, the four audience pages. A unit test for `featured_for_home()` covers AC21 to AC23 (in place since S7) and a build test asserts the homepage shows its six. Lighthouse mobile ≥ 90 and LCP < 2.5 s on `/` with the map flag on. If not met, the flag goes off and a decisions-log row records the dropped SHOULD. The carousel is keyboard operable and has no autoplay (WCAG 2.2.2).
 - **Size:** L. **Builder:** Opus builder agent.
 
 ### S11: Tier pages Classic, Select, Exclusive
@@ -268,6 +271,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 | R21 | S2 |
 | R22 | S4, S5, S10, S14 |
 | R23 | S16 |
+| R24 | S7 (data, selection function), S10 (homepage block), S16 (sheet column) |
 
 ## Can start once approved, without Anthony's answers
 
