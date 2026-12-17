@@ -125,7 +125,7 @@ class TierPages(unittest.TestCase):
             self.assertNotIn(f"/zwammen/#reeks-{tier}", home)
             self.assertIn(f'<a href="/zwammen/{tier}/">', zwammen)
             self.assertIn(f'<a href="/zwammen/{tier}/">', header)
-        product = self.main("/zwammen/azure-mush/")
+        product = self.main("/zwammen/azurri-mush/")
         self.assertIn('<li><a href="/zwammen/select/">Select</a></li>', product)  # crumbs
         sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
         for tier in TIERS:

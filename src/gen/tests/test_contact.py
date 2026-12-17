@@ -74,7 +74,7 @@ class ContactPage(unittest.TestCase):
             block = re.search(rf'data-field="{name}"[^>]*data-mode-only="afhalen".*?(</fieldset>|</div>)', html, re.S)
             self.assertIsNotNone(block, name)
             self.assertNotIn(" required", block.group(0))
-        self.assertIn('data-slug="azure-mush"', html)  # ?soort=<slug> from the product pages
+        self.assertIn('data-slug="azurri-mush"', html)  # ?soort=<slug> from the product pages
 
     def test_details_card_r9(self):  # R9: email, phone as call link, WhatsApp, Westkapelle without street address
         html = self.page()
