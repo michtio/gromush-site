@@ -91,7 +91,7 @@ class Built(unittest.TestCase):
         card = block[block.index('data-card="prince-mush"'):block.index('data-card="azure-mush"')]
         self.assertIn("€ 22,26</strong> per kg incl. btw", card)
         self.assertIn("<dt>Oogst binnenkweek</dt><dd>januari – december</dd>", card)
-        self.assertIn("<dt>Houdbaarheid</dt><dd>Ongeveer vijf dagen.</dd>", card)
+        self.assertIn("<dt>Houdbaarheid</dt><dd>Maximaal 4 à 5 dagen op koelkasttemperatuur.</dd>", card)
         self.assertRegex(card, r'data-preorder-toggle data-slug="prince-mush"[^>]* hidden>')
         self.assertIn('href="/zwammen/prince-mush/"', card)
         self.assertIn("Zilvergrijze oesterzwam", card)
