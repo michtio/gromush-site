@@ -1252,3 +1252,52 @@ html.js form[data-mode-field]:not([data-mode-ready]) [data-mode-only]{display:no
 .po-item{container-type:inline-size}
 @container (max-width:15rem){.po-choice{grid-template-columns:minmax(0,1fr);row-gap:.35rem}.po-box{grid-row:auto}}
 @media (max-width:560px){.po-pick{padding-inline:.6rem}}
+
+/* ---------- v2 S10: catalogue flip cards (partials/offer_card.html) and the range per tier (partials/offer_tiers.html) ---------- */
+.tc--classic{--vc:var(--kraft);--vt:var(--kraft)}
+.tc--select{--vc:var(--blauwe);--vt:var(--blauwe)}
+.tc--exclusive{--vc:var(--rust);--vt:var(--rust)}
+.oc .tc-band h4{font-family:var(--font-display);font-weight:400;font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;color:var(--card);line-height:1.25;margin:0}
+.oc-photo{display:block;width:100%;flex:1;min-height:0;border-radius:6px;object-fit:cover;object-position:center}
+.oc .tc-back{gap:6px}
+.oc-price{font-size:.95rem;margin-top:4px!important}
+.oc-price strong{font-family:var(--font-display);font-weight:400;font-size:1.45rem}
+.oc-facts{margin:2px 0 0;display:grid;gap:4px;font-size:.78rem;line-height:1.35}
+.oc-facts div{border-bottom:1px solid rgb(var(--ink-rgb) / .3);padding-bottom:3px}
+.oc-facts dt{font-family:var(--font-mono);font-weight:700;font-size:.72rem}
+.oc-facts dd{margin:0}
+.oc-toggle{margin-top:6px;min-height:44px;padding:6px 10px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--card);font:600 .82rem/1.2 var(--font-text);cursor:pointer}
+.oc-toggle[hidden]{display:none}
+.oc-toggle.is-on{background:transparent;color:var(--ink)}
+.oc-state{font-size:.78rem;font-weight:600;min-height:1em}
+.ot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.ot-tier{border:1px solid var(--ink);background:var(--paper-card);padding:1.3rem 1.4rem;min-width:0;border-top:6px solid var(--tier,var(--ink))}
+.ot-tier--classic{--tier:var(--kraft)}.ot-tier--select{--tier:var(--blauwe)}.ot-tier--exclusive{--tier:var(--rust)}
+.ot-name{font-family:var(--font-display);font-weight:400;font-size:1.6rem;line-height:1.12;margin:0 0 .4rem}
+.ot-range{margin:0;font-family:var(--font-display);font-size:1.25rem}
+.ot-range span{font-family:var(--font-text);font-size:.85rem;color:var(--ink-soft)}
+.ot-range-pro{margin:.2rem 0 0;font-size:.85rem;color:var(--ink-soft)}
+.ot-copy{margin:.8rem 0 0;color:var(--ink-soft)}
+.ot-list{list-style:none;margin:1rem 0 0;padding:0;display:grid}
+.ot-list li{border-top:1px solid rgb(var(--ink-rgb) / .25);padding:.15rem 0 .45rem;display:flex;flex-direction:column}
+.ot-list a{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 .45rem;min-height:44px;padding-top:.55rem;color:var(--ink);text-decoration:none}
+.ot-list a:hover .ot-v-name,.ot-list a:focus-visible .ot-v-name{text-decoration:underline}
+.ot-v-name{font-weight:600;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.ot-v-meta{font-size:.85rem;color:var(--ink-soft)}
+.ot-v-price{font-size:.85rem;color:var(--ink-soft);margin-top:-.5rem}
+.ot-empty{margin:1rem 0 0;color:var(--ink-soft)}
+.ot-empty a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+@media (max-width:899px){.ot-grid{grid-template-columns:minmax(0,1fr)}}
+/* Zwammen "Hoe bestel je" (v2 S10) */
+.zw-steps{list-style:none;margin:0 0 2rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1.2rem 1.5rem}
+.zw-steps li{border-top:2px solid var(--ink);padding-top:.8rem}
+.zw-steps h3{font-size:1.2rem;margin-bottom:.4rem}
+.zw-steps h3 span{font-family:var(--font-mono);font-size:.85rem;display:block;margin-bottom:.2rem}
+.zw-steps p{margin:0;color:var(--ink-soft)}
+.zw-order-why{margin-top:2rem;max-width:44rem}
+.zw-order-why h3{font-size:1.4rem;margin-bottom:.8rem}
+.zw-order-why .zw-kicker{font-weight:600;margin:0 0 1.2rem}
+/* audience pages: the seasonal offer (v2 S10) */
+.aud-offer-title{font-size:clamp(1.5rem,2.6vw,2rem);margin:2rem 0 .3rem}
+.aud-offer-lede{color:var(--ink-soft);margin:0 0 1.2rem}
+.aud-soorten .aud-actions{margin-top:1.6rem}
