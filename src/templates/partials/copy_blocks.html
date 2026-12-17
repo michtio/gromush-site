@@ -1,0 +1,46 @@
+{# Product copy blocks (v2 S8; src/data/copy/_schema.md). with: blocks (a list of one-key objects), level (heading level of
+   "h" blocks, default 3). Text passes through rich(): escaped, then **bold** and *italic* (Latin, lang="la"). #}
+{% for b in blocks %}
+{% if "p" in b %}
+<p>{{ rich(b.p) }}</p>
+{% elif "h" in b %}
+<h{{ opt("level", 3) }} class="pd-h">{{ rich(b.h) }}</h{{ opt("level", 3) }}>
+{% elif "big" in b %}
+<p class="pd-big">{{ rich(b.big) }}</p>
+{% elif "ul" in b %}
+<ul class="pd-list">
+{% for item in b.ul %}
+  <li>{{ rich(item) }}</li>
+{% endfor %}
+</ul>
+{% elif "ol" in b %}
+<ol class="pd-steps">
+{% for item in b.ol %}
+  <li>{{ rich(item) }}</li>
+{% endfor %}
+</ol>
+{% elif "facts" in b %}
+<dl class="pd-facts">
+{% for label, text in b.facts %}
+  <div><dt>{{ rich(label) }}</dt><dd>{{ rich(text) }}</dd></div>
+{% endfor %}
+</dl>
+{% elif "table" in b %}
+<div class="pd-table-wrap">
+<table class="pd-table">
+  <thead><tr>{% for cell in b.table[0] %}<th scope="col">{{ rich(cell) }}</th>{% endfor %}</tr></thead>
+  <tbody>
+{% for row in b.table[1:] %}
+    <tr>{% for cell in row %}{% if loop.first %}<th scope="row">{{ rich(cell) }}</th>{% else %}<td>{{ rich(cell) }}</td>{% endif %}{% endfor %}</tr>
+{% endfor %}
+  </tbody>
+</table>
+</div>
+{% elif "tip" in b %}
+<p class="pd-tip"><strong>Tip van {{ site.name }}:</strong> {{ rich(b.tip) }}</p>
+{% elif "note" in b %}
+<p class="pd-note">{{ rich(b.note) }}</p>
+{% elif "warning" in b %}
+<p class="pd-warning"><strong>Belangrijk:</strong> {{ rich(b.warning) }}</p>
+{% endif %}
+{% endfor %}

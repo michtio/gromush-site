@@ -1,0 +1,41 @@
+{# Order section of a product page (v2 S8; PRD R4, R6, R12a, R16d). with: variety, ok (orderable), status_label,
+   section (Anthony's "Bestellen" section of the copy, or None), number (its section number), order_path (the current
+   order route, the contact form, until S9 builds Bestel), raw_note (the "niet rauw" line when the page has no kitchen
+   section, else None).
+   Orderable: price per kg incl. VAT first and excl. VAT for horeca (R6), the "Zet op mijn pre-order" toggle slot
+   (data-preorder-toggle, hidden: S9's js/preorder.js shows and wires it, AD22) and the order link.
+   binnenkort: the status label, no price, no toggle, and the "Laat me weten" mailto request (R12a): forms.json
+   "laat-me-weten", the variety in the mail subject; nothing is stored. #}
+<section class="section pd-sec pd-order" id="bestellen" data-section="bestellen" aria-labelledby="pd-bestellen-title">
+  <div class="wrap pd-sec-grid">
+    <div class="pd-sec-head">
+      <p class="pd-num" aria-hidden="true">{{ "%02d" % number }}</p>
+      <h2 id="pd-bestellen-title">{{ rich(section.title) if section else "Bestellen" }}</h2>
+      <p class="pd-status pd-status--{{ variety.status }}">{{ status_label }}</p>
+    </div>
+    <div class="pd-sec-body">
+{% if ok %}
+      <div class="pd-order-box">
+        <p class="pd-price"><span class="pd-price-amount">{{ price_incl(variety) }}</span> per kg <span class="pd-price-vat">incl. btw</span></p>
+        <p class="pd-price-pro">Horeca en speciaalzaken: {{ price_excl(variety) }} per kg excl. btw</p>
+        <button class="btn-primary pd-toggle" type="button" data-preorder-toggle data-slug="{{ variety.slug }}" aria-pressed="false" hidden>Zet op mijn pre-order</button>
+        <p class="pd-order-how">Bestel via ons bestelformulier. Anthony bevestigt je bestelling persoonlijk; je betaalt met een overschrijving of cash bij het afhalen.</p>
+{% include "partials/button.html" with {"label": "Bestel " + variety.sales_name, "path": order_path, "kind": "second"} %}
+      </div>
+{% endif %}
+{% if section %}
+{% include "partials/copy_blocks.html" with {"blocks": section.blocks} %}
+{% endif %}
+{% if raw_note %}
+      <p class="pd-raw" data-raw-note>{{ raw_note }}</p>
+{% endif %}
+{% if not ok %}
+      <div class="pd-notify" data-notify>
+        <h3 class="pd-h">Laat me weten wanneer ze er zijn</h3>
+        <p>{{ variety.sales_name }} is nog niet te bestellen. Laat je gegevens achter: je mailprogramma opent een bericht aan {{ site.name }}, en Anthony laat je persoonlijk weten wanneer de oogst er is. We bewaren geen lijst.</p>
+{% include "partials/form.html" with {"key": "laat-me-weten", "subject_extra": variety.sales_name} %}
+      </div>
+{% endif %}
+    </div>
+  </div>
+</section>

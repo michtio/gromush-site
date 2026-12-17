@@ -1,0 +1,300 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een opvallende veldpaddenstoel met een grote, bleke hoed, een lange steel en een karakteristieke beurs aan de voet.",
+  "labels": [
+    "Compostteelt",
+    "Bodemleven",
+    "Bijzonder"
+  ],
+  "intro": [
+    {
+      "p": "Volvaire Mush, ook bekend als de gewone beurszwam, groeit op voedselrijke bodems en plantaardig materiaal. Je vindt deze soort onder andere op graslanden, akkers, composthopen en plaatsen waar organisch materiaal wordt afgebroken."
+    },
+    {
+      "p": "Bij GroMush ontdekken we met deze soort opnieuw de veelzijdigheid van paddenstoelen: niet alleen hout, maar ook de bodem en compost vormen een belangrijke voedingsbodem voor mycelium."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Volvaire Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een grote, witte tot lichtgrijze paddenstoel met een gladde, soms kleverige hoed. De lamellen verkleuren tijdens de ontwikkeling van wit naar roze. Aan de voet bevindt zich een opvallende, zakvormige beurs."
+            ],
+            [
+              "Teelt & seizoen",
+              "Volvaire Mush groeit op voedselrijke grond en compost. De natuurlijke vruchtvorming vindt vooral plaats tijdens vochtige periodes van de lente tot de herfst, afhankelijk van het klimaat."
+            ],
+            [
+              "Smaak & textuur",
+              "Het vruchtvlees is relatief zacht en waterig. De geur kan licht radijsachtig zijn. De soort wordt niet algemeen beschouwd als een hoogwaardige culinaire paddenstoel."
+            ],
+            [
+              "Teeltkarakter",
+              "Een saprotrofe bodemzwam die organisch materiaal afbreekt. Anders dan oesterzwammen en Reishi groeit hij niet hoofdzakelijk op hout, maar op voedselrijke plantaardige bodems."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek — lente · zomer · herfst"
+        },
+        {
+          "p": "De natuurlijke vruchtvorming kan plaatsvinden tijdens verschillende periodes van het groeiseizoen, vooral wanneer de bodem voldoende vochtig is."
+        },
+        {
+          "p": "Voedselrijke grond, compost en afbrekend plantaardig materiaal vormen geschikte groeiplaatsen. De oogst is sterk afhankelijk van temperatuur, neerslag en de ontwikkeling van het mycelium."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Kleur hoed",
+              "Wit, lichtgrijs tot grijsbruin"
+            ],
+            [
+              "Hoedvorm",
+              "Bolvormig tot vlak, soms met centrale bult"
+            ],
+            [
+              "Oppervlak",
+              "Glad en bij vocht kleverig"
+            ],
+            [
+              "Lamellen",
+              "Vrijstaand, eerst wit en later roze"
+            ],
+            [
+              "Steel",
+              "Lang, witachtig en vezelig"
+            ],
+            [
+              "Beurs",
+              "Witte, zakvormige structuur aan de steelvoet"
+            ],
+            [
+              "Groeiwijze",
+              "Alleenstaand of in groepen"
+            ],
+            [
+              "Formaat",
+              "Hoed doorgaans 5–15 cm breed"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild tot licht radijsachtig"
+            ],
+            [
+              "Aroma",
+              "Soms radijs- of aardappelachtig"
+            ],
+            [
+              "Textuur",
+              "Zacht en relatief waterig"
+            ],
+            [
+              "Steel",
+              "Vezeliger dan de hoed"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Beperkt gewaardeerd als culinaire soort"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van natuur tot keuken",
+      "blocks": [
+        {
+          "p": "Volvaire Mush wordt in sommige mycologische bronnen als eetbaar beschreven, maar heeft geen uitgesproken gastronomische reputatie."
+        },
+        {
+          "p": "Mogelijke bereidingen bij correct geïdentificeerde exemplaren:"
+        },
+        {
+          "ul": [
+            "Gebakken in de pan.",
+            "Verwerkt in soep.",
+            "Toegevoegd aan stoofgerechten.",
+            "Gebruikt in warme groentebereidingen."
+          ]
+        },
+        {
+          "tip": "De mogelijke verwarring met dodelijk giftige Amanita-soorten maakt een bijzonder zorgvuldige identificatie noodzakelijk."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush bekijken we Volvaire Mush vooral vanuit het perspectief van bodemleven en compostteelt."
+        },
+        {
+          "p": "Het mycelium groeit door voedselrijk organisch materiaal en breekt dit geleidelijk af. In tegenstelling tot houtzwammen zoals Shiitake en Maitake is een compost- of strogebaseerd groeimedium hier het meest logische uitgangspunt."
+        },
+        {
+          "p": "De teelt van deze soort is minder gestandaardiseerd dan die van commerciële oesterzwammen. Daarom is verder onderzoek naar broed, substraat en vruchtvormingsomstandigheden nodig voordat we een betrouwbare commerciële oogst kunnen beloven."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is Volvaire Mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Voedselbossen",
+              "Een interessante soort om te onderzoeken hoe paddenstoelen bijdragen aan de afbraak van organisch materiaal in de bodem."
+            ],
+            [
+              "Compostprojecten",
+              "Een mogelijke kandidaat voor experimenten met voedselrijke compost en plantaardige reststromen."
+            ],
+            [
+              "Mycologie",
+              "Een bijzondere soort om de kenmerken van beurszwammen en hun natuurlijke groeiplaatsen te bestuderen."
+            ],
+            [
+              "MushLove Community",
+              "Een gelegenheid om te leren over bodemschimmels, compostering en de diversiteit van paddenstoelen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "p": "Deze soort wordt voorlopig niet aangeboden als regulier consumptieproduct."
+        },
+        {
+          "big": "MushLove — ontdek de wereld van fungi"
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten- en compostteelt",
+      "blocks": [
+        {
+          "h": "Teelt op voedselrijk organisch materiaal"
+        },
+        {
+          "p": "Volvaire Mush groeit van nature op voedselrijke bodems en plantaardig materiaal."
+        },
+        {
+          "h": "Mogelijke groeimedia"
+        },
+        {
+          "ul": [
+            "Rijpe compost.",
+            "Goed verteerd stro.",
+            "Mesthoudende compost.",
+            "Houtsnippers gemengd met organisch materiaal.",
+            "Voedselrijke tuingrond met voldoende organische stof."
+          ]
+        },
+        {
+          "p": "Dit zijn natuurlijke groeiplaatsen, geen gevalideerde commerciële teeltrecepten."
+        },
+        {
+          "h": "Experimentele teeltmethode"
+        },
+        {
+          "ol": [
+            "Kies een beschutte buitenlocatie.",
+            "Bereid een luchtig, voedselrijk compostbed.",
+            "Gebruik uitsluitend betrouwbaar geïdentificeerd broed.",
+            "Breng het broed aan in het voorbereide groeimedium.",
+            "Houd het substraat gelijkmatig vochtig.",
+            "Volg de ontwikkeling van het mycelium op.",
+            "Observeer of vruchtvorming optreedt."
+          ]
+        },
+        {
+          "h": "Teeltomstandigheden"
+        },
+        {
+          "p": "De soort wordt doorgaans aangetroffen op voedselrijke, vochtige bodems. Betrouwbare commerciële richtwaarden voor incubatie, temperatuur en substraatsamenstelling zijn onvoldoende vastgesteld."
+        },
+        {
+          "p": "Daarom vermelden we voorlopig geen vaste temperatuur- of opbrengstgaranties."
+        },
+        {
+          "h": "Seizoen"
+        },
+        {
+          "p": "In onze regio is natuurlijke vruchtvorming vooral interessant tijdens vochtige periodes van de lente tot de herfst."
+        },
+        {
+          "p": "De productie blijft afhankelijk van de weersomstandigheden en de ontwikkeling van het mycelium."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten ontdekken",
+      "blocks": [
+        {
+          "p": "Ontdek ook de andere bijzondere paddenstoelen uit het GroMush-assortiment. Van klassieke oesterzwammen tot exclusieve houtgeteelde soorten."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush — Ambachtelijk gekweekt",
+      "blocks": [
+        {
+          "p": "Wij geloven in de kracht van fungi. In lokale productie, korte ketens, biodiversiteit en de verrassende mogelijkheden van paddenstoelen."
+        },
+        {
+          "p": "Van het eerste mycelium tot de afbraak van organisch materiaal: bij GroMush brengen we de wereld van paddenstoelen dichter bij mensen."
+        },
+        {
+          "p": "GroMush — Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

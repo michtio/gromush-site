@@ -1,0 +1,263 @@
+{
+  "_source": "productpagina-classic.pdf (22 Nov 2026), Pearl Mush (blocks 01-13); edits: see specs/2026-12-08-site-v2/edits-anthony.md",
+  "labels": [
+    "Binnenkweek"
+  ],
+  "bakstijlen": true,
+  "intro": [
+    "Pearl Mush is een veelzijdige oesterzwam met een zachte, waaiervormige hoed en een verfijnde, milde smaak. Deze klassieke soort staat bekend om haar brede inzetbaarheid in de keuken en haar geschiktheid voor gecontroleerde binnenkweek."
+  ],
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Pearl Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Schelp- of waaiervormige hoeden, met tinten van crème en beige tot grijsbruin."
+            ],
+            [
+              "Teelt & seizoen",
+              "Geschikt voor binnenkweek op onder meer gepasteuriseerd stro."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild en hartig, met stevig vruchtvlees en een aangename beet."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "Pearl Mush vormt overlappende trossen met brede, schelpvormige hoeden. De kleur kan variëren van licht crème en beige tot grijsblauw of grijsbruin. De lamellen lopen vanaf de hoed door over de steel."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Vorm",
+              "Schelp- of waaiervormig"
+            ],
+            [
+              "Kleur",
+              "Crème, beige tot grijsbruin"
+            ],
+            [
+              "Groei",
+              "In overlappende trossen"
+            ],
+            [
+              "Steel",
+              "Kort en zijdelings aangehecht"
+            ],
+            [
+              "Structuur",
+              "Stevig, met zacht vruchtvlees"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "Een toegankelijke paddenstoel met een milde, hartige smaak. De stevige structuur maakt Pearl Mush geschikt voor bereidingen waarbij de zwam mooi zijn vorm mag behouden."
+        },
+        {
+          "table": [
+            [
+              "Smaakeigenschap",
+              "Profiel"
+            ],
+            [
+              "Smaak",
+              "Mild en hartig"
+            ],
+            [
+              "Aroma",
+              "Subtiel aards"
+            ],
+            [
+              "Textuur",
+              "Stevig en sappig"
+            ],
+            [
+              "Bereiding",
+              "Bakken, grillen, wokken en stoven"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "In de keuken",
+      "blocks": [
+        {
+          "ul": [
+            "Gebakken: goudbruin in de pan met look, boter en peterselie.",
+            "Gegrild: in grotere stukken als vegetarisch alternatief.",
+            "In pasta en risotto: een zachte, hartige smaakmaker.",
+            "In wokgerechten: combineert goed met sojasaus, gember en sesam.",
+            "In stoofgerechten: behoudt een aangename beet."
+          ]
+        },
+        {
+          "tip": "Scheur de zwammen met de hand in plaats van ze fijn te snijden. Bak ze in kleine porties op hoog vuur voor een mooi gekaramelliseerd resultaat."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kwekerij tot keuken",
+      "blocks": [
+        {
+          "p": "De binnenkweek verloopt in verschillende fases:"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding – stro of een ander geschikt plantaardig materiaal wordt versnipperd en gepasteuriseerd.",
+            "Enten – het afgekoelde substraat wordt met graanbroed geïnoculeerd.",
+            "Incubatie – het mycelium groeit door het substraat en koloniseert het volledig.",
+            "Vruchtvorming – de omstandigheden worden aangepast met voldoende verse lucht, licht en een geschikte temperatuur.",
+            "Oogst – de trossen worden geoogst wanneer de hoeden mooi ontwikkeld zijn."
+          ]
+        },
+        {
+          "p": "Voor klassieke *P. ostreatus* worden in teeltliteratuur onder meer incubatietemperaturen rond 20–25 °C en vruchtvorming bij ongeveer 15–22 °C beschreven. De precieze instellingen zijn stamafhankelijk."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Interessant voor verschillende keukens",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs",
+              "Een betrouwbare klassieker voor creatieve bereidingen, vegetarische hoofdgerechten en verfijnde garnituren."
+            ],
+            [
+              "Grootkeukens",
+              "Breed inzetbaar in warme gerechten, sauzen, wokbereidingen en vegetarische menu's."
+            ],
+            [
+              "Speciaalwinkels",
+              "Een toegankelijke oesterzwam voor klanten die graag met verse, veelzijdige paddenstoelen koken."
+            ],
+            [
+              "MushLove community",
+              "Een ideale soort om thuis te ontdekken, te proeven en in uiteenlopende recepten te verwerken."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Verpakking: vanaf 500 g",
+            "Variëteit: Pearl Mush",
+            "Nederlandse naam: Pareloesterzwam",
+            "Latijnse naam: *Pleurotus ostreatus*",
+            "Teelt: binnenkweek",
+            "Levering horeca: op afspraak",
+            "Particulieren: afhaling via verkooppunt",
+            "Beschikbaarheid: afhankelijk van de oogst"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar Pearl Mush gekoeld in de koelkast, bij voorkeur in een ademende verpakking. Vermijd condens en afgesloten plastic zakken. Reinig de paddenstoelen pas vlak voor gebruik."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten substraat met een zacht borsteltje of keukenpapier. Indien nodig kan je de zwammen kort afspoelen. Laat ze niet weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek",
+      "lead": "Een veelzijdige binnenkweker",
+      "blocks": [
+        {
+          "p": "Pearl Mush is geschikt voor gecontroleerde binnenkweek op plantaardige substraten zoals gepasteuriseerd stro. Met de juiste verhouding tussen temperatuur, luchtvochtigheid, licht en verse lucht kan het mycelium zich ontwikkelen tot mooie, compacte trossen."
+        },
+        {
+          "h": "Algemene richtwaarden voor *Pleurotus ostreatus*"
+        },
+        {
+          "table": [
+            [
+              "Teeltfase",
+              "Richttemperatuur"
+            ],
+            [
+              "Incubatie",
+              "20–25 °C"
+            ],
+            [
+              "Knopvorming",
+              "10–20 °C"
+            ],
+            [
+              "Vruchtontwikkeling",
+              "15–22 °C"
+            ],
+            [
+              "Luchtvochtigheid vruchtkamer",
+              "85–95%"
+            ]
+          ]
+        },
+        {
+          "note": "De waarden zijn algemene soortreferenties en geen gegarandeerde instellingen voor de specifieke Pearl-stam. Houd ook rekening met warmteontwikkeling in het substraat zelf."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten",
+      "lead": "Ontdek ook onze andere oesterzwammen en bijzondere soorten binnen het GroMush-assortiment.",
+      "blocks": []
+    },
+    {
+      "role": "vision",
+      "title": "De GroMush-visie",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in de veelzijdigheid van paddenstoelen. Van vertrouwde klassiekers tot bijzondere variëteiten: we brengen nieuwe smaken, toepassingen en verhalen naar de keuken."
+        },
+        {
+          "p": "Ambachtelijk gekweekt. Met liefde voor zwammen."
+        }
+      ]
+    }
+  ]
+}

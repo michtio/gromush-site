@@ -1,0 +1,372 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een karaktervolle paddenstoel met warme kastanjebruine tinten, een stevige beet en een uitgesproken nootachtig aroma.",
+  "labels": [
+    "Gastronomisch",
+    "Bijzonder"
+  ],
+  "intro": [
+    {
+      "p": "Nuty Mush, onze kastanjezwam, groeit in compacte trossen en valt op door zijn geschubde hoeden en lichte stelen. Een bijzondere verschijning die niet alleen visueel aantrekkelijk is, maar ook gastronomisch heel wat mogelijkheden biedt."
+    },
+    {
+      "p": "Bij GroMush brengen we deze minder alledaagse zwam dichter bij de keuken, met aandacht voor ambachtelijke teelt en versheid."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Nuty Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Compacte trossen met goudbruine tot kastanjebruine hoeden. De hoeden hebben kleine, lichtere schubjes en contrasteren mooi met de crème tot lichtbruine stelen."
+            ],
+            [
+              "Teelt & seizoen",
+              "Binnen kan de kastanjezwam jaarrond worden geteeld met gecontroleerde klimaatomstandigheden. Buiten is teelt mogelijk op geschikt loofhout, maar de vruchtvorming is afhankelijk van houtkolonisatie, temperatuur en vochtigheid."
+            ],
+            [
+              "Smaak & textuur",
+              "Een uitgesproken nootachtige, licht aardse smaak. De stevige textuur behoudt een aangename beet na bereiding."
+            ],
+            [
+              "Teeltkarakter",
+              "Een houtafbrekende paddenstoel die van nature op dood of verzwakt loofhout groeit. Voor professionele binnenteelt wordt doorgaans gesteriliseerd hardhoutzaagsel gebruikt, vaak aangevuld met voedingsrijke grondstoffen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Binnenkweek — jaarrond"
+        },
+        {
+          "p": "Met gecontroleerde temperatuur, luchtvochtigheid en ventilatie kan Nuty Mush het hele jaar door worden geteeld. De koelere vruchtvormingstemperaturen maken hem interessant als aanvulling op warmteminnende paddenstoelensoorten."
+        },
+        {
+          "big": "Buitenkweek — herfst · winter · vroege lente"
+        },
+        {
+          "p": "Bij buitenkweek op geschikte loofhoutstammen is de oogst afhankelijk van de natuurlijke omstandigheden. Koelere temperaturen en voldoende vocht ondersteunen de vruchtvorming. De eerste oogst kan meerdere maanden op zich laten wachten."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Kleur",
+              "Goudbruin tot kastanjebruin"
+            ],
+            [
+              "Hoed",
+              "Rond tot bolvormig, later vlakker"
+            ],
+            [
+              "Oppervlak",
+              "Licht geschubd"
+            ],
+            [
+              "Steel",
+              "Crème tot lichtbruin"
+            ],
+            [
+              "Groeiwijze",
+              "In compacte trossen"
+            ],
+            [
+              "Formaat",
+              "Kleine tot middelgrote vruchtlichamen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Nootachtig, aards en hartig"
+            ],
+            [
+              "Textuur",
+              "Stevig en licht krokant"
+            ],
+            [
+              "Aroma",
+              "Warm, houtachtig en nootachtig"
+            ],
+            [
+              "Mondgevoel",
+              "Aangename, volle beet"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Ideaal voor warme bereidingen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "Nuty Mush is een uitstekende keuze voor gerechten waarin smaak en textuur centraal staan."
+        },
+        {
+          "h": "In de keuken"
+        },
+        {
+          "ul": [
+            "Gebakken met boter, look en tijm.",
+            "In risotto met Parmezaanse kaas.",
+            "In herfstige pasta- en roomgerechten.",
+            "Als smaakvolle toevoeging aan soepen en bouillons.",
+            "In wokgerechten met groenten en Aziatische kruiden.",
+            "Als gebakken topping bij vlees- en plantaardige gerechten."
+          ]
+        },
+        {
+          "tip": "Bak de kastanjezwam voldoende lang op middelhoog tot hoog vuur. Laat het vocht eerst verdampen en voeg daarna boter, look en verse kruiden toe. Zo ontwikkelt de nootachtige smaak zich optimaal en blijft de textuur aangenaam stevig."
+        },
+        {
+          "p": "Zo bak je paddenstoelen op hun best"
+        },
+        {
+          "h": "Ontdek onze favoriete bakstijlen"
+        },
+        {
+          "h": "✓ Krokant gebakken"
+        },
+        {
+          "p": "✓ Sappig in sauzen & pasta"
+        },
+        {
+          "p": "✓ Gastronomisch op je bord"
+        },
+        {
+          "p": "✓ Goudbruin gegrild"
+        },
+        {
+          "p": "✓ Verrassend in warme gerechten"
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "De teelt van Nuty Mush vraagt een andere aanpak dan de klassieke oesterzwammen."
+        },
+        {
+          "p": "We vertrekken van een houtgebaseerd substraat, meestal hardhoutzaagsel, dat wordt aangevuld met geschikte voedingsbronnen. Het substraat wordt gesteriliseerd en vervolgens met broed geïnoculeerd."
+        },
+        {
+          "p": "Tijdens de incubatie ontwikkelt het mycelium zich door het substraat. Wanneer het blok voldoende gekoloniseerd en uitgerijpt is, worden de omstandigheden aangepast om de vruchtvorming op gang te brengen."
+        },
+        {
+          "p": "De kastanjezwam groeit vervolgens in compacte trossen. Een stabiele luchtvochtigheid en voldoende verse lucht zijn belangrijk voor een mooie ontwikkeling."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is Nuty Mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & Horeca",
+              "Een bijzondere paddenstoel met een uitgesproken nootachtig karakter. Ideaal voor herfstgerechten, risotto's, sauzen en creatieve gastronomische bereidingen."
+            ],
+            [
+              "Grootkeukens",
+              "Een smaakvolle aanvulling op vegetarische en plantaardige gerechten, met een stevige structuur en herkenbare presentatie."
+            ],
+            [
+              "Speciaalzaken",
+              "Een minder bekende soort die nieuwsgierige klanten uitnodigt om nieuwe smaken en texturen te ontdekken."
+            ],
+            [
+              "MushLove Community",
+              "Voor iedereen die graag nieuwe paddenstoelen leert kennen en meer wil ontdekken over de wereld van mycelium en fungi."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 gram",
+            "Levering: op afspraak binnen ons leveringsgebied.",
+            "Afhaling: mogelijk op afspraak.",
+            "Beschikbaarheid: afhankelijk van de oogst en het teeltmoment."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar de kastanjezwam gekoeld in de koelkast. Gebruik bij voorkeur een papieren zak of een verpakking die voldoende luchtuitwisseling toelaat."
+        },
+        {
+          "p": "Voor de beste smaak en textuur verwerk je de zwam zo vers mogelijk."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten van substraat of vuil met een zacht borsteltje of een licht vochtige doek. Vermijd langdurig weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnen- en buitenkweek",
+      "blocks": [
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "p": "Binnenkweek biedt de meeste controle over kwaliteit, productie en oogstmoment."
+        },
+        {
+          "h": "Substraat"
+        },
+        {
+          "ul": [
+            "Hardhoutzaagsel, bijvoorbeeld beuk of eik.",
+            "Aanvulling met tarwezemelen of andere geschikte voedingsbronnen.",
+            "Goede vochtbalans en een correcte sterilisatie zijn essentieel."
+          ]
+        },
+        {
+          "h": "Richtwaarden voor de teelt"
+        },
+        {
+          "ul": [
+            "Incubatie: ongeveer 20–25 °C.",
+            "Vruchtvorming: ongeveer 13–19 °C.",
+            "Relatieve luchtvochtigheid: ongeveer 85–95%.",
+            "Voldoende diffuus licht.",
+            "Regelmatige verse luchttoevoer en CO₂-afvoer."
+          ]
+        },
+        {
+          "h": "Teeltverloop"
+        },
+        {
+          "ol": [
+            "Hardhoutsubstraat samenstellen en bevochtigen.",
+            "Substraat steriliseren.",
+            "Na afkoeling inoculeren met kastanjezwambroed.",
+            "Het mycelium laten doorgroeien tijdens de incubatie.",
+            "Het substraatblok laten uitrijpen.",
+            "De vruchtvorming stimuleren met aangepaste klimaatomstandigheden.",
+            "De trossen oogsten wanneer de hoeden mooi ontwikkeld zijn."
+          ]
+        },
+        {
+          "p": "Bij een goed ontwikkeld blok kan de eerste oogst relatief snel volgen nadat de vruchtvorming is gestart. De totale teeltduur is afhankelijk van de stam en het teeltsysteem."
+        },
+        {
+          "h": "Buiten- en houtteelt"
+        },
+        {
+          "p": "De kastanjezwam is een houtafbrekende soort die ook op geschikt loofhout kan worden geteeld."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Beuk",
+            "Eik",
+            "Andere geschikte loofhoutsoorten"
+          ]
+        },
+        {
+          "h": "Werkwijze"
+        },
+        {
+          "ul": [
+            "Gebruik geschikte loofhoutstammen.",
+            "Inoculeer het hout met geschikt broed, bijvoorbeeld via deuvels of ingeënt zaagsel.",
+            "Plaats de stammen op een schaduwrijke en vochtige locatie.",
+            "Bescherm het hout tegen uitdroging.",
+            "Geef het mycelium voldoende tijd om het hout te koloniseren."
+          ]
+        },
+        {
+          "p": "Seizoen"
+        },
+        {
+          "p": "De natuurlijke vruchtvorming is afhankelijk van temperatuur en vochtigheid. In onze regio is een oogst tijdens koelere, vochtige periodes mogelijk, maar een vast oogstseizoen kan niet worden gegarandeerd."
+        },
+        {
+          "p": "Houtteelt vraagt geduld: de eerste vruchtvorming kan vele maanden op zich laten wachten. De exacte termijn is afhankelijk van houtsoort, stamdiameter en omstandigheden. <Cite refs={[\"turn559070search9\",\"turn559070search3\"]}/>"
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten ontdekken",
+      "blocks": [
+        {
+          "p": "Ontdek ook de andere bijzondere paddenstoelen uit het GroMush-assortiment. Van klassieke oesterzwammen tot exclusieve gastronomische soorten."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush — Ambachtelijk gekweekt",
+      "blocks": [
+        {
+          "p": "Wij geloven in de kracht van fungi. In lokale productie, korte ketens, biodiversiteit en de verrassende mogelijkheden van paddenstoelen."
+        },
+        {
+          "p": "Van het eerste mycelium tot de laatste bereiding op het bord: bij GroMush brengen we de wereld van paddenstoelen dichter bij mensen."
+        },
+        {
+          "p": "GroMush — Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

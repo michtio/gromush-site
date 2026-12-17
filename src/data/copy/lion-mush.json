@@ -1,0 +1,217 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een opvallende paddenstoel met een unieke verschijning en een verfijnd gastronomisch karakter.",
+  "labels": [
+    "Gastronomisch",
+    "Bijzonder"
+  ],
+  "intro": [
+    {
+      "p": "Lion Mush, beter bekend als pruikzwam of Lion’s Mane, herken je aan zijn witte, bolvormige vruchtlichaam met lange, zachte stekels die naar beneden hangen. De structuur en smaak maken deze zwam tot een bijzonder ingrediënt in de keuken."
+    },
+    {
+      "p": "Bij GroMush kweken we deze bijzondere soort met aandacht voor kwaliteit, versheid en respect voor het natuurlijke groeiproces."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Lion Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een opvallende witte paddenstoel met een ronde vorm en lange, neerhangende stekels. Het geheel doet denken aan een witte pruik of een zachte waterval."
+            ],
+            [
+              "Teelt & seizoen",
+              "Binnen kan Lion Mush het hele jaar door worden geteeld met gecontroleerde klimaatomstandigheden. Buiten groeit hij op geschikte loofhoutstammen, waarbij de natuurlijke vruchtvorming vooral in de warmere, vochtige periode van het late seizoen plaatsvindt."
+            ],
+            [
+              "Smaak & textuur",
+              "Zacht, subtiel en licht hartig van smaak. De vezelige structuur doet denken aan zeevruchten of mals vlees en neemt gemakkelijk smaken en marinades op."
+            ],
+            [
+              "Teeltkarakter",
+              "Een bijzondere houtafbrekende zwam die vooral groeit op hardhout. Voor professionele binnenteelt wordt doorgaans een gesteriliseerd, voedingsrijk houtsubstraat gebruikt."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Binnenkweek — jaarrond"
+        },
+        {
+          "p": "Dankzij gecontroleerde temperatuur, luchtvochtigheid en ventilatie kan Lion Mush het hele jaar door worden geteeld. Zo kunnen we de groeiomstandigheden nauwkeurig afstemmen op de ontwikkeling van de vruchtlichamen."
+        },
+        {
+          "big": "Buitenkweek — late zomer · herfst"
+        },
+        {
+          "p": "Bij buitenkweek op geschikte loofhoutstammen is de vruchtvorming afhankelijk van natuurlijke omstandigheden. Voldoende vocht en gematigde temperaturen zijn belangrijk. De oogst is seizoensgebonden en minder voorspelbaar dan bij binnenkweek."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Kleur",
+              "Wit tot crème"
+            ],
+            [
+              "Vorm",
+              "Bolvormig, compact vruchtlichaam"
+            ],
+            [
+              "Structuur",
+              "Lange, zachte, neerhangende stekels"
+            ],
+            [
+              "Steel",
+              "Geen klassieke steel of hoed"
+            ],
+            [
+              "Groeiwijze",
+              "Afzonderlijk vruchtlichaam op hout of substraat"
+            ],
+            [
+              "Formaat",
+              "Variabel volgens stam, substraat en teeltomstandigheden"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild, hartig en subtiel umami"
+            ],
+            [
+              "Textuur",
+              "Vezelig, zacht en sappig"
+            ],
+            [
+              "Mondgevoel",
+              "Vergelijkbaar met mals vlees of bepaalde zeevruchten"
+            ],
+            [
+              "Bereiding",
+              "Neemt kruiden, marinades en sauzen goed op"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Bijzonder en veelzijdig"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "Lion Mush is een veelzijdig ingrediënt dat zich uitstekend leent voor creatieve bereidingen."
+        },
+        {
+          "h": "In de keuken"
+        },
+        {
+          "ul": [
+            "Gebakken in dikke plakken als vegetarische steak.",
+            "Gebakken in boter met look en verse kruiden.",
+            "In reepjes als alternatief voor vis of zeevruchten.",
+            "In pasta, risotto en romige sauzen.",
+            "Gegrild of krokant gebakken als gastronomisch voorgerecht."
+          ]
+        },
+        {
+          "tip": "Scheur de pruikzwam in grove stukken of snijd hem in dikke plakken. Bak hem eerst rustig zodat overtollig vocht kan verdampen. Voeg daarna boter, olie of kruiden toe en bak verder tot de buitenkant mooi goudbruin is. Zo komt de stevige, vezelige structuur optimaal tot zijn recht."
+        },
+        {
+          "p": "Zo bak je paddenstoelen op hun best"
+        },
+        {
+          "h": "Ontdek onze favoriete bakstijlen"
+        },
+        {
+          "h": "✓ Krokant gebakken"
+        },
+        {
+          "p": "✓ Sappig in sauzen & pasta"
+        },
+        {
+          "p": "✓ Gastronomisch op je bord"
+        },
+        {
+          "p": "✓ Goudbruin gegrild"
+        },
+        {
+          "p": "✓ Verrassend in warme gerechten"
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush begint de teelt met een zorgvuldig samengesteld substraat op basis van houtige grondstoffen, doorgaans aangevuld met voedingsrijke bestanddelen."
+        },
+        {
+          "p": "Na sterilisatie wordt het substraat met pruikzwambroed geïnoculeerd. Het mycelium groeit vervolgens door het substraat totdat het voldoende ontwikkeld is om vruchtvorming te starten."
+        },
+        {
+          "p": "Tijdens de vruchtvorming sturen we onder andere temperatuur, luchtvochtigheid, licht en ventilatie bij. Na de oogst wordt de zwam voorzichtig behandeld om zijn delicate structuur zo goed mogelijk te behouden."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is Lion Mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & Horeca",
+              "Een opvallend gastronomisch product voor chefs die op zoek zijn naar nieuwe smaken, structuren en creatieve plantaardige toepassingen."
+            ],
+            [
+              "Grootkeukens",
+              "Een veelzijdige paddenstoel die zich leent voor vegetarische en plantaardige gerechten met een stevige beet."
+            ],
+            [
+              "Speciaalzaken",
+              "Een bijzondere verschijning in het assortiment, geschikt voor klanten die graag nieuwe paddenstoelensoorten ontdekken."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

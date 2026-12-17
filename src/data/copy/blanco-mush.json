@@ -1,0 +1,311 @@
+{
+  "_source": "productpagina-classic.pdf (22 Nov 2026), Blanco Mush (blocks 1-12 + Alles over); edits: see specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Puur van kleur. Veelzijdig van smaak.",
+  "labels": [
+    "Binnenkweek",
+    "Buitenkweek"
+  ],
+  "bakstijlen": true,
+  "intro": [
+    "Een elegante, lichtgekleurde oesterzwam met een zachte smaak en stevige structuur. Blanco Mush is een veelzijdige verschijning die moeiteloos haar plaats vindt in zowel de dagelijkse als de gastronomische keuken.",
+    "**Smaak:** Mild · zacht · licht nootachtig",
+    "**Uiterlijk:** Roomwit tot helder wit, met schelpvormige hoeden.",
+    "**Keuken:** Van eenvoudige bereidingen tot verfijnde gerechten."
+  ],
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Blanco Mush",
+      "blocks": [
+        {
+          "p": "Een elegante en veelzijdige oesterzwam met een zachte, milde smaak. Blanco Mush valt op door haar lichte kleur, stevige structuur en brede inzetbaarheid in de keuken. Een subtiele smaakmaker die zowel in eenvoudige als verfijnde gerechten tot haar recht komt."
+        },
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Schelpvormige hoeden van meestal 5–20 cm breed. De kleur varieert van helderwit tot roomwit. Groeit in karakteristieke, overlappende trossen."
+            ],
+            [
+              "Teelt & seizoen",
+              "Het hele jaar verkrijgbaar. Binnen gekweekt op stro in duurzame emmers en buiten op natuurlijke substraten, afhankelijk van seizoen en omstandigheden."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild, verfijnd en licht nootachtig. Een stevige, sappige structuur met een zachte bite. Veelzijdig in warme en koude bereidingen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Gebruik in de keuken",
+      "lead": "Een veelzijdige smaakmaker",
+      "blocks": [
+        {
+          "ul": [
+            "Gebakken in boter of olijfolie.",
+            "Ideaal voor pasta's, risotto en sauzen.",
+            "Heerlijk op toast, pizza of in hartige taarten.",
+            "Geschikt als vegetarisch alternatief voor vlees.",
+            "Lekker in soepen en warme gerechten."
+          ]
+        },
+        {
+          "tip": "Bak de oesterzwam op hoog vuur zodat hij mooi kleurt en zijn structuur behoudt."
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Hoe smaakt hij?",
+      "lead": "Zacht van karakter. Sterk in veelzijdigheid.",
+      "blocks": [
+        {
+          "p": "Blanco Mush heeft een milde, verfijnde smaak met een subtiele nootachtige toets. De stevige maar sappige structuur maakt hem geschikt voor uiteenlopende bereidingen."
+        },
+        {
+          "h": "Culinaire smaakkaart"
+        },
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Indicatie"
+            ],
+            [
+              "Smaak",
+              "Mild · verfijnd"
+            ],
+            [
+              "Textuur",
+              "Stevig · sappig"
+            ],
+            [
+              "Aardsheid",
+              "Subtiel"
+            ],
+            [
+              "Geur",
+              "Zacht"
+            ]
+          ]
+        },
+        {
+          "note": "Culinaire indicatie, geen wetenschap."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kwekerij tot keuken",
+      "lead": "Lokaal gekweekt. Met zorg geoogst.",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Groeien",
+              "Het mycelium krijgt de tijd om het substraat volledig te koloniseren."
+            ],
+            [
+              "Vruchten",
+              "De eerste witte vruchtlichamen verschijnen en ontwikkelen hun kenmerkende waaiervorm."
+            ],
+            [
+              "Oogsten",
+              "We oogsten wanneer de hoeden op hun best zijn, met aandacht voor versheid en kwaliteit."
+            ],
+            [
+              "Leveren",
+              "Vanuit onze kwekerij vertrekken ze vers richting keuken of verkooppunt."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Blanco Mush in de keuken",
+      "blocks": [
+        {
+          "p": "Perfect voor:"
+        },
+        {
+          "ul": [
+            "Gebakken",
+            "Gegrild",
+            "In sauzen en pasta",
+            "Risotto",
+            "Vegetarische gerechten",
+            "Gastronomische bereidingen"
+          ]
+        },
+        {
+          "p": "Ontdek de mogelijkheden."
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Beschikbaar bij GroMush",
+      "lead": "Blanco Mush – Witte oesterzwam",
+      "blocks": [
+        {
+          "p": "Vers gekweekt in België."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Informatie"
+            ],
+            [
+              "Verpakking",
+              "Vanaf 500 g"
+            ],
+            [
+              "Beschikbaarheid",
+              "Het hele jaar"
+            ],
+            [
+              "Teelt",
+              "Binnenkweek en buitenkweek"
+            ],
+            [
+              "Herkomst",
+              "Lokaal gekweekt door GroMush"
+            ],
+            [
+              "Voor horeca",
+              "Levering op afspraak"
+            ],
+            [
+              "Voor thuis",
+              "Ophalen bij verkooppunt"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Zo bewaar je ze het best",
+      "lead": "Versheid begint bij bewaren.",
+      "blocks": [
+        {
+          "p": "Bewaar Blanco Mush in de koelkast, bij voorkeur in een ademende verpakking. Zo behoud je de kwaliteit, structuur en smaak."
+        },
+        {
+          "p": "Gebruik ze bij voorkeur zo vers mogelijk. Vermijd een volledig luchtdichte verpakking wanneer condensvorming kan ontstaan."
+        }
+      ]
+    },
+    {
+      "role": "tip",
+      "title": "Tip van GroMush",
+      "lead": "Geef ze voldoende ruimte in de pan.",
+      "blocks": [
+        {
+          "p": "Bak de witte oesterzwammen niet allemaal tegelijk. Wanneer de pan te vol ligt, komt er vocht vrij en gaan ze eerder koken dan bakken. Geef ze voldoende ruimte om mooi goudbruin te kleuren."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek onze andere oesterzwammen",
+      "lead": "Iedere zwam heeft zijn eigen karakter.",
+      "blocks": []
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "lead": "Met zorg klaarmaken.",
+      "blocks": [
+        {
+          "p": "Maak oesterzwammen voorzichtig schoon met een borsteltje of een stukje vochtig keukenpapier. Snijd het taaie uiteinde van de steel weg en verdeel de hoeden naar wens in stukken."
+        },
+        {
+          "p": "Vermijd langdurig contact met water. Zo behouden ze hun smaak en stevige structuur."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek & buitenkweek",
+      "blocks": [
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "p": "Het hele jaar door. We kweken Blanco Mush op stro in duurzame emmers. Reken vanaf het enten op ongeveer 4–6 weken tot de eerste oogst."
+        },
+        {
+          "h": "Buitenkweek"
+        },
+        {
+          "p": "Vooral in de herfst en soms in het voorjaar. Op houtblokken duurt de doorgroei doorgaans 4–12 maanden. Daarna kan de zwam meerdere seizoenen vrucht dragen."
+        },
+        {
+          "h": "Teeltinformatie ter referentie"
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Binnenkweek",
+              "Buitenkweek"
+            ],
+            [
+              "Substraat",
+              "Stro",
+              "Loofhout"
+            ],
+            [
+              "Start productie",
+              "Hele jaar",
+              "Afhankelijk van seizoen"
+            ],
+            [
+              "Eerste oogst",
+              "Circa 4–6 weken",
+              "Circa 4–12 maanden"
+            ],
+            [
+              "Oogstperiode",
+              "Doorlopend",
+              "Vooral herfst en voorjaar"
+            ],
+            [
+              "Productieduur",
+              "Meerdere vluchten",
+              "Meerdere seizoenen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "Waar GroMush voor staat",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Natuurlijk",
+              "We werken met respect voor de natuur."
+            ],
+            [
+              "Lokaal & eerlijk",
+              "We kweken in Knokke-Heist en verbinden lokale producenten, keukens en consumenten."
+            ],
+            [
+              "Duurzaam denken",
+              "We bouwen aan een toekomst waarin mens en natuur samen groeien."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

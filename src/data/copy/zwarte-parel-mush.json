@@ -1,0 +1,361 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een elegante oesterzwam met donkere blauwgrijze tinten, een zachte umamismaak en een stevige structuur.",
+  "labels": [
+    "Gastronomisch",
+    "Karaktervol"
+  ],
+  "intro": [
+    {
+      "p": "De Zwarte Parel onderscheidt zich door haar donkere hoeden, die bij jonge vruchtlichamen een opvallende blauwgrijze kleur kunnen vertonen. De paddenstoel groeit in waaiervormige trossen en combineert een verfijnde uitstraling met de veelzijdigheid van een klassieke oesterzwam."
+    },
+    {
+      "p": "Bij GroMush brengen we deze bijzondere variëteit naar de keuken: ambachtelijk gekweekt, vers geoogst en met aandacht voor smaak en kwaliteit."
+    }
+  ],
+  "bakstijlen": true,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Zwarte Parel Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Donkergrijze tot blauwgrijze hoeden met een waaiervormige groei. De jonge paddenstoelen hebben doorgaans de meest uitgesproken blauwe tinten. Bij het ouder worden kunnen de hoeden lichter worden."
+            ],
+            [
+              "Teelt & seizoen",
+              "Binnen kan deze koelteminnende oesterzwam jaarrond worden geteeld met gecontroleerde klimaatomstandigheden. Buiten is teelt mogelijk op geschikte houtige substraten en stammen, waarbij de vruchtvorming afhankelijk is van temperatuur en vochtigheid."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild, hartig en licht nootachtig van smaak. De structuur is zacht maar stevig en behoudt bij een goede bereiding een aangename beet."
+            ],
+            [
+              "Teeltkarakter",
+              "Een houtafbrekende oesterzwam die op verschillende lignocellulosische substraten kan groeien. Stro en hardhoutzaagsel zijn geschikte uitgangspunten voor de teelt."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Binnenkweek — jaarrond"
+        },
+        {
+          "p": "Met gecontroleerde temperatuur, luchtvochtigheid en ventilatie kan Zwarte Parel Mush het hele jaar door worden geteeld. Koelere vruchtvormingstemperaturen ondersteunen de ontwikkeling van de donkere blauwgrijze kleur."
+        },
+        {
+          "big": "Buitenkweek — herfst · winter · vroege lente"
+        },
+        {
+          "p": "Als koelteminnende oesterzwam is deze variëteit interessant voor buitenkweek tijdens koelere periodes. Voldoende vocht en beschutting tegen uitdroging zijn belangrijk. De natuurlijke oogst blijft afhankelijk van het weer en het gebruikte substraat."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Kleur",
+              "Donkergrijs tot blauwgrijs"
+            ],
+            [
+              "Hoed",
+              "Waaiervormig, rond tot schelpvormig"
+            ],
+            [
+              "Oppervlak",
+              "Glad en licht glanzend"
+            ],
+            [
+              "Lamellen",
+              "Wit tot crème"
+            ],
+            [
+              "Steel",
+              "Kort, witachtig en zijdelings geplaatst"
+            ],
+            [
+              "Groeiwijze",
+              "In compacte trossen"
+            ],
+            [
+              "Formaat",
+              "Variabel volgens klimaat en substraat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild, hartig en licht nootachtig"
+            ],
+            [
+              "Aroma",
+              "Subtiel en aards"
+            ],
+            [
+              "Textuur",
+              "Zacht en stevig"
+            ],
+            [
+              "Mondgevoel",
+              "Aangename beet"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Veelzijdig en verfijnd"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "Zwarte Parel Mush is een veelzijdige paddenstoel die zowel in eenvoudige als verfijnde gerechten tot zijn recht komt."
+        },
+        {
+          "h": "In de keuken"
+        },
+        {
+          "ul": [
+            "Gebakken met boter, look en tijm.",
+            "Gegrild als bijgerecht.",
+            "In pasta en risotto.",
+            "In wokgerechten met Aziatische kruiden.",
+            "Als vegetarische topping op toast of bruschetta.",
+            "In romige sauzen en soepen."
+          ]
+        },
+        {
+          "tip": "Scheur de tros in kleinere stukken en bak ze op een goed hete pan. Laat het vocht eerst verdampen en voeg daarna boter, peper en verse kruiden toe. Zo krijgt de paddenstoel een mooie goudbruine rand en behoudt hij zijn aangename beet."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush vertrekken we vanuit een zorgvuldig voorbereid lignocellulosisch substraat, bijvoorbeeld gepasteuriseerd stro of geschikt houtzaagsel."
+        },
+        {
+          "p": "Na de voorbereiding wordt het afgekoelde substraat met broed geïnoculeerd. Het mycelium groeit vervolgens door het substraat tijdens de incubatie."
+        },
+        {
+          "p": "Wanneer het substraat voldoende gekoloniseerd is, brengen we het naar de vruchtkamer. Daar sturen we temperatuur, luchtvochtigheid, licht en ventilatie bij om de ontwikkeling van mooie, compacte trossen te ondersteunen."
+        },
+        {
+          "p": "Na de oogst wordt de paddenstoel voorzichtig behandeld om de kwaliteit en versheid te behouden."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is Zwarte Parel Mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & Horeca",
+              "Een bijzondere oesterzwam met een donkere uitstraling. Ideaal voor chefs die kleur, textuur en smaak willen combineren op het bord."
+            ],
+            [
+              "Grootkeukens",
+              "Een veelzijdige paddenstoel voor warme gerechten, vegetarische bereidingen en smaakvolle bijgerechten."
+            ],
+            [
+              "Speciaalzaken",
+              "Een opvallende variëteit die zich onderscheidt van de klassieke grijze oesterzwam."
+            ],
+            [
+              "MushLove Community",
+              "Voor iedereen die graag nieuwe soorten ontdekt en meer wil leren over de veelzijdigheid van paddenstoelen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 gram",
+            "Levering: op afspraak binnen ons leveringsgebied.",
+            "Afhaling: mogelijk op afspraak.",
+            "Beschikbaarheid: afhankelijk van de oogst en het teeltmoment."
+          ]
+        },
+        {
+          "p": "Ontdek de donkere uitstraling en verfijnde smaak van Zwarte Parel Mush."
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar de verse paddenstoelen gekoeld in de koelkast, bij voorkeur in een papieren zak of een verpakking die voldoende luchtuitwisseling toelaat."
+        },
+        {
+          "p": "Gebruik ze zo vers mogelijk voor de beste smaak en textuur."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten van substraat met een zacht borsteltje of een licht vochtige doek. Vermijd langdurig weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnen- en buitenkweek",
+      "blocks": [
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "p": "Binnenkweek biedt de meeste controle over de kwaliteit en maakt jaarrond productie mogelijk."
+        },
+        {
+          "h": "Substraat"
+        },
+        {
+          "ul": [
+            "Gepasteuriseerd tarwe- of roggestro.",
+            "Geschikt hardhoutzaagsel.",
+            "Eventueel andere geschikte lignocellulosische grondstoffen."
+          ]
+        },
+        {
+          "h": "Richtwaarden voor de teelt"
+        },
+        {
+          "ul": [
+            "Incubatie: ongeveer 20–25 °C.",
+            "Vruchtvorming: ongeveer 13–18 °C.",
+            "Relatieve luchtvochtigheid: ongeveer 85–95%.",
+            "Voldoende diffuus licht.",
+            "Regelmatige verse luchttoevoer en CO₂-afvoer."
+          ]
+        },
+        {
+          "p": "Deze waarden zijn algemene richtwaarden voor blauwgrijze oesterzwammen. De precieze instellingen kunnen verschillen per stam en teeltsysteem."
+        },
+        {
+          "h": "Teeltverloop"
+        },
+        {
+          "ol": [
+            "Stro of houtsubstraat voorbereiden.",
+            "Substraat pasteuriseren of, afhankelijk van de samenstelling, steriliseren.",
+            "Afgekoeld substraat inoculeren met broed.",
+            "Het mycelium laten doorgroeien tijdens de incubatie.",
+            "De vruchtvorming stimuleren met aangepaste klimaatomstandigheden.",
+            "De trossen oogsten wanneer de hoeden voldoende ontwikkeld zijn."
+          ]
+        },
+        {
+          "h": "Buiten- en houtteelt"
+        },
+        {
+          "p": "Zwarte Parel Mush kan ook buiten worden geteeld op geschikte houtige substraten."
+        },
+        {
+          "h": "Mogelijke substraten"
+        },
+        {
+          "ul": [
+            "Beukenhout.",
+            "Eikenhout.",
+            "Andere geschikte loofhoutsoorten.",
+            "Houtige reststromen die geschikt zijn voor oesterzwammen."
+          ]
+        },
+        {
+          "h": "Werkwijze"
+        },
+        {
+          "ul": [
+            "Gebruik geschikt hout of vooraf gekoloniseerde substraatblokken.",
+            "Plaats het materiaal op een beschutte, schaduwrijke plek.",
+            "Bescherm tegen uitdroging.",
+            "Zorg voor voldoende natuurlijke luchtcirculatie.",
+            "Houd het substraat voldoende vochtig."
+          ]
+        },
+        {
+          "p": "Seizoen"
+        },
+        {
+          "p": "De koelere periodes van het jaar zijn interessant voor deze variëteit. In de herfst, winter en vroege lente kunnen de omstandigheden gunstig zijn, zolang vorst en uitdroging de ontwikkeling niet verhinderen."
+        },
+        {
+          "p": "De eerste oogst op stammen kan meerdere maanden op zich laten wachten. De exacte termijn hangt af van houtsoort, stamdiameter en kolonisatiegraad."
+        },
+        {
+          "p": "Buitenproductie blijft weersafhankelijk en is minder voorspelbaar dan gecontroleerde binnenkweek."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten ontdekken",
+      "blocks": [
+        {
+          "p": "Ontdek ook de andere bijzondere paddenstoelen uit het GroMush-assortiment. Van klassieke oesterzwammen tot exclusieve gastronomische soorten."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush — Ambachtelijk gekweekt",
+      "blocks": [
+        {
+          "p": "Wij geloven in de kracht van fungi. In lokale productie, korte ketens, biodiversiteit en de verrassende mogelijkheden van paddenstoelen."
+        },
+        {
+          "p": "Van het eerste mycelium tot de laatste bereiding op het bord: bij GroMush brengen we de wereld van paddenstoelen dichter bij mensen."
+        },
+        {
+          "p": "GroMush — Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

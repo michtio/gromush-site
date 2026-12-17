@@ -1,0 +1,350 @@
+{
+  "_source": "productpagina-classic.pdf (22 Nov 2026), ALBA Mush (blocks 1-14); edits: see specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Licht. Elegant. Verfijnd.",
+  "labels": [
+    "Binnenkweek",
+    "Buitenkweek"
+  ],
+  "bakstijlen": true,
+  "intro": [
+    "De Italiaanse oesterzwam is een elegante en veelzijdige paddenstoel met een lichte kleur, fijne structuur en zachte smaak. Dankzij zijn compacte groei en delicate karakter is hij een interessante keuze voor zowel gastronomische gerechten als dagelijkse bereidingen."
+  ],
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over ALBA Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Lichte, roomwitte tot ivoorkleurige hoeden met een waaiervormige uitstraling. Meestal kleiner en fijner gebouwd dan de klassieke oesterzwam. De hoeden groeien vaak in compacte trossen."
+            ],
+            [
+              "Teelt & seizoen",
+              "ALBA Mush wordt binnen gekweekt op een geschikt organisch substraat. Dankzij gecontroleerde teeltomstandigheden kan deze soort het hele jaar door geproduceerd worden."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild en subtiel van smaak, met een zachte maar aangenaam stevige structuur. Ideaal voor verfijnde en veelzijdige bereidingen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Het uiterlijk van ALBA Mush",
+      "lead": "Een lichte verschijning met een verfijnde vorm.",
+      "blocks": [
+        {
+          "p": "ALBA Mush heeft doorgaans kleinere, waaiervormige hoeden dan de klassieke oesterzwam. De kleur varieert van wit tot crème en licht beige. De plaatjes aan de onderzijde lopen af richting de steel."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Hoed",
+              "Waaiervormig tot schelpvormig"
+            ],
+            [
+              "Grootte",
+              "Klein tot middelgroot"
+            ],
+            [
+              "Kleur",
+              "Ivoorwit tot crème"
+            ],
+            [
+              "Plaatjes",
+              "Wit tot licht crème"
+            ],
+            [
+              "Steel",
+              "Kort tot middelmatig"
+            ],
+            [
+              "Groeiwijze",
+              "Vaak in compacte trossen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Hoe smaakt hij?",
+      "lead": "Zacht van smaak. Verfijnd van structuur.",
+      "blocks": [
+        {
+          "p": "De Italiaanse oesterzwam heeft een milde, aangename smaak met een subtiel umami-karakter. De textuur is zachter en fijner dan die van sommige andere oesterzwammen."
+        },
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Indicatie"
+            ],
+            [
+              "Smaak",
+              "Mild en subtiel"
+            ],
+            [
+              "Textuur",
+              "Zacht en licht stevig"
+            ],
+            [
+              "Aardsheid",
+              "Licht"
+            ],
+            [
+              "Umami",
+              "Aangenaam aanwezig"
+            ],
+            [
+              "Geur",
+              "Mild, typisch paddenstoelachtig"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Gebruik in de keuken",
+      "lead": "Een veelzijdige zwam voor verfijnde gerechten.",
+      "blocks": [
+        {
+          "ul": [
+            "Gebakken met boter, look en verse kruiden.",
+            "Heerlijk in pasta's en risotto.",
+            "Geschikt voor lichte sauzen en soepen.",
+            "Gegrild als bijgerecht.",
+            "Ideaal voor vegetarische bereidingen.",
+            "Lekker op toast of in hartige broodgerechten."
+          ]
+        },
+        {
+          "tip": "Bak ALBA Mush kort en met voldoende ruimte in de pan. Zo behoud je de fijne structuur en voorkom je dat de paddenstoel te veel vocht opneemt."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kwekerij tot keuken",
+      "lead": "Een natuurlijk groeiproces. Van mycelium tot oogst.",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Substraat",
+              "Een geschikte voedingsbodem, bijvoorbeeld gepasteuriseerd stro, vormt de basis."
+            ],
+            [
+              "Enten",
+              "Het substraat wordt ingeënt met het mycelium van de Italiaanse oesterzwam."
+            ],
+            [
+              "Incubatie",
+              "Het mycelium groeit door het substraat tot het volledig gekoloniseerd is."
+            ],
+            [
+              "Vruchtvorming",
+              "Temperatuur, luchtvochtigheid, licht en ventilatie stimuleren de vorming van de eerste paddenstoelen."
+            ],
+            [
+              "Oogsten",
+              "De lichte trossen worden geoogst wanneer de hoeden voldoende ontwikkeld zijn."
+            ],
+            [
+              "Vers aanbieden",
+              "Na de oogst worden de paddenstoelen zorgvuldig gekoeld en klaargemaakt voor distributie."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "ALBA Mush in de keuken",
+      "lead": "Voor elke keuken die houdt van verfijning.",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs",
+              "Een subtiele paddenstoel voor verfijnde gerechten, smaakcombinaties en gastronomische presentaties."
+            ],
+            [
+              "Grootkeukens",
+              "Een veelzijdig ingrediënt voor warme maaltijden, pasta's en vegetarische menu's."
+            ],
+            [
+              "Speciaalwinkels",
+              "Een bijzondere aanvulling voor klanten die graag verschillende soorten paddenstoelen ontdekken."
+            ],
+            [
+              "Community",
+              "Voor iedereen die graag experimenteert met lokale voeding, plantaardige gerechten en bijzondere smaken."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Beschikbaar bij GroMush",
+      "lead": "ALBA Mush — Italiaanse oesterzwam",
+      "blocks": [
+        {
+          "p": "Een verfijnde aanvulling op het assortiment van GroMush."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Informatie"
+            ],
+            [
+              "Verpakking",
+              "Vanaf 500 g"
+            ],
+            [
+              "Beschikbaarheid",
+              "Volgens oogst"
+            ],
+            [
+              "Seizoen",
+              "Het hele jaar"
+            ],
+            [
+              "Soort",
+              "*Pleurotus pulmonarius*"
+            ],
+            [
+              "Product",
+              "ALBA Mush"
+            ],
+            [
+              "Teelt",
+              "Binnenkweek / Buitenkweek"
+            ],
+            [
+              "Voor horeca",
+              "Levering op afspraak"
+            ],
+            [
+              "Voor thuis",
+              "Ophalen bij verkooppunt"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Zo bewaar je ze het best",
+      "lead": "Versheid begint bij bewaren.",
+      "blocks": [
+        {
+          "p": "Bewaar ALBA Mush gekoeld in de koelkast, bij voorkeur in een ademende verpakking. Vermijd vochtophoping en gebruik de paddenstoelen zo vers mogelijk."
+        }
+      ]
+    },
+    {
+      "role": "tip",
+      "title": "Tip van GroMush",
+      "lead": "Hou het eenvoudig. Laat de zwam spreken.",
+      "blocks": [
+        {
+          "p": "Door de fijne structuur en milde smaak heeft ALBA Mush niet veel nodig. Een beetje olijfolie of boter, verse kruiden en een snuifje zeezout volstaan voor een heerlijke bereiding."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "lead": "Met zorg klaarmaken.",
+      "blocks": [
+        {
+          "p": "Maak ALBA Mush voorzichtig schoon met een borsteltje of vochtig keukenpapier. Verwijder eventuele substraatrestjes en snijd het uiteinde van de steel weg."
+        },
+        {
+          "p": "Indien nodig kort afspoelen en daarna goed droogdeppen."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek & buitenkweek",
+      "blocks": [
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "big": "Het hele jaar"
+        },
+        {
+          "p": "ALBA Mush wordt binnen gekweekt op een geschikt organisch substraat, zoals stro. Door temperatuur, luchtvochtigheid en ventilatie te controleren, kan de productie het hele jaar doorgaan."
+        },
+        {
+          "p": "Indicatieve duurtijd:"
+        },
+        {
+          "ul": [
+            "Incubatie: ongeveer 2–4 weken.",
+            "Vruchtvorming: doorgaans enkele dagen tot ongeveer 2 weken na het inzetten van de vruchtvormingsfase.",
+            "Eerste oogst: indicatief na 4–6 weken vanaf het enten."
+          ]
+        },
+        {
+          "h": "Buitenkweek"
+        },
+        {
+          "big": "Lente – Zomer"
+        },
+        {
+          "p": "*Pleurotus pulmonarius* kan ook op geschikt loofhout groeien."
+        },
+        {
+          "note": "De teelttijden zijn indicatieve literatuurwaarden en kunnen verschillen naargelang de commerciële stam, het substraat en de omstandigheden."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek onze andere oesterzwammen",
+      "lead": "Iedere zwam heeft zijn eigen karakter.",
+      "blocks": []
+    },
+    {
+      "role": "vision",
+      "title": "Waar GroMush voor staat",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Natuurlijk",
+              "Met respect voor de natuur en de kracht van mycelium."
+            ],
+            [
+              "Lokaal & eerlijk",
+              "Bijzondere paddenstoelen toegankelijk maken voor lokale klanten."
+            ],
+            [
+              "Kwaliteit eerst",
+              "Aandacht voor smaak, versheid en bijzondere variëteiten."
+            ],
+            [
+              "Duurzaam denken",
+              "Bouwen aan een toekomst waarin voeding, mens en natuur samen groeien."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

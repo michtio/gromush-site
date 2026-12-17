@@ -1,0 +1,250 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een elegante witte verschijning uit het hout",
+  "labels": [
+    "Houtteelt",
+    "Seizoensgebonden"
+  ],
+  "intro": [
+    {
+      "p": "Elm Mush is een bijzondere houtzwam met een stevige, witte hoed en een opvallende steel. Deze soort groeit van nature op iepen en andere loofbomen. De grote, compacte vruchtlichamen geven hem een heel eigen uitstraling."
+    },
+    {
+      "p": "Bij GroMush krijgt Elm Mush een plaats binnen onze buitenkweek. We laten het mycelium zich ontwikkelen op geschikt loofhout, met respect voor het natuurlijke groeiproces."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Elm Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een forse, witte tot crème hoed die aanvankelijk bolvormig is en later verder openvlakt. De steel staat vaak vrij centraal en is steviger dan bij klassieke oesterzwammen."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een houtbewonende soort die vooral met iep wordt geassocieerd, maar ook op andere loofbomen kan voorkomen. De vruchtvorming gebeurt doorgaans in de zomer, herfst en vroege winter, afhankelijk van klimaat en omstandigheden."
+            ],
+            [
+              "Smaak & textuur",
+              "Een milde smaak met stevig, compact vruchtvlees. De textuur is voller dan die van veel klassieke oesterzwammen. Oudere exemplaren kunnen taaier worden."
+            ],
+            [
+              "Teeltkarakter",
+              "Elm Mush ontwikkelt zich op hout en breekt houtig materiaal af. De soort is geschikt voor een kleinschalige buitenkweek op ingeënte stammen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Seizoensgebonden. De oogst is afhankelijk van de kolonisatie van het hout, de weersomstandigheden en de ontwikkeling van het mycelium."
+        },
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Niet opgenomen in het huidige GroMush-aanbod."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Hoed",
+              "Breed, bolvormig tot vlak"
+            ],
+            [
+              "Kleur",
+              "Wit tot crème, soms licht beige"
+            ],
+            [
+              "Lamellen",
+              "Wit tot crème, aangehecht aan de steel"
+            ],
+            [
+              "Steel",
+              "Stevig, centraal tot iets uit het midden"
+            ],
+            [
+              "Vruchtvlees",
+              "Dik, stevig en wit"
+            ],
+            [
+              "Groeiwijze",
+              "Alleenstaand of in kleine groepjes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild en subtiel"
+            ],
+            [
+              "Aroma",
+              "Zacht paddenstoelenaroma"
+            ],
+            [
+              "Textuur",
+              "Stevig en compact"
+            ],
+            [
+              "Bereiding",
+              "Bakken, grillen, roosteren en verwerken in warme gerechten"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van bos tot bord",
+      "blocks": [
+        {
+          "p": "Door zijn stevige structuur is Elm Mush geschikt voor bereidingen waarbij de paddenstoel mooi zijn vorm mag behouden. Snijd in plakken of stukken en bak rustig goudbruin in een hete pan."
+        },
+        {
+          "tip": "probeer dikke plakken Elm Mush te grillen met olijfolie, tijm, knoflook en een beetje citroen. Serveer als smaakvol plantaardig bijgerecht."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in de kracht van lokaal gekweekte paddenstoelen. Elm Mush wordt buiten gekweekt op houtige substraten. Het mycelium krijgt de tijd om het hout te koloniseren en de vruchtvorming volgt wanneer de omstandigheden geschikt zijn."
+        },
+        {
+          "p": "Dat maakt deze soort bijzonder, maar ook seizoensgebonden. De natuur bepaalt mee wanneer de oogst klaar is."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Een bijzondere witte houtzwam voor chefs die graag met minder bekende soorten en stevige texturen werken."
+            ],
+            [
+              "Grootkeukens",
+              "Een interessante aanvulling op vegetarische en plantaardige gerechten."
+            ],
+            [
+              "Speciaalzaken",
+              "Een onderscheidende seizoenszwam voor klanten die graag nieuwe smaken ontdekken."
+            ],
+            [
+              "MushLove community",
+              "Voor iedereen die nieuwsgierig is naar houtteelt, mycelium en de wereld van paddenstoelen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 g",
+            "Beschikbaarheid: afhankelijk van de oogst",
+            "Afhaling of levering: op afspraak",
+            "Pre-order: mogelijk volgens beschikbaarheid"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar Elm Mush gekoeld in een papieren zak of een geschikte verpakking die voldoende luchtuitwisseling toelaat. Gebruik de zwammen bij voorkeur zo vers mogelijk."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele hout- of substraatrestjes met een borsteltje of een licht vochtig doekje. Vermijd langdurig weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten teelt",
+      "blocks": [
+        {
+          "p": "Elm Mush is een houtbewonende soort die van nature vooral op iepen voorkomt. Ook andere geschikte loofhoutsoorten kunnen in aanmerking komen."
+        },
+        {
+          "p": "Voor de buitenkweek kan gewerkt worden met stammen die met broed worden ingeënt. De stammen worden op een beschutte, schaduwrijke plaats gelegd of geplaatst. Voldoende vocht en bescherming tegen uitdroging zijn belangrijk."
+        },
+        {
+          "note": "Indicatieve teeltinformatie:"
+        },
+        {
+          "ul": [
+            "Voorkeurshout: iep",
+            "Andere mogelijke houtsoorten: geschikte loofbomen, zoals beuk",
+            "Teeltmethode: ingeënte houtstammen",
+            "Standplaats: beschut en schaduwrijk",
+            "Vruchtvorming: doorgaans zomer tot vroege winter",
+            "Eerste oogst: afhankelijk van houtsoort, stamdiameter, broed en kolonisatie; bij stamteelt kan dit meerdere maanden tot langer dan een jaar duren"
+          ]
+        },
+        {
+          "p": "De exacte teeltduur en opbrengst zijn niet vooraf te garanderen. Ook zon, wind en uitdroging kunnen de kwaliteit van de vruchtlichamen beïnvloeden."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere zwammen",
+      "blocks": [
+        {
+          "p": "Van klassieke oesterzwammen tot bijzondere soorten uit binnen- en buitenkweek: ontdek het assortiment van GroMush."
+        }
+      ]
+    }
+  ]
+}

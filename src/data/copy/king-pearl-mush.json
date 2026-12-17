@@ -1,0 +1,260 @@
+{
+  "_source": "productpagina-classic.pdf (22 Nov 2026), King Pearl Mush (blocks 01-13); edits: see specs/2026-12-08-site-v2/edits-anthony.md",
+  "labels": [
+    "Binnenkweek"
+  ],
+  "bakstijlen": true,
+  "intro": [
+    "King Pearl Mush is een opvallende, robuuste oesterzwamvariëteit met een krachtige groei en een uitgesproken gastronomisch karakter. Ze vormt compacte trossen met volle, parel- tot champagnekleurige hoeden en stevig vruchtvlees. Door haar vlezige structuur is ze bijzonder interessant voor chefs en liefhebbers van paddenstoelen met een stevige beet.",
+    "De naam King Pearl wordt ook gebruikt voor commerciële stammen van *Pleurotus ostreatus*. De exacte eigenschappen kunnen per stam verschillen."
+  ],
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over King Pearl Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Volle, parel- tot champagnekleurige hoeden in compacte, opvallende trossen."
+            ],
+            [
+              "Teelt & seizoen",
+              "Geschikt voor gecontroleerde binnenkweek op geschikt plantaardig substraat."
+            ],
+            [
+              "Smaak & textuur",
+              "Volle, hartige smaak en stevig, vlezig vruchtvlees."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "King Pearl onderscheidt zich door haar volle groei en stevige bouw. De hoeden hebben een zachte parel- of champagnekleur en groeien vaak dicht bij elkaar in compacte bundels."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Vorm",
+              "Ronde tot waaiervormige hoeden"
+            ],
+            [
+              "Kleur",
+              "Parelwit tot champagnekleurig"
+            ],
+            [
+              "Groei",
+              "Compacte, volle trossen"
+            ],
+            [
+              "Steel",
+              "Stevig en vlezig"
+            ],
+            [
+              "Structuur",
+              "Dicht en mals"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "De stevige structuur maakt King Pearl bijzonder interessant in gerechten waarin de paddenstoel een prominente rol krijgt."
+        },
+        {
+          "table": [
+            [
+              "Smaakeigenschap",
+              "Profiel"
+            ],
+            [
+              "Smaak",
+              "Vol en hartig"
+            ],
+            [
+              "Aroma",
+              "Subtiel aards"
+            ],
+            [
+              "Textuur",
+              "Stevig en vlezig"
+            ],
+            [
+              "Bereiding",
+              "Bakken, grillen en roosteren"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "In de keuken",
+      "blocks": [
+        {
+          "p": "King Pearl is een mooie keuze voor gerechten waarin textuur en presentatie belangrijk zijn."
+        },
+        {
+          "ul": [
+            "Gebakken: in dikke stukken met boter, look en tijm.",
+            "Gegrild: als volwaardig vegetarisch hoofdingrediënt.",
+            "Geroosterd: in de oven met olijfolie en kruiden.",
+            "In pasta en risotto: voor een volle, hartige toets.",
+            "Als vleesvervanger: door haar stevige beet en compacte structuur."
+          ]
+        },
+        {
+          "tip": "Snijd de stelen in dikke plakken en bak ze rustig goudbruin. Zo komt de stevige, vlezige structuur goed tot haar recht."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kwekerij tot keuken",
+      "blocks": [
+        {
+          "p": "De binnenkweek verloopt in verschillende fases:"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding – geschikt plantaardig materiaal, zoals stro, wordt voorbereid en gepasteuriseerd.",
+            "Enten – het afgekoelde substraat wordt met graanbroed geïnoculeerd.",
+            "Incubatie – het mycelium groeit door het substraat en koloniseert het volledig.",
+            "Vruchtvorming – de omstandigheden worden aangepast met voldoende verse lucht, licht en geschikte temperatuur.",
+            "Oogst – de trossen worden geoogst wanneer ze voldoende ontwikkeld zijn en de hoeden nog mooi stevig staan."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Interessant voor verschillende keukens",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs",
+              "Een opvallende gastronomische paddenstoel met een stevige beet en mooie presentatie."
+            ],
+            [
+              "Grootkeukens",
+              "Geschikt voor warme bereidingen, vegetarische hoofdgerechten en ovenschotels."
+            ],
+            [
+              "Speciaalwinkels",
+              "Een bijzondere variant voor klanten die op zoek zijn naar een stevige, volle oesterzwam."
+            ],
+            [
+              "MushLove community",
+              "Ontdek hoe je met deze stevige oesterzwam verrassende vegetarische gerechten maakt."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Verpakking: vanaf 500 g",
+            "Variëteit: King Pearl Mush",
+            "Nederlandse naam: Koning pareloesterzwam",
+            "Latijnse naam: *Pleurotus ostreatus*",
+            "Teelt: binnenkweek",
+            "Levering horeca: op afspraak",
+            "Particulieren: afhaling via verkooppunt",
+            "Beschikbaarheid: vanaf voorjaar (april – augustus)"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar King Pearl gekoeld in de koelkast, bij voorkeur in een ademende verpakking. Vermijd condens en afgesloten plastic zakken. Reinig de paddenstoelen pas vlak voor gebruik."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten substraat met een zacht borsteltje of keukenpapier. Snijd het onderste, eventueel verharde deel van de steel weg. Indien nodig kan je de zwammen kort afspoelen."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek",
+      "lead": "Compacte groei, stevige oogst",
+      "blocks": [
+        {
+          "p": "King Pearl is een commerciële stam van de oesterzwam die bekendstaat om haar krachtige groei en volle vruchtlichamen. De binnenkweek vraagt een gecontroleerde omgeving met voldoende luchtverversing, een hoge luchtvochtigheid en aangepaste temperatuur."
+        },
+        {
+          "h": "Algemene richtwaarden voor *Pleurotus ostreatus*"
+        },
+        {
+          "table": [
+            [
+              "Teeltfase",
+              "Richttemperatuur"
+            ],
+            [
+              "Incubatie",
+              "20–25 °C"
+            ],
+            [
+              "Vruchtvorming",
+              "ongeveer 15–21 °C"
+            ],
+            [
+              "Luchtvochtigheid vruchtkamer",
+              "85–95%"
+            ]
+          ]
+        },
+        {
+          "note": "Dit zijn algemene richtwaarden voor de soort, geen gevalideerde instellingen voor de specifieke King Pearl-stam."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten",
+      "lead": "Ontdek ook onze andere oesterzwammen en bijzondere soorten binnen het GroMush-assortiment.",
+      "blocks": []
+    },
+    {
+      "role": "vision",
+      "title": "De GroMush-visie",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in de veelzijdigheid van paddenstoelen. Van vertrouwde klassiekers tot bijzondere variëteiten: we brengen nieuwe smaken, toepassingen en verhalen naar de keuken."
+        },
+        {
+          "p": "Ambachtelijk gekweekt. Met liefde voor zwammen."
+        }
+      ]
+    }
+  ]
+}

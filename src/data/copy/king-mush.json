@@ -1,0 +1,514 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "De stevige koning onder de paddenstoelen",
+  "labels": [
+    "Koelere teelt"
+  ],
+  "intro": [
+    {
+      "p": "KING MUSH is de koning onder de oesterzwammen. Deze bijzondere soort herken je aan haar dikke, stevige steel en compacte hoed. In tegenstelling tot de klassieke oesterzwam, waarbij vooral de hoed wordt gegeten, is bij de koningsoesterzwam juist de steel het meest geliefde onderdeel."
+    },
+    {
+      "p": "De stevige structuur, het hartige karakter en de veelzijdigheid in de keuken maken KING MUSH bijzonder interessant voor gastronomische bereidingen."
+    },
+    {
+      "p": "Een paddenstoel met de textuur van vlees, maar met een volledig eigen karakter."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over king mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een dikke, ivoorkleurige steel met een compacte lichtbruine tot kastanjebruine hoed. De paddenstoel groeit meestal afzonderlijk of in kleine groepjes."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een soort die houdt van koelere vruchtomstandigheden. Binnenkweek biedt de beste controle over temperatuur, luchtvochtigheid en groei."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild, hartig en vol van smaak. De stevige, sappige steel heeft een uitgesproken vlezige beet."
+            ],
+            [
+              "Teeltkarakter",
+              "Een relatief langzaam groeiende en gevoelige oesterzwam. Vraagt een zorgvuldig voorbereid substraat en een goed gecontroleerde vruchtkamer."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "p": "KING MUSH kan bij gecontroleerde binnenkweek het hele jaar door worden geproduceerd. Buiten is de teelt sterker afhankelijk van het seizoen en de temperatuur."
+        },
+        {
+          "table": [
+            [
+              "BINNENKWEEK",
+              "BUITENKWEEK"
+            ],
+            [
+              "JAARROND",
+              "VOORJAAR – HERFST"
+            ],
+            [
+              "Klimaatgestuurde productie met koele vruchtvorming.",
+              "Mogelijk tijdens gematigde, koele periodes met een geschikte teeltopstelling."
+            ]
+          ]
+        },
+        {
+          "p": "De buitenkweek is experimenteel en minder voorspelbaar dan de binnenkweek. Bij warme zomertemperaturen is een goede vruchtvorming moeilijker te realiseren."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "KING MUSH heeft een heel ander uiterlijk dan de klassieke oesterzwam."
+        },
+        {
+          "p": "De dikke, stevige steel vormt het belangrijkste deel van de paddenstoel. Bovenaan bevindt zich een compacte hoed die varieert van lichtbruin tot kastanjebruin."
+        },
+        {
+          "p": "Bij commerciële teelt wordt vaak gestreefd naar een dikke steel en een relatief kleine hoed. De uiteindelijke vorm hangt onder meer af van de stam, de luchtverversing, de lichtinval en het CO₂-gehalte tijdens de vruchtvorming."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Wetenschappelijke naam",
+              "*Pleurotus eryngii*"
+            ],
+            [
+              "Nederlandse naam",
+              "Koningsoesterzwam"
+            ],
+            [
+              "Kleur steel",
+              "Ivoorwit tot crème"
+            ],
+            [
+              "Kleur hoed",
+              "Lichtbruin tot kastanjebruin"
+            ],
+            [
+              "Groeiwijze",
+              "Afzonderlijk of in kleine groepjes"
+            ],
+            [
+              "Structuur",
+              "Zeer stevig en vlezig"
+            ],
+            [
+              "Belangrijkste eetbare deel",
+              "De steel"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "De koningsoesterzwam staat bekend om haar stevige structuur en zachte, hartige smaak. Vooral de steel is bijzonder veelzijdig en kan in dikke plakken worden gesneden."
+        },
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Karakter"
+            ],
+            [
+              "Smaak",
+              "Mild en hartig"
+            ],
+            [
+              "Aroma",
+              "Subtiel, aards"
+            ],
+            [
+              "Textuur",
+              "Stevig, sappig en vlezig"
+            ],
+            [
+              "Steel",
+              "Dicht en vezelig"
+            ],
+            [
+              "Hoed",
+              "Zachter en fijner"
+            ],
+            [
+              "Bereiding",
+              "Grillen, bakken, roosteren en stoven"
+            ]
+          ]
+        },
+        {
+          "p": "Door haar stevige structuur behoudt KING MUSH goed haar vorm tijdens het bakken en grillen."
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "KING MUSH is een echte gastronomische paddenstoel. De dikke steel kan op verschillende manieren worden verwerkt en leent zich uitstekend voor creatieve plantaardige gerechten."
+        },
+        {
+          "h": "Ideaal voor"
+        },
+        {
+          "ul": [
+            "Dikke plakken koningsoesterzwam op de grill.",
+            "Gebakken medaillons met kruidenboter.",
+            "Carpaccio van dun gesneden koningsoesterzwam.",
+            "Plantaardige coquilles op basis van de steel.",
+            "Oosterse wokgerechten.",
+            "Risotto en romige pastagerechten.",
+            "Stoofgerechten en warme bereidingen."
+          ]
+        },
+        {
+          "tip": "Snijd de steel in dikke medaillons. Kerf eventueel een licht ruitpatroon in het oppervlak en bak ze rustig goudbruin in een hete pan. Werk af met boter, knoflook, tijm en een beetje citroen."
+        },
+        {
+          "p": "Voor een extra gastronomisch resultaat kun je de medaillons eerst aan beide zijden kleuren en daarna verder laten garen. Zo krijgt de steel een mooie korst met een sappige binnenkant."
+        },
+        {
+          "p": "KING MUSH als vleesalternatief"
+        },
+        {
+          "p": "De stevige steel maakt deze paddenstoel bijzonder geschikt voor gerechten waarin normaal vlees of zeevruchten worden gebruikt. Denk aan een plantaardige coquille, een gegrilde steak of een krokant gebakken medaillon."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush begint alles bij het mycelium: het netwerk van schimmeldraden dat de basis vormt van iedere paddenstoel."
+        },
+        {
+          "p": "KING MUSH vraagt een andere aanpak dan de klassieke oesterzwam. Vooral de substraatvoorbereiding en de gecontroleerde vruchtvorming zijn belangrijk voor de ontwikkeling van een mooie, dikke steel."
+        },
+        {
+          "h": "Ons teeltproces"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding"
+          ]
+        },
+        {
+          "p": "We bereiden een geschikt, voedingsrijk substraat voor. Voor commerciële koningsoesterzwammen wordt vaak gewerkt met aangevuld hardhoutzaagsel."
+        },
+        {
+          "ol": [
+            "Sterilisatie"
+          ]
+        },
+        {
+          "p": "Het substraat wordt zorgvuldig gesteriliseerd om ongewenste micro-organismen te beperken. Dit is belangrijk bij de voedingsrijke substraten die voor deze soort worden gebruikt."
+        },
+        {
+          "ol": [
+            "Inoculatie"
+          ]
+        },
+        {
+          "p": "Na afkoeling wordt het substraat onder hygiënische omstandigheden geïnoculeerd met het mycelium van *Pleurotus eryngii*."
+        },
+        {
+          "ol": [
+            "Incubatie"
+          ]
+        },
+        {
+          "p": "Het mycelium groeit door het substraat en vormt een dicht netwerk van schimmeldraden."
+        },
+        {
+          "ol": [
+            "Vruchtvorming"
+          ]
+        },
+        {
+          "p": "Door de temperatuur, luchtvochtigheid, lichtinval en luchtverversing aan te passen, stimuleren we de ontwikkeling van de vruchtlichamen."
+        },
+        {
+          "ol": [
+            "Oogst"
+          ]
+        },
+        {
+          "p": "We oogsten de koningsoesterzwammen wanneer de steel voldoende ontwikkeld is en de hoed nog mooi compact is."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is king mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Een gastronomische paddenstoel met een uitzonderlijk stevige structuur. Ideaal voor creatieve bereidingen, plantaardige steaks en verfijnde presentaties."
+            ],
+            [
+              "Grootkeukens",
+              "Een interessante plantaardige keuze voor warme maaltijden, vegetarische menu's en gerechten waarin een stevige beet gewenst is."
+            ],
+            [
+              "Speciaalzaken",
+              "Een herkenbare premium paddenstoel met een uitgesproken culinair karakter. Een mooie aanvulling op het assortiment bijzondere zwammen."
+            ],
+            [
+              "MushLove community",
+              "Ontdek hoe veelzijdig de koningsoesterzwam is. Experimenteer met grilltechnieken, medaillons en creatieve plantaardige gerechten."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "p": "KING MUSH wordt vers geoogst en aangeboden volgens de productie en beschikbaarheid."
+        },
+        {
+          "ul": [
+            "Minimale bestelling: 500 gram.",
+            "Horeca: levering op afspraak.",
+            "Particulieren: afhaling op afspraak.",
+            "Beschikbaarheid: afhankelijk van de oogst."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar KING MUSH bij voorkeur koel in de koelkast."
+        },
+        {
+          "ul": [
+            "Ideale bewaartemperatuur: ongeveer 2–4 °C.",
+            "Bewaar in een papieren zak of geventileerde verpakking.",
+            "Vermijd condensatie en afgesloten plastic.",
+            "Houd de paddenstoelen droog.",
+            "Verwerk ze bij voorkeur zo vers mogelijk."
+          ]
+        },
+        {
+          "p": "De stevige structuur maakt KING MUSH doorgaans beter bestand tegen transport en bewaring dan de fijnere roze oesterzwam."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "De koningsoesterzwam hoeft niet geschild te worden."
+        },
+        {
+          "ul": [
+            "Verwijder eventuele resten van het substraat aan de voet.",
+            "Borstel vuil voorzichtig weg.",
+            "Snijd de steel in plakken, medaillons of reepjes.",
+            "Snijd de hoed eventueel apart in stukken.",
+            "Vermijd langdurig weken in water."
+          ]
+        },
+        {
+          "p": "De steel is bijzonder geschikt om in grotere stukken te bereiden. Zo behoud je de typische stevige textuur."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek & buitenkweek",
+      "blocks": [
+        {
+          "p": "KING MUSH vraagt een andere teeltstrategie dan de meeste klassieke oesterzwammen. Vooral de koele vruchtvorming en de kwaliteit van het substraat bepalen het resultaat."
+        },
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "p": "Gecontroleerde teelt voor een stevige, dikke steel"
+        },
+        {
+          "p": "De binnenkweek is de meest geschikte methode om KING MUSH op een constante en commerciële manier te produceren."
+        },
+        {
+          "p": "Substraat"
+        },
+        {
+          "h": "Voor KING MUSH wordt doorgaans gewerkt met"
+        },
+        {
+          "ul": [
+            "Hardhoutzaagsel, bijvoorbeeld beuk.",
+            "Aangevuld zaagsel met tarwezemelen of sojahullen.",
+            "Andere geschikte lignocelluloserijke mengsels."
+          ]
+        },
+        {
+          "p": "Een voedingsrijk substraat moet zorgvuldig worden gesteriliseerd. Gewoon gepasteuriseerd stro is niet de gebruikelijke of aanbevolen standaard voor commerciële koningsoesterzwamteelt."
+        },
+        {
+          "h": "Teeltomgeving"
+        },
+        {
+          "table": [
+            [
+              "Teeltfase",
+              "Richttemperatuur"
+            ],
+            [
+              "Incubatie",
+              "20–25 °C"
+            ],
+            [
+              "Initiatie vruchtvorming",
+              "10–15 °C"
+            ],
+            [
+              "Verdere vruchtvorming",
+              "13–18 °C"
+            ],
+            [
+              "Luchtvochtigheid vruchtvorming",
+              "80–90%"
+            ]
+          ]
+        },
+        {
+          "p": "Deze waarden zijn algemene richtlijnen. De precieze instellingen verschillen per stam en teeltsysteem."
+        },
+        {
+          "h": "Belangrijke aandachtspunten"
+        },
+        {
+          "ul": [
+            "Een kwalitatief en voldoende voedingsrijk substraat.",
+            "Steriele substraatbereiding.",
+            "Koele omstandigheden voor de vorming van jonge vruchtlichamen.",
+            "Goede controle van luchtvochtigheid.",
+            "Aangepaste ventilatie en CO₂-concentratie.",
+            "Voldoende indirect licht."
+          ]
+        },
+        {
+          "p": "Bij de koningsoesterzwam kan de luchtverversing mee bepalen hoe de verhouding tussen steel en hoed zich ontwikkelt. Sommige commerciële teeltvormen gebruiken bewust een hoger CO₂-gehalte om een langere steel en kleinere hoed te stimuleren."
+        },
+        {
+          "h": "Waarom binnen kweken?"
+        },
+        {
+          "ul": [
+            "Betere controle over de koele vruchtvorming.",
+            "Constantere kwaliteit en vorm.",
+            "Mogelijkheid tot productie gedurende het hele jaar.",
+            "Betere planning van oogst en levering.",
+            "Geschikt voor een premium productassortiment."
+          ]
+        },
+        {
+          "h": "Buitenkweek"
+        },
+        {
+          "p": "Een uitdagende soort voor natuurlijke teelt"
+        },
+        {
+          "p": "De koningsoesterzwam kan ook buiten worden geteeld, maar vraagt een andere aanpak dan de klassieke oesterzwammen."
+        },
+        {
+          "p": "De soort wordt commercieel vooral op gecontroleerde substraatblokken geteeld. Traditionele houtstamteelt is voor deze soort geen gangbare commerciële methode."
+        },
+        {
+          "h": "Mogelijke aanpak"
+        },
+        {
+          "ul": [
+            "Gebruik geschikte, volledig doorgroeide substraatblokken.",
+            "Kies een koele, beschutte en schaduwrijke omgeving.",
+            "Bescherm de blokken tegen uitdroging en directe zon.",
+            "Zorg voor voldoende luchtcirculatie.",
+            "Vermijd langdurige hitte en extreme temperatuurschommelingen."
+          ]
+        },
+        {
+          "p": "Geschikt seizoen"
+        },
+        {
+          "p": "In België zijn de koelere periodes van het voorjaar en de herfst het meest interessant om buiten te experimenteren. Tijdens warme zomerdagen is de kans op een goede vruchtvorming kleiner."
+        },
+        {
+          "p": "Eerste oogst"
+        },
+        {
+          "p": "De timing hangt af van de ontwikkeling van het substraatblok, de gebruikte stam en de weersomstandigheden. Er is geen betrouwbare vaste oogsttermijn voor buitenkweek onder Belgische omstandigheden."
+        },
+        {
+          "p": "Onze visie"
+        },
+        {
+          "p": "Bij GroMush onderzoeken we hoe bijzondere paddenstoelensoorten ook buiten een plaats kunnen krijgen. Niet elke soort is even geschikt voor traditionele houtstamteelt. Daarom kiezen we per variëteit de teeltmethode die het beste aansluit bij haar natuurlijke eigenschappen."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere variëteiten",
+      "blocks": [
+        {
+          "p": "Binnen GroMush ontdek je verschillende paddenstoelen met elk hun eigen kleur, smaak en teeltkarakter."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush – gekweekt met aandacht",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in lokale productie, biodiversiteit en de veelzijdigheid van paddenstoelen."
+        },
+        {
+          "p": "Van klassieke oesterzwammen tot bijzondere gastronomische soorten: we brengen de wereld van fungi dichter bij de mensen."
+        },
+        {
+          "p": "We kweken met respect voor het natuurlijke ritme van de zwam, met aandacht voor kwaliteit, versheid en een korte keten."
+        },
+        {
+          "p": "GroMush – Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

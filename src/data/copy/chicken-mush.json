@@ -1,0 +1,274 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "De plantaardige kip uit het bos",
+  "labels": [
+    "Gastronomische zwam",
+    "Houtteelt"
+  ],
+  "intro": [
+    {
+      "p": "Chicken Mush is een opvallende zwam met een uitgesproken goudgele tot oranje kleur. De vruchtlichamen groeien in grote, overlappende waaiers op boomstammen en dood hout."
+    },
+    {
+      "p": "Deze bijzondere paddenstoel staat internationaal bekend als *Chicken of the Woods*. De naam verwijst naar de stevige, vezelige structuur van het jonge vruchtvlees, die na bereiding aan kip kan doen denken."
+    },
+    {
+      "p": "Bij GroMush krijgt Chicken Mush een plaats binnen onze bijzondere buitenkweeksoorten. Een gastronomische paddenstoel die natuur, smaak en creativiteit samenbrengt."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Chicken Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Grote, waaiervormige vruchtlichamen met opvallende lagen. De bovenzijde varieert van felgeel tot oranje en de onderzijde heeft kleine poriën in plaats van lamellen."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een houtbewonende soort die groeit op stammen, stronken en dood of verzwakt loofhout. De vruchtvorming vindt vooral plaats tijdens de warmere maanden en de herfst."
+            ],
+            [
+              "Smaak & textuur",
+              "Een stevige, vezelige structuur met een milde, hartige smaak. Jong geoogst vruchtvlees kan na bereiding een kipachtige beet krijgen."
+            ],
+            [
+              "Teeltkarakter",
+              "Een houtafbrekende schimmel die bruinrot veroorzaakt. Het mycelium breekt houtbestanddelen af en ontwikkelt zich in het hout voordat de opvallende vruchtlichamen verschijnen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Seizoensgebonden. De oogst is afhankelijk van de kolonisatie van het hout en de weersomstandigheden. Vooral in de zomer en herfst kunnen vruchtlichamen verschijnen."
+        },
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Niet opgenomen in het huidige GroMush-aanbod."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Vruchtlichaam",
+              "Breed, waaiervormig en gelaagd"
+            ],
+            [
+              "Kleur",
+              "Geel tot intens oranje"
+            ],
+            [
+              "Bovenzijde",
+              "Fluweelachtig tot licht gerimpeld"
+            ],
+            [
+              "Onderzijde",
+              "Kleine gele tot crème poriën"
+            ],
+            [
+              "Steel",
+              "Meestal afwezig"
+            ],
+            [
+              "Structuur",
+              "Jong: zacht en vlezig; ouder: steviger en taaier"
+            ],
+            [
+              "Groeiwijze",
+              "In grote, overlappende trossen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild, hartig en licht kruidig"
+            ],
+            [
+              "Aroma",
+              "Subtiel houtachtig"
+            ],
+            [
+              "Textuur",
+              "Stevig en vezelig"
+            ],
+            [
+              "Culinaire toepassing",
+              "Grillen, bakken, roerbakken en plantaardige alternatieven"
+            ],
+            [
+              "Beste oogstmoment",
+              "Jong, zacht en mals"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van bos tot bord",
+      "blocks": [
+        {
+          "p": "Chicken Mush is een bijzondere gastronomische zwam die zich uitstekend leent voor creatieve bereidingen."
+        },
+        {
+          "p": "Snijd het jonge vruchtvlees in repen of stukken en bak het goudbruin in een pan. Door de stevige structuur kan je er verrassende plantaardige gerechten mee maken."
+        },
+        {
+          "tip": "marineer jonge stukken Chicken Mush met knoflook, gerookt paprikapoeder, tijm en olijfolie. Bak of grill ze daarna goudbruin. Heerlijk in een vegetarische burger, wrap of stoofgerecht."
+        },
+        {
+          "warning": "eet Chicken Mush nooit rauw of onvoldoende verhit. Begin bij een eerste consumptie met een kleine portie. De soort kan bij sommige mensen maag-darmklachten of allergische reacties veroorzaken."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush kiezen we voor een kleinschalige en ambachtelijke aanpak. Chicken Mush wordt buiten gekweekt op geschikte houtige substraten."
+        },
+        {
+          "p": "Het mycelium koloniseert het hout en breekt het geleidelijk af. Na voldoende ontwikkeling kunnen de karakteristieke gele en oranje vruchtlichamen verschijnen."
+        },
+        {
+          "p": "De soort vraagt geduld. De vruchtvorming kan onregelmatig zijn en is sterk afhankelijk van de omstandigheden."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Voor chefs die op zoek zijn naar een bijzondere paddenstoel met een stevige, vleesachtige textuur."
+            ],
+            [
+              "Grootkeukens",
+              "Een creatieve plantaardige aanvulling voor warme gerechten, burgers en stoofbereidingen."
+            ],
+            [
+              "Speciaalzaken",
+              "Een opvallende seizoenszwam voor klanten die graag nieuwe gastronomische producten ontdekken."
+            ],
+            [
+              "MushLove community",
+              "Voor iedereen die wil kennismaken met bijzondere houtzwammen en de veelzijdigheid van paddenstoelen in de keuken."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 g",
+            "Beschikbaarheid: afhankelijk van de oogst",
+            "Afhaling of levering: op afspraak",
+            "Pre-order: mogelijk volgens beschikbaarheid",
+            "Product: jonge, zachte vruchtlichamen"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar Chicken Mush gekoeld en gebruik de zwam zo vers mogelijk. Bewaar ze in een geschikte verpakking die voldoende luchtuitwisseling toelaat."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele houtresten of vuil met een borsteltje of een licht vochtig doekje. Snijd taaie of verhoute delen weg. Gebruik bij voorkeur de jonge, zachte buitenranden."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten teelt",
+      "blocks": [
+        {
+          "p": "Chicken Mush is een houtafbrekende soort die voorkomt op verschillende loofbomen. In de natuur wordt ze onder meer aangetroffen op eik, kerselaar, wilg en andere loofhoutsoorten."
+        },
+        {
+          "p": "Voor de buitenkweek kan gewerkt worden met vers gekapte, geschikte loofhoutstammen die met broed worden ingeënt."
+        },
+        {
+          "note": "Indicatieve teeltinformatie:"
+        },
+        {
+          "ul": [
+            "Houtsoorten: eik, wilg, kerselaar en andere geschikte loofhoutsoorten",
+            "Teeltmethode: ingeënte houtstammen",
+            "Standplaats: beschut en voldoende vochtig",
+            "Groeiwijze: kolonisatie van het hout en vorming van bruinrot",
+            "Vruchtvorming: voornamelijk zomer en herfst",
+            "Eerste oogst: onder geschikte omstandigheden mogelijk na ongeveer één jaar, maar sterk afhankelijk van hout, broed en kolonisatie"
+          ]
+        },
+        {
+          "p": "Er bestaan ook experimenten met gecontroleerde teelt op kunstmatige substraten. De soort is echter minder gestandaardiseerd dan klassieke commerciële paddenstoelen. Resultaten zijn daarom niet zomaar te vertalen naar iedere buitenkweek."
+        },
+        {
+          "p": "Aandachtspunt voor het voedselbos: *Laetiporus sulphureus* kan ook levende bomen aantasten en bruinrot veroorzaken. Gebruik daarom bij voorkeur afzonderlijke teeltstammen en niet zomaar bomen die je als waardevolle levende bomen wilt behouden."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere zwammen",
+      "blocks": [
+        {
+          "p": "Van klassieke oesterzwammen tot bijzondere gastronomische soorten uit de buitenkweek: ontdek het assortiment van GroMush."
+        }
+      ]
+    }
+  ]
+}

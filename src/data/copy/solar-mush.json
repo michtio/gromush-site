@@ -1,0 +1,403 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "intro": [
+    {
+      "p": "Gele oesterzwam · Pleurotus citrinopileatus"
+    },
+    {
+      "p": "Solar Mush is een opvallende gele oesterzwam die meteen kleur brengt in de keuken. Deze bijzondere soort vormt sierlijke trossen met goudgele hoedjes en heeft een verfijnde, licht nootachtige smaak. In tegenstelling tot de klassieke grijze oesterzwam houdt deze soort van warmte. Daardoor is ze bijzonder interessant voor de zomerproductie."
+    },
+    {
+      "p": "De gele oesterzwam is een echte blikvanger voor chefs en liefhebbers die graag met bijzondere paddenstoelensoorten werken."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Solar Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Goudgele, waaiervormige hoedjes die in sierlijke, vertakte trossen groeien."
+            ],
+            [
+              "Teelt & seizoen",
+              "Warmteminnende soort, ideaal voor de zomermaanden en gecontroleerde binnenkweek."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild, licht nootachtig en verfijnd, met een delicate structuur."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "lead": "Wanneer is Solar Mush beschikbaar?",
+      "blocks": [
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "big": "Vanaf zomer"
+        },
+        {
+          "p": "Met gecontroleerde temperatuur, luchtvochtigheid en voldoende licht."
+        },
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "big": "Late lente · zomer · vroege herfst"
+        },
+        {
+          "p": "Natuurlijke vruchtvorming bij warmere temperaturen en voldoende vocht."
+        },
+        {
+          "note": "*Indicatieve seizoensbeschikbaarheid. De buitenoogst is afhankelijk van temperatuur, vochtigheid en weersomstandigheden.*"
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "Solar Mush onderscheidt zich door haar opvallende goudgele kleur. De paddenstoelen groeien in vertakte trossen met talrijke kleine, schelpvormige hoedjes. De hoeden zijn vaak dun en delicaat, waardoor ze een sierlijke uitstraling hebben."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Vorm",
+              "Klein, schelp- tot waaiervormig"
+            ],
+            [
+              "Kleur",
+              "Heldergeel tot goudgeel"
+            ],
+            [
+              "Groei",
+              "In grote, vertakte trossen"
+            ],
+            [
+              "Steel",
+              "Kort en fijn"
+            ],
+            [
+              "Lamellen",
+              "Lichtgeel tot crème"
+            ],
+            [
+              "Structuur",
+              "Delicaat en zacht"
+            ]
+          ]
+        },
+        {
+          "p": "De gele kleur komt het best tot haar recht bij voldoende indirect licht tijdens de vruchtvorming."
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "De gele oesterzwam heeft een verfijnd smaakprofiel. Ze is mild, licht nootachtig en heeft een subtiel aroma dat goed combineert met zowel frisse als romige ingrediënten."
+        },
+        {
+          "table": [
+            [
+              "Smaakeigenschap",
+              "Profiel"
+            ],
+            [
+              "Smaak",
+              "Mild en licht nootachtig"
+            ],
+            [
+              "Aroma",
+              "Subtiel, soms licht fruitig"
+            ],
+            [
+              "Textuur",
+              "Zacht en delicaat"
+            ],
+            [
+              "Bereiding",
+              "Kort bakken, wokken en grillen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "In de keuken",
+      "blocks": [
+        {
+          "p": "Solar Mush is niet alleen een visuele blikvanger, maar ook een verrassende culinaire toevoeging."
+        },
+        {
+          "ul": [
+            "Gebakken: kort aanbakken met boter, look en verse peterselie.",
+            "In pasta: combineert mooi met citroen, room en Parmezaanse kaas.",
+            "In Aziatische gerechten: heerlijk met gember, sojasaus en sesam.",
+            "Als garnituur: geeft kleur aan salades, risotto's en gastronomische borden.",
+            "In tempura: de kleine hoedjes zijn bijzonder geschikt voor een krokant jasje."
+          ]
+        },
+        {
+          "tip": "bak Solar Mush kort en op hoog vuur. Door haar fijne structuur heeft ze minder bereidingstijd nodig dan de klassieke grijze oesterzwam. Oogst en verwerk ze bij voorkeur jong, wanneer de hoedjes nog mooi compact zijn."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kwekerij tot keuken",
+      "blocks": [
+        {
+          "p": "De binnenkweek van Solar Mush verloopt in verschillende fases:"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding – stro, houtvezels of een ander geschikt plantaardig materiaal wordt voorbereid. Voor deze soort wordt vaak een houtvezelrijk substraat gebruikt.",
+            "Enten – het voorbereide substraat wordt met graanbroed geïnoculeerd.",
+            "Incubatie – het mycelium groeit door het substraat. Een temperatuur rond 24–25 °C is een bruikbaar uitgangspunt.",
+            "Vruchtvorming – na volledige kolonisatie worden temperatuur, luchtvochtigheid, licht en ventilatie aangepast.",
+            "Oogst – de gele trossen worden geoogst wanneer de hoedjes voldoende ontwikkeld zijn, maar nog compact en stevig staan."
+          ]
+        },
+        {
+          "p": "In een recente teeltstudie werd *P. citrinopileatus* geïncubeerd rond 24 °C en gefruiteerd rond 17 °C. Andere teelthandleidingen geven hogere vruchtvormingstemperaturen. De optimale instellingen hangen dus af van de stam en de gebruikte teeltmethode."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Interessant voor verschillende keukens",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs",
+              "Een opvallende gastronomische soort die kleur en verfijning toevoegt aan zomerse gerechten en creatieve menu's."
+            ],
+            [
+              "Grootkeukens",
+              "Een verrassende aanvulling voor pasta's, wokgerechten, vegetarische bereidingen en zomerse menu's."
+            ],
+            [
+              "Speciaalwinkels",
+              "De goudgele kleur maakt deze soort meteen herkenbaar en aantrekkelijk in het versassortiment."
+            ],
+            [
+              "MushLove community",
+              "Een ideale soort om nieuwe recepten uit te proberen en de kleurrijke wereld van paddenstoelen te ontdekken."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Beschikbaarheid en bestelling",
+      "blocks": [
+        {
+          "ul": [
+            "Verpakking: vanaf 500 g",
+            "Teelt: binnenkweek en buitenkweek",
+            "Levering horeca: op afspraak",
+            "Particulieren: afhaling via verkooppunt",
+            "Beschikbaarheid: afhankelijk van de oogst"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Gele oesterzwammen zijn gevoeliger dan veel klassieke oesterzwammen. Bewaar Solar Mush gekoeld in de koelkast, bij voorkeur in een ademende verpakking. Vermijd condens en afgesloten plastic zakken."
+        },
+        {
+          "p": "Verwerk ze bij voorkeur zo vers mogelijk. Hun fijne structuur en beperkte houdbaarheid maken ze minder geschikt voor langdurige bewaring."
+        },
+        {
+          "p": "Estragon.be"
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten substraat voorzichtig met een zacht borsteltje of keukenpapier. Door de fijne structuur is voorzichtig behandelen belangrijk."
+        },
+        {
+          "p": "Indien nodig kan je ze kort afspoelen, maar laat ze niet weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnen- en buitenkweek",
+      "blocks": [
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Solar Mush is een warmteminnende soort die bijzonder geschikt is voor de productie tijdens de warmere maanden. Dankzij klimaatregeling kan je de gele oesterzwam ook buiten het natuurlijke zomerseizoen produceren."
+        },
+        {
+          "h": "Teeltomstandigheden"
+        },
+        {
+          "table": [
+            [
+              "Teeltfase",
+              "Richttemperatuur"
+            ],
+            [
+              "Incubatie",
+              "24–25 °C"
+            ],
+            [
+              "Knopvorming",
+              "18–22 °C"
+            ],
+            [
+              "Vruchtontwikkeling",
+              "18–26 °C"
+            ],
+            [
+              "Luchtvochtigheid vruchtkamer",
+              "88–95%"
+            ],
+            [
+              "CO₂ tijdens vruchtvorming",
+              "Bij voorkeur onder 1.000 ppm"
+            ]
+          ]
+        },
+        {
+          "p": "Deze waarden zijn een praktische combinatie van teeltreferenties. Een specifieke studie beschrijft vruchtvorming rond 17 °C, terwijl andere teelthandleidingen 21–29 °C aangeven."
+        },
+        {
+          "p": "La Mycosphère+2"
+        },
+        {
+          "h": "Belangrijke aandachtspunten"
+        },
+        {
+          "ul": [
+            "Zorg voor een gelijkmatig vochtig substraat.",
+            "Houd de incubatieruimte stabiel rond 24–25 °C.",
+            "Voorzie voldoende verse lucht tijdens de vruchtvorming.",
+            "Gebruik voldoende indirect licht voor een mooie gele kleur.",
+            "Vermijd uitdroging van de fijne hoedjes.",
+            "Oogst jong, voordat de hoedjes te ver openstaan."
+          ]
+        },
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Ook buiten kan Solar Mush worden gekweekt, bij voorkeur tijdens de warmere maanden. De soort groeit op houtachtig materiaal en kan op geschikte loofhoutstammen worden geïnoculeerd."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Beuk",
+            "Wilg",
+            "Populier",
+            "Berk",
+            "Els"
+          ]
+        },
+        {
+          "p": "Gebruik vers, gezond loofhout zonder verregaande houtrot. De stammen worden met broed geïnoculeerd en op een beschutte, vochtige plaats gelegd of gestapeld."
+        },
+        {
+          "h": "Hoe verloopt de buitenkweek?"
+        },
+        {
+          "ol": [
+            "Hout selecteren – kies geschikte loofhoutstammen met voldoende vocht.",
+            "Enten – breng het broed aan in geboorde gaten of tussen houtdelen.",
+            "Kolonisatie – het mycelium groeit door het hout. Bescherm de stammen tegen uitdroging.",
+            "Vruchtvorming – bij warmere temperaturen en voldoende vocht kunnen de eerste gele trossen verschijnen.",
+            "Oogst – oogst de trossen wanneer de hoedjes mooi ontwikkeld zijn, maar nog compact staan."
+          ]
+        },
+        {
+          "h": "Seizoen en timing"
+        },
+        {
+          "table": [
+            [
+              "Periode",
+              "Activiteit"
+            ],
+            [
+              "April – mei",
+              "Aanleg en voorbereiding"
+            ],
+            [
+              "Juni – augustus",
+              "Belangrijkste periode voor natuurlijke vruchtvorming"
+            ],
+            [
+              "September",
+              "Mogelijke verlenging bij warme nazomer"
+            ],
+            [
+              "Oktober – maart",
+              "Meestal te koud voor betrouwbare natuurlijke vruchtvorming"
+            ]
+          ]
+        },
+        {
+          "p": "Bij traditionele houtstamteelt kan het langer duren voordat het mycelium het hout voldoende heeft gekoloniseerd. Reken niet automatisch op een oogst in hetzelfde seizoen waarin je ent. De eerste vruchtvorming kan maanden tot langer dan een jaar op zich laten wachten."
+        },
+        {
+          "p": "Denk aan een zonnig, warm seizoen met beschutte, vochtige houtstammen in een voedselbos. Zo creëer je een mooie aanvulling op je wintergerichte buitenteelt met blauwe en grijze oesterzwammen."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten",
+      "blocks": [
+        {
+          "p": "Ontdek ook onze andere oesterzwammen en bijzondere soorten binnen het GroMush-assortiment."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "De GroMush-visie",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in de veelzijdigheid van paddenstoelen. Van vertrouwde klassiekers tot kleurrijke zomervariëteiten: we brengen nieuwe smaken, toepassingen en verhalen naar de keuken."
+        },
+        {
+          "p": "Ambachtelijk gekweekt. Met liefde voor zwammen."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Kleine hoedjes, fijne steeltjes en een uitgesproken umamikarakter",
+  "labels": [
+    "Koelminnende variëteit"
+  ],
+  "intro": [
+    {
+      "p": "SHIMEJI MUSH is een elegante paddenstoel die herkenbaar is aan haar kleine bruine hoedjes en fijne witte steeltjes. De zwammen groeien in compacte trossen en vormen samen een bijzonder decoratief geheel."
+    },
+    {
+      "p": "De bruine beukenzwam is geliefd in de Aziatische keuken en staat bekend om haar fijne beet en hartige umamismaak. Ze is bijzonder geschikt voor warme gerechten zoals wok, ramen, risotto en soepen."
+    },
+    {
+      "p": "Een verfijnde paddenstoel die niet alleen opvalt door haar uiterlijk, maar ook door haar veelzijdigheid in de keuken."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over shimeji mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Kleine ronde, licht- tot donkerbruine hoedjes met fijne witte steeltjes. De paddenstoelen groeien in compacte bundels."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een langzaam groeiende soort die een lange rijpingsperiode nodig heeft. De vruchtvorming gebeurt bij koelere temperaturen en een hoge luchtvochtigheid."
+            ],
+            [
+              "Smaak & textuur",
+              "Een hartige, nootachtige umamismaak met een stevige, licht knapperige beet. Bij voorkeur volledig verhitten voor gebruik."
+            ],
+            [
+              "Teeltkarakter",
+              "Een bijzondere teeltsoort die vooral groeit op gesteriliseerd hardhoutzaagsel. Vraagt geduld, hygiëne en een nauwkeurige klimaatregeling."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "p": "SHIMEJI MUSH kan bij gecontroleerde binnenkweek het hele jaar door worden geproduceerd. Buiten is de teelt afhankelijk van de ontwikkeling van het mycelium, de houtsoort en de weersomstandigheden."
+        },
+        {
+          "table": [
+            [
+              "BINNENKWEEK",
+              "BUITENKWEEK"
+            ],
+            [
+              "JAARROND",
+              "SEIZOENSGEBONDEN"
+            ],
+            [
+              "Gecontroleerde productie met een lange incubatie- en rijpingsfase.",
+              "Experimentele teelt op geschikte loofhoutstammen, afhankelijk van het natuurlijke klimaat."
+            ]
+          ]
+        },
+        {
+          "p": "De binnenkweek is de meest betrouwbare methode voor een constante commerciële beschikbaarheid."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk",
+      "blocks": [
+        {
+          "p": "SHIMEJI MUSH heeft een verfijnde en herkenbare vorm. De kleine hoedjes zijn lichtbruin tot kastanjebruin en kunnen een gemarmerd of gevlekt patroon vertonen."
+        },
+        {
+          "p": "De slanke witte steeltjes groeien dicht bij elkaar vanuit één gemeenschappelijke basis. Hierdoor ontstaan compacte trossen die mooi presenteren op het bord."
+        },
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Wetenschappelijke naam",
+              "*Hypsizygus marmoreus*"
+            ],
+            [
+              "Synoniem",
+              "*Hypsizygus tessellatus*"
+            ],
+            [
+              "Nederlandse naam",
+              "Bruine beukenzwam"
+            ],
+            [
+              "Engelse naam",
+              "Brown Beech Mushroom / Buna-shimeji"
+            ],
+            [
+              "Kleur hoed",
+              "Lichtbruin tot donkerbruin"
+            ],
+            [
+              "Kleur steel",
+              "Wit tot crème"
+            ],
+            [
+              "Groeiwijze",
+              "Compacte trossen"
+            ],
+            [
+              "Structuur",
+              "Stevig en licht knapperig"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "p": "De bruine beukenzwam heeft een uitgesproken hartig karakter. De smaak is nootachtig en umamirijk, met een aangename beet die ook na bereiding goed behouden blijft."
+        },
+        {
+          "p": "Rauw kan shimeji een licht bittere smaak hebben. Door de paddenstoelen goed te verhitten, komt hun aangename hartige smaak beter tot zijn recht."
+        },
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Karakter"
+            ],
+            [
+              "Smaak",
+              "Hartig en nootachtig"
+            ],
+            [
+              "Aroma",
+              "Subtiel, aards"
+            ],
+            [
+              "Umami",
+              "Duidelijk aanwezig"
+            ],
+            [
+              "Textuur",
+              "Stevig en licht knapperig"
+            ],
+            [
+              "Steel",
+              "Fijn en beetvast"
+            ],
+            [
+              "Hoed",
+              "Zachter, maar stevig"
+            ],
+            [
+              "Bereiding",
+              "Wokken, bakken, koken en stoven"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "SHIMEJI MUSH is bijzonder geliefd in de Japanse en bredere Aziatische keuken. De compacte trossen geven gerechten een verfijnde uitstraling en de stevige textuur blijft goed behouden tijdens het bereiden."
+        },
+        {
+          "h": "Ideaal voor"
+        },
+        {
+          "ul": [
+            "Japanse ramen en noedelsoepen.",
+            "Wokgerechten met groenten en rijst.",
+            "Risotto en romige pastagerechten.",
+            "Hotpot en bouillons.",
+            "Gebakken shimeji met sojasaus en boter.",
+            "Tempura en andere krokante bereidingen.",
+            "Gastronomische garnituren en verfijnde vegetarische gerechten."
+          ]
+        },
+        {
+          "tip": "Snijd het onderste stukje van de gezamenlijke voet weg en verdeel de tros voorzichtig in kleinere bundeltjes. Bak de paddenstoelen in een hete pan met boter of olie. Voeg op het einde een beetje sojasaus, knoflook en lente-ui toe."
+        },
+        {
+          "p": "Laat de steeltjes voldoende garen. Zo komen de umamismaak en de karakteristieke beet het best tot hun recht."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush begint alles bij het mycelium: het netwerk van schimmeldraden dat de basis vormt van iedere paddenstoel."
+        },
+        {
+          "p": "SHIMEJI MUSH vraagt een andere aanpak dan de klassieke oesterzwammen. De soort heeft een langere doorgroeiperiode en een extra rijpingsfase nodig voordat de vruchtvorming kan beginnen."
+        },
+        {
+          "h": "Ons teeltproces"
+        },
+        {
+          "ol": [
+            "Substraatvoorbereiding"
+          ]
+        },
+        {
+          "p": "We bereiden een geschikt hardhoutzaagselsubstraat voor, eventueel aangevuld met voedingsrijke bestanddelen zoals zemelen."
+        },
+        {
+          "ol": [
+            "Sterilisatie"
+          ]
+        },
+        {
+          "p": "Het substraat wordt zorgvuldig gesteriliseerd. Door de voedingsrijke samenstelling is een goede sterilisatie belangrijk om besmettingen te voorkomen."
+        },
+        {
+          "ol": [
+            "Inoculatie"
+          ]
+        },
+        {
+          "p": "Na afkoeling wordt het substraat onder hygiënische omstandigheden geïnoculeerd met het mycelium van *Hypsizygus marmoreus*."
+        },
+        {
+          "ol": [
+            "Incubatie"
+          ]
+        },
+        {
+          "p": "Het mycelium groeit door het substraat. Deze fase duurt doorgaans enkele weken."
+        },
+        {
+          "ol": [
+            "Rijping"
+          ]
+        },
+        {
+          "p": "Na volledige doorgroei krijgt het mycelium extra tijd om fysiologisch te rijpen. Deze fase is belangrijk voor een goede vruchtvorming."
+        },
+        {
+          "ol": [
+            "Vruchtvorming"
+          ]
+        },
+        {
+          "p": "Door de temperatuur te verlagen en de luchtvochtigheid te verhogen, stimuleren we de vorming van jonge paddenstoelen."
+        },
+        {
+          "ol": [
+            "Oogst"
+          ]
+        },
+        {
+          "p": "De volledige tros wordt geoogst wanneer de hoedjes mooi ontwikkeld zijn en nog voldoende compact blijven."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is shimeji mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Een verfijnde paddenstoel voor gastronomische bereidingen. Ideaal voor Japanse gerechten, ramen, risotto's en creatieve vegetarische presentaties."
+            ],
+            [
+              "Grootkeukens",
+              "Een originele aanvulling op warme maaltijden, wokgerechten en plantaardige menu's. De stevige textuur maakt de zwam bijzonder veelzijdig."
+            ],
+            [
+              "Speciaalzaken",
+              "Een herkenbare Aziatische specialiteit met een aantrekkelijk uiterlijk en een eigen culinair verhaal."
+            ],
+            [
+              "MushLove community",
+              "Ontdek de wereld van shimeji en experimenteer met Japanse kooktechnieken, umamirijke sauzen en verrassende combinaties."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "p": "SHIMEJI MUSH wordt vers geoogst en aangeboden volgens de productie en beschikbaarheid."
+        },
+        {
+          "ul": [
+            "Minimale bestelling: 500 gram.",
+            "Horeca: levering op afspraak.",
+            "Particulieren: afhaling op afspraak.",
+            "Beschikbaarheid: afhankelijk van de oogst."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar SHIMEJI MUSH koel en droog in de koelkast."
+        },
+        {
+          "ul": [
+            "Ideale bewaartemperatuur: ongeveer 2–4 °C.",
+            "Bewaar in een geschikte geventileerde verpakking.",
+            "Vermijd condensatie en afgesloten plastic.",
+            "Houd de trossen zo intact mogelijk tot gebruik.",
+            "Verwerk de paddenstoelen bij voorkeur zo vers mogelijk."
+          ]
+        },
+        {
+          "p": "Een goede koeling helpt de kwaliteit en stevigheid van de paddenstoelen te behouden."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "SHIMEJI MUSH is eenvoudig schoon te maken."
+        },
+        {
+          "ul": [
+            "Snijd het onderste, samengegroeide deel van de voet weg.",
+            "Verdeel de tros voorzichtig in kleinere bundeltjes.",
+            "Verwijder eventuele substraatrestjes.",
+            "Borstel vuil voorzichtig weg.",
+            "Vermijd langdurig weken in water."
+          ]
+        },
+        {
+          "p": "De kleine paddenstoelen kunnen vervolgens in hun geheel worden bereid."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Binnenkweek & buitenkweek",
+      "blocks": [
+        {
+          "p": "SHIMEJI MUSH vraagt een andere teeltmethode dan de meeste oesterzwammen. De soort groeit vooral goed op hardhoutzaagsel en heeft een lange rijpingsperiode nodig."
+        },
+        {
+          "h": "Binnenkweek"
+        },
+        {
+          "p": "Gecontroleerde productie op hardhoutzaagsel"
+        },
+        {
+          "p": "De commerciële teelt van bruine beukenzwam gebeurt voornamelijk in flessen of filterzakken met een gesteriliseerd hardhoutzaagselsubstraat."
+        },
+        {
+          "h": "Substraat"
+        },
+        {
+          "ul": [
+            "Hardhoutzaagsel, bijvoorbeeld beuk, eik of els.",
+            "Aanvulling met voedingsrijke bestanddelen zoals tarwezemelen of rijstzemelen.",
+            "Vochtgehalte van het substraat doorgaans ongeveer 60–65%.",
+            "Sterilisatie van het volledige substraat."
+          ]
+        },
+        {
+          "h": "Teeltomgeving"
+        },
+        {
+          "table": [
+            [
+              "Teeltfase",
+              "Richttemperatuur"
+            ],
+            [
+              "Incubatie",
+              "21–24 °C"
+            ],
+            [
+              "Rijping",
+              "21–24 °C"
+            ],
+            [
+              "Initiatie vruchtvorming",
+              "13–16 °C"
+            ],
+            [
+              "Vruchtvorming",
+              "13–16 °C"
+            ],
+            [
+              "Luchtvochtigheid vruchtvorming",
+              "90–100%"
+            ]
+          ]
+        },
+        {
+          "p": "Deze waarden zijn algemene richtlijnen uit beschreven teeltmethodes. De exacte instellingen verschillen per stam, substraat en productiesysteem."
+        },
+        {
+          "h": "Belangrijke aandachtspunten"
+        },
+        {
+          "ul": [
+            "Werk met een gesteriliseerd en voedingsrijk substraat.",
+            "Laat het mycelium volledig doorgroeien.",
+            "Voorzie voldoende extra rijpingstijd.",
+            "Stimuleer de vruchtvorming met een temperatuurdaling.",
+            "Houd de luchtvochtigheid zeer hoog tijdens de initiatie.",
+            "Zorg voor geschikte verlichting en gecontroleerde ventilatie.",
+            "Vermijd dat water rechtstreeks op de ontwikkelende paddenstoelen blijft staan."
+          ]
+        },
+        {
+          "h": "Waarom binnen kweken?"
+        },
+        {
+          "ul": [
+            "Nauwkeurige controle over temperatuur en luchtvochtigheid.",
+            "Constantere kwaliteit en vorm.",
+            "Betere beheersing van de lange teeltcyclus.",
+            "Productie mogelijk gedurende het hele jaar.",
+            "Geschikt voor een premium assortiment."
+          ]
+        },
+        {
+          "h": "Buitenkweek"
+        },
+        {
+          "p": "Een bijzondere soort voor houtteelt"
+        },
+        {
+          "p": "Naast de commerciële binnenkweek kan SHIMEJI MUSH ook buiten worden onderzocht op geschikte loofhoutstammen."
+        },
+        {
+          "p": "Voor deze methode wordt het mycelium in vers, geschikt hout ingebracht. Daarna krijgt het mycelium voldoende tijd om het hout te koloniseren."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Beuk.",
+            "Iep.",
+            "Populier."
+          ]
+        },
+        {
+          "p": "Andere geschikte loofhoutsoorten kunnen afhankelijk van de gebruikte stam en methode eveneens worden onderzocht."
+        },
+        {
+          "h": "Standplaats"
+        },
+        {
+          "ul": [
+            "Een schaduwrijke of halfbeschaduwde plek.",
+            "Bescherming tegen uitdrogende wind.",
+            "Een vochtige omgeving.",
+            "Geen langdurige rechtstreekse zon.",
+            "Bescherming tegen sterke temperatuurschommelingen."
+          ]
+        },
+        {
+          "p": "Seizoen"
+        },
+        {
+          "p": "De natuurlijke vruchtvorming is afhankelijk van de ontwikkeling van het mycelium en de lokale weersomstandigheden. Koelere, vochtige periodes zijn het meest interessant om buiten te experimenteren."
+        },
+        {
+          "p": "Eerste oogst"
+        },
+        {
+          "p": "Bij buitenkweek op hout is geduld noodzakelijk. De kolonisatie van een stam kan lang duren en de eerste oogst is niet op voorhand exact te voorspellen."
+        },
+        {
+          "p": "Buitenproductie van shimeji is minder gebruikelijk en minder voorspelbaar dan de commerciële binnenkweek. We presenteren deze methode daarom als een mogelijke experimentele teeltvorm, niet als een gegarandeerde productiemethode."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere variëteiten",
+      "blocks": [
+        {
+          "p": "Binnen GroMush ontdek je verschillende paddenstoelen met elk hun eigen kleur, smaak en teeltkarakter."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush – gekweekt met aandacht",
+      "blocks": [
+        {
+          "p": "Bij GroMush geloven we in lokale productie, biodiversiteit en de veelzijdigheid van paddenstoelen."
+        },
+        {
+          "p": "Van klassieke oesterzwammen tot bijzondere gastronomische soorten: we brengen de wereld van fungi dichter bij de mensen."
+        },
+        {
+          "p": "We kweken met respect voor het natuurlijke ritme van de zwam, met aandacht voor kwaliteit, versheid en een korte keten."
+        },
+        {
+          "p": "GroMush – Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

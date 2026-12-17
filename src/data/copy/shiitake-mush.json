@@ -1,0 +1,352 @@
+{
+  "_source": "Anthony's Select doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een wereldberoemde paddenstoel met een uitgesproken umamismaak, een stevige beet en een rijke gastronomische traditie.",
+  "labels": [
+    "Houtteelt",
+    "Gastronomisch",
+    "Authentiek"
+  ],
+  "intro": [
+    {
+      "p": "Shiitake is afkomstig uit Oost-Azië en groeit van nature op dood loofhout. De herkenbare bruine hoed, lichte steel en karaktervolle smaak maken deze paddenstoel bijzonder geliefd bij chefs en fijnproevers."
+    },
+    {
+      "p": "Bij GroMush kiezen we voor een natuurlijke teelt op hout. We geven het mycelium de tijd om zich te ontwikkelen en laten de paddenstoel groeien in een omgeving waar hout, vocht en biodiversiteit samenkomen."
+    }
+  ],
+  "bakstijlen": true,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Shiitake Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een ronde, bruine hoed met een licht geschubd oppervlak en een crème tot lichtbruine steel. De onderzijde bestaat uit fijne witte lamellen."
+            ],
+            [
+              "Teelt & seizoen",
+              "Shiitake wordt bij GroMush uitsluitend buiten geteeld op geschikte loofhoutstammen. De natuurlijke oogst vindt vooral plaats in het voorjaar en najaar, afhankelijk van de gebruikte stam en weersomstandigheden."
+            ],
+            [
+              "Smaak & textuur",
+              "Een uitgesproken hartige umamismaak met aardse en licht houtachtige toetsen. De hoed heeft een stevige, vlezige structuur."
+            ],
+            [
+              "Teeltkarakter",
+              "Een houtafbrekende zwam die het hout langzaam koloniseert. De teelt vraagt geduld, maar eenmaal goed gevestigd kunnen stammen gedurende meerdere jaren paddenstoelen produceren."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek — voorjaar · herfst"
+        },
+        {
+          "p": "Shiitake groeit op natuurlijke wijze wanneer temperatuur en vochtigheid gunstig zijn. Vooral het voorjaar en najaar zijn interessante oogstperiodes."
+        },
+        {
+          "p": "Door de stammen gecontroleerd te bevochtigen of tijdelijk onder te dompelen, kan de vruchtvorming worden gestimuleerd. De exacte oogstmomenten blijven afhankelijk van het weer en de gebruikte shiitakestam."
+        },
+        {
+          "p": "Bij GroMush is Shiitake daarom een seizoensproduct, rechtstreeks verbonden met het ritme van de natuur."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Kleur",
+              "Lichtbruin tot donker kastanjebruin"
+            ],
+            [
+              "Hoed",
+              "Rond, aanvankelijk bol en later vlakker"
+            ],
+            [
+              "Oppervlak",
+              "Licht geschubd of gebarsten"
+            ],
+            [
+              "Lamellen",
+              "Wit tot crème"
+            ],
+            [
+              "Steel",
+              "Lichtbruin, stevig en vezelig"
+            ],
+            [
+              "Groeiwijze",
+              "Afzonderlijk of in kleine groepjes op hout"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Krachtig umami, hartig en aards"
+            ],
+            [
+              "Aroma",
+              "Houtachtig en intens"
+            ],
+            [
+              "Textuur",
+              "Stevig en vlezig"
+            ],
+            [
+              "Hoed",
+              "Sappig en smaakvol"
+            ],
+            [
+              "Steel",
+              "Steviger en vezeliger"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Klassieke smaakmaker in warme gerechten"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "Shiitake is een veelzijdige paddenstoel die in heel wat keukens een vaste plaats heeft."
+        },
+        {
+          "h": "In de keuken"
+        },
+        {
+          "ul": [
+            "Gebakken met look, boter en sojasaus.",
+            "In Aziatische wokgerechten.",
+            "In ramen, bouillons en misosoep.",
+            "In risotto en pasta.",
+            "Als smaakmaker in sauzen en vegetarische gerechten.",
+            "Gedroogd en vermalen tot intens paddenstoelenpoeder."
+          ]
+        },
+        {
+          "tip": "Bak de hoeden op hoog vuur met een beetje olie. Voeg op het einde boter, look en een scheutje sojasaus toe. De shiitake krijgt zo een diepe umamismaak en een mooie gebakken buitenkant."
+        },
+        {
+          "p": "Verwijder de harde stelen vóór bereiding of gebruik ze mee in bouillon."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush begint Shiitake met de selectie van geschikte loofhoutstammen."
+        },
+        {
+          "p": "Het hout wordt ingeënt met shiitakemycelium, dat zich vervolgens langzaam door de stam verspreidt. Tijdens deze periode beschermen we het hout tegen uitdroging en zorgen we voor geschikte omstandigheden."
+        },
+        {
+          "p": "Wanneer het mycelium voldoende ontwikkeld is, kan de vruchtvorming worden gestimuleerd door de stammen te bevochtigen of tijdelijk onder te dompelen in water."
+        },
+        {
+          "p": "Na de oogst krijgt het hout opnieuw een rustperiode. Zo kan de stam zich herstellen voor een volgende vruchtvormingsronde."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is Shiitake?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & Horeca",
+              "Een bekende gastronomische klassieker met een uitgesproken umamismaak. Geschikt voor Aziatische gerechten, sauzen, risotto's en verfijnde vegetarische bereidingen."
+            ],
+            [
+              "Grootkeukens",
+              "Een smaakvolle aanvulling op warme gerechten, soepen, sauzen en plantaardige menu's."
+            ],
+            [
+              "Speciaalzaken",
+              "Een geliefde paddenstoel voor klanten die houden van uitgesproken smaken en kwalitatieve ingrediënten."
+            ],
+            [
+              "MushLove Community",
+              "Voor iedereen die wil ontdekken hoe paddenstoelen op hout groeien en hoe mycelium bijdraagt aan de kringloop van een voedselbos."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 gram",
+            "Levering: op afspraak binnen ons leveringsgebied.",
+            "Afhaling: mogelijk op afspraak.",
+            "Beschikbaarheid: seizoensgebonden en afhankelijk van de natuurlijke oogst."
+          ]
+        },
+        {
+          "p": "Shiitake groeit op het ritme van de natuur."
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar verse shiitake gekoeld in de koelkast, bij voorkeur in een papieren zak of een goed geventileerde verpakking."
+        },
+        {
+          "p": "Gebruik de paddenstoel bij voorkeur binnen enkele dagen voor de beste smaak en textuur."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Borstel eventuele resten van hout of vuil voorzichtig weg. Gebruik indien nodig een licht vochtige doek. Vermijd langdurig weken in water."
+        },
+        {
+          "p": "Verwijder de harde stelen wanneer je enkel de hoeden wilt bereiden."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten- en houtteelt",
+      "blocks": [
+        {
+          "h": "Teelt op loofhoutstammen"
+        },
+        {
+          "p": "Shiitake is bijzonder geschikt voor houtteelt. De paddenstoel breekt het hout langzaam af en kan daardoor gedurende meerdere jaren oogsten opleveren."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Beuk",
+            "Eik",
+            "Haagbeuk",
+            "Kastanje",
+            "Andere geschikte loofhoutsoorten"
+          ]
+        },
+        {
+          "h": "Stamselectie"
+        },
+        {
+          "ul": [
+            "Gebruik gezonde, recent gevelde loofhoutstammen.",
+            "Kies bij voorkeur stammen met intacte schors.",
+            "Praktische afmetingen zijn ongeveer 90–120 cm lang en 10–15 cm diameter.",
+            "Vermijd hout dat al sterk is uitgedroogd of door andere schimmels is aangetast."
+          ]
+        },
+        {
+          "h": "Inoculatie"
+        },
+        {
+          "ol": [
+            "Zaag de stammen tijdens de rustperiode van de boom, doorgaans in de late herfst of winter.",
+            "Boor regelmatig verdeelde gaten in de stam.",
+            "Breng shiitakebroed aan via deuvels of ingeënt zaagsel.",
+            "Sluit de inoculatiegaten af met geschikte was.",
+            "Stapel de stammen op een beschutte, schaduwrijke plaats.",
+            "Houd het hout voldoende vochtig tijdens de kolonisatie."
+          ]
+        },
+        {
+          "p": "Incubatie en kolonisatie"
+        },
+        {
+          "p": "Het mycelium heeft meerdere maanden nodig om het hout te koloniseren. Afhankelijk van houtsoort, stamdiameter en omstandigheden kan de eerste vruchtvorming pas na ongeveer 6–18 maanden optreden."
+        },
+        {
+          "p": "Vruchtvorming"
+        },
+        {
+          "p": "Wanneer de stam voldoende gekoloniseerd is, kan de vruchtvorming worden gestimuleerd door de stam ongeveer 24 uur onder te dompelen in koel water. Daarna wordt hij op een geschikte plaats gezet waar voldoende luchtvochtigheid en ventilatie aanwezig zijn."
+        },
+        {
+          "p": "De eerste kleine paddenstoelen kunnen na enkele dagen verschijnen. De oogst volgt doorgaans ongeveer een week tot tien dagen na het starten van de vruchtvorming."
+        },
+        {
+          "p": "Na de oogst krijgt de stam enkele weken rust. De exacte rustperiode is afhankelijk van het weer, de stam en de gebruikte shiitakestam."
+        },
+        {
+          "p": "Seizoen"
+        },
+        {
+          "p": "Natuurlijke vruchtvorming is vooral mogelijk in het voorjaar en najaar. Met geschikte stammen en een gecontroleerde bevochtigingsmethode kan de oogst worden gespreid."
+        },
+        {
+          "p": "De productie blijft afhankelijk van het klimaat. Een continue wekelijkse oogst kan bij uitsluitend natuurlijke buitenkweek niet worden gegarandeerd."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten ontdekken",
+      "blocks": [
+        {
+          "p": "Ontdek ook de andere bijzondere paddenstoelen uit het GroMush-assortiment. Van klassieke oesterzwammen tot exclusieve gastronomische soorten."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush — Ambachtelijk gekweekt",
+      "blocks": [
+        {
+          "p": "Wij geloven in de kracht van fungi. In lokale productie, korte ketens, biodiversiteit en de verrassende mogelijkheden van paddenstoelen."
+        },
+        {
+          "p": "Van het eerste mycelium tot de laatste bereiding op het bord: bij GroMush brengen we de wereld van paddenstoelen dichter bij mensen."
+        },
+        {
+          "p": "GroMush — Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

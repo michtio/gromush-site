@@ -1,0 +1,309 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een mysterieuze houtzwam met een donker, glanzend oppervlak en een bijzondere uitstraling.",
+  "labels": [
+    "Houtteelt",
+    "Voedselbos",
+    "Bijzonder"
+  ],
+  "intro": [
+    {
+      "p": "Black Reishi Mush behoort tot het geslacht *Ganoderma*, bekend om zijn karakteristieke lakachtige vruchtlichamen. De vruchtlichamen kunnen roodbruin tot purperzwart kleuren en ontwikkelen een harde, kurkachtige structuur."
+    },
+    {
+      "p": "Deze bijzondere zwam vormt een interessante aanvulling op de wereld van houtgeteelde paddenstoelen. Bij GroMush staat de natuurlijke relatie tussen mycelium, hout en biodiversiteit centraal."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Black Reishi Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een glanzende, donker roodbruine tot purperzwarte lakzwam. De vruchtlichamen kunnen waaiervormig, niervormig of schelpachtig groeien, vaak met een zijdelings geplaatste steel."
+            ],
+            [
+              "Teelt & seizoen",
+              "Bij GroMush voorzien we uitsluitend buitenkweek. De soort behoort tot de houtafbrekende zwammen en groeit op geschikt hout. De exacte natuurlijke vruchtvormingsperiode is voor deze soort onvoldoende gedocumenteerd om een vast oogstseizoen te garanderen."
+            ],
+            [
+              "Smaak & textuur",
+              "Zoals andere lakzwammen heeft het vruchtlichaam een harde, kurkachtige tot houtachtige structuur. Het is niet bedoeld als gewone verse eetpaddenstoel."
+            ],
+            [
+              "Teeltkarakter",
+              "Een houtafbrekende zwam die lignine en cellulose uit hout kan afbreken. De teelt vraagt een lange kolonisatieperiode en een vochtige, beschutte omgeving."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek — seizoensgebonden"
+        },
+        {
+          "p": "De natuurlijke vruchtvorming is afhankelijk van temperatuur, vochtigheid en de kolonisatiegraad van het hout."
+        },
+        {
+          "p": "Omdat er weinig betrouwbare gegevens beschikbaar zijn over de natuurlijke vruchtvorming van deze specifieke soort in het Belgische klimaat, communiceren we geen vast oogstseizoen."
+        },
+        {
+          "p": "De oogst wordt bepaald door de ontwikkeling van de vruchtlichamen in het voedselbos."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Kleur",
+              "Roodbruin tot purperzwart"
+            ],
+            [
+              "Oppervlak",
+              "Glanzend en lakachtig"
+            ],
+            [
+              "Hoed",
+              "Waaiervormig tot niervormig"
+            ],
+            [
+              "Onderzijde",
+              "Fijne poriën"
+            ],
+            [
+              "Steel",
+              "Vaak zijdelings geplaatst"
+            ],
+            [
+              "Structuur",
+              "Hard, kurkachtig tot houtachtig"
+            ],
+            [
+              "Groeiwijze",
+              "Op hout, afzonderlijk of in groepen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Niet bedoeld als gewone eetpaddenstoel"
+            ],
+            [
+              "Aroma",
+              "Houtachtig"
+            ],
+            [
+              "Textuur",
+              "Hard en kurkachtig"
+            ],
+            [
+              "Gebruik",
+              "Gedroogde grondstof voor verdere verwerking"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Geen klassieke culinaire paddenstoel"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van natuur tot verwerking",
+      "blocks": [
+        {
+          "p": "Lakzwammen worden traditioneel vooral gebruikt als grondstof voor verdere verwerking, bijvoorbeeld in gedroogde vorm."
+        },
+        {
+          "h": "Mogelijke verwerkingsvormen"
+        },
+        {
+          "ul": [
+            "Gedroogde vruchtlichamen.",
+            "Fijn gemalen paddenstoelpoeder.",
+            "Grondstof voor gespecialiseerde extractie."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush begint de teelt met geschikt hout of een houtgebaseerd substraat."
+        },
+        {
+          "p": "Het materiaal wordt geïnoculeerd met het juiste Reishi-broed. Daarna krijgt het mycelium voldoende tijd om het hout te koloniseren."
+        },
+        {
+          "p": "Wanneer het mycelium voldoende ontwikkeld is, kan de vruchtvorming onder geschikte buitenomstandigheden starten."
+        },
+        {
+          "p": "De vruchtlichamen groeien langzaam uit tot hun karakteristieke lakachtige vorm. Na de oogst worden ze zorgvuldig gedroogd en voorbereid voor eventuele verdere verwerking."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is Black Reishi Mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & Horeca",
+              "Een bijzondere soort voor decoratieve en educatieve toepassingen. Door de harde structuur is hij niet geschikt als klassieke verse eetpaddenstoel."
+            ],
+            [
+              "Speciaalzaken",
+              "Een opvallende soort voor klanten die geïnteresseerd zijn in mycologie en bijzondere houtzwammen."
+            ],
+            [
+              "Voedselbossen",
+              "Een interessante houtafbrekende zwam om de kringloop van dood hout en mycelium te ontdekken."
+            ],
+            [
+              "MushLove Community",
+              "Een fascinerende soort om meer te leren over de diversiteit binnen het geslacht *Ganoderma*."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: afhankelijk van de uiteindelijke productvorm.",
+            "Levering: op afspraak binnen ons leveringsgebied.",
+            "Afhaling: mogelijk op afspraak.",
+            "Beschikbaarheid: afhankelijk van de natuurlijke oogst en verwerking."
+          ]
+        },
+        {
+          "p": "Een bijzondere lakzwam uit de wereld van hout, mycelium en biodiversiteit."
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar volledig gedroogde vruchtlichamen koel, droog en donker in een goed afgesloten verpakking."
+        },
+        {
+          "p": "Bescherm het product tegen vocht en rechtstreeks zonlicht."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder houtresten en vuil vóór het drogen met een borsteltje of een licht vochtige doek."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten- en houtteelt",
+      "blocks": [
+        {
+          "h": "Teelt in het voedselbos"
+        },
+        {
+          "p": "Black Reishi is een houtafbrekende soort. Voor de teelt wordt gewerkt met geschikt hout of een vooraf gekoloniseerd houtsubstraat."
+        },
+        {
+          "p": "Mogelijke houtsoorten"
+        },
+        {
+          "p": "De exacte voorkeuren van *G. formosanum* voor houtsoorten in een Belgisch buitenklimaat zijn onvoldoende gedocumenteerd. Gebruik daarom uitsluitend een houtsoort die door de leverancier van het broed voor deze stam wordt aanbevolen."
+        },
+        {
+          "h": "Teeltmethode"
+        },
+        {
+          "ol": [
+            "Selecteer geschikt hout of een houtgebaseerd substraat.",
+            "Inoculeer met correct geïdentificeerd broed.",
+            "Bescherm het materiaal tegen uitdroging.",
+            "Laat het mycelium het hout koloniseren.",
+            "Plaats het materiaal op een beschutte, vochtige locatie.",
+            "Volg de ontwikkeling van het mycelium en de vruchtlichamen op.",
+            "Oogst wanneer de vruchtlichamen voldoende ontwikkeld zijn."
+          ]
+        },
+        {
+          "h": "Teeltverloop"
+        },
+        {
+          "p": "De kolonisatie kan meerdere maanden duren. De exacte duur en de kans op vruchtvorming buiten zijn voor deze soort onvoldoende onderbouwd om betrouwbare termijnen of opbrengsten te vermelden."
+        },
+        {
+          "h": "Seizoen"
+        },
+        {
+          "p": "De natuurlijke vruchtvorming is afhankelijk van de lokale omstandigheden. Voor België is een vast oogstseizoen niet bevestigd."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten ontdekken",
+      "blocks": [
+        {
+          "p": "Ontdek ook de andere bijzondere paddenstoelen uit het GroMush-assortiment. Van klassieke oesterzwammen tot exclusieve houtgeteelde soorten."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush — Ambachtelijk gekweekt",
+      "blocks": [
+        {
+          "p": "Wij geloven in de kracht van fungi. In lokale productie, korte ketens, biodiversiteit en de verrassende mogelijkheden van paddenstoelen."
+        },
+        {
+          "p": "Van het eerste mycelium tot de afbraak van hout: bij GroMush brengen we de wereld van paddenstoelen dichter bij mensen."
+        },
+        {
+          "p": "GroMush — Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}

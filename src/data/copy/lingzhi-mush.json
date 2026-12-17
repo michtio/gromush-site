@@ -1,0 +1,255 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "De legendarische paddenstoel uit het Oosten",
+  "labels": [
+    "Houtteelt"
+  ],
+  "intro": [
+    {
+      "p": "Lingzhi Mush is een bijzondere houtzwam met een opvallend glanzend, roodbruin vruchtlichaam. In China en andere delen van Oost-Azië staat deze paddenstoel al eeuwenlang bekend onder de naam Lingzhi."
+    },
+    {
+      "p": "De waaiervormige hoed, lakachtige glans en stevige structuur maken deze soort bijzonder herkenbaar. Het vruchtlichaam ontwikkelt zich langzaam op hout en kan uitgroeien tot een indrukwekkende verschijning."
+    },
+    {
+      "p": "Een bijzondere soort waarin mycologie, traditionele cultuur en natuurlijke houtteelt samenkomen."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Lingzhi Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een glanzend roodbruin tot kastanjebruin vruchtlichaam met een waaiervormige of niervormige hoed. Jonge groeiranden zijn vaak wit tot lichtgeel en verkleuren naarmate de paddenstoel verder ontwikkelt."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een houtbewonende soort die groeit op dood of verzwakt loofhout. De vruchtlichamen ontwikkelen zich bij geschikte omstandigheden vooral tijdens de warmere periode van het jaar."
+            ],
+            [
+              "Structuur",
+              "Het vruchtlichaam is stevig, kurkachtig en houtachtig. Het is niet geschikt als gewone verse eetbare paddenstoel en wordt doorgaans gedroogd en verder verwerkt."
+            ],
+            [
+              "Teeltkarakter",
+              "Lingzhi is een houtafbrekende schimmel die het hout geleidelijk koloniseert. De ontwikkeling van het vruchtlichaam verloopt traag en vraagt een geschikte combinatie van temperatuur, vocht en luchtcirculatie."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Seizoensgebonden en afhankelijk van de ontwikkeling van het mycelium en de weersomstandigheden. Bij geschikte omstandigheden kunnen de vruchtlichamen in de warmere maanden verschijnen."
+        },
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Niet opgenomen in het huidige GroMush-aanbod."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Hoed",
+              "Waaiervormig tot niervormig"
+            ],
+            [
+              "Kleur",
+              "Roodbruin tot kastanjebruin"
+            ],
+            [
+              "Groeirand",
+              "Jong wit tot lichtgeel"
+            ],
+            [
+              "Bovenzijde",
+              "Glanzend en lakachtig"
+            ],
+            [
+              "Onderzijde",
+              "Fijne poriën, aanvankelijk wit tot geelachtig"
+            ],
+            [
+              "Steel",
+              "Afwezig of zijdelings aanwezig"
+            ],
+            [
+              "Structuur",
+              "Stevig, kurkachtig en houtachtig"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Smaak en verwerking",
+      "blocks": [
+        {
+          "p": "Lingzhi Mush is geen gewone culinaire paddenstoel. Het vruchtlichaam is hard en heeft een uitgesproken bittere smaak."
+        },
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Bitter en krachtig"
+            ],
+            [
+              "Aroma",
+              "Houtachtig en aards"
+            ],
+            [
+              "Textuur",
+              "Hard en kurkachtig"
+            ],
+            [
+              "Traditionele verwerking",
+              "Drogen, versnijden en extractbereiding"
+            ],
+            [
+              "Verse consumptie",
+              "Niet geschikt als gewone eetbare zwam"
+            ]
+          ]
+        },
+        {
+          "tip": "Door de harde structuur is versnijden na het drogen een praktische manier om het vruchtlichaam te bewaren en te verwerken."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot natuurproduct",
+      "blocks": [
+        {
+          "p": "Bij GroMush kijken we verder dan de klassieke eetbare paddenstoel. Lingzhi Mush is een soort waarbij de ontwikkeling van het mycelium en het vruchtlichaam centraal staan."
+        },
+        {
+          "p": "Het mycelium koloniseert het hout en breekt het geleidelijk af. Na voldoende ontwikkeling vormt de zwam haar karakteristieke glanzende vruchtlichaam."
+        },
+        {
+          "p": "De groei vraagt tijd en geduld. De uiteindelijke vorm, grootte en kleur zijn afhankelijk van de soort, de stam en de groeiomstandigheden."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Mycologieliefhebbers",
+              "Een fascinerende soort om de ontwikkeling van houtbewonende schimmels te ontdekken."
+            ],
+            [
+              "Voedselbosbouwers",
+              "Een interessante houtzwam voor projecten rond dood hout, biodiversiteit en natuurlijke afbraakprocessen."
+            ],
+            [
+              "MushLove community",
+              "Voor iedereen die meer wil leren over mycelium, traditionele paddenstoelencultuur en de wereld van bijzondere zwammen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen",
+      "blocks": [
+        {
+          "ul": [
+            "Productvorm: gedroogd vruchtlichaam, afhankelijk van beschikbaarheid",
+            "Minimumafname: 500 g indien beschikbaar",
+            "Beschikbaarheid: afhankelijk van de oogst",
+            "Afhaling of levering: op afspraak",
+            "Pre-order: mogelijk volgens beschikbaarheid"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar volledig gedroogde Lingzhi Mush luchtdicht, donker en droog. Bescherm het product tegen vocht om kwaliteitsverlies en schimmelvorming te voorkomen."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele hout- en substraatrestjes voorzichtig met een borsteltje. Reinig de vruchtlichamen vóór het drogen en verwerken."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten teelt",
+      "blocks": [
+        {
+          "p": "Lingzhi is een houtafbrekende schimmel die zich ontwikkelt op dood of verzwakt loofhout. Voor de buitenkweek kan gewerkt worden met ingeënte stammen van geschikte houtsoorten."
+        },
+        {
+          "p": "Eik en andere geschikte loofhoutsoorten zijn interessante kandidaten om mee te experimenteren. De stammen worden ingeënt met broed en op een beschutte plaats geplaatst waar ze niet volledig uitdrogen."
+        },
+        {
+          "note": "Indicatieve teeltinformatie:"
+        },
+        {
+          "ul": [
+            "Houtsoorten: eik en andere geschikte loofhoutsoorten",
+            "Teeltmethode: ingeënte houtstammen",
+            "Standplaats: beschut en schaduwrijk",
+            "Vocht: voldoende vocht, zonder langdurige waterverzadiging",
+            "Groeiwijze: kolonisatie van het hout door mycelium",
+            "Vruchtvorming: vooral tijdens de warmere periode van het jaar",
+            "Eerste oogst: afhankelijk van houtsoort, stamdiameter, broed en kolonisatie; bij stamteelt kan dit een jaar of langer duren"
+          ]
+        },
+        {
+          "p": "De exacte teeltduur en opbrengst zijn niet vooraf te garanderen. De resultaten hangen sterk af van het gebruikte broed, de houtsoort en de lokale omstandigheden."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten ontdekken",
+      "blocks": [
+        {
+          "p": "Van Turkey Mush tot Reishi Mush en Lingzhi Mush: ontdek de bijzondere wereld van houtbewonende paddenstoelen en hun rol in natuur, mycologie en wetenschappelijk onderzoek."
+        }
+      ]
+    }
+  ]
+}

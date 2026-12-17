@@ -1,0 +1,277 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een gastronomische parel uit de natuur",
+  "labels": [
+    "Exclusive",
+    "Voorjaarsoogst"
+  ],
+  "intro": [
+    {
+      "p": "Black Morel Mush behoort tot de meest gewaardeerde paddenstoelen in de gastronomie. Met haar donkere, kegelvormige hoed en karakteristieke honingraatstructuur is de moriel een echte blikvanger."
+    },
+    {
+      "p": "Morieljes staan bekend om hun intense, aardse aroma en verfijnde smaak. Ze worden bijzonder gewaardeerd door chefs en fijnproevers en geven gerechten een uitgesproken gastronomisch karakter."
+    },
+    {
+      "p": "Bij GroMush onderzoeken we de mogelijkheden om deze exclusieve voorjaarspaddenstoel lokaal buiten te kweken."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Black Morel Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Een opvallende kegelvormige hoed met diepe holtes en donkere ribben. De hoed heeft een honingraatstructuur en staat op een lichte, holle steel."
+            ],
+            [
+              "Teelt & seizoen",
+              "Morieljes groeien op de bodem en worden vaak aangetroffen in bosrijke omgevingen. De vruchtvorming vindt doorgaans plaats in het voorjaar, wanneer temperatuur en bodemvocht gunstig zijn."
+            ],
+            [
+              "Smaak & textuur",
+              "Een uitgesproken aards en nootachtig aroma met een verfijnde, hartige smaak. De structuur is stevig en toch delicaat."
+            ],
+            [
+              "Teeltkarakter",
+              "Morieljes hebben een complexe levenscyclus. Het mycelium ontwikkelt ondergrondse structuren, waaronder sclerotiën, voordat de vruchtlichamen verschijnen. Een succesvolle buitenkweek vraagt een nauwkeurige beheersing van bodem, vocht, temperatuur en voedingsvoorziening."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek"
+        },
+        {
+          "p": "Voorjaarsoogst, afhankelijk van de ontwikkeling van het mycelium en de weersomstandigheden. De teelt bevindt zich bij GroMush in een experimentele fase. Een jaarlijkse oogst is niet gegarandeerd."
+        },
+        {
+          "big": "Binnenkweek"
+        },
+        {
+          "p": "Niet opgenomen in het huidige GroMush-aanbod."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Hoed",
+              "Kegelvormig tot langwerpig"
+            ],
+            [
+              "Kleur",
+              "Donkerbruin tot bijna zwart"
+            ],
+            [
+              "Oppervlak",
+              "Diepe holtes met duidelijke ribben"
+            ],
+            [
+              "Steel",
+              "Lichtgekleurd en hol"
+            ],
+            [
+              "Vruchtlichaam",
+              "Van binnen hol"
+            ],
+            [
+              "Groeiwijze",
+              "Afzonderlijk of in kleine groepen"
+            ],
+            [
+              "Structuur",
+              "Stevig en toch delicaat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Intens aards en nootachtig"
+            ],
+            [
+              "Aroma",
+              "Krachtig, verfijnd en bosachtig"
+            ],
+            [
+              "Textuur",
+              "Stevig en delicaat"
+            ],
+            [
+              "Culinaire toepassing",
+              "Sauzen, risotto, pasta en vlees- of groentegerechten"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Exclusief en uitgesproken"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van bos tot bord",
+      "blocks": [
+        {
+          "p": "Black Morel Mush is een echte delicatesse voor de gastronomie. Door haar intense aroma heeft ze niet veel extra ingrediënten nodig."
+        },
+        {
+          "p": "Morieljes zijn heerlijk in roomsaus, bij asperges, in risotto of bij een verfijnd hoofdgerecht. Ook in combinatie met boter, sjalot, room en verse kruiden komt hun smaak mooi tot zijn recht."
+        },
+        {
+          "tip": "bak de morieljes eerst rustig aan in boter met sjalot. Voeg room toe en laat de saus zachtjes inkoken. Serveer bij verse pasta of een seizoensgerecht met asperges."
+        },
+        {
+          "warning": "morieljes mogen nooit rauw of onvoldoende verhit gegeten worden. Verhit ze grondig, minstens 10 minuten. Begin bij een eerste consumptie met een kleine portie en vermijd grote hoeveelheden."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush willen we ook de meest bijzondere gastronomische soorten lokaal ontdekken en ontwikkelen."
+        },
+        {
+          "p": "Black Morel Mush vraagt een heel andere aanpak dan onze klassieke oesterzwammen. Het gaat niet om een eenvoudig substraat dat je in een emmer of op een stam plaatst. De ontwikkeling van het mycelium en de vruchtvorming zijn sterk afhankelijk van de bodemomgeving."
+        },
+        {
+          "p": "Daarom behandelen we deze soort als een gespecialiseerd buitenkweekproject, waarbij observatie, experiment en geduld centraal staan."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & horeca",
+              "Voor chefs die op zoek zijn naar een exclusieve voorjaarspaddenstoel met een uitgesproken gastronomisch karakter."
+            ],
+            [
+              "Grootkeukens",
+              "Een bijzondere seizoensspecialiteit voor verfijnde menu's en speciale gelegenheden."
+            ],
+            [
+              "Speciaalzaken",
+              "Een premiumproduct voor klanten die houden van bijzondere en gastronomische paddenstoelen."
+            ],
+            [
+              "MushLove community",
+              "Voor iedereen die nieuwsgierig is naar de complexe levenscyclus en de uitdagende teelt van morieljes."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 g indien beschikbaar",
+            "Beschikbaarheid: afhankelijk van de oogst",
+            "Afhaling of levering: op afspraak",
+            "Pre-order: mogelijk volgens beschikbaarheid"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar verse morieljes gekoeld en gebruik ze bij voorkeur zo snel mogelijk. Bewaar ze in een papieren zak of een verpakking die voldoende luchtuitwisseling toelaat."
+        },
+        {
+          "p": "Morieljes kunnen ook worden gedroogd. Bewaar volledig gedroogde exemplaren luchtdicht, donker en droog."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Door de diepe holtes in de hoed kunnen morieljes zand en kleine vuildeeltjes vasthouden. Controleer ze zorgvuldig en verwijder eventuele resten. Spoel indien nodig kort af en laat goed uitlekken."
+        },
+        {
+          "p": "Snijd de paddenstoel eventueel in de lengte door om de binnenzijde te controleren."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten teelt",
+      "blocks": [
+        {
+          "p": "Morieljes zijn bodemgebonden paddenstoelen met een complexe levenscyclus. Ze worden niet op klassieke houtstammen geteeld zoals Reishi, Turkey Tail of Shiitake."
+        },
+        {
+          "p": "Voor de buitenkweek wordt gewerkt met gespecialiseerde teeltbedden in de bodem. Het mycelium moet zich eerst ontwikkelen en onder geschikte omstandigheden sclerotiën vormen. Daarna kan de vruchtvorming worden gestimuleerd."
+        },
+        {
+          "note": "Indicatieve teeltprincipes:"
+        },
+        {
+          "ul": [
+            "Teeltmethode: gespecialiseerde bodem- en bedteelt",
+            "Standplaats: buiten, met controle over bodemvocht en temperatuur",
+            "Bodem: geschikt, luchtig en goed drainerend substraat",
+            "Ontwikkeling: myceliumgroei en vorming van sclerotiën",
+            "Voedingsvoorziening: kan via specifieke externe voedingsbronnen worden ondersteund",
+            "Vruchtvorming: doorgaans in het voorjaar",
+            "Eerste oogst: afhankelijk van soort, teeltmethode, klimaat en ontwikkeling van het mycelium"
+          ]
+        },
+        {
+          "p": "De commerciële buitenteelt van morieljes is technisch uitdagend. Resultaten zijn sterk afhankelijk van de gebruikte soort of stam en de beheersing van de teeltomstandigheden. Een betrouwbare opbrengst kan niet worden gegarandeerd."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Ontdek ook onze andere zwammen",
+      "blocks": [
+        {
+          "p": "Van klassieke oesterzwammen tot exclusieve gastronomische soorten: ontdek de bijzondere wereld van GroMush."
+        }
+      ]
+    }
+  ]
+}

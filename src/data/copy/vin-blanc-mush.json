@@ -1,0 +1,345 @@
+{
+  "_source": "Anthony's Exclusive doc (10 Dec 2026) via tools/import_copy.py; edits listed in specs/2026-12-08-site-v2/edits-anthony.md",
+  "tagline": "Een elegante, lichtgekleurde oesterzwam met een verfijnde uitstraling, een zachte smaak en een aangename textuur.",
+  "labels": [
+    "Houtteelt",
+    "Gastronomisch"
+  ],
+  "intro": [
+    {
+      "p": "Vin Blanc Mush onderscheidt zich door zijn ivoorwitte tot crèmekleurige hoeden, die in sierlijke waaiervormige trossen groeien. Deze warmteminnende oesterzwam is een interessante aanvulling op het klassieke assortiment en brengt variatie in kleur, smaak en oogstseizoen."
+    },
+    {
+      "p": "Bij GroMush kiezen we voor een natuurlijke buitenkweek, waarbij we de kracht van mycelium, loofhout en lokale biodiversiteit samenbrengen."
+    }
+  ],
+  "bakstijlen": false,
+  "sections": [
+    {
+      "role": "about",
+      "title": "Alles over Vin Blanc Mush",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Uiterlijk",
+              "Lichtgekleurde, waaiervormige hoeden met een witte tot crèmekleurige uitstraling. De paddenstoelen groeien vaak in overlappende trossen met korte, zijdelings geplaatste stelen."
+            ],
+            [
+              "Teelt & seizoen",
+              "Een warmteminnende oesterzwam die buiten kan groeien op geschikt loofhout. De natuurlijke vruchtvorming vindt vooral plaats tijdens de warmere maanden, wanneer voldoende vocht beschikbaar is."
+            ],
+            [
+              "Smaak & textuur",
+              "Mild, subtiel en licht nootachtig van smaak. De structuur is zacht maar stevig en bijzonder veelzijdig in de keuken."
+            ],
+            [
+              "Teeltkarakter",
+              "Een houtafbrekende zwam die van nature groeit op dood en verzwakt loofhout. Naast houtteelt kan deze soort ook op stro en andere lignocellulosische substraten worden gekweekt."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "availability",
+      "title": "Beschikbaarheid",
+      "blocks": [
+        {
+          "big": "Buitenkweek — late lente · zomer · vroege herfst"
+        },
+        {
+          "p": "Vin Blanc Mush is een interessante zomeroesterzwam. In tegenstelling tot verschillende klassieke oesterzwammen verdraagt deze soort hogere temperaturen."
+        },
+        {
+          "p": "Bij voldoende vochtigheid en geschikte omstandigheden kan de paddenstoel tijdens de warmere maanden vruchtlichamen ontwikkelen."
+        },
+        {
+          "p": "De natuurlijke oogst is afhankelijk van temperatuur, neerslag en de kolonisatiegraad van het hout."
+        }
+      ]
+    },
+    {
+      "role": "appearance",
+      "title": "Uiterlijk in detail",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Kenmerk",
+              "Beschrijving"
+            ],
+            [
+              "Kleur",
+              "Wit, ivoor tot crème"
+            ],
+            [
+              "Hoed",
+              "Waaiervormig tot schelpvormig"
+            ],
+            [
+              "Oppervlak",
+              "Glad en mat"
+            ],
+            [
+              "Lamellen",
+              "Wit tot crème"
+            ],
+            [
+              "Steel",
+              "Kort, zijdelings geplaatst"
+            ],
+            [
+              "Groeiwijze",
+              "In overlappende trossen"
+            ],
+            [
+              "Formaat",
+              "Middelgrote vruchtlichamen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "taste",
+      "title": "Smaakprofiel",
+      "blocks": [
+        {
+          "table": [
+            [
+              "Eigenschap",
+              "Beschrijving"
+            ],
+            [
+              "Smaak",
+              "Mild en licht nootachtig"
+            ],
+            [
+              "Aroma",
+              "Subtiel, soms licht anijsachtig"
+            ],
+            [
+              "Textuur",
+              "Zacht en stevig"
+            ],
+            [
+              "Mondgevoel",
+              "Aangename, sappige beet"
+            ],
+            [
+              "Gastronomisch karakter",
+              "Veelzijdig en verfijnd"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "kitchen",
+      "title": "Van keuken tot bord",
+      "blocks": [
+        {
+          "p": "Vin Blanc Mush is een veelzijdige paddenstoel die door zijn zachte smaak goed combineert met verschillende ingrediënten."
+        },
+        {
+          "h": "In de keuken"
+        },
+        {
+          "ul": [
+            "Gebakken met boter, look en peterselie.",
+            "Gegrild met olijfolie en verse kruiden.",
+            "In lichte pasta- en roomgerechten.",
+            "In risotto met Parmezaanse kaas.",
+            "In zomerse wokgerechten.",
+            "Als verfijnde topping op toast of bruschetta."
+          ]
+        },
+        {
+          "tip": "Scheur de tros voorzichtig in kleinere stukken en bak ze op een hete pan. Voeg op het einde boter, citroenrasp en verse peterselie toe. De frisse toetsen passen uitstekend bij het zachte karakter van deze oesterzwam."
+        }
+      ]
+    },
+    {
+      "role": "process",
+      "title": "Van kweker tot keuken",
+      "blocks": [
+        {
+          "p": "Bij GroMush vertrekken we vanuit een zorgvuldig voorbereid houtig substraat."
+        },
+        {
+          "p": "Voor buitenkweek kan gewerkt worden met geschikte loofhoutstammen die met oesterzwambroed worden geïnoculeerd. Het mycelium koloniseert het hout en breekt de houtige bestanddelen langzaam af."
+        },
+        {
+          "p": "Wanneer het mycelium voldoende ontwikkeld is, kunnen de vruchtlichamen onder geschikte natuurlijke omstandigheden verschijnen."
+        },
+        {
+          "p": "De paddenstoelen groeien in compacte trossen en worden geoogst wanneer de hoeden mooi ontwikkeld zijn."
+        }
+      ]
+    },
+    {
+      "role": "audiences",
+      "title": "Voor wie is Vin Blanc Mush?",
+      "blocks": [
+        {
+          "facts": [
+            [
+              "Chefs & Horeca",
+              "Een elegante, lichte oesterzwam voor zomerse gerechten, lichte sauzen, pasta's en creatieve vegetarische bereidingen."
+            ],
+            [
+              "Grootkeukens",
+              "Een veelzijdige paddenstoel die gemakkelijk kan worden verwerkt in warme gerechten en plantaardige menu's."
+            ],
+            [
+              "Speciaalzaken",
+              "Een mooie aanvulling op het assortiment voor klanten die verschillende oesterzwamvariëteiten willen ontdekken."
+            ],
+            [
+              "MushLove Community",
+              "Een interessante soort om te ontdekken hoe verschillende oesterzwammen zich aanpassen aan uiteenlopende temperaturen en groeiplaatsen."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "order",
+      "title": "Bestellen & beschikbaarheid",
+      "blocks": [
+        {
+          "ul": [
+            "Minimumafname: 500 gram",
+            "Levering: op afspraak binnen ons leveringsgebied.",
+            "Afhaling: mogelijk op afspraak.",
+            "Beschikbaarheid: seizoensgebonden en afhankelijk van de natuurlijke oogst."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar verse Vin Blanc Mush gekoeld in de koelkast, bij voorkeur in een papieren zak of een verpakking die voldoende luchtuitwisseling toelaat."
+        },
+        {
+          "p": "Gebruik de paddenstoel zo vers mogelijk voor de beste smaak en textuur."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Reinigen",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten van hout of substraat met een zacht borsteltje of een licht vochtige doek. Vermijd langdurig weken in water."
+        }
+      ]
+    },
+    {
+      "role": "growing",
+      "title": "Buiten- en houtteelt",
+      "blocks": [
+        {
+          "h": "Teelt in het voedselbos"
+        },
+        {
+          "p": "Vin Blanc Mush is een interessante soort voor buitenkweek op geschikte loofhoutstammen."
+        },
+        {
+          "h": "Geschikte houtsoorten"
+        },
+        {
+          "ul": [
+            "Beuk",
+            "Wilg",
+            "Populier",
+            "Andere geschikte loofhoutsoorten"
+          ]
+        },
+        {
+          "p": "Wilg en populier zijn interessante keuzes voor experimenten met buitenkweek."
+        },
+        {
+          "h": "Teeltmethode"
+        },
+        {
+          "h": "Houtteelt op stammen"
+        },
+        {
+          "ol": [
+            "Selecteer geschikte, recent gevelde loofhoutstammen.",
+            "Zaag het hout in hanteerbare lengtes.",
+            "Boor regelmatig verdeelde inoculatiegaten.",
+            "Breng het oesterzwambroed aan.",
+            "Sluit de gaten af met geschikte was.",
+            "Plaats de stammen op een beschutte, vochtige locatie.",
+            "Laat het mycelium het hout koloniseren."
+          ]
+        },
+        {
+          "h": "Kolonisatie"
+        },
+        {
+          "p": "Het mycelium heeft meerdere maanden nodig om het hout te koloniseren. De exacte duur hangt af van houtsoort, stamdiameter en temperatuur."
+        },
+        {
+          "h": "Vruchtvorming"
+        },
+        {
+          "p": "Wanneer het hout voldoende gekoloniseerd is, kan de vruchtvorming tijdens warmere periodes op gang komen."
+        },
+        {
+          "h": "Zorg voor"
+        },
+        {
+          "ul": [
+            "Een schaduwrijke omgeving.",
+            "Voldoende vocht.",
+            "Goede luchtcirculatie.",
+            "Bescherming tegen uitdroging."
+          ]
+        },
+        {
+          "h": "Seizoen"
+        },
+        {
+          "p": "Vin Blanc Mush is vooral interessant voor de warmere maanden. In onze regio ligt de nadruk op de periode van late lente tot vroege herfst."
+        },
+        {
+          "p": "Bij voldoende vochtigheid kunnen meerdere vruchtvormingsgolven ontstaan. De oogst blijft afhankelijk van de natuurlijke omstandigheden."
+        },
+        {
+          "p": "De eerste oogst op stammen kan meerdere maanden na inoculatie volgen."
+        }
+      ]
+    },
+    {
+      "role": "others",
+      "title": "Andere variëteiten ontdekken",
+      "blocks": [
+        {
+          "p": "Ontdek ook de andere bijzondere paddenstoelen uit het GroMush-assortiment. Van klassieke oesterzwammen tot exclusieve houtgeteelde soorten."
+        }
+      ]
+    },
+    {
+      "role": "vision",
+      "title": "GroMush — Ambachtelijk gekweekt",
+      "blocks": [
+        {
+          "p": "Wij geloven in de kracht van fungi. In lokale productie, korte ketens, biodiversiteit en de verrassende mogelijkheden van paddenstoelen."
+        },
+        {
+          "p": "Van het eerste mycelium tot de laatste bereiding op het bord: bij GroMush brengen we de wereld van paddenstoelen dichter bij mensen."
+        },
+        {
+          "p": "GroMush — Ambachtelijk gekweekt."
+        }
+      ]
+    }
+  ]
+}
