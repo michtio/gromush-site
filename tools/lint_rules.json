@@ -169,8 +169,8 @@
       "id": "R16b-debris",
       "req": "v2 R16b",
       "ac": "v2 R16b",
-      "pattern": "\\w\\+1\\b|kleine opmerking voor je website|(?<![\\w])(?:mokey|augst|ctea)(?![\\w])",
-      "note": "v2 PRD R16b: Anthony's notes, research citations and typos left in the product PDFs never reach the site. Citation debris is a word directly followed by '+1' (Kew+1, USU+1, catalogimages.wiley.com+1); also his note 'Kleine opmerking voor je website' and the typos Mokey, AUGST and CTEA (catalogue.md), as whole words."
+      "pattern": "\\w\\+1\\b|kleine opmerking voor je website|(?<![\\w])(?:mokey|augst|ctea)(?![\\w])|<cite\\b|turn\\d+search\\d+",
+      "note": "v2 PRD R16b: Anthony's notes, research citations and typos left in the product PDFs never reach the site. Citation debris is a word directly followed by '+1' (Kew+1, USU+1, catalogimages.wiley.com+1); also his note 'Kleine opmerking voor je website' and the typos Mokey, AUGST and CTEA (catalogue.md), as whole words. v2 S8: also the citation widget of his December docs ('<Cite refs=...>', 'turn559070search9')."
     }
   ]
 }

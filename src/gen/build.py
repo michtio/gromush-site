@@ -470,7 +470,8 @@ def product_pages(env, varieties, copy, targets):
 
 # Long Dutch compounds in the copy that do not fit a 320 px column at 200 % text (R19, tools/textfit.js): a soft
 # hyphen at the compound joint, so the browser can break them with a visible hyphen.
-SOFT_HYPHENS = {"seizoensbeschikbaarheid": "seizoens\u00adbeschikbaarheid"}
+SOFT_HYPHENS = {"seizoensbeschikbaarheid": "seizoens\u00adbeschikbaarheid",
+                "weersomstandigheden": "weers\u00adomstandigheden"}
 
 
 def rich(text):

@@ -75,6 +75,7 @@ EDITS = [
 def clean(text):
     """Google Docs markdown to the copy schema's inline markup: **bold** and *italic* only."""
     text = text.replace("​", "").replace("\\[image\\]", "").replace("\\", "")
+    text = re.sub(r"<Cite\b[^>]*/?>", "", text)  # R16b: citation widget debris (<Cite refs={["turn...search9"]}/>)
     text = re.sub(r"\s+", " ", text).strip()
     text = re.sub(r"\*{3,}([^*]+?)\*{3,}", r"*\1*", text)       # bold-italic runs inside bold: italic
     if text.startswith("**") and text.endswith("**") and len(text) > 4:

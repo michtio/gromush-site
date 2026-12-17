@@ -129,6 +129,7 @@ Elke soort uit je Classic-pdf (november) en je Select- en Exclusive-documenten (
 | Azure, Blue Brat | "Voor (jouw GroMush-seizoensindeling past) ... vooral jouw winterseizoen ..." | weggelaten | Notitie aan jou. |
 | Lion | het blok "Voor wie" stopt bij "MushLove Community: Voor iedereen die meer wil ontdekken over" | dat onvolledige punt weggelaten | Je document stopt daar: de blokken Bestellen, Bewaren, Schoonmaken en Teelt ontbreken voor Lion Mush. Stuur je ze nog? |
 | Nuty | "Nut y Mush" | "Nuty Mush" | Tikfout. |
+| Nuty | "<Cite refs={[\"turn559070search9\", ...]}/>" (na "... houtsoort, stamdiameter en omstandigheden.") | weggelaten | Restje van een bronverwijzing. |
 | Smokey | "Mokey Mush", "dennenswavelkop" | "Smokey Mush", "dennenzwavelkop" | Tikfouten. |
 | Smokey | "De soort is vooral interessant vanuit ecologisch en mycologisch perspectief." | "... vanuit natuurlijk en mycologisch perspectief." | "Ecologisch" mag alleen met een bio-certificaat (punt 2.2). |
 | Volvaire | "GroMush-tip: Deze soort zou ik voorlopig niet als regulier culinair product aanbieden. ..." | weggelaten | Notitie aan jou. Volvaire blijft "Binnenkort" tot jij de status wijzigt. |
