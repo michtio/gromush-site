@@ -36,6 +36,9 @@
       <nav class="crumbs" aria-label="Kruimelpad">
         <ol>
           <li><a href="{{ url('/zwammen/') }}">Zwammen</a></li>
+{% if has_page("/zwammen/" + variety.tier + "/") %}
+          <li><a href="{{ url('/zwammen/' + variety.tier + '/') }}">{{ tier_name }}</a></li>
+{% endif %}
           <li><span aria-current="page">{{ variety.sales_name }}</span></li>
         </ol>
       </nav>
@@ -144,7 +147,7 @@
       <li><a class="pd-other" href="{{ url('/zwammen/' + v.slug + '/') }}">{{ picture(v.image, cls="pd-other-img", sizes="(min-width: 1100px) 200px, 40vw", loading="lazy", decorative=True) }}<span class="pd-other-name">{{ v.sales_name }}</span><span class="pd-other-meta">{{ v.common_name }} · {{ cat.statuses[v.status] }}</span></a></li>
 {% endfor %}
     </ul>
-{% include "partials/button.html" with {"label": "Bekijk alle zwammen", "path": "/zwammen/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": ("Bekijk alle " + tier_name + "-soorten") if has_page("/zwammen/" + variety.tier + "/") else "Bekijk alle zwammen", "path": ("/zwammen/" + variety.tier + "/") if has_page("/zwammen/" + variety.tier + "/") else "/zwammen/", "kind": "link"} %}
   </div>
 </section>
 {% endif %}

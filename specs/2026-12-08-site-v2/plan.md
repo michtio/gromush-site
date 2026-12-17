@@ -192,6 +192,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 - **Layers:** new tier template, routes, nav children under Zwammen
 - **Blocked by:** S7, A11 (Exclusive now or later), A14 (Exclusive intro)
 - **Verification gate:** standard gate on the three pages. AC3 asserted by test on the Exclusive page.
+- **As built (17 Dec):** `pages/zwammen/{classic,select,exclusive}.html` extend `layouts/tier.html` (tier from the page path; copy in `site.json` `catalogue.tier_pages`), cards in `partials/tier_card.html`, styles in `css/reeks.css`. `vanaf:` cards are `binnenkort` cards (S7, A11). "Hoe bestel je" and seizoen are `partials/how_to_order.html` and `partials/season_note.html`, shared with Zwammen. Nav: Zwammen children are the tier pages. Tests: `src/gen/tests/test_tiers.py`.
 - **Size:** M. **Builder:** Opus builder agent.
 
 ### S12: Horeca (vaste afname)

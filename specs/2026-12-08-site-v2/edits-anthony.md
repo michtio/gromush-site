@@ -187,7 +187,7 @@ Vragen bij deze pagina:
 | "Classic 21€ - 25€/kg", "Prijs per kilo exclusief btw" | "€ 22,26 – € 26,50 per kg incl. btw", met daaronder "Horeca: € 21 – € 25 per kg excl. btw" | Eerst de prijs voor particulieren, dan die voor horeca. De vorken rekent de site zelf uit de prijzen per soort, zodat ze altijd kloppen. |
 | "Exclusive 29€ - 75€/kg" | "Binnenkort", zonder prijs | Geen enkele Exclusive-soort is nu te bestellen; een prijs tonen voor iets wat je niet kunt kopen, mag niet (misleidend aanbod). Zodra een soort beschikbaar is, verschijnt de vork vanzelf. |
 | Kaarten die je omdraait voor extra uitleg | de uitleg staat meteen op de kaart | Korte tekst, dus geen omdraaien nodig. |
-| "CTA - ONTDEK" | "Ontdek Classic" enz., naar de reeks op de pagina Zwammen | De aparte pagina's Classic, Select en Exclusive komen later; dan gaat de knop daarheen. |
+| "CTA - ONTDEK" | "Ontdek Classic" enz., naar de pagina van de reeks | Sinds december hebben Classic, Select en Exclusive elk een eigen pagina. |
 
 **Homepage, blok 5.** Tijdens het scrollen over de routekaart komen paddenstoelen uit de kwekerij tevoorschijn en verspreiden ze zich over de kaart. Wie in zijn toestel "minder beweging" aanzet, ziet de kaart zonder animatie.
 
@@ -212,6 +212,21 @@ Vragen bij deze pagina:
 
 **Speciaalzaken.** "Ons seizoensaanbod" staat bij "Maak je assortiment bijzonder", met prijzen excl. btw, en de knop "Plaats je pre-order". De knoppen Verkooppunt en Verkooppartner komen met de pagina Verkooppunten.
 
+## Classic, Select en Exclusive (`/zwammen/classic/`, `/zwammen/select/`, `/zwammen/exclusive/`, december)
+
+Elke reeks heeft nu een eigen pagina, met je tekst uit je pdf's Classic en Select (blok 1), al haar soorten (foto, merknaam, gewone en Latijnse naam, binnen- en buitenkweek met seizoen, en de prijs per kilo incl. btw en voor horeca excl. btw), je blok "Hoe bestel je bij GroMush?" met de aftelklok en je blok "Elk seizoen z'n eigen paddenstoel". Soorten die nog niet te bestellen zijn, staan erbij als "Binnenkort", zonder prijs, met een link naar "Laat me weten wanneer ze er is" op hun productpagina. Je boodschappenlijstje wordt doorstreept zoals op de pagina's voor chefs. In het menu staan onder Zwammen nu Alle zwammen, Classic, Select en Exclusive; de knoppen "Ontdek Classic" enz. op de homepage gaan naar deze pagina's.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "CLASSIC FORMULE", "SELECT FORMULE", "De Select-formule brengt ..." | "Classic", "Select", "De Select-reeks brengt ..." | Op de site heten Classic, Select en Exclusive "reeksen"; "formule" gebruiken we voor ChefBox, BistroBox en ProBox. |
+| Boodschappenlijstje Select: "Een toegankelijk assortiment voor dagelijks gebruik." | weggelaten | Die regel staat ook bij Classic en past niet bij "een stap verder dan de klassiekers". Wil je een eigen vierde regel voor Select? |
+| De prijs per soort ("21€/KG") | "€ 22,26 per kg incl. btw", daaronder "Horeca: € 21 per kg excl. btw" | Deze pagina wordt ook door particulieren gelezen: eerst de prijs met btw. |
+| Blokken 2 tot 4 (ambachtelijk, vers en lokaal, koken) | staan op de pagina Zwammen, niet nog eens op elke reekspagina | Drie keer dezelfde tekst op de site helpt de bezoeker niet en Google ziet het als dubbele inhoud. |
+| Blok 5 "Ontdek de wereld van GroMush" met de prijsvorken | onderaan "Ontdek ook" met de twee andere reeksen | De vorken rekent de site zelf uit (zie Zwammen). |
+
+Vraag bij deze pagina's:
+- **Tekst voor Exclusive.** Je pdf "Exclusive" bevat de tekst van Select (titel "SELECT FORMULE", koningsoesterzwammen, shiitake). Op de Exclusive-pagina staat daarom voorlopig alleen je zin van de homepage: "Exclusieve en minder courante paddenstoelensoorten: bijzondere smaken, kleuren en structuren, voor gastronomische toepassingen." Stuur je een eigen intro en boodschappenlijstje voor Exclusive?
+
 ## Nog niet op de site (komt later)
 
 Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwijst bestaat, of wanneer je vraag beantwoord is.
@@ -234,6 +249,3 @@ Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwi
 **Homepage**
 - Blok 1, de productvoorstelling met links een selectie binnenkweek (roze oesterzwam, koningsoesterzwam, gele oesterzwam) en rechts een selectie buitenkweek (pruikzwam, beukenzwam, chestnut), met de CTA's: komt met de catalogus (vraag 1 en 10). De buitenkweeksoorten komen pas als iets wat je nu levert wanneer vraag 7 beantwoord is. Tot dan opent de homepage met onze zes oesterzwammen.
 - Blok 9, je lijst soorten voor de ProefBox (witte, Ardense, Mustang, Florida, koningsoesterzwam, Italiaanse, zilver): de ProefBox-bouwer met 100 gram per soort tot 500 gram staat er al, maar met onze zes oesterzwammen. Je lijst komt met de catalogus (vraag 10 en 13).
-
-**Zwammen**
-- De Classic-lijst met de negen soorten en hun prijs per kilo, met het boodschappenlijstje ("Vers en lokaal geproduceerd" wacht op vraag 13): komt met de prijzen en de pagina Classic (vraag 1, 10 en 13).

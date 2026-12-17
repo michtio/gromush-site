@@ -1,0 +1,113 @@
+{% extends "layouts/base.html" %}
+{# Tier page (v2 S11; PRD R5, R4, R6, R7, R17; plan S11). One layout for /zwammen/classic/, /zwammen/select/ and
+   /zwammen/exclusive/ (pages/zwammen/<tier>.html only extend it): the tier is the last segment of the page path.
+   Copy: site.json catalogue.tier_pages[tier] (Anthony's tier PDFs of 22 Nov: title, intro, kicker, his
+   "Boodschappenlijstje" as the struck checklist note, R17) and catalogue.tier_copy[tier] (his one-line tier text).
+   Blocks: hero (crumbs, name, title, intro, the range derived from the tier's orderable varieties, R7, consumer price
+   first and horeca excl. btw second, R6: read by both; a tier with nothing orderable says "Binnenkort", R4), every
+   variety of the tier from varieties.json in catalogue order (partials/tier_card.html: orderable ones with price and
+   the pre-order toggle, binnenkort ones with their status, no price and no toggle, AC3), then the shared
+   "Hoe bestel je" (partials/how_to_order.html) and seizoen (partials/season_note.html) blocks of Zwammen (R5), and the
+   other tiers. No price is typed here (AC5). #}
+{% block title %}{{ site.catalogue.tiers[page.path.strip("/").split("/")[-1]] }}: alle soorten van de reeks · {{ site.name }}{% endblock %}
+{% block description %}{{ site.catalogue.tier_pages[page.path.strip("/").split("/")[-1]].description }}{% endblock %}
+{% block main %}
+{% set tier = page.path.strip("/").split("/")[-1] %}
+{% set cat = site.catalogue %}
+{% set cp = cat.tier_pages[tier] %}
+{% set name = cat.tiers[tier] %}
+{% set items = [v for v in catalogue if v.tier == tier] %}
+{% set offered = [v for v in items if orderable(v)] %}
+{% set incl = offer_range(tier) %}
+<div class="rk rk--{{ tier }}" data-template="tier" data-tier="{{ tier }}">
+<section class="section rk-hero" data-section="hero" aria-labelledby="rk-title">
+  <div class="wrap rk-hero-grid">
+    <div class="rk-hero-text">
+      <nav class="crumbs" aria-label="Kruimelpad">
+        <ol>
+          <li><a href="{{ url('/zwammen/') }}">Zwammen</a></li>
+          <li><span aria-current="page">{{ name }}</span></li>
+        </ol>
+      </nav>
+      <p class="overline">Reeks</p>
+      <h1 id="rk-title">{{ name }}</h1>
+{% if cp.get("title") %}
+      <p class="rk-subtitle">{{ cp.title }}</p>
+{% endif %}
+{% for para in (cp.intro or [cat.tier_copy[tier]]) %}
+      <p class="{{ 'lede' if loop.first else 'rk-intro' }}">{{ para }}</p>
+{% endfor %}
+{% if cp.get("kicker") %}
+      <p class="rk-kicker">{{ cp.kicker }}</p>
+{% endif %}
+      <div class="rk-range">
+{% if incl %}
+        <p class="rk-range-main"><strong>{{ incl }}</strong> per kg incl. btw</p>
+        <p class="rk-range-pro">Horeca en speciaalzaken: {{ offer_range(tier, excl=True) }} per kg excl. btw</p>
+{% else %}
+        <p class="rk-range-main"><strong>{{ cat.statuses.binnenkort }}</strong></p>
+        <p class="rk-range-pro">Nog geen {{ name }}-soorten te bestellen.</p>
+{% endif %}
+        <p class="rk-count">{{ len(items) }} {{ "soort" if len(items) == 1 else "soorten" }}{% if offered and len(offered) < len(items) %}, waarvan {{ len(offered) }} nu te bestellen{% elif offered %}, alle nu te bestellen{% endif %}.</p>
+      </div>
+      <div class="rk-actions">
+{% if offered %}
+{% include "partials/button.html" with {"label": "Plaats je pre-order", "path": "/bestel/#formulier"} %}
+{% endif %}
+{% include "partials/button.html" with {"label": "Bekijk de soorten", "path": "/zwammen/" + tier + "/#soorten", "kind": "second" if offered else "primary"} %}
+      </div>
+    </div>
+{% if cp.get("list") %}
+    <div class="aud-problem-note grid-paper rk-note">
+      <span class="tape tape--l" aria-hidden="true"></span>
+      <span class="tape tape--r" aria-hidden="true"></span>
+      <h2 id="rk-lijst-title">Boodschappenlijstje</h2>
+      <ul class="aud-questions" data-strike aria-labelledby="rk-lijst-title">
+{% for item in cp.list %}
+        <li>{{ item }}</li>
+{% endfor %}
+      </ul>
+    </div>
+{% endif %}
+  </div>
+</section>
+
+<section class="section rk-varieties" id="soorten" data-section="soorten" aria-labelledby="rk-soorten-title">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "rk-soorten-title", "title": "Alle " + name + "-soorten.", "lede": "Elke soort heeft een eigen pagina met seizoen, bereiding en bestelinformatie. Prijzen per kilo: eerst incl. btw, dan voor horeca en speciaalzaken excl. btw."} %}
+    <ul class="rk-grid">
+{% for v in items %}
+{% include "partials/tier_card.html" with {"variety": v} %}
+{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% include "partials/how_to_order.html" with {"id": "rk-bestel"} %}
+
+{% include "partials/season_note.html" with {"id": "rk-seizoen"} %}
+
+<section class="section rk-others" data-section="reeksen" aria-labelledby="rk-andere-title">
+  <div class="wrap">
+    <h2 id="rk-andere-title">Ontdek ook</h2>
+    <ul class="rk-other-list">
+{% for other in ("classic", "select", "exclusive") %}
+{% if other != tier %}
+      <li class="rk-other rk-other--{{ other }}">
+        <h3><a href="{{ url('/zwammen/' + other + '/') }}">{{ cat.tiers[other] }}</a></h3>
+        <p>{{ cat.tier_copy[other] }}</p>
+      </li>
+{% endif %}
+{% endfor %}
+    </ul>
+{% include "partials/button.html" with {"label": "Bekijk alle zwammen", "path": "/zwammen/", "kind": "link"} %}
+  </div>
+</section>
+</div>
+{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url('/css/reeks.css') }}">
+{% endblock %}
+{% block scripts %}
+<script src="{{ url('/js/strike.js') }}" defer></script>
+{% endblock %}

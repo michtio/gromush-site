@@ -74,6 +74,40 @@
       "classic": "Betrouwbare, veelzijdige paddenstoelen met een uitstekende culinaire inzetbaarheid. Een toegankelijk assortiment voor dagelijks gebruik.",
       "select": "Voor chefs en winkels die zich willen onderscheiden met kleurrijke, bijzondere paddenstoelen en hun klanten iets extra willen bieden.",
       "exclusive": "Exclusieve en minder courante paddenstoelensoorten: bijzondere smaken, kleuren en structuren, voor gastronomische toepassingen."
+    },
+    "tier_pages": {
+      "_note": "v2 S11 (R5, R4): the tier pages /zwammen/classic/, /zwammen/select/ and /zwammen/exclusive/ (layouts/tier.html). Anthony's words from his tier PDFs of 22 Nov (classic.pdf, select.pdf, block 1): title, intro paragraphs, kicker and the 'Boodschappenlijstje' (pen strike, R17). Edits in edits-anthony.md: 'formule' becomes 'reeks', and Select drops 'Een toegankelijk assortiment voor dagelijks gebruik' (copied from Classic). His exclusive.pdf repeats the Select text, so Exclusive has only its homepage line (tier_copy) until he sends his own (question in edits-anthony.md). description: the meta description.",
+      "classic": {
+        "title": "De basis van ons paddenstoelenassortiment.",
+        "intro": [
+          "Classic staat voor betrouwbare, veelzijdige paddenstoelen met een uitstekende culinaire inzetbaarheid. Producten zijn seizoensgebonden en kunnen wijzigen."
+        ],
+        "list": [
+          "Ambachtelijk gekweekt.",
+          "Vers en lokaal geproduceerd.",
+          "Veelzijdig inzetbaar in warme en koude bereidingen.",
+          "Een toegankelijk assortiment voor dagelijks gebruik."
+        ],
+        "description": "Classic: betrouwbare, veelzijdige oesterzwammen voor dagelijks gebruik, ambachtelijk en lokaal gekweekt. Alle soorten met prijs per kilo en seizoen."
+      },
+      "select": {
+        "title": "Voor de culinaire ontdekker.",
+        "intro": [
+          "Een stap verder dan de klassiekers. De Select-reeks brengt karaktervolle paddenstoelen samen die uitblinken in smaak, textuur en veelzijdigheid.",
+          "Van verfijnde koningsoesterzwammen tot aromatische shiitake en bijzondere beukenzwammen. Een selectie voor chefs en fijnproevers die graag nieuwe smaken ontdekken en hun gerechten naar een hoger niveau tillen."
+        ],
+        "kicker": "Meer karakter. Meer smaak. Meer culinaire mogelijkheden.",
+        "list": [
+          "Ambachtelijk gekweekt.",
+          "Vers en lokaal geproduceerd.",
+          "Veelzijdig inzetbaar in warme en koude bereidingen."
+        ],
+        "description": "Select: karaktervolle paddenstoelen voor chefs en fijnproevers, van koningsoesterzwam tot shiitake en beukenzwam. Alle soorten met prijs per kilo en seizoen."
+      },
+      "exclusive": {
+        "intro": [],
+        "description": "Exclusive: minder courante paddenstoelensoorten met bijzondere smaken, kleuren en structuren, voor gastronomische toepassingen. Alle soorten met hun status en seizoen."
+      }
     }
   },
   "order_rounds": {
