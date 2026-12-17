@@ -788,7 +788,7 @@
     },
     "adoptie": {
       "subject": "Adoptie emmer",
-      "_note": "S16 (R24, AC23), v2 S6 (R15): a request for a bucket adoption, with the number of buckets (the discounts in the hint). With flags.adopt_logs the log option appears: a \"traject\" select (bucket or log) that also names the mail subject. No online payment; Anthony confirms every adoption personally.",
+      "_note": "S16 (R24, AC23), v2 S6 (R15): a request for a bucket adoption, with the number of buckets (the discounts in the hint). With flags.adopt_logs the log option appears: a \"traject\" select (bucket or log) that also names the mail subject. No online payment; Anthony confirms every adoption personally. Extra fix of 17 Dec (v2 R15, AC11, OQ19): prices incl. btw, bucket discount 15% for 3 to 5 and 30% for more than 5 (private customers), none on logs; adopt_logs is on (A7).",
       "fields": [
         {
           "name": "naam",
@@ -833,8 +833,8 @@
           "flag": "adopt_logs",
           "placeholder": "Kies een kweekemmer of een boomstam",
           "options": [
-            "Kweekemmer (€ 79 / emmer)",
-            "Boomstam (€ 89 / boomstam)"
+            "Kweekemmer (€ 79 / emmer, incl. btw)",
+            "Boomstam (€ 89 / boomstam, incl. btw)"
           ],
           "mail_label": "Traject",
           "error": "Kies een kweekemmer of een boomstam."
@@ -878,9 +878,11 @@
             "1",
             "2",
             "3",
-            "Meer dan 3"
+            "4",
+            "5",
+            "Meer dan 5"
           ],
-          "hint": "2 emmers: 10% korting. 3 of meer: 20% korting.",
+          "hint": "Voor particulieren: 3 tot 5 emmers 15% korting, meer dan 5 emmers 30% korting.",
           "mail_label": "Aantal emmers",
           "error": "Kies hoeveel emmers je wil adopteren."
         },
@@ -894,9 +896,11 @@
             "1",
             "2",
             "3",
-            "Meer dan 3"
+            "4",
+            "5",
+            "Meer dan 5"
           ],
-          "hint": "2 stuks: 10% korting. 3 of meer: 20% korting.",
+          "hint": "Voor particulieren: 3 tot 5 emmers 15% korting, meer dan 5 emmers 30% korting. Op boomstammen geldt geen volumekorting.",
           "mail_label": "Aantal",
           "error": "Kies hoeveel je wil adopteren.",
           "flag": "adopt_logs"

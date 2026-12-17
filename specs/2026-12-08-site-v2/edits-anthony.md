@@ -50,13 +50,16 @@ Geen nieuwe tekst. Je drie foto's stonden al op de site: de kok met kratten (bov
 |---|---|---|
 | "Echt, puur en boordevol goede eigenschappen." | "Echt, puur en met zorg gekweekt." | "Boordevol goede eigenschappen" is een algemene gezondheidsclaim zonder goedgekeurde claim erbij (punt 2.8). |
 
-## Adopteer (`/kwekerij/adopteer/`)
+## Adopteer (`/bestel/adopteer/`)
 
 | Origineel | Nieuw | Waarom |
 |---|---|---|
 | "Binnenkweek – Wij kweken voor jou" | "Binnenkweek: wij kweken voor jou" | Op de site gebruiken we een dubbele punt in plaats van een streepje. "Buitenkweek – …" krijgt dezelfde schrijfwijze zodra de boomstammen op de site komen. |
-| "Vanaf 2 emmers: 10% korting" / "Meer dan 2 emmers: 20% korting" | "2 emmers: 10% korting" / "3 of meer: 20% korting" | De twee regels overlapten (vraag 16). |
-| Stap 1 "Kweekemmer of boomstam." | "Kies je oesterzwam en het aantal emmers." | De boomstammen staan nog niet op de site zolang vraag 7 open is. |
+| "Vanaf 2 emmers: 10% korting" / "Meer dan 2 emmers: 20% korting" | "Voor particulieren: 3 tot 5 emmers: 15% korting" / "Meer dan 5 emmers: 30% korting" | Je antwoord van 17 december. |
+| "Vanaf 2 boomstammen: 10% korting" / "Meer dan 2 boomstammen: 20% korting" | "Op boomstammen geldt geen volumekorting." | Je antwoord van 17 december: geen korting op boomstammen. |
+| "€ 79 / emmer", "€ 89 / boomstam" | "€ 79 / emmer incl. btw", "€ 89 / boomstam incl. btw" | Je antwoord op vraag 16: de prijzen zijn inclusief btw; voor particulieren zetten we dat erbij. |
+| Stap 1 "Kweekemmer of boomstam." | staat er zo | De boomstammen staan sinds december op de site (je antwoord op vraag 7). |
+| "De buitenkweek is gepland voor 2027." (naast het formulier) | "Wil je op de hoogte blijven van onze buitenkweek?" | Je verkoopt nu al boomstammen; "gepland voor 2027" klopt niet meer. De pagina Buitenkweek zelf krijgt je nieuwe tekst later. |
 
 ## Homepage (`/`)
 
