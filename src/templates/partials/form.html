@@ -5,7 +5,7 @@
    With js/forms.js: inline validation (aria-invalid + aria-describedby, focus on the first invalid field), then one
    mailto: with a "Label: value" line per field (submitRequest), and the hand-off note below replaces the form.
    Fields: text, email, tel, select, textarea and checkboxes (a fieldset with a legend). options_from fills options from
-   data (towns in nav order, in-range varieties, contact reasons); extra_options come after them. Ids: f-<name>, err-<name>.
+   data (towns in nav order, in-range varieties, contact reasons, v2 S13: the pick-up points of points.json); extra_options come after them. Ids: f-<name>, err-<name>.
    Modes (S6, R42): a form with "modes" switches with its "mode_field" select (a reason's "mode"); a field's mode_only /
    mode_not / optional_in, and a "mode_note" entry (the mode's title, intro and points), follow the mode in js/forms.js.
    Without JS every field shows; mode-only fields are never required. "hint": a line under the field (aria-describedby).
@@ -163,6 +163,8 @@
 {% set option_modes = {r.key: r.mode for r in data.forms.reasons if r.get("mode")} %}
 {% elif f.get("options_from") == "varieties" %}
 {% set options = [(v.name, v.name) for v in varieties] %}
+{% elif f.get("options_from") == "points" %}
+{% set options = [(pt.pickup_label, pt.pickup_label) for pt in data.points.points if pt.get("pickup_label")] %}
 {% else %}
 {% set options = [(o, o) for o in f.get("options", [])] %}
 {% endif %}

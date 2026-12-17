@@ -210,6 +210,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 - **R ids:** R15a, R9 (pick-up list source)
 - **Blocked by:** point details (PRD content dependencies). A2 is answered.
 - **Verification gate:** standard gate on `/verkooppunten/`. A test asserts the Bestel select options equal `points.json`. `check_links.py` allowlist gains the partners' domains only if they are linked.
+- **As built (17 Dec):** `src/data/points.json` (validated by `validate_points` in `src/gen/build.py`), `pages/verkooppunten/index.html` rewritten around it (the v1 map is the "Regio's" block, `#regios`), nav `{"from": "points"}` (anchors `/verkooppunten/#<slug>`), forms.json "verkooppunt" and the preorder pick-up select `options_from: points`. Tests: `src/gen/tests/test_points.py`. Lekker van Hier was already linked (S9), so `check_links.py` needed no change.
 - **Size:** M. **Builder:** Opus builder agent.
 
 ### S14: New content pages and the Inspiratie hub

@@ -1,12 +1,16 @@
 {% extends "layouts/base.html" %}
-{# /verkooppunten/ (S20, template H-lite; PRD R29, R30, R37, R38). Every delivery town on the stylised region map of
-   delivery variant 1 (src/gen/levering.py, the homepage's map, drawn in its static state: full route, van parked at the
-   farm, no script), each with a link to its town page on the map and in the register beside it, then the ProefBox
-   call to action. No map service, no embed (R29). Towns are delivery regions; Westkapelle is the only place named as
-   where GroMush grows (R30). The map styles are the homepage's (css/home.css, .lv1 without .is-live); this page's own
-   additions (map labels as links) are in css/leveringsregio.css. #}
-{% block title %}Onze leveringsregio: Knokke-Heist, Damme, Sluis, Brugge en Blankenberge · {{ site.name }}{% endblock %}
-{% block description %}Vanuit onze kwekerij in {{ site.locality }} leveren we verse oesterzwammen persoonlijk in Knokke-Heist, Damme, Sluis, Brugge, Blankenberge en de omgeving. Bekijk waar we leveren.{% endblock %}
+{# /verkooppunten/ (v2 S13; PRD R15a, R1, R9; S20 template H-lite for the regions block). Anthony's "Verkooppunten" page
+   (mail of 22 Nov): block 1 (find or become a GroMush point), block 2 (the points, from src/data/points.json: a block
+   per point with id = its slug, which the Verkooppunten submenu links to), block 3 (how ordering works, edited: the
+   site's pre-order runs every 15 days, Lekker van Hier has its own monthly round), the regions (the v1 delivery map and
+   the five town pages, id "regios", the submenu's "Regio's"), blocks 5 and 6 (become a sales or pick-up point, with
+   the forms.json "verkooppunt" mailto request). Held back and listed in edits-anthony.md: block 4 (a monthly
+   subscription through Lekker van Hier: its CTA has no destination yet). No address, opening hours or other point
+   details beyond Anthony's text (content dependency in the PRD). Towns are delivery regions; Westkapelle is the only
+   place named as where GroMush grows (v1 R30, lint R30-town). The map is the homepage's delivery map in its static
+   state (css/home.css, .lv1 without .is-live; css/leveringsregio.css). #}
+{% block title %}Verkooppunten en afhaalpunten · {{ site.name }}{% endblock %}
+{% block description %}Waar vind je de paddenstoelen van {{ site.name }}? Bij Polderveld, aan de afhaalpunten van Lekker van Hier en in onze regio’s Knokke-Heist, Damme, Sluis, Brugge en Blankenberge. Word zelf verkooppunt of afhaalpunt.{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{{ url('/css/home.css') }}">
 <link rel="stylesheet" href="{{ url('/css/leveringsregio.css') }}">
@@ -14,9 +18,64 @@
 {% block main %}
 {% set towns = sorted(data.towns.towns, key=lambda t: t.nav_order) %}
 {% set origin = data.towns.map.origin %}
-<section class="section lv1 regio-hub" id="levering" data-template="hub" data-section="kaart" aria-labelledby="regio-title">
+<section class="section vp-hero" data-template="hub" data-section="hero" aria-labelledby="vp-title">
+  <div class="wrap vp-hero-grid">
+    <div>
+      <p class="overline">Verkooppunten</p>
+      <h1 id="vp-title">Vind of word een {{ site.name }}-verkooppunt bij jou in de buurt.</h1>
+      <p class="lede">Bij {{ site.name }} geloven we in korte ketens, lokale samenwerking en verse producten. Daarom werken we samen met lokale partners die onze ambachtelijk gekweekte paddenstoelen dichter bij de consument brengen.</p>
+      <p>Of je nu rechtstreeks bestelt of je bestelling ophaalt bij een lokaal afhaalpunt: er is steeds een manier om van onze verse paddenstoelen te genieten.</p>
+      <div class="po-actions vp-actions">
+{% include "partials/button.html" with {"label": "Bekijk onze afhaalpunten", "path": "/verkooppunten/#punten"} %}
+{% include "partials/button.html" with {"label": "Word verkooppunt of afhaalpunt", "path": "/verkooppunten/#word-verkooppunt", "kind": "link"} %}
+      </div>
+    </div>
+    <div class="vp-hero-photo">{{ picture('anthony-krat', cls="vp-photo", sizes="(min-width: 1440px) 420px, (min-width: 900px) 30vw, calc(100vw - 2.5rem)", loading="eager") }}</div>
+  </div>
+</section>
+
+<section class="section grid-paper vp-points" id="punten" data-section="punten" aria-labelledby="punten-title">
   <div class="wrap">
-    <h1 id="regio-title">Onze leveringsregio.</h1>
+{% include "partials/section_head.html" with {"id": "punten-title", "title": "Onze verkooppunten en afhaalpunten.", "lede": "We bouwen aan een netwerk van lokale verkooppunten en afhaalpunten in West-Vlaanderen en omstreken. Zo maken we onze paddenstoelen toegankelijk voor iedereen, zonder onnodig lange distributieketens."} %}
+    <ul class="vp-point-list">
+{% for pt in data.points.points %}
+      <li class="vp-point" id="{{ pt.slug }}" data-point="{{ pt.slug }}">
+        <p class="overline">{{ pt.kind }}</p>
+        <h3>{{ pt.title }}</h3>
+{% for para in pt.text %}
+        <p>{{ para }}</p>
+{% endfor %}
+{% if pt.get("link") %}
+        <a class="link-action" href="{{ site[pt.link].url }}" rel="noopener"><span>Naar {{ site[pt.link].name }}</span> <svg class="icon" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+{% endif %}
+{% if pt.get("pickup_label") %}
+        <p class="vp-pickup">Bestel je via onze pre-order, dan kies je “{{ pt.pickup_label }}” als afhaalpunt. <a href="{{ url('/bestel/#formulier') }}">Naar de pre-order</a></p>
+{% endif %}
+      </li>
+{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section vp-how" data-section="bestellen" aria-labelledby="hoe-title">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "hoe-title", "title": "Hoe werkt bestellen?", "lede": "We werken met bestelrondes. Zo kunnen we onze productie en oogst beter afstemmen op de vraag en vermijden we onnodige overschotten."} %}
+    <ol class="zw-steps vp-steps">
+      <li><h3><span>01</span> Ontdek ons aanbod</h3><p>Bekijk de beschikbare paddenstoelensoorten.</p></li>
+      <li><h3><span>02</span> Plaats je bestelling</h3><p>Geef je bestelling door tijdens een bestelronde: om de 15 dagen in onze pre-order, of in de maandelijkse bestelronde van {{ site.lekker_van_hier.name }}.</p></li>
+      <li><h3><span>03</span> Kies je afhaalpunt</h3><p>Laat je bestelling leveren bij een deelnemend afhaalpunt in jouw regio.</p></li>
+      <li><h3><span>04</span> Geniet van verse paddenstoelen</h3><p>Haal je bestelling op en ontdek de smaak van lokaal gekweekte paddenstoelen.</p></li>
+    </ol>
+    <div class="po-actions">
+{% include "partials/button.html" with {"label": "Naar de pre-order", "path": "/bestel/"} %}
+{% include "partials/button.html" with {"label": "Bekijk alle zwammen", "path": "/zwammen/", "kind": "link"} %}
+    </div>
+  </div>
+</section>
+
+<section class="section lv1 regio-hub" id="regios" data-section="kaart" aria-labelledby="regio-title">
+  <div class="wrap">
+    <h2 id="regio-title">Onze regio’s.</h2>
     <p class="lv1-hand">Lokaal gekweekt. Lokaal verbonden.</p>
     <p class="lede regio-lede">Vanuit onze kwekerij in {{ origin.name }} leveren we persoonlijk aan keukens en zaken in {{ ", ".join([t.name for t in towns][:-1]) }} en {{ towns[-1].name }}, en in de omgeving op afspraak. Korte keten, persoonlijk contact. Kies je gemeente.</p>
   </div>
@@ -32,7 +91,7 @@
           </div>
           </div>
           <ul class="lv1-stops" data-list-links aria-label="Waar we leveren, vanuit {{ origin.name }}">
-          <li class="lv1-stop lv1-stop--home is-on" data-t="{{ origin.key }}"><div class="lv1-card"><span class="lv1-ph">{{ picture('fase4-kweekruimte', sizes="64px") }}</span><span class="lv1-txt"><span class="lv1-name">{{ origin.name }}</span><span class="lv1-subs">Kweek &amp; vertrekpunt.<span class="lv1-pick"> Kook je thuis? Dan haal je hier af.</span></span></span></div></li>
+          <li class="lv1-stop lv1-stop--home is-on" data-t="{{ origin.key }}"><div class="lv1-card"><span class="lv1-ph">{{ picture('fase4-kweekruimte', sizes="64px") }}</span><span class="lv1-txt"><span class="lv1-name">{{ origin.name }}</span><span class="lv1-subs">Kweek &amp; vertrekpunt.</span></span></div></li>
 {% for t in levering_route_order(towns) %}
 {% include "partials/town_card.html" with {"town": t} %}
 {% endfor %}
@@ -44,5 +103,66 @@
   </div>
   <div class="wrap"><p class="lv1-close">Een paddenstoel groeit niet alleen. Hij groeit dankzij zijn netwerk. {{ site.name }} doet hetzelfde.</p></div>
 </section>
+
+<section class="section vp-become" id="word-verkooppunt" data-section="word-verkooppunt" aria-labelledby="word-title">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "word-title", "title": "Word " + site.name + "-verkooppunt of afhaalpunt.", "lede": "Heb jij een winkel, hoevewinkel, buurtzaak of een andere lokale onderneming? We zijn voortdurend op zoek naar enthousiaste ondernemers en lokale partners die mee willen bouwen aan het " + site.name + "-netwerk."} %}
+    <p class="vp-become-intro">Misschien heb jij een geschikte locatie waar klanten hun bestelling kunnen ophalen. Of wil je onze paddenstoelen rechtstreeks in jouw winkel of zaak aanbieden? Beide vormen van samenwerking zijn welkom.</p>
+    <div class="vp-become-grid">
+      <div class="vp-become-card">
+        <h3>Als verkooppunt</h3>
+        <ul class="po-ticks">
+          <li>Je biedt {{ site.name }}-paddenstoelen aan in je winkel of zaak.</li>
+          <li>Je brengt lokale, ambachtelijke producten onder de aandacht van je klanten.</li>
+          <li>Je wordt een zichtbaar verkooppunt binnen ons groeiende netwerk.</li>
+        </ul>
+      </div>
+      <div class="vp-become-card">
+        <h3>Als afhaalpunt</h3>
+        <ul class="po-ticks">
+          <li>Je stelt je locatie open voor het afhalen van bestellingen.</li>
+          <li>Klanten uit jouw buurt kunnen hun {{ site.name }}-bestelling bij jou ophalen.</li>
+          <li>Je helpt mee om lokale distributie en korte voedselketens te versterken.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section grid-paper pf-form vp-form" id="formulier" data-section="formulier" aria-labelledby="formulier-title">
+  <div class="wrap">
+    <div class="knip" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-scissors"/></svg></div>
+    <div class="proefbox-grid po-form-grid">
+      <div class="pb-form-col">
+        <p class="overline">Samen maken we lokaal sterker</p>
+        <h2 id="formulier-title">Interesse om {{ site.name }}-partner te worden?</h2>
+        <p class="lede">We geloven in de kracht van lokale samenwerkingen. Laat ons weten wie je bent en wat je mogelijkheden zijn. We bekijken graag samen hoe we kunnen samenwerken.</p>
+{% include "partials/form.html" with {"key": "verkooppunt"} %}
+      </div>
+      <aside class="pb-aside" aria-label="Goed om te weten">
+        <div class="pb-who">
+          <h2>Goed om te weten</h2>
+          <ul class="po-ticks">
+            <li>Je aanvraag legt nog niets vast.</li>
+            <li>Anthony neemt persoonlijk contact met je op en bespreekt de samenwerking met je.</li>
+          </ul>
+        </div>
+        <div class="pb-contact">
+          <h2>Liever mailen of bellen?</h2>
+          <ul>
+            <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+{% if flags.phone_published %}
+            <li><a href="tel:{{ site.phone.tel }}">{{ site.phone.display }}</a></li>
+            <li><a href="{{ site.whatsapp }}" rel="noopener">WhatsApp</a></li>
+{% endif %}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
 {% include "partials/closing_banner.html" with {"id": "proefbox-title", "section": "proefbox", "title": "Proef het verschil.", "text": "Heb je een horecazaak in onze leveringsregio? Proef eerst met een ProefBox, met een selectie van onze soorten die je zelf kiest.", "action": {"label": "Vraag een ProefBox aan", "path": "/proefbox/#formulier"}} %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url('/js/forms.js') }}" defer></script>
 {% endblock %}

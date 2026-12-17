@@ -74,7 +74,7 @@ Je blokken 3, 6, 7 en 8 staan op de homepage, en de mycelium-animatie speelt nu 
 | "De paddenstoelen hebben minsten 1 groei jaar nodig om te vruchten." (Vruchten) | "De paddenstoelen hebben minstens één groeijaar nodig om te vruchten." | Spelling. |
 | Foto 4 in je pdf: paddenstoelen op een bemoste stronk | De foto "Oesterzwammen op bemoste boomstammen" uit je zip | De foto uit de pdf zat niet in de zip; deze wel, en ze toont oesterzwammen. |
 | CTA "link naar buitenkweek pagina" | "Volg onze buitenkweek", naar de pagina Buitenkweek | Dezelfde knoptekst als elders op de site. De nieuwe tekst voor die pagina komt zodra we je pdf hebben (vraag 12). |
-| Blok 5: "met een CTA naar verkooppunten" | "Ontdek onze verkooppunten", onder de kaart | De pagina Verkooppunten toont voorlopig nog de leveringsregio; je nieuwe tekst komt met die pagina. |
+| Blok 5: "met een CTA naar verkooppunten" | "Ontdek onze verkooppunten", onder de kaart | Naar de pagina Verkooppunten, met je tekst van november (december). |
 
 ## Zwammen (`/zwammen/`)
 
@@ -164,7 +164,7 @@ Kanaal 2 (vaste afname) staat er in jouw woorden, met een knop naar de pagina Ho
 Adopteer staat nu onder Bestel (`/bestel/adopteer/`); het oude adres stuurt automatisch door. Het menu Bestel toont Pre-order, Horeca, ProefBox en Adopteer.
 
 Vragen bij deze pagina:
-- **Afhaalpunten.** In het formulier kies je nu "Polderveld" of "Een afhaalpunt van Lekker van Hier". Klopt dat zo? Kan een klant die via de site bestelt, ophalen bij een afhaalpunt van Lekker van Hier, of alleen wie via hun platform bestelt? Zijn er andere afhaalpunten (bijvoorbeeld bij jou in Westkapelle)?
+- **Afhaalpunten.** In het formulier kies je nu "Polderveld" of "Een afhaalpunt van Lekker van Hier" (dezelfde lijst als op de pagina Verkooppunten). De vragen daarover staan bij Verkooppunten.
 - **Levering na een ronde.** Krijgt een afhaalpunt na elke ronde een levering, of één keer per maand (je schreef "levering via verkooppunten (maandelijks)")?
 - **Hoeveelheid.** De keuzes zijn 250 g, 500 g, 1 kg en "Grotere hoeveelheid" (zoals op het contactformulier). Wil je andere stappen?
 - **Lekker van Hier.** We linken naar lekkervanhier.be. Is dat het juiste adres, of heb je een link naar jouw pagina op hun platform?
@@ -210,7 +210,7 @@ Vragen bij deze pagina:
 | "Bestellen kan eenvoudig via ons bestelsysteem. Je ontdekt het maandaanbod, geeft je gewenste hoeveelheden door en ontvangt een bevestiging van je bestelling." | "Bestellen kan eenvoudig via onze pre-order: twee keer per maand geef je je soorten en gewenste hoeveelheden door, en Anthony bevestigt je bestelling persoonlijk." | Twee rondes per maand (je antwoord van 17 december); geen automatische bevestiging. |
 | Blok 4 "Tussen de 1ste en 15de van elke maand ..." | weggelaten; de knoppen "Plaats je pre-order" en "Vraag naar vaste afname" staan bij 04 | De rondes sluiten op de 15de en de 30ste. Het stuk over het maandelijks abonnement (voorrang voor abonnees) komt met de pagina Horeca. |
 
-**Speciaalzaken.** "Ons seizoensaanbod" staat bij "Maak je assortiment bijzonder", met prijzen excl. btw, en de knop "Plaats je pre-order". De knoppen Verkooppunt en Verkooppartner komen met de pagina Verkooppunten.
+**Speciaalzaken.** "Ons seizoensaanbod" staat bij "Maak je assortiment bijzonder", met prijzen excl. btw, en de knop "Plaats je pre-order". De knop Verkooppunt (blok 3) gaat sinds de pagina Verkooppunten naar "Word GroMush-verkooppunt of afhaalpunt"; Verkooppartner (blok 7) is het formulier op de pagina zelf.
 
 ## Classic, Select en Exclusive (`/zwammen/classic/`, `/zwammen/select/`, `/zwammen/exclusive/`, december)
 
@@ -249,6 +249,30 @@ Je pagina "Maandelijks" heet nu Horeca en staat in het menu onder Bestel (Pre-or
 Vraag bij deze pagina:
 - **Prijzen op de pagina Horeca.** Er staan geen prijzen op (voorwaarden op aanvraag). Op de pagina voor chefs staan je prijzen per kilo excl. btw wel. Wil je ze ook op Horeca, als vertrekpunt?
 
+## Verkooppunten (`/verkooppunten/`, december)
+
+De pagina volgt je pdf "Verkooppunten": bovenaan "Vind of word een GroMush-verkooppunt bij jou in de buurt", dan je verkooppunten en afhaalpunten (Polderveld en Lekker van Hier, met een link naar hun platform), "Hoe werkt bestellen?", onze regio's (de kaart met Knokke-Heist, Damme, Sluis, Brugge en Blankenberge, elk met hun eigen pagina), "Word GroMush-verkooppunt of afhaalpunt" met je twee lijstjes en een formulier (verkooppunt, afhaalpunt of allebei, naam van je zaak, gemeente, contactgegevens). In het menu staan onder Verkooppunten: Alle verkooppunten, Polderveld, Lekker van Hier en Regio's. Het formulier van de pre-order (Bestel) haalt zijn afhaalpunten uit dezelfde lijst. Op de pagina Speciaalzaken gaat de knop "Word verkooppunt" (blok 3) naar dit formulier.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Of je nu rechtstreeks bestelt, je bestelling ophaalt bij een lokaal afhaalpunt of kiest voor een maandelijks abonnement" | zonder "of kiest voor een maandelijks abonnement" | Blok 4 (abonnement) staat nog niet op de site; zie de vraag hieronder. |
+| "Polderveld – lokale samenwerking" | "Polderveld: lokale samenwerking" | Dubbele punt in plaats van streepje, zoals op de rest van de site. |
+| "Naast onze samenwerking rond de buitenkweek van paddenstoelen, kan je er ook terecht als afhaalpunt voor je bestelling." | "We werken er samen rond de buitenkweek van paddenstoelen. Je kunt er ook terecht als afhaalpunt voor je bestelling." | Twee kortere zinnen. |
+| "Locatie: Polderveld" | weggelaten | Zonder adres zegt de regel niets; zie de vraag hieronder. |
+| "onder andere in de regio Knokke-Sluis-Damme-Brugge-Blankenberge" | "onder andere in de regio Knokke-Heist, Sluis, Damme, Brugge en Blankenberge" | Namen van de gemeenten. |
+| "Je bestelt via de maandelijkse bestelronde en haalt je bestelling op bij een gekozen afhaalpunt." | "Je bestelt via de maandelijkse bestelronde van Lekker van Hier en haalt je bestelling op bij een afhaalpunt dat je zelf kiest." | Onze eigen pre-order loopt om de 15 dagen; de maandelijkse ronde is die van Lekker van Hier. |
+| Blok 3: "We werken met een maandelijkse bestelronde." en stap 2 "Geef je bestelling door tijdens de maandelijkse bestelronde." | "We werken met bestelrondes." en "Geef je bestelling door tijdens een bestelronde: om de 15 dagen in onze pre-order, of in de maandelijkse bestelronde van Lekker van Hier." | Zelfde reden (je antwoord op vraag 2: pre-order om de 15 dagen). |
+| Stap 1 "Bekijk de beschikbare paddenstoelensoorten en het aanbod van de maand." | "Bekijk de beschikbare paddenstoelensoorten." | Een maandaanbod staat niet op de site (punt 2.2). |
+| Kaart, Westkapelle: "Kweek & vertrekpunt. Kook je thuis? Dan haal je hier af." | "Kweek & vertrekpunt." | De afhaalpunten zijn nu Polderveld en Lekker van Hier, zoals in het formulier van de pre-order. Zie de vraag hieronder. |
+| Blok 6 en 7 "Samen maken we lokaal sterker.", "CTA - CONTACT" | boven het formulier, met de knop "Verstuur mijn aanvraag" | Het formulier staat op de pagina zelf, zodat je aanvraag meteen de juiste gegevens bevat. |
+
+Vragen bij deze pagina:
+- **Polderveld.** Wat mogen we tonen: het adres, de openingsuren, een link naar hun site of sociale media, en een foto of logo (je stuurde het pompoenlogo)? En wat kan een klant er doen: GroMush-paddenstoelen kopen in de winkel, een pre-order ophalen, of allebei? Op welke dagen?
+- **Lekker van Hier.** Welke afhaalpunten in de regio leveren GroMush, en kan een klant die via onze site bestelt ook daar ophalen, of alleen wie via hun platform bestelt? Is lekkervanhier.be de juiste link, of heb je een link naar jouw pagina op hun platform?
+- **Blok 4, abonnement via Lekker van Hier.** Bestaat dat abonnement al, en waar moet de knop "Abonnement" naartoe (een pagina op het platform van Lekker van Hier)? Tot je antwoord staat het blok niet op de site.
+- **Afhalen bij jou.** Kan een klant ook bij jou in Westkapelle afhalen? Dan zetten we het erbij, als afhaalpunt en in het formulier.
+- **De logo's** van Polderveld en Lekker van Hier (fietsblad) uit je mail: mogen we die gebruiken? We tonen ze pas met hun toestemming.
+
 ## Nog niet op de site (komt later)
 
 Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwijst bestaat, of wanneer je vraag beantwoord is.
@@ -258,7 +282,6 @@ Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwi
 - De tekening "Tussen 1–4 °C · 7 dagen max": zie de vraag hierboven.
 
 **Speciaalzaken**
-- De knoppen Verkooppunt en Verkooppartner: komen met de pagina Verkooppunten (Pre-order staat er al).
 - Blok 8 "Proefbox formulier": tot nu bieden we winkels geen gratis proef aan. Komt zodra je vraag 8 beantwoordt (gratis of betalend, en voor wie).
 
 **Thuis & MushLove**

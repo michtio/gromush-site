@@ -5,7 +5,8 @@
    links to (the pen strike, v2 R17, follows those links). Block 7 carries the v1 intake form (forms.json
    "speciaalzaak", v1 R33, R34) with the contact details beside it (v1 AC29).
    v2 S10 (R6, R22): block 2 shows his seasonal offer through partials/offer_tiers.html, excl. btw (a professional-only
-   page, R6), with the Pre-order CTA. Still held back: the Verkooppunt and Verkooppartner CTAs (S13), and block 8 "Proefbox formulier": v1 R21 (no free trial for shops, lint
+   page, R6), with the Pre-order CTA. v2 S13 (R15a): block 3's Verkooppunt CTA goes to the
+   "Word verkooppunt of afhaalpunt" block of /verkooppunten/; block 7 (Verkooppartner) is this page's own intake form. Still held back: block 8 "Proefbox formulier": v1 R21 (no free trial for shops, lint
    R21-speciaalzaken inside <main>) stands until Anthony answers A8 (who the ProefBox is for). No prices (lint R3-price),
    no health language (v1 R2a). #}
 {% block title %}Voor speciaalzaken: verse oesterzwammen uit de regio · {{ site.name }}{% endblock %}
@@ -44,6 +45,7 @@
       <li><h3>Supermarkten en buurtwinkels</h3><p>Creëer een onderscheidend versaanbod met herkenbare verpakkingen en verschillende productcategorieën.</p></li>
       <li><h3>Marktkramers</h3><p>Breng kleur, smaak en variatie naar je marktkraam met verse paddenstoelen die de aandacht trekken.</p></li>
     </ul>
+    <p class="aud-more">{% include "partials/button.html" with {"label": "Word verkooppunt", "path": "/verkooppunten/#word-verkooppunt", "kind": "second"} %}</p>
   </div>
 </section>
 <section class="section aud-answer grid-paper" id="marges" data-section="marges" aria-labelledby="marges-title">

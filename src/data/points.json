@@ -1,0 +1,29 @@
+{
+  "_note": "v2 S13 (PRD R15a, R9, R1): the sales and pick-up points. Read by /verkooppunten/ (a block per point, id = slug), the Verkooppunten submenu and footer (nav.json {\"from\": \"points\"}: /verkooppunten/#<slug>) and the Bestel pick-up select (forms.json \"options_from\": \"points\": every point with a pickup_label, in this order). Copy: Anthony's Verkooppunten page (mail of 22 Nov, block 2) and his answer A4 (Polderveld: winkel; Lekker van Hier: afhaalpunten). link: a site.json entry whose name and url the point links to (Lekker van Hier, R9: its own platform). Only what Anthony wrote: no address, opening hours or other details until he sends them (questions in specs/2026-12-08-site-v2/edits-anthony.md). image: an images.json id (optional).",
+  "points": [
+    {
+      "slug": "polderveld",
+      "name": "Polderveld",
+      "kind": "Winkel en afhaalpunt",
+      "title": "Polderveld: lokale samenwerking",
+      "text": [
+        "Polderveld is een bijzondere partner binnen het GroMush-verhaal. We werken er samen rond de buitenkweek van paddenstoelen.",
+        "Je kunt er ook terecht als afhaalpunt voor je bestelling. Een mooie samenwerking waarin lokale voedselproductie en korte ketens samenkomen."
+      ],
+      "pickup_label": "Polderveld"
+    },
+    {
+      "slug": "lekker-van-hier",
+      "name": "Lekker van Hier",
+      "kind": "Afhaalpunten",
+      "title": "Lekker van Hier: lokaal verdeeld",
+      "text": [
+        "Via onze samenwerking met Lekker van Hier bouwen we aan een ruimer distributienetwerk. Hun platform brengt lokale producenten en consumenten samen en beschikt over verschillende afhaalpunten in de regio.",
+        "Daardoor kunnen we onze paddenstoelen op meerdere locaties aanbieden, onder andere in de regio Knokke-Heist, Sluis, Damme, Brugge en Blankenberge.",
+        "Je bestelt via de maandelijkse bestelronde van Lekker van Hier en haalt je bestelling op bij een afhaalpunt dat je zelf kiest."
+      ],
+      "pickup_label": "Een afhaalpunt van Lekker van Hier",
+      "link": "lekker_van_hier"
+    }
+  ]
+}

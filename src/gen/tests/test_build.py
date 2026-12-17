@@ -161,7 +161,7 @@ class FullBuild(unittest.TestCase):
         top = re.findall(r'<a class="nav-link" href="[^"]*"[^>]*>([^<]+)(?:<span class="nav-count".*?</span></span>)?</a>', header)
         self.assertEqual(top, ["Zwammen", "Voor wie", "Inspiratie", "Bestel", "Kwekerij", "Verkooppunten", "Contact"])
         for label in ("Alle zwammen", "Thuis &amp; MushLove", "In de keuken", "ProefBox", "De kweker",
-                      "Binnenkweek", "Buitenkweek", "Adopteer", "Brugge"):
+                      "Binnenkweek", "Buitenkweek", "Adopteer", "Polderveld", "Regio’s"):
             self.assertIn(f">{label}</a>", header)
         self.assertIn('href="/gromush-site/bestel/">Bestel<span class="nav-count" data-preorder-count', header)  # v2 S9
         bestel = header.split('>Bestel<span', 1)[1].split("</ul>", 1)[0]  # v2 S9, S12, R1: Pre-order, Horeca, ProefBox, Adopteer
