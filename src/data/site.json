@@ -1,7 +1,7 @@
 {
   "name": "GroMush",
-  "origin": "https://michtio.github.io",
-  "base": "/gromush-site/",
+  "origin": "https://gromush.be",
+  "base": "/",
   "lang": "nl-BE",
   "theme_color": "#ece2c8",
   "baseline": "Ambachtelijk gekweekt.",
