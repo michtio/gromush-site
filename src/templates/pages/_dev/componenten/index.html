@@ -65,9 +65,9 @@
   <div class="wrap">
     <h2 class="dev-label" id="dev-buttons">Knoppen en acties</h2>
     <div class="dev-row">
-{% include "partials/button.html" with {"label": "Vraag je gratis ProefBox aan", "path": "/proefbox/#formulier"} %}
+{% include "partials/button.html" with {"label": "Vraag je ProefBox aan", "path": "/proefbox/#formulier"} %}
 {% include "partials/button.html" with {"label": "Kook je thuis? Vraag een bestelling aan", "path": "/contact/?reden=bestelling-thuis#formulier", "kind": "second"} %}
-{% include "partials/button.html" with {"label": "Gratis ProefBox", "path": "/proefbox/", "kind": "cta"} %}
+{% include "partials/button.html" with {"label": "ProefBox", "path": "/proefbox/", "kind": "cta"} %}
 {% include "partials/button.html" with {"label": data.audiences[0].primary_actions[0].label, "path": data.audiences[0].primary_actions[0].path, "kind": "link"} %}
       <a class="hit" href="{{ url('/zwammen/') }}">Ontdek onze oesterzwammen</a>
     </div>
@@ -83,7 +83,7 @@
 <section class="dev-sec" aria-labelledby="dev-slip">
   <div class="wrap">
     <h2 class="dev-label" id="dev-slip">Bestelbon met tape</h2>
-{% include "partials/slip.html" with {"note": "gratis, voor zaken", "primary": {"label": "Vraag je gratis ProefBox aan", "path": "/proefbox/#formulier"}, "second": {"label": "Kook je thuis? Vraag een bestelling aan", "path": "/contact/?reden=bestelling-thuis#formulier"}, "link": {"label": "Ontdek onze oesterzwammen", "path": "/zwammen/"}} %}
+{% include "partials/slip.html" with {"note": "voor horecazaken", "primary": {"label": "Vraag je ProefBox aan", "path": "/proefbox/#formulier"}, "second": {"label": "Kook je thuis? Vraag een bestelling aan", "path": "/contact/?reden=bestelling-thuis#formulier"}, "link": {"label": "Ontdek onze oesterzwammen", "path": "/zwammen/"}} %}
   </div>
 </section>
 
@@ -97,7 +97,7 @@
 <section class="dev-sec grid-paper" aria-labelledby="dev-head">
   <div class="wrap">
     <h2 class="dev-label" id="dev-head">Sectiekop met knipkader</h2>
-{% include "partials/section_head.html" with {"id": "dev-head-demo", "title": "Proef het verschil.", "lede": "We stellen graag een gratis ProefBox samen met een selectie van onze soorten. Voor professionele keukens en zaken in onze leveringsregio.", "knip": True} %}
+{% include "partials/section_head.html" with {"id": "dev-head-demo", "title": "Proef het verschil.", "lede": "Voor horeca in onze leveringsregio: een ProefBox met een selectie van onze soorten. Jij kiest welke.", "knip": True} %}
     <fieldset class="soorten">
       <legend>Soortkeuze</legend>
       <div class="chips">
@@ -188,7 +188,7 @@
 
 <div class="dev-sec" style="padding-bottom:0">
   <div class="wrap"><p class="dev-label">Slotbanner</p></div>
-{% include "partials/closing_banner.html" with {"id": "dev-closing", "title": "Van onze kwekerij naar jouw bord.", "text": "Geen lange keten. Geen onnodige tussenstappen. Gewoon verse paddenstoelen, lokaal gekweekt.", "action": {"label": "Vraag je gratis ProefBox aan", "path": "/proefbox/#formulier"}} %}
+{% include "partials/closing_banner.html" with {"id": "dev-closing", "title": "Van onze kwekerij naar jouw bord.", "text": "Geen lange keten. Geen onnodige tussenstappen. Gewoon verse paddenstoelen, lokaal gekweekt.", "action": {"label": "Vraag je ProefBox aan", "path": "/proefbox/#formulier"}} %}
 </div>
 {% endblock %}
 {% block scripts %}

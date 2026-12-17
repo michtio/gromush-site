@@ -30,7 +30,7 @@
       <p class="hand aud-tagline">{{ p.tagline }}</p>
       <p class="lede">{{ p.intro }}</p>
       <div class="aud-actions">
-        <a class="btn-primary" href="{{ url('/proefbox/?gemeente=' + town.name + '#formulier') }}">Vraag een gratis ProefBox aan</a>
+        <a class="btn-primary" href="{{ url('/proefbox/?gemeente=' + town.name + '#formulier') }}">Vraag een ProefBox aan</a>
         <a class="btn-second" href="{{ url('/zwammen/') }}">Ontdek onze zwammen</a>
       </div>
     </div>
@@ -106,5 +106,5 @@
   </div>
 </section>
 
-{% include "partials/closing_banner.html" with {"id": "proefbox-title", "section": "proefbox", "title": "Ontdek GroMush. Proef het zelf.", "text": p.proefbox, "action": {"label": "Vraag een gratis ProefBox aan", "path": "/proefbox/?gemeente=" + town.name + "#formulier"}} %}
+{% include "partials/closing_banner.html" with {"id": "proefbox-title", "section": "proefbox", "title": "Ontdek GroMush. Proef het zelf.", "text": p.proefbox, "action": {"label": "Vraag een ProefBox aan", "path": "/proefbox/?gemeente=" + town.name + "#formulier"}} %}
 {% endblock %}

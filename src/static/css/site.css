@@ -188,7 +188,7 @@ html:not(.js) .has-sub:hover > .sub,html:not(.js) .has-sub:focus-within > .sub{d
 }
 @media (max-width:359px){.logo img{height:36px}}
 /* v2 S3 (R1, plan AD26): seven items plus the CTA fit one row from 1280 px; between 1024 and 1279 px the header
-   CTA steps out (the same "Gratis ProefBox" link is in the Bestel submenu) and the gaps tighten (the display rule follows .btn-cta below), so the row fits
+   CTA steps out (the same "ProefBox" link is in the Bestel submenu) and the gaps tighten (the display rule follows .btn-cta below), so the row fits
    from about 1010 px. Below 1024 px the mobile menu takes over (site.js "wide" uses the same width), CTA visible as before. */
 @media (min-width:1024px) and (max-width:1439px){.nav-list{gap:clamp(.75rem,3.2vw - 1.5rem,2.2rem)}.sub-toggle{margin-left:.2rem}}
 
@@ -620,35 +620,39 @@ a.lv1-card:focus-visible{outline-offset:-3px}
 .form-handoff-edit{min-height:44px;font:600 1rem/1.3 var(--font-text);color:var(--ink);background:transparent;border:0;padding:0 .2em;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
 .form-handoff-edit:hover{text-decoration-thickness:2px}
 @media (max-width:768px){.fields{grid-template-columns:minmax(0,1fr)}}
-/* v2 S6 (R13): the ProefBox builder (partials/form.html "builder", js/forms.js 2c): a select per variety in its tint,
-   a running total with a five-step meter (JS only) and a polite refusal past the maximum */
-.builder-rule{margin:.2rem 0 .9rem;max-width:60ch;color:var(--ink-soft);font-size:.95rem}
-.builder-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:.7rem 1.1rem}
-.builder-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:.5rem;min-width:0} /* the select drops under its name when both do not fit (200 % text) */
-.builder-name{
-  flex:1 1 9rem;display:flex;align-items:center;gap:.55rem;min-width:0;overflow-wrap:break-word;
-  border:1.5px dashed var(--ink);border-radius:4px;background:var(--tint,var(--paper-card));
-  padding:.35rem .7rem .35rem .45rem;font-weight:600;font-size:.95rem;line-height:1.3;cursor:pointer;
+/* v2 S17 (R13, AD28): the ProefBox choice (partials/form.html "box_choice" and "box_varieties", js/forms.js 2c):
+   one card per box (name, size, price excl. btw), then the variety chips with the rule, a status (JS only) and a
+   polite refusal; the boxes on /proefbox/ and the homepage teaser (partials/proefbox_boxes.html) */
+.box-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem;margin-top:.75rem}
+.box-option{position:relative;display:flex;min-width:0;cursor:pointer;margin:0}
+.box-option input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.box-face{
+  flex:1;display:flex;flex-direction:column;gap:.2rem;min-width:0;overflow-wrap:break-word;
+  border:1.5px dashed var(--ink);border-radius:4px;background:var(--paper-card);padding:.8rem 1rem;
 }
-.builder-select{
-  flex:none;width:6.4rem;min-height:2.75rem;font:inherit;font-weight:600;color:var(--ink);
-  background:var(--paper-card);border:1.5px solid var(--ink);border-radius:4px;padding:.4em .5em;
-}
-.builder-select:hover{background:var(--straw)}
-.builder-select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.builder-row:has(option:checked:not(:first-child)) .builder-name{border-style:solid;border-color:var(--form-red)}
-.builder-total{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:1rem}
-.builder-sum{margin:0;font-weight:600}
-.builder-meter{display:inline-flex;gap:3px}
-.builder-meter span{width:1.6rem;height:.75rem;border:1.5px solid var(--ink);border-radius:2px;background:var(--paper-card)}
-.builder-meter span.is-full{background:var(--ink)}
-.builder-msg{margin:.6rem 0 0;max-width:60ch;color:var(--form-red);font-weight:600;font-size:.95rem}
-.builder-msg:empty{display:none}
-.builder.invalid{border-color:var(--form-red)}
+.box-name{font-weight:600;font-size:1.1rem}
+.box-size{color:var(--ink-soft);font-size:.95rem}
+.box-price{font-weight:600}
+.box-option:hover .box-face{background:var(--straw)}
+.box-option input:focus-visible + .box-face{outline:3px solid var(--ink);outline-offset:2px}
+.box-option input:checked + .box-face{border-style:solid;border-width:2px;border-color:var(--form-red)}
+.box-rule{margin:.2rem 0 .2rem;max-width:60ch;color:var(--ink-soft);font-size:.95rem}
+.box-status{margin:.9rem 0 0;font-weight:600}
+.box-msg{margin:.6rem 0 0;max-width:60ch;color:var(--form-red);font-weight:600;font-size:.95rem}
+.box-msg:empty{display:none}
+.boxes.invalid,.box-pick.invalid{border-color:var(--form-red)}
 
 /* ---------- S5 /proefbox/ page (template I) ---------- */
 .pb-head{padding-bottom:clamp(2rem,4vw,3rem)}
 .pb-head h1{font-size:clamp(2.2rem,5vw,3.6rem);max-width:20ch;margin-bottom:1rem}
+.pb-boxes{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;max-width:44rem}
+.pb-box{border:1.5px solid var(--ink);border-radius:4px;background:var(--paper-card);padding:1.1rem 1.25rem;min-width:0;overflow-wrap:break-word}
+.pb-boxes .pb-box-name{font-size:1.5rem;line-height:1.2;margin:0 0 .35rem}
+.pb-box-size{margin:0;color:var(--ink-soft)}
+.pb-box-price{margin:.5rem 0 0;font-weight:600}
+.pb-settle{margin:1.4rem 0 0;max-width:60ch}
+.pb-teaser .pb-boxes{margin-top:0}
+.pb-teaser .btn-primary{margin-top:1.4rem}
 .overline{font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .7rem}
 .proefbox-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(2rem,4vw,3.5rem);align-items:start}
 .pb-aside{display:grid;gap:1.6rem;min-width:0}

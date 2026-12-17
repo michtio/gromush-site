@@ -1,7 +1,7 @@
 {% extends "layouts/base.html" %}
 {# / (S9, template A; PRD R4, R10, R10a, R10b, R11, R12, R16, R23, R37, R40). The scroll-driven story of the approved
    design reference final.html (radial opening, round 4, approved 2026-11-04), in R11's order: opening, delivery region,
-   the range, did you know (v2 S5), growing, the four audiences, the grower, the ProefBox request form.
+   the range, did you know (v2 S5), growing, the four audiences, the grower, the ProefBox teaser (v2 S17; the form is on /proefbox/).
    Opening: from 1100 px the radial ring (.ring: title block in the centre, the in-range varieties as medallions with
    curved names, the baked hyphae network of src/gen/hyphae.py); below 1100 px the trunk-and-twig list (.opening, R10b).
    Each medallion links to its product page by its plain name (R10a) and has its own "Vraag aan" pill to the request
@@ -9,7 +9,7 @@
    Every variety text comes from varieties.json (R4); a variety out of the range drops out of every scene.
    js/home.js grows the network and drives the van; without it, or with reduced motion, all of it is drawn (R12). #}
 {% block title %}{{ site.name }} · Ambachtelijke oesterzwammen uit {{ site.municipality }}{% endblock %}
-{% block description %}Ambachtelijke oesterzwammen uit {{ site.municipality }}, rechtstreeks van de kweker, met respect voor natuur, mens en smaak. Vraag je gratis ProefBox aan en proef het verschil.{% endblock %}
+{% block description %}Ambachtelijke oesterzwammen uit {{ site.municipality }}, rechtstreeks van de kweker, met respect voor natuur, mens en smaak. Horeca vraagt een ProefBox aan en proeft het verschil.{% endblock %}
 {% block head %}
 <script>/* the radial network is hidden only while home.js grows it; set before paint, never without script or with reduced motion */
 if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ring-grow');</script>
@@ -18,7 +18,7 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
 {% block main %}
 {% set towns = sorted(data.towns.towns, key=lambda t: t.nav_order) %}
 {% set origin = data.towns.map.origin %}
-{% set hero_primary = {"label": "Vraag je gratis ProefBox aan", "path": "/#proefbox"} %}
+{% set hero_primary = {"label": "Vraag je ProefBox aan", "path": "/proefbox/#formulier"} %}
 {% set hero_second = {"label": "Kook je thuis? Vraag een bestelling aan", "path": "/contact/?reden=bestelling-thuis#formulier"} %}
 {% set twigs = ["M2 12C14 6,28 18,42 12", "M2 14C14 20,26 8,42 13", "M2 13C16 7,26 19,42 12", "M2 12C12 18,30 7,42 14", "M2 14C18 8,24 20,42 11", "M2 13C14 7,28 19,42 13"] %}
 {# ---------- opening: one scene, two drawings (CSS shows one per width; both carry the same title) ---------- #}
@@ -33,7 +33,7 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
     <div class="ring-core">
       <h1 id="ring-title"><span>Van kwekerij</span> <span>tot bord</span></h1>
       <p class="support">Ambachtelijk gekweekte oesterzwammen, lokaal geproduceerd met respect voor natuur, mens en smaak.</p>
-{% include "partials/slip.html" with {"note": "gratis, voor zaken", "primary": hero_primary, "second": hero_second} %}
+{% include "partials/slip.html" with {"note": "voor horecazaken", "primary": hero_primary, "second": hero_second} %}
     </div>
     <ul class="ring-meds" aria-label="Onze oesterzwammen">
 {% for m in hyphae_medallions() %}
@@ -53,7 +53,7 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
   <div class="opening-copy">
     <h1 id="opening-title">Van kwekerij tot bord</h1>
     <p class="support">Ambachtelijk gekweekte oesterzwammen, lokaal geproduceerd met respect voor natuur, mens en smaak.</p>
-{% include "partials/slip.html" with {"note": "gratis, voor zaken", "primary": hero_primary, "second": hero_second} %}
+{% include "partials/slip.html" with {"note": "voor horecazaken", "primary": hero_primary, "second": hero_second} %}
   </div>
   <div class="net">
     <svg class="net-trunk" viewBox="0 0 16 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -228,13 +228,16 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
   </div>
 </section>
 
-{# ---------- the ProefBox request form (the S5 engine, the same form as /proefbox/) ---------- #}
+{# ---------- the ProefBox (v2 S17, R13): a teaser for horeca, the request form is on /proefbox/. No price here: the
+   homepage is read by consumers too, and R6 allows prices excl. btw only on pages for professionals. ---------- #}
 <section class="section grid-paper" id="proefbox" data-scene="proefbox" aria-labelledby="proefbox-title">
   <div class="wrap">
-{% include "partials/section_head.html" with {"id": "proefbox-title", "title": "Proef het verschil.", "lede": "We stellen graag een gratis ProefBox samen met een selectie van onze soorten. Voor professionele keukens en zaken in onze leveringsregio.", "knip": True} %}
+{% include "partials/section_head.html" with {"id": "proefbox-title", "title": "Proef het verschil.", "lede": "Voor horeca in onze leveringsregio: een ProefBox met een selectie van onze soorten. Jij kiest welke.", "knip": True} %}
     <div class="proefbox-grid">
-      <div class="pb-form-col">
-{% include "partials/form.html" with {"key": "proefbox"} %}
+      <div class="pb-form-col pb-teaser">
+{% include "partials/proefbox_boxes.html" with {"level": 3, "price": False} %}
+        <p class="pb-settle">De prijs en hoe we die verrekenen met je eerste bestelling, lees je op de ProefBox-pagina.</p>
+        <a class="btn-primary" href="{{ url('/proefbox/#formulier') }}">Vraag je ProefBox aan</a>
         <p class="homecook">Kook je thuis? <a href="{{ url('/contact/?reden=bestelling-thuis#formulier') }}">Vraag een bestelling aan</a> of volg <a href="{{ url('/voor-wie/thuis/') }}">MushLove</a>.</p>
       </div>
 {# the ProefBox crate photo of final.html (its "ChefBox" brand mark approved for this spot by Michael, 2026-11-05) #}
@@ -245,6 +248,5 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
 {% endblock %}
 {% block scripts %}
 <script src="{{ url('/js/cards.js') }}" defer></script>
-<script src="{{ url('/js/forms.js') }}" defer></script>
 <script src="{{ url('/js/home.js') }}" defer></script>
 {% endblock %}

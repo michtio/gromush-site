@@ -20,13 +20,15 @@
       body under MAX_BODY characters by shortening the message with a note, and opens it. A form service can
       replace this one function later. The page then shows the hand-off note: the request only arrives once the
       visitor sends that mail; it never says the request was received.
-   2c. Builder (v2 S6, PRD R13): a fieldset [data-builder] holds one select per variety (0 to data-max in steps of
-      data-step). It shows a running total ("{total} van {max} g", polite live region) and a meter; a choice that
-      would take the total past data-max is refused: the select goes back to its previous value and a polite message
-      (data-refuse: {max}, {grams}, {soort}, {sum}) says why. On submit the total must be at least data-min (else
-      data-error, focus on the first select). ?soort=<key or slug> starts that variety at one step. In the mail each
-      chosen variety is its own "Variety: n g" line, then "<data-total-label>: n g". Without JS the selects post as
-      they are and the intro states the maximum (Anthony checks).
+   2c. ProefBox (v2 S17, PRD R13, AC10; plan AD28): a fieldset [data-boxes] holds one radio per box (data-name,
+      data-count = how many varieties it holds), a fieldset [data-box-varieties] one checkbox per variety on offer.
+      Once a box is chosen, a polite status says "{chosen} van {n}"; ticking one variety more than the box holds is
+      refused: the tick is undone and a polite message (data-refuse) says how many the box holds. On submit a box
+      must be chosen (data-error on the box group) and exactly n varieties ticked (data-too-few / data-too-many);
+      the first problem gets focus and no mail opens. ?box=<slug> picks a box, ?soort=<key or slug> ticks a variety.
+      In the mail the box is "ProefBox: <its value>" and the varieties one "Soorten: a, b" line; a form with
+      data-note-label / data-note adds that line (the settlement rule). Without JS the browser requires a box and the
+      intro states the count (Anthony checks).
    Test seam: GroMushForms.navigate(url) does the navigation; tools/func.js replaces it to read the URL. */
 (function () {
   'use strict';
@@ -113,10 +115,7 @@
     if (wrap) wrap.classList.remove('invalid');
   }
 
-  /* ---------- 2c. builder helpers ---------- */
-  function grams(sel) { return parseInt(sel.value, 10) || 0; }
-  function builderSelects(wrap) { return Array.prototype.slice.call(wrap.querySelectorAll('select')); }
-  function builderTotal(wrap) { return builderSelects(wrap).reduce(function (n, s) { return n + grams(s); }, 0); }
+  /* ---------- 2c. ProefBox helpers ---------- */
   function fill(text, values) {
     return text.replace(/\{(\w+)\}/g, function (m, k) { return values[k] !== undefined ? values[k] : m; });
   }
@@ -129,14 +128,6 @@
       var name = wrap.getAttribute('data-field');
       var label = wrap.getAttribute('data-label');
       var value, block = false;
-      if (wrap.hasAttribute('data-builder')) {
-        var unit = wrap.getAttribute('data-unit') || 'g';
-        builderSelects(wrap).forEach(function (sel) {
-          if (grams(sel) > 0) out.push({label: sel.getAttribute('data-variety'), value: grams(sel) + ' ' + unit, block: false});
-        });
-        out.push({label: wrap.getAttribute('data-total-label') || label, value: builderTotal(wrap) + ' ' + unit, block: false});
-        return;
-      }
       if (wrap.tagName === 'FIELDSET') {
         value = Array.prototype.filter.call(wrap.querySelectorAll('input[type=checkbox], input[type=radio]'), function (c) { return c.checked; })
           .map(function (c) { return c.value; }).join(', ');
@@ -157,7 +148,7 @@
     var key = form.getAttribute('data-form');
     var note = document.querySelector('[data-handoff="' + key + '"]');
     var controls = Array.prototype.filter.call(form.querySelectorAll('input, select, textarea'), function (el) {
-      return el.type !== 'checkbox' && el.type !== 'radio' && !el.closest('[data-builder]');
+      return el.type !== 'checkbox' && el.type !== 'radio';
     });
     form.noValidate = true;
 
@@ -176,12 +167,13 @@
     if (params) {
       form.querySelectorAll('[data-prefill]').forEach(function (el) {
         var value = params.get(el.getAttribute('data-prefill'));
-        if (!value || el.hasAttribute('data-builder')) return; /* the builder reads ?soort= itself (2c) */
+        if (!value) return;
         if (el.tagName === 'SELECT') {
           if (Array.prototype.some.call(el.options, function (o) { return o.value === value && value !== ''; })) el.value = value;
         } else {
           var safe = value.toLowerCase().replace(/[^a-z0-9-]/g, '');
-          var box = safe && el.querySelector('input[type=checkbox][data-key="' + safe + '"], input[type=checkbox][data-slug="' + safe + '"]');
+          /* a variety by key or slug; a ProefBox radio by its slug (?box=mini-discovery) */
+          var box = safe && el.querySelector('input[type=checkbox][data-key="' + safe + '"], input[type=checkbox][data-slug="' + safe + '"], input[type=radio][data-slug="' + safe + '"]');
           /* a radio group (S13): the option whose text reads as the value (?gemeente=knokke-heist) */
           if (!box && safe) box = Array.prototype.filter.call(el.querySelectorAll('input[type=radio]'), function (r) {
             return r.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === safe;
@@ -212,67 +204,80 @@
       p.hidden = false;
     });
 
-    /* 2c. builder (R13) */
-    var builders = Array.prototype.slice.call(form.querySelectorAll('[data-builder]'));
-    builders.forEach(function (wrap) {
-      var max = parseInt(wrap.getAttribute('data-max'), 10);
-      var step = parseInt(wrap.getAttribute('data-step'), 10);
-      var unit = wrap.getAttribute('data-unit') || 'g';
-      var sum = wrap.querySelector('[data-builder-sum]');
-      var meter = wrap.querySelectorAll('.builder-meter > span');
-      var msg = wrap.querySelector('[data-builder-msg]');
-      var err = document.getElementById('err-' + wrap.getAttribute('data-field'));
-      var selects = builderSelects(wrap);
+    /* 2c. ProefBox (R13): pick a box, then exactly as many varieties as it holds */
+    var boxKit = null;
+    var boxField = form.querySelector('[data-boxes]');
+    var pick = form.querySelector('[data-box-varieties]');
+    if (boxField && pick) boxKit = (function () {
+      var radios = Array.prototype.slice.call(boxField.querySelectorAll('input[type=radio]'));
+      var checks = Array.prototype.slice.call(pick.querySelectorAll('input[type=checkbox]'));
+      var status = pick.querySelector('[data-box-status]');
+      var msg = pick.querySelector('[data-box-msg]');
+      var boxErr = document.getElementById('err-' + boxField.getAttribute('data-field'));
+      var pickErr = document.getElementById('err-' + pick.getAttribute('data-field'));
+      function box() {
+        var r = radios.filter(function (x) { return x.checked; })[0];
+        return r ? {box: r.getAttribute('data-name'), n: parseInt(r.getAttribute('data-count'), 10)} : null;
+      }
+      function ticked() { return checks.filter(function (c) { return c.checked; }); }
+      function say(text) { msg.textContent = text; msg.classList.toggle('is-on', !!text); }
+      function flag(wrap, err, inputs, text) {
+        if (err) err.textContent = text;
+        wrap.classList.toggle('invalid', !!text);
+        inputs.forEach(function (i) {
+          if (text) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
+          if (err) describe(i, err.id, !!text);
+        });
+      }
       function show() {
-        var total = builderTotal(wrap);
-        sum.textContent = fill(wrap.getAttribute('data-total') || '', {total: total, max: max});
-        Array.prototype.forEach.call(meter, function (seg, i) { seg.classList.toggle('is-full', (i + 1) * step <= total); });
-        wrap.classList.toggle('is-full', total >= max);
+        var b = box();
+        status.textContent = b ? fill(pick.getAttribute('data-status') || '', {box: b.box, n: b.n, chosen: ticked().length})
+          : (pick.getAttribute('data-status-none') || '');
       }
-      if (params) {
-        var wanted = (params.get(wrap.getAttribute('data-prefill')) || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
-        var hit = wanted && selects.filter(function (sel) { return sel.getAttribute('data-key') === wanted || sel.getAttribute('data-slug') === wanted; })[0];
-        if (hit && builderTotal(wrap) === 0) hit.value = step + ' ' + unit;
+      /* returns the control to focus when the group is wrong, else null */
+      function checkBox() {
+        var ok = !!box();
+        flag(boxField, boxErr, radios, ok ? '' : (boxField.getAttribute('data-error') || ''));
+        return ok ? null : radios[0];
       }
-      selects.forEach(function (sel) {
-        sel.setAttribute('data-prev', sel.value);
-        sel.addEventListener('change', function () {
-          var total = builderTotal(wrap);
-          if (total > max) {
-            var asked = grams(sel);
-            sel.value = sel.getAttribute('data-prev');
-            msg.textContent = fill(wrap.getAttribute('data-refuse') || '', {max: max, grams: asked, soort: sel.getAttribute('data-variety').toLowerCase(), sum: total});
-            msg.classList.add('is-on');
-            return;
+      function checkPick() {
+        var b = box(), k = ticked().length, text = '', target = null;
+        if (b && k < b.n) {
+          text = fill(pick.getAttribute('data-too-few') || '', {box: b.box, n: b.n, missing: b.n - k});
+          target = checks.filter(function (c) { return !c.checked; })[0];
+        } else if (b && k > b.n) {
+          text = fill(pick.getAttribute('data-too-many') || '', {box: b.box, n: b.n, extra: k - b.n});
+          target = ticked()[0];
+        }
+        flag(pick, pickErr, checks, text);
+        return text ? (target || checks[0]) : null;
+      }
+      radios.forEach(function (r) {
+        r.addEventListener('change', function () {
+          checkBox();
+          say('');
+          var b = box();
+          if (pick.classList.contains('invalid') || (b && ticked().length > b.n)) checkPick();
+          show();
+        });
+      });
+      checks.forEach(function (c) {
+        c.addEventListener('change', function () {
+          var b = box();
+          if (c.checked && b && ticked().length > b.n) {
+            c.checked = false;
+            say(fill(pick.getAttribute('data-refuse') || '', {box: b.box, n: b.n}));
+          } else {
+            say('');
           }
-          sel.setAttribute('data-prev', sel.value);
-          msg.textContent = '';
-          msg.classList.remove('is-on');
-          if (total > 0) clearBuilder(wrap);
+          if (pick.classList.contains('invalid')) checkPick();
           show();
         });
       });
       show();
-      wrap.querySelector('[data-builder-total]').hidden = false;
-      wrap._err = err;
-    });
-    function clearBuilder(wrap) {
-      var err = wrap._err;
-      if (err) err.textContent = '';
-      wrap.classList.remove('invalid');
-      var first = builderSelects(wrap)[0];
-      if (first) describe(first, err ? err.id : '', false);
-    }
-    function checkBuilder(wrap) {
-      var min = parseInt(wrap.getAttribute('data-min'), 10) || 0;
-      var ok = builderTotal(wrap) >= min;
-      var first = builderSelects(wrap)[0];
-      if (ok) { clearBuilder(wrap); return true; }
-      if (wrap._err) wrap._err.textContent = wrap.getAttribute('data-error') || '';
-      wrap.classList.add('invalid');
-      if (first && wrap._err) describe(first, wrap._err.id, true);
-      return false;
-    }
+      status.hidden = false;
+      return {check: function () { return [checkBox(), checkPick()]; }};
+    })();
 
     /* 2a. modes (R42): the mode follows the chosen option of data-mode-field */
     var modeField = form.getAttribute('data-mode-field');
@@ -325,6 +330,9 @@
     }
     function lines() {
       var out = collect(form);
+      var noteLabel = form.getAttribute('data-note-label');
+      var noteText = form.getAttribute('data-note');
+      if (noteLabel && noteText) out.push({label: noteLabel, value: noteText, block: false});
       var label = mode && form.getAttribute('data-mode-' + mode + '-mail-label');
       var text = mode && form.getAttribute('data-mode-' + mode + '-mail');
       if (label && text) out.push({label: label, value: text, block: false});
@@ -341,11 +349,9 @@
         if (inactive(input)) return;
         if (!validate(input) && !firstInvalid) firstInvalid = input;
       });
-      builders.forEach(function (wrap) {
-        if (inactive(wrap) || checkBuilder(wrap)) return;
-        var first = builderSelects(wrap)[0];
+      if (boxKit) boxKit.check().forEach(function (target) {
         /* the first invalid field in page order gets focus */
-        if (first && (!firstInvalid || (first.compareDocumentPosition(firstInvalid) & Node.DOCUMENT_POSITION_FOLLOWING))) firstInvalid = first;
+        if (target && (!firstInvalid || (target.compareDocumentPosition(firstInvalid) & Node.DOCUMENT_POSITION_FOLLOWING))) firstInvalid = target;
       });
       if (firstInvalid) { firstInvalid.focus(); return; }
       var result = submitRequest(form, {

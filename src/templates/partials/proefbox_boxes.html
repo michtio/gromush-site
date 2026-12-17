@@ -1,0 +1,15 @@
+{# ProefBox boxes (v2 S17; PRD R13, R6; plan AD28): one card per box from forms.json "boxes" (proefbox_boxes in
+   src/gen/build.py): name, grams and number of varieties, and the price "excl. btw · richtprijs".
+   with: level (heading level of the box names, default 3), price (default true; false on pages read by consumers,
+   where R6 allows no price excl. VAT, e.g. the homepage). #}
+<ul class="pb-boxes">
+{% for b in proefbox_boxes %}
+  <li class="pb-box">
+    <h{{ opt("level", 3) }} class="pb-box-name">{{ b.name }}</h{{ opt("level", 3) }}>
+    <p class="pb-box-size">{{ b.size }}</p>
+{% if opt("price", True) %}
+    <p class="pb-box-price">{{ b.price_line }}</p>
+{% endif %}
+  </li>
+{% endfor %}
+</ul>

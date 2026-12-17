@@ -33,17 +33,18 @@ class LintTestCase(unittest.TestCase):
 
 
 class TestFixtures(LintTestCase):
-    def test_fixture_folder_has_exactly_the_eleven_seeded_hits(self):
+    def test_fixture_folder_has_exactly_the_thirteen_seeded_hits(self):
         buf = io.StringIO()
         with redirect_stdout(buf):
             code = lint_content.main([FIXTURES, "--flags", os.path.join(TOOLS, "..", "src", "data", "flags.json")])
         lines = buf.getvalue().strip().splitlines()
         self.assertEqual(code, 1)
-        self.assertEqual(lines[-1], "11 hits")
+        self.assertEqual(lines[-1], "13 hits")
         ids = sorted(line.split("[")[1].split("]")[0] for line in lines[:-1])
         self.assertEqual(ids, sorted(["R1-brand", "R2-organic", "R2a-health", "R2a-medical", "R3-price",
                                       "R5-chefbox-free", "R21-speciaalzaken", "R23-ours", "R23-timing",
-                                      "R16-claims", "R16-claims"]))  # v2 R16: "superfood" on chefs and on thuis
+                                      "R16-claims", "R16-claims",  # v2 R16: "superfood" on chefs and on thuis
+                                      "R13-proefbox-page", "R13-proefbox-free"]))  # v2 R13: the ProefBox is paid
 
     def test_page_path(self):
         self.assertEqual(lint_content.page_path("docs", "docs/index.html"), "/")
@@ -125,14 +126,35 @@ class TestR5(LintTestCase):
         self.assertEqual(self.hits(page("<p>Een Chef Box om te proeven.</p>")), ["R5-chefbox-free"])
 
     def test_chefbox_elsewhere_passes(self):
-        self.assertEqual(self.hits(page("<p>De ChefBox is ons abonnement. Vraag een gratis ProefBox aan.</p>")), [])
+        self.assertEqual(self.hits(page("<p>De ChefBox is ons abonnement. Vraag een ProefBox aan.</p>")), [])
 
     def test_link_to_proefbox_labelled_chefbox(self):
         self.assertEqual(self.hits(page('<a href="/gromush-site/proefbox/">ChefBox</a>')), ["R5-chefbox-link"])
 
     def test_proefbox_spelling(self):
-        self.assertEqual(self.hits(page("<p>Gratis Proefbox</p>")), ["R5-name"])
-        self.assertEqual(self.hits(page('<p><a href="/gromush-site/proefbox/">Gratis ProefBox</a></p>')), [])
+        self.assertEqual(self.hits(page("<p>Een Proefbox</p>")), ["R5-name"])
+        self.assertEqual(self.hits(page('<p><a href="/gromush-site/proefbox/">ProefBox</a></p>')), [])
+
+
+class TestR13(LintTestCase):
+    """v2 S17 (v2 PRD R13, AC10): the ProefBox is paid; nothing calls it free."""
+
+    def test_free_word_next_to_proefbox_hits_anywhere(self):
+        for bad in ("Vraag een gratis ProefBox aan.", "Gratis ProefBox", "Een kosteloze proefbox? Nee: de ProefBox is free."):
+            self.assertIn("R13-proefbox-free", self.hits(page(f"<p>{bad}</p>"), "/zwammen/"), bad)
+        self.assertEqual(self.hits(page('<header><a href="/gromush-site/proefbox/">Gratis ProefBox</a></header>')),
+                         ["R13-proefbox-free"])
+
+    def test_free_word_elsewhere_passes_off_the_proefbox_page(self):
+        self.assertEqual(self.hits(page("<p>Gratis parkeren aan de winkel. Vraag een ProefBox aan.</p>"), "/zwammen/"), [])
+
+    def test_any_free_word_on_the_proefbox_page_hits(self):
+        self.assertEqual(self.hits(page("<p>Gratis parkeren aan de winkel.</p>"), "/proefbox/"), ["R13-proefbox-page"])
+
+    def test_box_prices_pass_on_the_proefbox_page_only(self):
+        html = page("<p>Mini Discovery. € 15 excl. btw · richtprijs. Bestel je niet, dan factureren we zonder korting.</p>")
+        self.assertEqual(self.hits(html, "/proefbox/"), [])
+        self.assertIn("R3-price", self.hits(html, "/"))
 
 
 class TestR21(LintTestCase):
@@ -142,7 +164,7 @@ class TestR21(LintTestCase):
         self.assertEqual(self.hits(html, "/voor-wie/chefs/"), [])
 
     def test_header_cta_outside_main_passes(self):
-        html = page('<header><a href="/gromush-site/proefbox/">Gratis ProefBox</a></header><main><p>Intake.</p></main>')
+        html = page('<header><a href="/gromush-site/proefbox/">ProefBox</a></header><main><p>Intake.</p></main>')
         self.assertEqual(self.hits(html, "/voor-wie/speciaalzaken/"), [])
 
 

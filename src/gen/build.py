@@ -26,8 +26,10 @@ DEV_PREFIX = "/_dev/"  # internal reference pages (components page): noindex, ne
 DATA_FILES = ("site", "flags", "varieties", "towns", "audiences", "recipes", "future_species", "forms", "images", "nav", "wip",
               "redirects")
 NAV_MAX_ITEMS = 7                      # v2 R1 (was v1 R6: six): at most seven items plus the ProefBox CTA
-NAV_CTA_LABEL = "Gratis ProefBox"      # R5: the header CTA, word for word
-CHEFBOX = re.compile(r"(?i)chef[\s_-]*box")  # R5/AC7: never labels the free offer
+NAV_CTA_LABEL = "ProefBox"             # R5: the header CTA, word for word (v2 S17, R13: the box is paid, never "free")
+CHEFBOX = re.compile(r"(?i)chef[\s_-]*box")  # R5/AC7: never labels the ProefBox
+FREE = re.compile(r"(?i)\b(?:gratis|kosteloos|free)\b")  # v2 R13: the ProefBox is paid
+BOX_KEYS = ("slug", "name", "price_excl_vat", "grams", "varieties")  # v2 AD28: a ProefBox in forms.json
 
 
 class BuildError(Exception):
@@ -94,11 +96,40 @@ def validate(data):
     problems += validate_nav(data.nav)
     if "promo" in data.site and CHEFBOX.search(" ".join(_strings(data.site.promo))):
         problems.append("site.json: the ProefBox promo must not say ChefBox (R5)")
+    if "promo" in data.site and FREE.search(" ".join(_strings(data.site.promo))):
+        problems.append("site.json: the ProefBox promo must not call the box free (v2 R13)")
+    problems += validate_boxes(data)
     base = data.site.base
     if not (base.startswith("/") and base.endswith("/")):
         problems.append("site.json: base must start and end with '/'")
     if problems:
         raise BuildError("data problems:\n  " + "\n  ".join(problems))
+
+
+def validate_boxes(data):
+    """v2 R13, AD28: the ProefBox boxes in forms.json "proefbox" "boxes": every field present, a positive price,
+    grams and variety count, unique slugs, and no box that holds more varieties than are on offer."""
+    form = data.forms.forms.get("proefbox")
+    if not form or "boxes" not in form:
+        return []
+    problems, slugs = [], set()
+    offered = len(on_offer(data.varieties))
+    for box in form.boxes.get("items", []):
+        missing = [k for k in BOX_KEYS if k not in box]
+        if missing:
+            problems.append(f"forms.json: ProefBox {box.get('slug', '?')} misses {', '.join(missing)} (v2 AD28)")
+            continue
+        if not PAGE_PATH.match(f"/{box.slug}/") or box.slug in slugs:
+            problems.append(f"forms.json: ProefBox slug {box.slug!r} is not a unique lowercase slug")
+        slugs.add(box.slug)
+        for k in ("price_excl_vat", "grams", "varieties"):
+            if not isinstance(box[k], (int, float)) or isinstance(box[k], bool) or box[k] <= 0:
+                problems.append(f"forms.json: ProefBox {box.slug} {k} must be a positive number")
+        if isinstance(box.varieties, int) and box.varieties > offered:
+            problems.append(f"forms.json: ProefBox {box.slug} holds {box.varieties} varieties, only {offered} on offer (v2 R13)")
+    if not slugs:
+        problems.append("forms.json: the ProefBox needs at least one box (v2 R13)")
+    return problems
 
 
 def validate_nav(nav):
@@ -151,6 +182,35 @@ def resolve_nav(nav, varieties, towns):
 def in_range(varieties):
     """Varieties currently sold, in navigation order (R13, R17)."""
     return sorted((v for v in varieties if v.in_range), key=lambda v: v.nav_order)
+
+
+def on_offer(varieties):
+    """The varieties a visitor can pick for a ProefBox (v2 R13, AC10), in navigation order. The one place that
+    decides it: v2 S7 switches it to the catalogue status ('beschikbaar' or 'beperkt'); until then the varieties
+    in range."""
+    return in_range(varieties)
+
+
+def euro(amount):
+    """'€ 15' or '€ 15,50' (Belgian notation)."""
+    text = f"{amount:.2f}".replace(".", ",")
+    return "€ " + (text[:-3] if text.endswith(",00") else text)
+
+
+def proefbox_boxes(form, varieties):
+    """v2 R13, AD28: the ProefBox boxes of forms.json, with their display strings built from the data (prices are
+    typed only in forms.json): price ('€ 15'), price_line ('€ 15 excl. btw · richtprijs'), size ('400 g · 2
+    soorten') and value (the mail line: 'Mini Discovery (400 g, 2 soorten), € 15 excl. btw · richtprijs')."""
+    cfg = form.boxes
+    out = []
+    for box in cfg["items"]:
+        price = euro(box.price_excl_vat)
+        price_line = f"{price} {cfg.price_note}"
+        sort = cfg.variety_one if box.varieties == 1 else cfg.variety_many
+        size = f"{box.grams} g · {box.varieties} {sort}"
+        out.append(AttrDict({**box, "price": price, "price_line": price_line, "size": size,
+                             "value": f"{box.name} ({box.grams} g, {box.varieties} {sort}), {price_line}"}))
+    return out
 
 
 # ---------- helpers ----------
@@ -400,6 +460,8 @@ def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, stat
         "varieties": varieties, "base": base, "nav": resolve_nav(data.nav, varieties, data.towns.towns),
         **seo_helpers(data, helpers["abs_url"], static),
         **home_helpers(varieties, data.towns),
+        "offer_varieties": on_offer(data.varieties),
+        "proefbox_boxes": proefbox_boxes(data.forms.forms.proefbox, data.varieties),
     })
     rendered = []
     for name, target, page_path in routes(templates):

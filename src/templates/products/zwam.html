@@ -11,7 +11,7 @@
    Colour (R15): the variety colour reaches only the hero plate's edge, the stat pips and the other varieties' own
    cards; witte takes its darker stand-ins (witte-edge, pip-witte) as on the flip card. No price, ever (R3). #}
 {% block title %}{{ variety.name }}: {{ ", ".join(w.lower() for w in variety.taste_words) }} · {{ site.name }}{% endblock %}
-{% block description %}{{ variety.name }} ({{ variety.latin }}), vers van {{ site.name }} uit {{ site.municipality }}. {{ variety.page.hero_title }} Bestel voor thuis of vraag een gratis ProefBox aan.{% endblock %}
+{% block description %}{{ variety.name }} ({{ variety.latin }}), vers van {{ site.name }} uit {{ site.municipality }}. {{ variety.page.hero_title }} Bestel voor thuis of vraag als horecazaak een ProefBox aan.{% endblock %}
 {% block head %}
 {{{ og_image(variety.photo) }}}
 {{{ jsonld_product(variety) }}}
@@ -22,7 +22,7 @@
 {% set order_path = '/contact/?reden=bestelling-thuis&soort=' + variety.slug + '#formulier' %}
 {% set proefbox_path = '/proefbox/?soort=' + variety.key + '#formulier' %}
 {% set order_label = 'Bestel ' + p.plural %}
-{% set proefbox_label = 'Vraag je gratis ProefBox aan' %}
+{% set proefbox_label = 'Vraag je ProefBox aan' %}
 {% set audiences = dict((a.key, a) for a in data.audiences) %}
 <div class="zw zw--{{ variety.key }}" data-template="product" data-product="{{ variety.key }}" style="--accent:var({{ variety.accent }});--accent-tint:var({{ variety.tint }})">
 
@@ -43,7 +43,7 @@
         <a class="btn-primary" href="{{ url(order_path) }}">{{ order_label }}</a>
         <a class="btn-second" href="{{ url(proefbox_path) }}">{{ proefbox_label }}</a>
       </div>
-      <p class="zw-action-note">De ProefBox is gratis, voor professionele klanten in onze leveringsregio. Kook je thuis, dan haal je je bestelling af.</p>
+      <p class="zw-action-note">De ProefBox is er voor horeca in onze leveringsregio. Kook je thuis, dan haal je je bestelling af.</p>
     </div>
     <figure class="zw-plate">
       {{ picture(variety.photo, sizes="(min-width: 1440px) 520px, (min-width: 900px) 36vw, min(92vw, 30rem)", loading="eager") }}

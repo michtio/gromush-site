@@ -13,7 +13,7 @@
     <div class="zw-head-side">
       <p class="lede">Bijzondere oesterzwammen, elk met hun eigen kleur, textuur en karakter. Ambachtelijk en vers, rechtstreeks van {{ site.name }} in {{ site.municipality }}, met aandacht voor kwaliteit, versheid en smaak.</p>
       <div class="zw-actions">
-{% include "partials/button.html" with {"label": "Vraag je gratis ProefBox aan", "path": "/proefbox/#formulier"} %}
+{% include "partials/button.html" with {"label": "Vraag je ProefBox aan", "path": "/proefbox/#formulier"} %}
 {% include "partials/button.html" with {"label": "Kook je thuis? Vraag een bestelling aan", "path": "/contact/?reden=bestelling-thuis#formulier", "kind": "second"} %}
       </div>
     </div>
@@ -95,7 +95,7 @@
   </div>
 </section>
 
-{% include "partials/closing_banner.html" with {"id": "zwammen-slot", "title": "Welke zwam past op jouw menukaart?", "text": "Vraag een ProefBox aan en ontdek zelf de kwaliteit en smaak van " + site.name + ".", "action": {"label": "Vraag je gratis ProefBox aan", "path": "/proefbox/#formulier"}} %}
+{% include "partials/closing_banner.html" with {"id": "zwammen-slot", "title": "Welke zwam past op jouw menukaart?", "text": "Vraag een ProefBox aan en ontdek zelf de kwaliteit en smaak van " + site.name + ".", "action": {"label": "Vraag je ProefBox aan", "path": "/proefbox/#formulier"}} %}
 {% endblock %}
 {% block scripts %}
 <script src="{{ url('/js/cards.js') }}" defer></script>

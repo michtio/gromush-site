@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gratis ProefBox aanvragen · GroMush</title>
-<meta name="description" content="Vraag jouw gratis GroMush-ProefBox aan: verse oesterzwammen om te proeven, voor professionele klanten in onze leveringsregio.">
+<title>ProefBox voor horeca · GroMush</title>
+<meta name="description" content="Proef eerst, bestel daarna: een ProefBox met 2 of 4 soorten verse oesterzwammen van GroMush, voor horeca in onze leveringsregio.">
 <link rel="canonical" href="https://michtio.github.io/gromush-site/proefbox/">
 <meta name="theme-color" content="#ece2c8">
 <link rel="icon" href="data:,">
@@ -31,8 +31,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GroMush">
 <meta property="og:locale" content="nl_BE">
-<meta property="og:title" content="Gratis ProefBox aanvragen · GroMush">
-<meta property="og:description" content="Vraag jouw gratis GroMush-ProefBox aan: verse oesterzwammen om te proeven, voor professionele klanten in onze leveringsregio.">
+<meta property="og:title" content="ProefBox voor horeca · GroMush">
+<meta property="og:description" content="Proef eerst, bestel daarna: een ProefBox met 2 of 4 soorten verse oesterzwammen van GroMush, voor horeca in onze leveringsregio.">
 <meta property="og:url" content="https://michtio.github.io/gromush-site/proefbox/">
 <meta property="og:image" content="https://michtio.github.io/gromush-site/img/r/dish-geroosterd-800.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -102,7 +102,7 @@
           </button>
           <ul class="sub" id="sub-4">
             <li><a href="/gromush-site/contact/?reden=bestelling-thuis#formulier">Bestelling aanvragen</a></li>
-            <li><a href="/gromush-site/proefbox/" aria-current="page">Gratis ProefBox</a></li>
+            <li><a href="/gromush-site/proefbox/" aria-current="page">ProefBox</a></li>
           </ul>
         </li>
         <li class="nav-item has-sub">
@@ -134,15 +134,28 @@
         <li class="nav-item"><a class="nav-link" href="/gromush-site/contact/">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn-cta" href="/gromush-site/proefbox/" aria-current="page">Gratis ProefBox</a>
+    <a class="btn-cta" href="/gromush-site/proefbox/" aria-current="page">ProefBox</a>
   </div>
 </header>
 <main id="inhoud">
 <section class="section pb-head" aria-labelledby="proefbox-title">
   <div class="wrap">
-    <p class="overline">Gratis ProefBox</p>
-    <h1 id="proefbox-title">Vraag jouw gratis GroMush-ProefBox aan.</h1>
-    <p class="lede">Maak kennis met onze verschillende soorten verse oesterzwammen en ontdek welke variëteiten aansluiten bij jouw keuken.</p>
+    <p class="overline">ProefBox voor horeca</p>
+    <h1 id="proefbox-title">Proef eerst, bestel daarna.</h1>
+    <p class="lede">Leer onze oesterzwammen kennen in je eigen keuken. Kies een box, kies je soorten en ontdek welke bij jouw gerechten passen.</p>
+<ul class="pb-boxes">
+  <li class="pb-box">
+    <h2 class="pb-box-name">Mini Discovery</h2>
+    <p class="pb-box-size">400 g · 2 soorten</p>
+    <p class="pb-box-price">€ 15 excl. btw · richtprijs</p>
+  </li>
+  <li class="pb-box">
+    <h2 class="pb-box-name">Chef Discovery</h2>
+    <p class="pb-box-size">750 g · 4 soorten</p>
+    <p class="pb-box-price">€ 25 excl. btw · richtprijs</p>
+  </li>
+</ul>
+    <p class="pb-settle">De prijs van je ProefBox trekken we af van je eerstvolgende bestelling binnen de maand. Bestel je in de volgende maand niet, dan factureren we de ProefBox zonder korting.</p>
   </div>
 </section>
 <section class="section grid-paper pb-form" id="formulier" aria-labelledby="formulier-title">
@@ -151,7 +164,7 @@
     <div class="proefbox-grid">
       <div class="pb-form-col">
         <h2 class="sr-only" id="formulier-title">Je aanvraag</h2>
-<form class="req-form" id="form-proefbox" data-form="proefbox" data-recipient="info@gromush.be" data-subject="ProefBox-aanvraag" data-empty="niet ingevuld" data-truncated="[Bericht ingekort: te lang voor één mail.]" action="mailto:info@gromush.be?subject=ProefBox-aanvraag" method="post" enctype="text/plain">
+<form class="req-form" id="form-proefbox" data-form="proefbox" data-recipient="info@gromush.be" data-subject="ProefBox-aanvraag" data-note-label="Verrekening" data-note="De prijs van je ProefBox trekken we af van je eerstvolgende bestelling binnen de maand. Bestel je in de volgende maand niet, dan factureren we de ProefBox zonder korting." data-empty="niet ingevuld" data-truncated="[Bericht ingekort: te lang voor één mail.]" action="mailto:info@gromush.be?subject=ProefBox-aanvraag" method="post" enctype="text/plain">
   <div class="fields">
     <div class="field" data-field="naam" data-label="Naam">
       <label for="f-naam">Naam <span aria-hidden="true">*</span></label>
@@ -168,9 +181,10 @@
       <select id="f-type" name="type" required data-error="Kies je type zaak." data-prefill="type">
         <option value="">Kies een type</option>
         <option value="Restaurant / chef">Restaurant / chef</option>
-        <option value="Grootkeuken">Grootkeuken</option>
-        <option value="Speciaalzaak">Speciaalzaak</option>
-        <option value="Andere">Andere</option>
+        <option value="Bistro / brasserie">Bistro / brasserie</option>
+        <option value="Hotel">Hotel</option>
+        <option value="Catering">Catering</option>
+        <option value="Andere horeca">Andere horeca</option>
       </select>
       <p class="err" id="err-type"></p>
     </div>
@@ -197,83 +211,52 @@
       <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" data-error="Vul een geldig telefoonnummer in, of laat dit veld leeg.">
       <p class="err" id="err-tel"></p>
     </div>
-    <fieldset class="soorten builder field-wide" id="f-box" tabindex="-1" data-field="box" data-builder data-label="ProefBox" data-total-label="Totaal" data-step="100" data-max="500" data-min="100" data-unit="g" data-total="Samen: {total} van {max} g" data-refuse="Dat past niet: je ProefBox weegt maximaal {max} g. Met {grams} g {soort} erbij kom je op {sum} g. Neem eerst minder van een andere soort." data-error="Kies minstens 100 g van een soort." data-prefill="soort" aria-describedby="rule-box">
-      <legend>Stel je ProefBox samen</legend>
-      <p class="builder-rule" id="rule-box">Kies per soort hoeveel je wil proeven, in stappen van 100 g. Samen weegt je ProefBox maximaal 500 g.</p>
-      <ul class="builder-list">
-        <li class="builder-row" style="--tint:var(--tint-gele)">
-          <label class="builder-name" for="g-gele"><span class="chip-letter" aria-hidden="true">A</span>Gele oesterzwam</label>
-          <select class="builder-select" id="g-gele" name="Gele oesterzwam" data-variety="Gele oesterzwam" data-key="gele" data-slug="gele-oesterzwam">
-            <option value="0 g">0 g</option>
-            <option value="100 g">100 g</option>
-            <option value="200 g">200 g</option>
-            <option value="300 g">300 g</option>
-            <option value="400 g">400 g</option>
-            <option value="500 g">500 g</option>
-          </select>
-        </li>
-        <li class="builder-row" style="--tint:var(--tint-roze)">
-          <label class="builder-name" for="g-roze"><span class="chip-letter" aria-hidden="true">B</span>Roze oesterzwam</label>
-          <select class="builder-select" id="g-roze" name="Roze oesterzwam" data-variety="Roze oesterzwam" data-key="roze" data-slug="roze-oesterzwam">
-            <option value="0 g">0 g</option>
-            <option value="100 g">100 g</option>
-            <option value="200 g">200 g</option>
-            <option value="300 g">300 g</option>
-            <option value="400 g">400 g</option>
-            <option value="500 g">500 g</option>
-          </select>
-        </li>
-        <li class="builder-row" style="--tint:var(--tint-witte)">
-          <label class="builder-name" for="g-witte"><span class="chip-letter" aria-hidden="true">C</span>Witte oesterzwam</label>
-          <select class="builder-select" id="g-witte" name="Witte oesterzwam" data-variety="Witte oesterzwam" data-key="witte" data-slug="witte-oesterzwam">
-            <option value="0 g">0 g</option>
-            <option value="100 g">100 g</option>
-            <option value="200 g">200 g</option>
-            <option value="300 g">300 g</option>
-            <option value="400 g">400 g</option>
-            <option value="500 g">500 g</option>
-          </select>
-        </li>
-        <li class="builder-row" style="--tint:var(--tint-blauwe)">
-          <label class="builder-name" for="g-blauwe"><span class="chip-letter" aria-hidden="true">D</span>Blauwe oesterzwam</label>
-          <select class="builder-select" id="g-blauwe" name="Blauwe oesterzwam" data-variety="Blauwe oesterzwam" data-key="blauwe" data-slug="blauwe-oesterzwam">
-            <option value="0 g">0 g</option>
-            <option value="100 g">100 g</option>
-            <option value="200 g">200 g</option>
-            <option value="300 g">300 g</option>
-            <option value="400 g">400 g</option>
-            <option value="500 g">500 g</option>
-          </select>
-        </li>
-        <li class="builder-row" style="--tint:var(--tint-grijze)">
-          <label class="builder-name" for="g-grijze"><span class="chip-letter" aria-hidden="true">E</span>Grijze oesterzwam</label>
-          <select class="builder-select" id="g-grijze" name="Grijze oesterzwam" data-variety="Grijze oesterzwam" data-key="grijze" data-slug="grijze-oesterzwam">
-            <option value="0 g">0 g</option>
-            <option value="100 g">100 g</option>
-            <option value="200 g">200 g</option>
-            <option value="300 g">300 g</option>
-            <option value="400 g">400 g</option>
-            <option value="500 g">500 g</option>
-          </select>
-        </li>
-        <li class="builder-row" style="--tint:var(--tint-italiaanse)">
-          <label class="builder-name" for="g-italiaanse"><span class="chip-letter" aria-hidden="true">F</span>Italiaanse oesterzwam</label>
-          <select class="builder-select" id="g-italiaanse" name="Italiaanse oesterzwam" data-variety="Italiaanse oesterzwam" data-key="italiaanse" data-slug="italiaanse-oesterzwam">
-            <option value="0 g">0 g</option>
-            <option value="100 g">100 g</option>
-            <option value="200 g">200 g</option>
-            <option value="300 g">300 g</option>
-            <option value="400 g">400 g</option>
-            <option value="500 g">500 g</option>
-          </select>
-        </li>
-      </ul>
-      <div class="builder-total" data-builder-total hidden>
-        <p class="builder-sum" aria-live="polite" aria-atomic="true" data-builder-sum></p>
-        <span class="builder-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+    <fieldset class="soorten boxes field-wide" id="f-box" tabindex="-1" data-field="box" data-label="ProefBox" data-boxes data-prefill="box" data-error="Kies je ProefBox: de Mini Discovery of de Chef Discovery.">
+      <legend>Kies je ProefBox <span aria-hidden="true">*</span></legend>
+      <div class="box-options">
+        <label class="box-option" for="box-mini-discovery">
+          <input type="radio" name="box" value="Mini Discovery (400 g, 2 soorten), € 15 excl. btw · richtprijs" id="box-mini-discovery" data-slug="mini-discovery" data-name="Mini Discovery" data-count="2" required>
+          <span class="box-face"><span class="box-name">Mini Discovery</span><span class="box-size">400 g · 2 soorten</span><span class="box-price">€ 15 excl. btw · richtprijs</span></span>
+        </label>
+        <label class="box-option" for="box-chef-discovery">
+          <input type="radio" name="box" value="Chef Discovery (750 g, 4 soorten), € 25 excl. btw · richtprijs" id="box-chef-discovery" data-slug="chef-discovery" data-name="Chef Discovery" data-count="4" required>
+          <span class="box-face"><span class="box-name">Chef Discovery</span><span class="box-size">750 g · 4 soorten</span><span class="box-price">€ 25 excl. btw · richtprijs</span></span>
+        </label>
       </div>
-      <p class="builder-msg" aria-live="polite" data-builder-msg></p>
       <p class="err" id="err-box"></p>
+    </fieldset>
+    <fieldset class="soorten box-pick field-wide" id="f-soorten" tabindex="-1" data-field="soorten" data-label="Soorten" data-box-varieties data-prefill="soort" data-status="{chosen} van {n} soorten gekozen voor de {box}." data-status-none="Kies eerst je box, dan je soorten." data-refuse="De {box} bevat {n} soorten. Vink eerst een andere soort uit als je deze wil." data-too-few="De {box} bevat {n} soorten. Kies er nog {missing}." data-too-many="De {box} bevat {n} soorten. Vink er {extra} uit." aria-describedby="rule-soorten">
+      <legend>Kies je soorten</legend>
+      <p class="box-rule" id="rule-soorten">Kies precies zoveel soorten als je box bevat: 2 bij de Mini Discovery en 4 bij de Chef Discovery.</p>
+      <div class="chips">
+<label class="chip" style="--tint:var(--tint-gele)">
+  <input type="checkbox" name="soorten" value="Gele oesterzwam" data-key="gele" data-slug="gele-oesterzwam" id="chk-gele">
+  <span class="chip-face"><span class="chip-letter" aria-hidden="true">A</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Gele oesterzwam</span>
+</label>
+<label class="chip" style="--tint:var(--tint-roze)">
+  <input type="checkbox" name="soorten" value="Roze oesterzwam" data-key="roze" data-slug="roze-oesterzwam" id="chk-roze">
+  <span class="chip-face"><span class="chip-letter" aria-hidden="true">B</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Roze oesterzwam</span>
+</label>
+<label class="chip" style="--tint:var(--tint-witte)">
+  <input type="checkbox" name="soorten" value="Witte oesterzwam" data-key="witte" data-slug="witte-oesterzwam" id="chk-witte">
+  <span class="chip-face"><span class="chip-letter" aria-hidden="true">C</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Witte oesterzwam</span>
+</label>
+<label class="chip" style="--tint:var(--tint-blauwe)">
+  <input type="checkbox" name="soorten" value="Blauwe oesterzwam" data-key="blauwe" data-slug="blauwe-oesterzwam" id="chk-blauwe">
+  <span class="chip-face"><span class="chip-letter" aria-hidden="true">D</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Blauwe oesterzwam</span>
+</label>
+<label class="chip" style="--tint:var(--tint-grijze)">
+  <input type="checkbox" name="soorten" value="Grijze oesterzwam" data-key="grijze" data-slug="grijze-oesterzwam" id="chk-grijze">
+  <span class="chip-face"><span class="chip-letter" aria-hidden="true">E</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Grijze oesterzwam</span>
+</label>
+<label class="chip" style="--tint:var(--tint-italiaanse)">
+  <input type="checkbox" name="soorten" value="Italiaanse oesterzwam" data-key="italiaanse" data-slug="italiaanse-oesterzwam" id="chk-italiaanse">
+  <span class="chip-face"><span class="chip-letter" aria-hidden="true">F</span><span class="chip-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-tick"/></svg></span>Italiaanse oesterzwam</span>
+</label>
+      </div>
+      <p class="box-status" aria-live="polite" aria-atomic="true" data-box-status hidden></p>
+      <p class="box-msg" aria-live="polite" data-box-msg></p>
+      <p class="err" id="err-soorten"></p>
     </fieldset>
     <div class="field field-wide" data-field="bericht" data-label="Bericht">
       <label for="f-bericht">Bericht (optioneel)</label>
@@ -301,10 +284,10 @@
       <aside class="pb-aside" aria-label="Over de ProefBox">
         <div class="pb-who">
           <h2>Voor wie?</h2>
-          <p>Beschikbaar voor professionele klanten in onze leveringsregio: Knokke-Heist, Damme, Sluis, Brugge en Blankenberge.</p>
+          <p>Voor horeca in onze leveringsregio: Knokke-Heist, Damme, Sluis, Brugge en Blankenberge.</p>
           <ul class="pb-benefits">
             <li><strong>Lokaal gekweekt</strong> Knokke-Heist</li>
-            <li><strong>Verschillende soorten</strong> Ontdek onze kleuren en smaken</li>
+            <li><strong>Jouw soorten</strong> Jij kiest welke je proeft</li>
             <li><strong>Rechtstreeks geleverd</strong> Van kweker naar keuken</li>
           </ul>
           <p class="hand pb-sign">Eerst proeven. Dan samen groeien.</p>

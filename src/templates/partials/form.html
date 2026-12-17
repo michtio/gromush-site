@@ -14,11 +14,13 @@
    and "group_start" / "group_end" entries that wrap the fields between them in a fieldset with a legend (optional
    intro, section = a data-section marker, progress = "{n} van {total} beantwoord": js/forms.js counts the answered
    fields of the group, hidden without JS).
-   v2 S6 additions: "builder" (R13): one select per in-range variety, 0 to max in steps of step (value "<n> <unit>",
-   name = the variety name, so the no-JS mail reads "Gele oesterzwam=100 g"), the intro states the maximum; with JS a
-   running total, a polite refusal past max and a minimum total (js/forms.js). "flag" / "flag_not" on a field: render it
-   only when that flags.json flag is true / false; "with_flag" on the form: subject, subject_field and submit overrides
-   while that flag is true (R15: adopt_logs). #}
+   v2 S6 additions: "flag" / "flag_not" on a field: render it only when that flags.json flag is true / false;
+   "with_flag" on the form: subject, subject_field and submit overrides while that flag is true
+   (R15: adopt_logs).
+   v2 S17 (R13, AD28): "box_choice" is a fieldset of one required radio per ProefBox (proefbox_boxes, from forms.json
+   "boxes": name, size and price "excl. btw · richtprijs"; the value is the mail line); "box_varieties" is a fieldset
+   of one checkbox per variety on offer (offer_varieties) with the rule as intro; js/forms.js keeps the choice at
+   exactly the box's count. A form with "settlement" adds it to the mail under settlement_label (JS only). #}
 {% set form = data.forms.forms[key] %}
 {% set over = ([o for fl, o in form.get("with_flag", {}).items() if flags.get(fl)] + [{}])[0] %}
 {% set subject = over.get("subject", form.subject) %}
@@ -27,7 +29,7 @@
 {% set fields = [f for f in form.fields if (not f.get("flag") or flags.get(f.flag)) and not (f.get("flag_not") and flags.get(f.flag_not))] %}
 {% set ui = data.forms.ui %}
 {% set modes = form.get("modes", {}) %}
-<form class="req-form" id="form-{{ key }}" data-form="{{ key }}" data-recipient="{{ site.form_recipient }}" data-subject="{{ subject }}"{% if subject_field %} data-subject-field="{{ subject_field }}"{% endif %}{% if modes %} data-mode-field="{{ form.mode_field }}"{% for m, cfg in modes.items() %} data-mode-{{ m }}-announce="{{ cfg.announce }}" data-mode-{{ m }}-mail-label="{{ cfg.mail_label }}" data-mode-{{ m }}-mail="{{ cfg.mail_note }}"{% endfor %}{% endif %} data-empty="{{ ui.empty_value }}" data-truncated="{{ ui.truncated_mail }}" action="{{ mailto(subject) }}" method="post" enctype="text/plain">
+<form class="req-form" id="form-{{ key }}" data-form="{{ key }}" data-recipient="{{ site.form_recipient }}" data-subject="{{ subject }}"{% if subject_field %} data-subject-field="{{ subject_field }}"{% endif %}{% if form.get("settlement") %} data-note-label="{{ form.settlement_label }}" data-note="{{ form.settlement }}"{% endif %}{% if modes %} data-mode-field="{{ form.mode_field }}"{% for m, cfg in modes.items() %} data-mode-{{ m }}-announce="{{ cfg.announce }}" data-mode-{{ m }}-mail-label="{{ cfg.mail_label }}" data-mode-{{ m }}-mail="{{ cfg.mail_note }}"{% endfor %}{% endif %} data-empty="{{ ui.empty_value }}" data-truncated="{{ ui.truncated_mail }}" action="{{ mailto(subject) }}" method="post" enctype="text/plain">
 {% if modes %}
   <p class="sr-only" role="status" aria-live="polite" data-mode-live></p>
 {% endif %}
@@ -73,27 +75,31 @@
 {% endfor %}
       </ul>
     </div>
-{% elif f.type == "builder" %}
-    <fieldset class="soorten builder field-wide" id="f-{{ f.name }}" tabindex="-1" data-field="{{ f.name }}" data-builder data-label="{{ mail_label }}" data-total-label="{{ f.total_mail_label }}" data-step="{{ f.step }}" data-max="{{ f.max }}" data-min="{{ f.min_total }}" data-unit="{{ f.unit }}" data-total="{{ f.total }}" data-refuse="{{ f.refuse }}" data-error="{{ f.error }}" data-prefill="soort" aria-describedby="rule-{{ f.name }}">
-      <legend>{{ f.label }}</legend>
-      <p class="builder-rule" id="rule-{{ f.name }}">{{ f.intro }}</p>
-      <ul class="builder-list">
-{% for v in varieties %}
-        <li class="builder-row" style="--tint:var({{ v.tint }})">
-          <label class="builder-name" for="g-{{ v.key }}"><span class="chip-letter" aria-hidden="true">{{ "ABCDEFGHIJ"[loop.index0] }}</span>{{ v.name }}</label>
-          <select class="builder-select" id="g-{{ v.key }}" name="{{ v.name }}" data-variety="{{ v.name }}" data-key="{{ v.key }}" data-slug="{{ v.slug }}">
-{% for g in range(0, f.max + f.step, f.step) %}
-            <option value="{{ g }} {{ f.unit }}">{{ g }} {{ f.unit }}</option>
+{% elif f.type == "box_choice" %}
+    <fieldset class="soorten boxes field-wide" id="f-{{ f.name }}" tabindex="-1" data-field="{{ f.name }}" data-label="{{ mail_label }}" data-boxes data-prefill="{{ f.name }}" data-error="{{ f.error }}">
+      <legend>{{ f.label }} <span aria-hidden="true">{{ ui.required_mark }}</span></legend>
+      <div class="box-options">
+{% for b in proefbox_boxes %}
+        <label class="box-option" for="box-{{ b.slug }}">
+          <input type="radio" name="{{ f.name }}" value="{{ b.value }}" id="box-{{ b.slug }}" data-slug="{{ b.slug }}" data-name="{{ b.name }}" data-count="{{ b.varieties }}" required>
+          <span class="box-face"><span class="box-name">{{ b.name }}</span><span class="box-size">{{ b.size }}</span><span class="box-price">{{ b.price_line }}</span></span>
+        </label>
 {% endfor %}
-          </select>
-        </li>
-{% endfor %}
-      </ul>
-      <div class="builder-total" data-builder-total hidden>
-        <p class="builder-sum" aria-live="polite" aria-atomic="true" data-builder-sum></p>
-        <span class="builder-meter" aria-hidden="true">{% for g in range(0, f.max, f.step) %}<span></span>{% endfor %}</span>
       </div>
-      <p class="builder-msg" aria-live="polite" data-builder-msg></p>
+      <p class="err" id="err-{{ f.name }}"></p>
+    </fieldset>
+{% elif f.type == "box_varieties" %}
+{% set rule = f.intro.replace("{list}", f.intro_and.join([f.intro_item.replace("{n}", str(b.varieties)).replace("{box}", b.name) for b in proefbox_boxes])) %}
+    <fieldset class="soorten box-pick field-wide" id="f-{{ f.name }}" tabindex="-1" data-field="{{ f.name }}" data-label="{{ mail_label }}" data-box-varieties data-prefill="soort" data-status="{{ f.status }}" data-status-none="{{ f.status_none }}" data-refuse="{{ f.refuse }}" data-too-few="{{ f.too_few }}" data-too-many="{{ f.too_many }}" aria-describedby="rule-{{ f.name }}">
+      <legend>{{ f.label }}</legend>
+      <p class="box-rule" id="rule-{{ f.name }}">{{ rule }}</p>
+      <div class="chips">
+{% for v in offer_varieties %}
+{% include "partials/variety_chip.html" with {"variety": v, "letter": "ABCDEFGHIJ"[loop.index0], "name": f.name, "id_prefix": "chk"} %}
+{% endfor %}
+      </div>
+      <p class="box-status" aria-live="polite" aria-atomic="true" data-box-status hidden></p>
+      <p class="box-msg" aria-live="polite" data-box-msg></p>
       <p class="err" id="err-{{ f.name }}"></p>
     </fieldset>
 {% elif f.type == "checkboxes" %}
