@@ -1,7 +1,7 @@
 {% extends "layouts/base.html" %}
 {# /in-de-keuken/ (v2 S3: moved from /inspiratie/, which forwards here until S14 builds the Inspiratie hub; v1 S18, template G; PRD R2a, R5, R26, R27, R37, R38, R40; plan AD14, AD18).
    Copy: Anthony's Inspiratie brief (content-inventory 2.25), lightly edited: no fixed recipe count ("zes" dropped,
-   R27); the brief's "Gratis ChefBox" promo is the ProefBox here (R5: ChefBox only names the paid order); the
+   R27); the brief's "ChefBox" promo is the ProefBox here (R5: ChefBox only names the paid order); the
    bereidingsformule shows once, as the process line, and the dark tip block carries the four tips.
    Consumer page (R2a): cooking language only, no health or nutrition claim.
    Recipes: recipes.json, however many there are (R27), each a card plus a full <article> (partials/recipe.html).
@@ -129,7 +129,7 @@
   </div>
 </section>
 
-{% include "partials/closing_banner.html" with {"id": "in-proefbox", "title": "Ontvang een gratis " + site.name + "-ProefBox.", "text": "Wil je ontdekken wat je allemaal met onze oesterzwammen kunt doen? Vraag een gratis ProefBox aan en ontdek zelf hun smaak, textuur en culinaire mogelijkheden. Voor professionele klanten in onze leveringsregio.", "action": {"label": "Vraag jouw gratis ProefBox aan", "path": "/proefbox/#formulier"}, "link": {"label": "Kook je thuis? Vraag een bestelling aan", "path": "/contact/?reden=bestelling-thuis#formulier"}} %}
+{% include "partials/closing_banner.html" with {"id": "in-proefbox", "title": "Proef " + site.name + " in jouw keuken.", "text": "Wil je ontdekken wat je allemaal met onze oesterzwammen kunt doen? Vraag een ProefBox aan en ontdek zelf hun smaak, textuur en culinaire mogelijkheden. Voor horeca in onze leveringsregio.", "action": {"label": "Vraag je ProefBox aan", "path": "/proefbox/#formulier"}, "link": {"label": "Kook je thuis? Vraag een bestelling aan", "path": "/contact/?reden=bestelling-thuis#formulier"}} %}
 {% endblock %}
 {% block scripts %}
 <script src="{{ url('/js/recipes.js') }}" defer></script>

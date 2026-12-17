@@ -1,6 +1,7 @@
 {% extends "layouts/text.html" %}
 {# Terms of use (S7, PRD R3, R31, Q22): drafted placeholder. States only what the content supports: no prices,
-   no online sales, requests answered personally, the ProefBox free for professionals in the delivery region. #}
+   no online sales, requests answered personally, the ProefBox for horeca in the delivery region
+   (v2 S17, R13: a paid box; its price and settlement are on /proefbox/). #}
 {% block title %}Voorwaarden · {{ site.name }}{% endblock %}
 {% block description %}De voorwaarden voor het gebruik van de site van {{ site.name }}: geen online verkoop, aanvragen zijn vrijblijvend en worden persoonlijk beantwoord.{% endblock %}
 {% block heading %}Voorwaarden{% endblock %}
@@ -10,11 +11,11 @@
 <p>Deze site is van {{ site.name }}, de kwekerij van Anthony Watteeuw in {{ site.locality }} ({{ site.municipality }}). Ondernemingsnummer: <span class="placeholder">[ondernemingsnummer]</span>.</p>
 
 <h2>Geen online verkoop</h2>
-<p>Op deze site kun je niets kopen of betalen. Er staan geen prijzen op. Via de formulieren stuur je ons een aanvraag of een vraag; dat is vrijblijvend en verplicht je tot niets.</p>
+<p>Op deze site kun je niets kopen of betalen. Via de formulieren stuur je ons een aanvraag of een vraag; dat is vrijblijvend en verplicht je tot niets.</p>
 <p>We beantwoorden elke aanvraag persoonlijk. Wat we leveren, wanneer en tegen welke voorwaarden, spreken we dan samen af. Wat er te krijgen is, hangt af van de oogst.</p>
 
 <h2>De ProefBox</h2>
-<p>De ProefBox is gratis en bedoeld voor professionele klanten in onze leveringsregio: {{ ", ".join(t.name for t in sorted(data.towns.towns, key=lambda t: t.nav_order)) }}. We nemen na je aanvraag contact met je op om de levering af te spreken.</p>
+<p>De ProefBox is bedoeld voor horeca in onze leveringsregio: {{ ", ".join(t.name for t in sorted(data.towns.towns, key=lambda t: t.nav_order)) }}. De ProefBox is betalend. De prijs en hoe we die verrekenen met je eerstvolgende bestelling, lees je op de <a href="{{ url('/proefbox/') }}">ProefBox-pagina</a>. We nemen na je aanvraag contact met je op om de levering af te spreken.</p>
 
 <h2>Inhoud en beelden</h2>
 <p>De teksten en foto's op deze site zijn van {{ site.name }}. Wil je iets overnemen, vraag het ons dan eerst via <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>

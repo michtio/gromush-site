@@ -50,9 +50,9 @@
       "id": "R3-price",
       "req": "R3",
       "ac": "AC4",
-      "except_paths": ["/kwekerij/adopteer/"],
+      "except_paths": ["/kwekerij/adopteer/", "/proefbox/"],
       "pattern": "€|(?<![\\w])(?:eur|euro|euros)(?![\\w])|[$£]|\\d+\\s*,-|(?<![\\w])vanaf\\s+(?:€\\s*)?\\d[\\d.,]*|(?<![\\w%])-\\s?\\d+(?:[.,]\\d+)?\\s?%|(?<![\\w])korting\\w*|(?<![\\w])(?:prijs|prijzen)\\s*:?\\s*\\d|\\d+(?:[.,]\\d+)?\\s?%\\s*(?:korting|goedkoper|minder|reductie|voordeel|off)(?![\\w])|(?<![\\w])(?:actieprijs|promoprijs|introductieprijs|kortingscode|volumekorting|staffelprijs\\w*)",
-      "note": "No price at all (Q4): a currency sign or word (€, EUR, euro, $, £), a '12,-' price, 'vanaf' followed by a number (a 'vanaf' figure or volume tier), a discount percentage (-20%, 20% korting), 'korting' in any form, or 'prijs: 12'. A plain percentage that is not a discount (100% natuurlijk) is not a price; R2 catches '100% biologisch'. v2 S6 (v2 PRD R15, the accepted Q4 reversal): /kwekerij/adopteer/ shows Anthony's adoption price and volume discounts and is exempt; every other page still has no price until v2 S7 adds the catalogue prices and their own rules (R6 to R8)."
+      "note": "No price at all (Q4): a currency sign or word (€, EUR, euro, $, £), a '12,-' price, 'vanaf' followed by a number (a 'vanaf' figure or volume tier), a discount percentage (-20%, 20% korting), 'korting' in any form, or 'prijs: 12'. A plain percentage that is not a discount (100% natuurlijk) is not a price; R2 catches '100% biologisch'. v2 S6 (v2 PRD R15, the accepted Q4 reversal): /kwekerij/adopteer/ shows Anthony's adoption price and volume discounts and is exempt; every other page still has no price until v2 S7 adds the catalogue prices and their own rules (R6 to R8). v2 S17 (v2 PRD R13, R6): /proefbox/ addresses horeca only and shows the two ProefBox prices 'excl. btw · richtprijs' and Anthony's settlement rule ('zonder korting'), so it is exempt too; the homepage teaser shows no price (R6: it is read by consumers too)."
     },
     {
       "id": "R3-phone",
@@ -69,7 +69,7 @@
       "ac": "AC7",
       "pattern": "(?<![\\w/.])proef[\\s_-]*box(?![\\w.])",
       "allow": ["ProefBox"],
-      "note": "The free offer is always written 'ProefBox' (Proefbox, PROEFBOX, Proef Box are hits). Stricter reading of R5 'called ProefBox site-wide'; the /proefbox/ URL is not text."
+      "note": "The tasting box is always written 'ProefBox' (Proefbox, PROEFBOX, Proef Box are hits). Stricter reading of R5 'called ProefBox site-wide'; the /proefbox/ URL is not text."
     },
     {
       "id": "R5-chefbox-free",
@@ -89,13 +89,29 @@
       "note": "A link whose href points at the ProefBox page (/proefbox/) and whose text or aria-label says ChefBox labels the free offer as ChefBox."
     },
     {
+      "id": "R13-proefbox-free",
+      "req": "v2 R13",
+      "ac": "v2 AC10",
+      "terms": ["gratis", "kosteloos", "kostenloos", "gratuit\\w*", "free", "voor niets", "zonder kosten", "geen kosten"],
+      "near": ["proef[\\s_-]*box\\w*"],
+      "note": "v2 S17: the ProefBox is a paid box for horeca (Anthony, 17 Dec, OQ20), so no sentence on any page calls it free: a free word (gratis, kosteloos, free, voor niets, zonder kosten) in the same sentence as ProefBox (any spelling) is a hit."
+    },
+    {
+      "id": "R13-proefbox-page",
+      "req": "v2 R13",
+      "ac": "v2 AC10",
+      "paths": ["/proefbox/"],
+      "terms": ["gratis", "kosteloos", "kostenloos", "gratuit\\w*", "free", "voor niets", "zonder kosten", "geen kosten"],
+      "note": "v2 AC10: the ProefBox page contains no 'gratis' (nor another free word) anywhere, also outside a sentence that names the box."
+    },
+    {
       "id": "R21-speciaalzaken",
       "req": "R21",
       "ac": "AC21",
       "paths": ["/voor-wie/speciaalzaken/"],
       "region": "main",
       "terms": ["gratis", "proeflevering\\w*", "kosteloos", "proefbox", "proef[\\s_-]*box", "proefpakket\\w*"],
-      "note": "AC21: the Speciaalzaken page has no 'gratis' and no 'proeflevering'. Checked inside <main> only, because the site-wide header CTA 'Gratis ProefBox' (R5, R6: identical on every page) would otherwise make AC21 impossible; see the open question in the S2 report. Stricter within main: ProefBox and proefpakket also count as a free trial delivery promise."
+      "note": "AC21: the Speciaalzaken page has no 'gratis' and no 'proeflevering'. Checked inside <main> only, because the site-wide header CTA ('Gratis ProefBox' in v1, 'ProefBox' since v2 S17; R5, R6: identical on every page) would otherwise make AC21 impossible; see the open question in the S2 report. Stricter within main: ProefBox and proefpakket also count as a free trial delivery promise."
     },
     {
       "id": "R23-ours",

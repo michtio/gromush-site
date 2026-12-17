@@ -76,8 +76,8 @@
   "promo": {
     "_note": "ProefBox promo dialog (PRD R35, plan AD15). Copy from the brief 'Proefbox-pushmelding' (content-inventory 2.26) and the wireframe promo; never on the pages in never_on. image: a cut-out from images.json, shown decoratively.",
     "label": "Proef GroMush",
-    "title": "Proef GroMush. Helemaal gratis.",
-    "text": "Ontdek de smaak, textuur en kleuren van onze ambachtelijk gekweekte oesterzwammen. Vraag jouw gratis ProefBox aan en ontdek welke soorten bij jouw keuken passen.",
+    "title": "Proef eerst, bestel daarna.",
+    "text": "Heb je een horecazaak? Ontdek de smaak, textuur en kleuren van onze ambachtelijk gekweekte oesterzwammen met een ProefBox, en ontdek welke soorten bij jouw keuken passen.",
     "note": "Voor professionele klanten in onze leveringsregio.",
     "action": {
       "label": "Vraag je ProefBox aan",

@@ -1,17 +1,22 @@
 {% extends "layouts/base.html" %}
-{# /proefbox/ (S5, template I; PRD R5, R31, R33, R34). Copy: Anthony's ProefBox brief (content-inventory 2.26) and the
-   wireframe's template I. The form comes from forms.json "proefbox" through partials/form.html; flip cards and the
-   promo link here with ?soort=<key>#formulier (AD10). No photo: the box image says "ChefBox" (flagged, R5) and the mixed photo shows species outside the range. #}
-{% block title %}Gratis ProefBox aanvragen · {{ site.name }}{% endblock %}
-{% block description %}Vraag jouw gratis GroMush-ProefBox aan: verse oesterzwammen om te proeven, voor professionele klanten in onze leveringsregio.{% endblock %}
+{# /proefbox/ (S5, template I; v2 S17: PRD R13, R6; plan AD28). The ProefBox is a paid tasting box for horeca only
+   (Anthony, 17 Dec, OQ20): two boxes from forms.json "boxes" (partials/proefbox_boxes.html, prices excl. btw: this
+   page addresses horeca only, R6), his settlement rule (forms.json "settlement") and the request form from
+   forms.json "proefbox" through partials/form.html. Flip cards, pills and product pages link here with
+   ?soort=<key or slug>#formulier, town pages with ?gemeente=, ?box=<slug> picks a box (AD10). Never "gratis". #}
+{% block title %}ProefBox voor horeca · {{ site.name }}{% endblock %}
+{% block description %}Proef eerst, bestel daarna: een ProefBox met {{ " of ".join([str(b.varieties) for b in proefbox_boxes]) }} soorten verse oesterzwammen van {{ site.name }}, voor horeca in onze leveringsregio.{% endblock %}
 {% block main %}
+{% set pb = data.forms.forms.proefbox %}
 {% set towns = sorted(data.towns.towns, key=lambda t: t.nav_order) %}
 {% set town_names = [t.name for t in towns] %}
 <section class="section pb-head" aria-labelledby="proefbox-title">
   <div class="wrap">
-    <p class="overline">Gratis ProefBox</p>
-    <h1 id="proefbox-title">Vraag jouw gratis GroMush-ProefBox aan.</h1>
-    <p class="lede">Maak kennis met onze verschillende soorten verse oesterzwammen en ontdek welke variëteiten aansluiten bij jouw keuken.</p>
+    <p class="overline">ProefBox voor horeca</p>
+    <h1 id="proefbox-title">Proef eerst, bestel daarna.</h1>
+    <p class="lede">Leer onze oesterzwammen kennen in je eigen keuken. Kies een box, kies je soorten en ontdek welke bij jouw gerechten passen.</p>
+{% include "partials/proefbox_boxes.html" with {"level": 2} %}
+    <p class="pb-settle">{{ pb.settlement }}</p>
   </div>
 </section>
 <section class="section grid-paper pb-form" id="formulier" aria-labelledby="formulier-title">
@@ -26,10 +31,10 @@
       <aside class="pb-aside" aria-label="Over de ProefBox">
         <div class="pb-who">
           <h2>Voor wie?</h2>
-          <p>Beschikbaar voor professionele klanten in onze leveringsregio: {{ ", ".join(town_names[:-1]) }} en {{ town_names[-1] }}.</p>
+          <p>Voor horeca in onze leveringsregio: {{ ", ".join(town_names[:-1]) }} en {{ town_names[-1] }}.</p>
           <ul class="pb-benefits">
             <li><strong>Lokaal gekweekt</strong> {{ site.municipality }}</li>
-            <li><strong>Verschillende soorten</strong> Ontdek onze kleuren en smaken</li>
+            <li><strong>Jouw soorten</strong> Jij kiest welke je proeft</li>
             <li><strong>Rechtstreeks geleverd</strong> Van kweker naar keuken</li>
           </ul>
           <p class="hand pb-sign">Eerst proeven. Dan samen groeien.</p>

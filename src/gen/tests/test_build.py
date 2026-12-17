@@ -159,11 +159,11 @@ class FullBuild(unittest.TestCase):
         header = html.split('<header class="site-header"', 1)[1].split("</header>", 1)[0]
         top = re.findall(r'<a class="nav-link" href="[^"]*"[^>]*>([^<]+)</a>', header)
         self.assertEqual(top, ["Zwammen", "Voor wie", "Inspiratie", "Bestel", "Kwekerij", "Verkooppunten", "Contact"])
-        for label in ("Alle zwammen", "Thuis &amp; MushLove", "In de keuken", "Gratis ProefBox", "De kweker",
+        for label in ("Alle zwammen", "Thuis &amp; MushLove", "In de keuken", "ProefBox", "De kweker",
                       "Binnenkweek", "Buitenkweek", "Adopteer", "Brugge", "Italiaanse oesterzwam"):
             self.assertIn(f">{label}</a>", header)
         self.assertIn('href="/gromush-site/contact/?reden=bestelling-thuis#formulier">Bestel</a>', header)
-        self.assertIn('<a class="btn-cta" href="/gromush-site/proefbox/">Gratis ProefBox</a>', header)
+        self.assertIn('<a class="btn-cta" href="/gromush-site/proefbox/">ProefBox</a>', header)
         self.assertEqual(header.count('class="nav-item'), 7)
         self.assertEqual(header.count('class="sub-toggle"'), 6)
         self.assertIn('href="/gromush-site/zwammen/grijze-oesterzwam/"', header)
@@ -175,9 +175,11 @@ class FullBuild(unittest.TestCase):
         with self.assertRaisesRegex(b.BuildError, "8 items.*R1"):
             self.run_build()
         shutil.copy(b.DATA / "nav.json", self.data / "nav.json")
-        self.edit("nav", lambda n: n["cta"].update(label="Gratis ChefBox"))
-        with self.assertRaisesRegex(b.BuildError, "R5"):
-            self.run_build()
+        for label in ("ChefBox", "Gratis ProefBox"):  # R5; v2 R13: the box is paid, the v1 label is refused
+            shutil.copy(b.DATA / "nav.json", self.data / "nav.json")
+            self.edit("nav", lambda n: n["cta"].update(label=label))
+            with self.assertRaisesRegex(b.BuildError, "R5"):
+                self.run_build()
 
     def test_footer_r9(self):  # R9 from site.json, towns.json and nav.json
         html = self.run_build()
