@@ -24,13 +24,13 @@ Within each phase, slices that are not blocked by an open question go first. The
 - **AD21 Catalogue in `src/data/varieties.json`, extended, not a new file.** Each variety gets these fields:
   - `sales_name`, `common_name`, `latin`, `tier` (`classic`, `select` or `exclusive`)
   - `growing` (`binnen`, `buiten` or both), `price_kg_excl` (integer euro), `status` (`beschikbaar`, `beperkt` or `binnenkort`), optional `status_note` ("vanaf voorjaar 2027")
-  - `season` (per growing method), `shelf_life`, `cook_only` (bool, R16d), `image`
+  - `season` (per growing method), `shelf_life`, `image`
 
   `grown_by` is dropped: Anthony grows every variety himself (A13). `status`, `status_note` and `season` are the only fields the R23 sheet may overwrite.
 
   The v1 fields (taste scores and the like) stay where they exist. The build derives the tier ranges (R7) and consumer prices (×1.06, Belgian VAT on fresh vegetables and mushrooms; the rate gets a source line in `site.json`). A template that types a price range by hand fails a lint rule. `future_species.json` folds into this file.
 - **AD22 Pre-order list in `localStorage` under one key (`gromush.preorder.v1`), JSON list of variety slugs.** `preorder.js` owns it. Product pages and Bestel read and write it, and nothing leaves the browser except through the `mailto:`. A `storage` event keeps two open tabs in sync. Without JS the toggle buttons are not rendered and the Bestel form is a plain checkbox list.
-- **AD23 Rounds from a rule, not a list.** `site.json.order_rounds` holds the rhythm: two rounds a month (A2), for example `{"type": "semi_monthly", "close_days": [15, "last"], "close_time": "23:59", "delivery_offset_days": 7}`. The close days and offset are placeholders until OQ18. `preorder.js` computes the current close and delivery date in Europe/Brussels (`Intl.DateTimeFormat` with `timeZone`), so the countdown never needs a rebuild. The build also renders the next close date as text for no-JS.
+- **AD23 Rounds from a rule, not a list.** `site.json.order_rounds` holds the rhythm: two rounds a month (A2), for example `{"type": "semi_monthly", "close_days": [15, 30], "close_time": "23:59"}` (OQ18). A close day past the end of the month falls on its last day (February). No delivery date is computed: delivery follows the harvest. `preorder.js` computes the current close and delivery date in Europe/Brussels (`Intl.DateTimeFormat` with `timeZone`), so the countdown never needs a rebuild. The build also renders the next close date as text for no-JS.
 - **AD24 Pen strike as SVG, not text-decoration.** Each list item gets an absolutely positioned inline SVG path: a slightly wavy hand line, `stroke-dasharray` drawn by CSS transition. An `IntersectionObserver` on each question's target section (threshold ~0.5 or the section filling most of the viewport, 1 s dwell) adds `is-struck` to that question; questions without a target fall back to observing the item itself. With `prefers-reduced-motion` and the `is-struck` class set, the transition is off. The stroke colour is ink at reduced opacity, checked against the paper background so text contrast stays AA (R17).
 - **AD25 Redirects as forward pages.** The v1 `forward.html` layout already exists. Moved URLs get a forward page (`meta refresh` 0 plus `rel=canonical` to the new URL plus a visible link) and leave the sitemap.
 - **AD26 Navigation with seven items.** `validate_nav` in `src/gen/build.py` raises its limit from 6 to 7 (R1). The header must still fit at 1024 px without wrapping. If it does not, the ProefBox CTA moves into the Bestel submenu at < 1200 px. That is decided in S3 with screenshots, not guessed here.
@@ -129,17 +129,17 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 - **Deliverable:** `varieties.json` holds all 39 varieties per AD21, corrected (Latin names, duplicates, seasons) and with statuses from Anthony's badges. The build derives tier ranges and consumer prices. Lint fails on hand-typed ranges.
 - **R ids:** R4 (data), R6, R7, R16a, R16c (data)
 - **Layers:** `src/data/varieties.json`, `src/gen/build.py` (`validate`, new `price_helpers`), `tools/lint_rules.json`, `test_products.py`
-- **Blocked by:** OQ22 for the varieties it names only; the rest can be built from his 10 Dec docs. A1 and A13 are answered.
+- **Blocked by:** nothing. All answers are in (10 and 17 Dec).
 - **Verification gate:** unit tests: range equals min and max per tier (AC5); consumer price equals excl × 1.06 rounded to cents; a `vanaf:` variety has no route. The build fails on a variety missing a required field. Standard gate.
 - **Size:** M. **Builder:** Opus builder agent.
 
 ### S8: Product template v2
 
-- **Deliverable:** one product template from Anthony's 14-section structure (Select and Exclusive docs, 10 Dec), rendered for **every** variety. Orderable ones show price (incl. VAT), season, shelf life and a "Zet op mijn pre-order" toggle slot (wired in S9). `binnenkort` ones show the status label, no price, no toggle, and the R12a notify request. `cook_only` varieties get the "niet rauw eten" note (R16d). The softened origin lines go back to "lokaal gekweekt" (R16c). v1 variety URLs that change get forward pages.
+- **Deliverable:** one product template from Anthony's 14-section structure (Select and Exclusive docs, 10 Dec), rendered for **every** variety. Orderable ones show price (incl. VAT), season, shelf life and a "Zet op mijn pre-order" toggle slot (wired in S9). `binnenkort` ones show the status label, no price, no toggle, and the R12a notify request. Every page gets the "niet rauw eten" note (R16d). The softened origin lines go back to "lokaal gekweekt" (R16c). v1 variety URLs that change get forward pages.
 - **R ids:** R4, R6, R12a, R16, R16b, R16c, R16d, R2 (product URLs)
 - **Layers:** `templates/products/zwam.html`, `product_pages`, images (one per sales name from the zips)
-- **Blocked by:** S7; OQ23 for the cooking note only (built behind the `cook_only` flag either way).
-- **Verification gate:** standard gate on four products (one orderable per tier with one, plus one `binnenkort` Exclusive). Tests for AC3 (binnenkort page: label, no price, no toggle, notify form) and AC19 (`niet rauw` exactly on `cook_only` pages). Lighthouse ≥ 90 on one product.
+- **Blocked by:** S7.
+- **Verification gate:** standard gate on four products (one orderable per tier with one, plus one `binnenkort` Exclusive). Tests for AC3 (binnenkort page: label, no price, no toggle, notify form) and AC19 (`niet rauw` on every product page and In de keuken). Lighthouse ≥ 90 on one product.
 - **Size:** L, so split per tier if a session does not fit. **Builder:** Opus builder agent.
 
 ### S9: Bestel: pre-order list, form and countdown
@@ -152,7 +152,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
   - **Privacy:** the policy gets its `localStorage` line.
 - **R ids:** R1 (Bestel submenu), R2 (Adopteer move), R9, R9a, R10, R11, R12, R20
 - **Layers:** new `templates/pages/bestel.html`, `static/js/preorder.js`, `forms.json`, `site.json.order_rounds`, product template, tests
-- **Blocked by:** S8. OQ18 only fills in the round rule's close days and delivery offset in `site.json`; the code does not wait for it.
+- **Blocked by:** S8.
 - **Verification gate:** standard gate on `/bestel/`. A `tools/func_preorder.js` probe covers:
   - AC6: two varieties, quantity, pick-up point, then submit gives a mailto body with every field;
   - AC7: missing fields show errors and open no mail;
@@ -161,7 +161,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
   - AC18: both channels, the WhatsApp link and the Lekker van Hier link are present;
   - no-JS: close date as text.
 
-  A unit test covers the round computation across a DST change (last Sunday of March and of October).
+  A unit test covers the round computation across a DST change (last Sunday of March and of October) and the February close.
 - **Size:** L. **Builder:** Opus builder agent.
 
 ### S10: Homepage and Zwammen commercial blocks
@@ -191,10 +191,10 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 
 ### S12: Horeca (vaste afname)
 
-- **Deliverable:** `/bestel/horeca/` with the vaste-afname copy (A2), "voorwaarden op aanvraag, volumekorting mogelijk", and the "Vraag een samenwerking aan" form. No public terms. ChefBox, BistroBox and ProBox only if OQ21 keeps them.
+- **Deliverable:** `/bestel/horeca/` with the vaste-afname copy (A2), "voorwaarden op aanvraag, volumekorting mogelijk", ChefBox, BistroBox and ProBox with their audiences (OQ21), and one "Vraag je formule aan" form. No public terms.
 - **R ids:** R8, R14, R6 (excl. label)
-- **Blocked by:** OQ21 for the partner-plan block only.
-- **Verification gate:** standard gate on `/bestel/horeca/`. A func probe checks the form mailto has business, rhythm, volume and contact. AC17 as a lint rule over the whole build (no "% korting", "winkelmarge", "vanaf 20 kg").
+- **Blocked by:** nothing.
+- **Verification gate:** standard gate on `/bestel/horeca/`. A func probe checks the form mailto has formula, business, rhythm, volume and contact. AC17 as a lint rule over the whole build (no "% korting", "winkelmarge", "vanaf 20 kg").
 - **Size:** M. **Builder:** Opus builder agent.
 
 ### S13: Verkooppunten
@@ -209,7 +209,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 
 - **Deliverable:** Lekker gezond, De paddenstoel and Voedselbos (with the roots animation, R18), and the Inspiratie hub linking In de keuken, Lekker gezond, Onze soorten, De paddenstoel, Voedselbos and Community. The temporary forward on `/inspiratie/` from S3 is removed.
 - **R ids:** R3, R16, R18 (roots), R22
-- **Blocked by:** nothing; A7 says Voedselbos is a page about today. Binnenkweek and Buitenkweek (his 10 Dec Buitenkweek doc: block 4 copy, "Soorten voor later", "Hou me op de hoogte") join this slice; the block 1 photo waits on OQ24.
+- **Blocked by:** nothing; A7 says Voedselbos is a page about today. Binnenkweek and Buitenkweek (his 10 Dec Buitenkweek doc: block 1 photo "Hangende boomstammen met oesterzwammen", block 4 copy, "Soorten voor later", "Hou me op de hoogte") join this slice.
 - **Verification gate:** standard gate on the four pages. A nutrition table test: units consistent and a source line present (R16). Reduced motion: roots fully drawn, no animation.
 - **Size:** L, so split Voedselbos off if needed. **Builder:** Opus builder agent.
 
@@ -224,9 +224,9 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 
 ### S17: ProefBox as paid discovery boxes (R13)
 
-- **Deliverable:** AD28: the ProefBox page and form rebuilt around Mini Discovery and ChefBox Discovery, the first-order offer text, the homepage block 9 embed and every "gratis ProefBox" string (nav, CTA, site.json, copy) replaced. The S6 gram builder and its tests are removed.
+- **Deliverable:** AD28: the ProefBox page and form rebuilt for horeca around Mini Discovery and Chef Discovery, with his settlement rule, the first-order offer text, the homepage block 9 embed and every "gratis ProefBox" string (nav, CTA, site.json, copy) replaced. The S6 gram builder and its tests are removed.
 - **R ids:** R13, R6 (labels)
-- **Blocked by:** OQ20 (audience and VAT display, payment, who picks the varieties). The box names may change with OQ21.
+- **Blocked by:** nothing.
 - **Verification gate:** `tools/func_proefbox.js` rewritten for AC10. `grep -ri gratis docs/` returns nothing about the ProefBox. Standard gate on `/proefbox/` and `/`.
 - **Size:** M. **Builder:** Opus builder agent.
 
@@ -271,7 +271,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 
 ## Can start once approved, without Anthony's answers
 
-Phase 1 (S1 to S6) is built and live (PR #3). After Anthony's 10 Dec answers, Phase 2 can start in this order without waiting: S7, S8, S9, S10, S11, S13, S14, S16. Only parts wait on the remaining questions: S12's partner-plan block (OQ21), S17 as a whole (OQ20), the round dates (OQ18, a data value), the adoption discount (OQ19), the cooking note text (OQ23, behind a flag) and the names in OQ22.
+Phase 1 (S1 to S6) is built and live (PR #3). All of Anthony's answers are in (10 and 17 Dec), so every Phase 2 slice can start once the PRD and plan are approved: S7 first (the catalogue), then S8 to S14, S16 and S17, then S15.
 
 ## Risks
 
