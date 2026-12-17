@@ -1,9 +1,9 @@
 ---
 id: PLAN-2026-12-08-site-v2
 prd: SPEC-2026-12-08-site-v2
-status: draft            # draft | approved | in-progress | done
-approved_by:
-approved_on:
+status: in-progress            # draft | approved | in-progress | done
+approved_by: Michael Thomas
+approved_on: 2026-12-17
 ---
 
 # Plan: GroMush site v2
