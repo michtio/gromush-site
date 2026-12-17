@@ -43,9 +43,9 @@
     },
     {
       "id": "cutout-blauwe",
-      "source": ".impeccable/prototypes/directions/assets/cutout-blauwe.webp",
-      "width": 800,
-      "height": 533,
+      "source": "_resources/2026-12-17-blauwe-oesterzwam/cutout-blauwe.png",
+      "width": 1600,
+      "height": 1066,
       "alt": "",
       "flagged": false,
       "flag_reason": null,
