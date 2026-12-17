@@ -1,0 +1,97 @@
+/* Product page v2 (plan S8): products/zwam.html, partials/product_order.html, partials/copy_blocks.html.
+   Loaded only on /zwammen/<slug>/. Tokens from site.css. */
+.pd .section{padding-block:clamp(2.5rem,5vw,4rem)}
+.pd h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:.4rem;max-width:24ch}
+/* hero */
+.pd-hero{padding-top:clamp(1rem,3vw,2.5rem)}
+.pd-hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.pd-hero h1{font-size:clamp(2.6rem,5.4vw,4.5rem);line-height:1.02;letter-spacing:-.02em;margin-top:.6rem}
+.pd-labels{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.pd-label{font-size:.82rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:.2rem .7rem;background:var(--card)}
+.pd-label--tier{background:var(--ink);color:var(--straw)}
+.pd-names{font-size:1.1rem;color:var(--ink-soft);margin:.6rem 0 .9rem}
+.pd-status{display:inline-block;font-weight:600;font-size:.95rem;border:1.5px solid var(--ink);border-radius:4px;padding:.25rem .7rem;margin:0 0 1rem;background:var(--card)}
+.pd-status--beschikbaar{background:#dfe8c9}
+.pd-status--beperkt{background:#f1dfb0}
+.pd-status--binnenkort{border-style:dashed}
+.pd-tagline{font-family:var(--font-display);font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.25;max-width:30ch;text-wrap:balance;margin:0 0 1rem}
+.pd-intro p,.pd-sec-body p{max-width:64ch;margin:0 0 1rem}
+.pd-sec-body,.pd-intro,.pd-card{hyphens:auto;-webkit-hyphens:auto} /* long Dutch compounds at 200 % text (seizoensbeschikbaarheid) */
+.pd-intro .pd-list{margin-bottom:1rem}
+.pd-origin{font-weight:600;margin:1.2rem 0 0}
+.pd-hero-side{display:grid;gap:1.6rem}
+.pd-photo{margin:0}
+.pd-photo img{display:block;width:100%;height:auto;max-width:560px;margin-inline:auto;filter:var(--shadow-cut,drop-shadow(0 12px 18px rgb(0 0 0 / .18)))}
+.pd-card{position:relative;padding:1.4rem 1.5rem;border-radius:14px;background:var(--card);box-shadow:var(--shadow-card)}
+.pd-card::after{content:"";position:absolute;inset:6px;border:1px solid var(--ink);border-radius:9px;opacity:.5;pointer-events:none}
+.pd-card p{margin:0}
+.pd-price{font-size:1.05rem;margin:0}
+.pd-price-amount{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.1}
+.pd-price-vat{font-weight:600}
+.pd-price-pro{font-size:.92rem;color:var(--ink-soft);margin:.3rem 0 0!important}
+.pd-card-status{font-family:var(--font-display);font-size:1.6rem;line-height:1.2}
+.pd-card-text{color:var(--ink-soft);margin-top:.4rem!important;max-width:40ch}
+.pd-card-facts{margin:1rem 0 1.2rem}
+.pd-card-facts div,.pd-facts div{display:grid;grid-template-columns:minmax(7rem,10rem) minmax(0,1fr);gap:.2rem 1rem;padding:.55rem 0;border-top:1px solid rgb(var(--ink-rgb) / .42)}
+.pd-card-facts dt,.pd-facts dt{font-weight:600}
+.pd-card-facts dd,.pd-facts dd{margin:0;color:var(--ink-soft)}
+.pd-card-action{position:relative;z-index:1}
+/* numbered sections */
+.pd-sec-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.2rem,4vw,4rem);align-items:start;border-top:1px solid var(--ink);padding-top:clamp(1.5rem,3vw,2.2rem)}
+.pd-num{font-family:var(--font-hand);font-size:1.6rem;line-height:1;margin:0 0 .5rem}
+.pd-lead{color:var(--ink-soft);font-size:1.05rem;margin:.3rem 0 0;max-width:40ch}
+.pd-h{font-family:var(--font-text,inherit);font-weight:700;font-size:1.05rem;margin:1.4rem 0 .5rem}
+.pd-sec-body > .pd-h:first-child{margin-top:0}
+.pd-big{font-family:var(--font-display);font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.25;margin:1.2rem 0 .4rem!important}
+.pd-sec-body > .pd-big:first-child{margin-top:0!important}
+.pd-list,.pd-steps{margin:0 0 1.2rem;padding-left:1.3rem;max-width:64ch}
+.pd-list li,.pd-steps li{margin:.3rem 0}
+.pd-facts{margin:0 0 1.2rem;max-width:64ch}
+.pd-facts div:last-child{border-bottom:1px solid rgb(var(--ink-rgb) / .42)}
+.pd-table-wrap{overflow-x:auto;margin:0 0 1.2rem;max-width:64ch}
+.pd-table{border-collapse:collapse;width:100%;font-size:.95rem}
+.pd-table th,.pd-table td{text-align:left;vertical-align:top;padding:.5rem .8rem .5rem 0;border-bottom:1px solid rgb(var(--ink-rgb) / .35)}
+.pd-table thead th{border-bottom:1.5px solid var(--ink)}
+.pd-table tbody th{font-weight:600}
+.pd-tip,.pd-raw,.pd-warning{padding:.8rem 1rem;border-left:4px solid var(--ink);background:var(--paper-card)}
+.pd-raw{font-weight:600}
+.pd-warning{border-left-color:var(--form-red)}
+.pd-note{font-size:.9rem;font-style:italic;color:var(--ink-soft)}
+/* bakstijlen strip */
+.pd-bak{background:var(--ink);color:var(--straw)}
+.pd-bak h2{color:var(--straw)}
+.pd-bak .pd-lead{color:var(--straw)}
+.pd-bak-list{list-style:none;margin:1.2rem 0 1.4rem;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+.pd-bak-list li{display:flex;align-items:center;gap:.5rem}
+.pd-bak-list .icon{width:1.1rem;height:1.1rem;stroke-width:2}
+.pd-bak .link-action,.pd-bak .link-action:hover{color:var(--straw)}
+.pd-bak :focus-visible{outline-color:var(--straw)}
+/* order */
+.pd-order-box{position:relative;padding:1.3rem 1.4rem;margin:0 0 1.4rem;border:1.5px solid var(--ink);border-radius:12px;background:var(--card);max-width:40rem}
+.pd-order-box .btn-second,.pd-order-box .btn-primary{margin-top:.6rem}
+.pd-order-how{font-size:.95rem;margin:.8rem 0 .4rem!important}
+.pd-notify{margin-top:1.4rem;max-width:44rem}
+/* other varieties of the tier */
+.pd-others-head{margin-bottom:1.4rem}
+.pd-other-list{list-style:none;margin:0 0 1.4rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(10.5rem,100%),1fr));gap:1.2rem}
+.pd-other{display:flex;flex-direction:column;height:100%;padding:.6rem .8rem .9rem;border:1px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .3s var(--ease)}
+.pd-other:hover,.pd-other:focus-visible{transform:translateY(-3px);color:var(--ink)}
+.pd-other-img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain}
+.pd-other-name{font-family:var(--font-display);font-size:1.1rem;line-height:1.2;margin-top:.4rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;overflow-wrap:anywhere}
+.pd-other-meta{font-size:.85rem;line-height:1.4;color:var(--ink-soft);margin-top:.25rem}
+/* closing vision */
+.pd-vision-inner{max-width:52rem}
+.pd-vision-inner p{max-width:64ch}
+@media (max-width:899px){
+  .pd-hero-grid,.pd-sec-grid{grid-template-columns:minmax(0,1fr)}
+  .pd-photo img{max-width:26rem}
+}
+/* label and value stack when the text is large for the width (em query: follows the text size, 200 % text at 320) */
+@media (max-width:40em){
+  .pd-card-facts div,.pd-facts div{grid-template-columns:minmax(0,1fr)}
+  .pd-table thead{display:none} /* stacked rows: each row keeps its own th (scope=row) */
+  .pd-table tr,.pd-table th,.pd-table td{display:block}
+  .pd-table tr{padding:.5rem 0;border-bottom:1px solid rgb(var(--ink-rgb) / .35)}
+  .pd-table th,.pd-table td{border:0;padding:.1rem 0}
+}
+@media (prefers-reduced-motion:reduce){.pd-other{transition:none}}
