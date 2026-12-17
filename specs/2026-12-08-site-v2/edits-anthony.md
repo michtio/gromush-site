@@ -127,7 +127,7 @@ Elke soort uit je Classic-pdf (november) en je Select- en Exclusive-documenten (
 | Blue Brat, Solar | "Een mooie kans voor GroMush: ... past uitstekend in een ... buitenkweekproject." | weggelaten | Advies aan jou, geen tekst voor klanten. |
 | Solar | "Voor de commerciële stam van jouw leverancier is een eigen testbatch daarom verstandig." | weggelaten | Advies aan jou. |
 | Azure, Blue Brat | "Voor (jouw GroMush-seizoensindeling past) ... vooral jouw winterseizoen ..." | weggelaten | Notitie aan jou. |
-| Lion | het blok "Voor wie" stopt bij "MushLove Community: Voor iedereen die meer wil ontdekken over" | dat onvolledige punt weggelaten | Je document stopt daar: de blokken Bestellen, Bewaren, Schoonmaken en Teelt ontbreken voor Lion Mush. Stuur je ze nog? |
+| Lion | het blok "Voor wie" stopt bij "MushLove Community: Voor iedereen die meer wil ontdekken over" | dat onvolledige punt weggelaten | Je document stopt daar. Volgens jou staat de volledige tekst op p. 69–72 van de pdf "productpagina select soorten"; die pdf hebben we nog niet ontvangen. Kan je hem doorsturen? |
 | Nuty | "Nut y Mush" | "Nuty Mush" | Tikfout. |
 | Nuty | "<Cite refs={[\"turn559070search9\", ...]}/>" (na "... houtsoort, stamdiameter en omstandigheden.") | weggelaten | Restje van een bronverwijzing. |
 | Smokey | "Mokey Mush", "dennenswavelkop" | "Smokey Mush", "dennenzwavelkop" | Tikfouten. |
@@ -139,10 +139,10 @@ Elke soort uit je Classic-pdf (november) en je Select- en Exclusive-documenten (
 
 **Vragen bij de productpagina's**
 
-- **Houdbaarheid:** je documenten geven per soort geen houdbaarheid, behalve Prince ("ongeveer vijf dagen") en een algemene zin bij Solar, Salmon en Shiitake. Hoeveel dagen blijft elke soort goed?
-- **Turkey Mush:** er staat geen seizoen in je document.
-- **Black Reishi:** bovenaan staat "September – Maart", in het blok Beschikbaarheid "we communiceren geen vast oogstseizoen". We tonen "seizoensgebonden". Klopt dat?
-- **Forrest Mush:** welke Nederlandse naam? Je document zegt "Soignes Oyster Mushroom" (je novemberlijst zei "Ardense oesterzwam").
+- **Houdbaarheid (beantwoord 17 dec):** alle soorten maximaal 4 à 5 dagen op koelkasttemperatuur. Staat zo op elke productpagina.
+- **Turkey Mush (beantwoord 17 dec):** seizoen herfst, late winter en vroege voorjaar.
+- **Black Reishi (beantwoord 17 dec):** tropische soort, groeit bij constante warme temperaturen; we tonen "geen vast seizoen" en je tekst over de witte rand als rijpheidssignaal. Je document zegt nog "uitsluitend buitenkweek" in het voedselbos: klopt dat voor een tropische soort, of is het binnenkweek?
+- **Forrest Mush (beantwoord 17 dec):** Forêt de Soignes-oesterzwam (oesterzwam uit het Zoniënwoud).
 - **Prijzen Select en Exclusive:** je documenten van 10 december geven geen prijzen; we gebruiken die van je novemberoverzicht (Lion Mush = de vroegere Royal Mush € 29, Shiitake = Tasty € 25, Zwarte Parel = Black Pearl € 27, excl. btw).
 
 ## Nog niet op de site (komt later)

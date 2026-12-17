@@ -47,16 +47,21 @@
       "title": "Beschikbaarheid",
       "blocks": [
         {
-          "big": "Buitenkweek — seizoensgebonden"
+          "big": "Geen vast seizoen"
         },
         {
-          "p": "De natuurlijke vruchtvorming is afhankelijk van temperatuur, vochtigheid en de kolonisatiegraad van het hout."
+          "p": "Black Reishi is een tropische soort en groeit bij constante warme temperaturen."
         },
         {
-          "p": "Omdat er weinig betrouwbare gegevens beschikbaar zijn over de natuurlijke vruchtvorming van deze specifieke soort in het Belgische klimaat, communiceren we geen vast oogstseizoen."
+          "p": "Omdat deze zwam erg traag groeit, kijk je niet alleen naar de kalender, maar vooral naar de visuele signalen."
         },
         {
-          "p": "De oogst wordt bepaald door de ontwikkeling van de vruchtlichamen in het voedselbos."
+          "facts": [
+            [
+              "Verdwijnen van de witte rand",
+              "Zolang de zwam groeit, heeft de hoed een duidelijke witte of lichtgele buitenrand. Wanneer die rand donker kleurt (bruin tot diepzwart), is de groei gestopt en is de zwam rijp."
+            ]
+          ]
         }
       ]
     },
