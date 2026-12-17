@@ -59,7 +59,7 @@ class Built(unittest.TestCase):
     # ---------- homepage block 2 (R24) ----------
     def test_ac21_homepage_shows_the_featured_grouped_by_tier(self):
         block = self.block(self.main("/"), "assortiment", "wist-je-dat")
-        self.assertEqual(re.findall(r'data-card="([a-z-]+)"', block), ["blanco-mush", "prince-mush", "azure-mush", "king-mush"])
+        self.assertEqual(re.findall(r'data-card="([a-z-]+)"', block), ["blanco-mush", "prince-mush", "azurri-mush", "king-mush"])
         self.assertEqual(re.findall(r'<h3 class="cat-h">(\w+) ', block), ["Classic", "Select"])  # Exclusive: nothing orderable
         self.assertIn('href="/zwammen/"', block)
 
@@ -88,7 +88,7 @@ class Built(unittest.TestCase):
 
     def test_cards_carry_price_season_toggle_and_product_link(self):  # R6, R10; Anthony's block 2
         block = self.block(self.main("/"), "assortiment", "wist-je-dat")
-        card = block[block.index('data-card="prince-mush"'):block.index('data-card="azure-mush"')]
+        card = block[block.index('data-card="prince-mush"'):block.index('data-card="azurri-mush"')]
         self.assertIn("€ 22,26</strong> per kg incl. btw", card)
         self.assertIn("<dt>Oogst binnenkweek</dt><dd>januari – december</dd>", card)
         self.assertIn("<dt>Houdbaarheid</dt><dd>Maximaal 4 à 5 dagen op koelkasttemperatuur.</dd>", card)
