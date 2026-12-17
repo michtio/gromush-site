@@ -110,7 +110,9 @@ class TestR3Price(LintTestCase):
     def test_prices_hit(self):
         for bad in ("€ 12", "12 euro", "12 EUR", "12,-", "vanaf 5 kg", "-20%", "20% korting", "met korting", "prijs: 12"):
             # v2 S10: the homepage shows build-derived prices (R6), so a page without prices is checked
-            self.assertEqual(self.hits(page(f"<p>Nu {bad}.</p>"), "/kwekerij/"), ["R3-price"], bad)
+            # v2 S12: a volume tier or a discount percentage is also a published term (R8-terms, AC17)
+            want = ["R3-price", "R8-terms"] if bad in ("vanaf 5 kg", "20% korting") else ["R3-price"]
+            self.assertEqual(self.hits(page(f"<p>Nu {bad}.</p>"), "/kwekerij/"), want, bad)
 
     def test_non_prices_pass(self):
         self.assertEqual(self.hits(page("<p>100% natuurlijk. Vanaf de kwekerij. Europese teelt.</p>")), [])
@@ -230,3 +232,18 @@ class TestR16bDebris(LintTestCase):  # v2 R16b
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHorecaTerms(LintTestCase):
+    """v2 S12 (R8, AC17): no published horeca or shop terms, outside Adopteer's own bucket discount."""
+
+    def test_terms_are_hits_everywhere_but_adopteer(self):
+        for text in ("Tot 15% korting vanaf 20 kg / maand op alle soorten.", "Winkelmarge van 30% op alle soorten.",
+                     "Levering vanaf 20 kg per maand."):
+            self.assertIn("R8-terms", self.hits(page(f"<p>{text}</p>"), "/bestel/horeca/"), text)
+            self.assertIn("R8-terms", self.hits(page(f"<p>{text}</p>"), "/voor-wie/speciaalzaken/"), text)
+        self.assertNotIn("R8-terms", self.hits(page("<p>3 tot 5 emmers: 15% korting.</p>"), "/bestel/adopteer/"))
+
+    def test_volume_discount_on_request_passes_on_horeca(self):
+        self.assertEqual(self.hits(page("<p>Voorwaarden op aanvraag. Volumekorting is mogelijk.</p>"),
+                                   "/bestel/horeca/"), [])

@@ -164,9 +164,10 @@ class FullBuild(unittest.TestCase):
                       "Binnenkweek", "Buitenkweek", "Adopteer", "Brugge"):
             self.assertIn(f">{label}</a>", header)
         self.assertIn('href="/gromush-site/bestel/">Bestel<span class="nav-count" data-preorder-count', header)  # v2 S9
-        bestel = header.split('>Bestel<span', 1)[1].split("</ul>", 1)[0]  # v2 S9, R1: Pre-order, ProefBox, Adopteer
+        bestel = header.split('>Bestel<span', 1)[1].split("</ul>", 1)[0]  # v2 S9, S12, R1: Pre-order, Horeca, ProefBox, Adopteer
         self.assertEqual(re.findall(r'<li><a href="([^"]+)"', bestel),
-                         ["/gromush-site/bestel/", "/gromush-site/proefbox/", "/gromush-site/bestel/adopteer/"])
+                         ["/gromush-site/bestel/", "/gromush-site/bestel/horeca/", "/gromush-site/proefbox/",
+                          "/gromush-site/bestel/adopteer/"])
         self.assertNotIn("/kwekerij/adopteer/", header)
         self.assertIn('<a class="btn-cta" href="/gromush-site/proefbox/">ProefBox</a>', header)
         self.assertEqual(header.count('class="nav-item'), 7)

@@ -159,9 +159,9 @@ De pagina volgt je ontwerp "Pre-order" (mail van 24 november) en je antwoord ove
 | Knop "Bestelling vooruitbestellen" | "Plaats mijn pre-order" | "Vooruitbestellen" zegt twee keer hetzelfde. |
 | Kanaal 1: "Levering via verkooppunten (maandelijks)" | "Reguliere verkoop om de 15 dagen, levering via onze verkooppunten." | "Maandelijks" naast "om de 15 dagen" was verwarrend; zie de vraag hieronder. |
 
-Kanaal 2 (vaste afname) staat er in jouw woorden. De knop gaat voorlopig naar het contactformulier; zodra de pagina Horeca er is, gaat hij daarheen. Lekker van Hier staat er als apart blok met een link naar lekkervanhier.be: daar bestelt de klant op hun platform, in hun eigen ronde.
+Kanaal 2 (vaste afname) staat er in jouw woorden, met een knop naar de pagina Horeca. Lekker van Hier staat er als apart blok met een link naar lekkervanhier.be: daar bestelt de klant op hun platform, in hun eigen ronde.
 
-Adopteer staat nu onder Bestel (`/bestel/adopteer/`); het oude adres stuurt automatisch door. Het menu Bestel toont Pre-order, ProefBox en Adopteer; Horeca komt erbij zodra die pagina er is.
+Adopteer staat nu onder Bestel (`/bestel/adopteer/`); het oude adres stuurt automatisch door. Het menu Bestel toont Pre-order, Horeca, ProefBox en Adopteer.
 
 Vragen bij deze pagina:
 - **Afhaalpunten.** In het formulier kies je nu "Polderveld" of "Een afhaalpunt van Lekker van Hier". Klopt dat zo? Kan een klant die via de site bestelt, ophalen bij een afhaalpunt van Lekker van Hier, of alleen wie via hun platform bestelt? Zijn er andere afhaalpunten (bijvoorbeeld bij jou in Westkapelle)?
@@ -227,12 +227,33 @@ Elke reeks heeft nu een eigen pagina, met je tekst uit je pdf's Classic en Selec
 Vraag bij deze pagina's:
 - **Tekst voor Exclusive.** Je pdf "Exclusive" bevat de tekst van Select (titel "SELECT FORMULE", koningsoesterzwammen, shiitake). Op de Exclusive-pagina staat daarom voorlopig alleen je zin van de homepage: "Exclusieve en minder courante paddenstoelensoorten: bijzondere smaken, kleuren en structuren, voor gastronomische toepassingen." Stuur je een eigen intro en boodschappenlijstje voor Exclusive?
 
+## Horeca, vaste afname (`/bestel/horeca/`, december)
+
+Je pagina "Maandelijks" heet nu Horeca en staat in het menu onder Bestel (Pre-order, Horeca, ProefBox, Adopteer). Ze toont je kanaal 2 (vaste afname) in jouw woorden, "Voorwaarden op aanvraag. Volumekorting is mogelijk." (je antwoord op vraag 5), je drie partnerformules ChefBox, BistroBox en ProBox met hun doelgroep en punten, "Wat elke partner mag verwachten", "Hoe werkt het?" en één formulier "Vraag je formule aan" (formule, naam van je zaak, leveringsritme, geschat volume, contactgegevens). Elke formule heeft een knop die het formulier met die formule invult. De knoppen "Meer over vaste afname" op de homepage, op Bestel en op de pagina voor chefs gaan nu hierheen.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| ChefBox: "Tot 15% korting vanaf 20 kg / maand op alle soorten", "prijzen zijn exclusief btw" | "Voorwaarden op aanvraag." | Je antwoord op vraag 5: geen publieke partnervoorwaarden. Dat prijzen voor horeca exclusief btw zijn, staat bij "Voorwaarden op aanvraag". |
+| BistroBox: "Winkelmarge van 30% op alle soorten" | "Voorwaarden op aanvraag." | Zelfde reden. |
+| ProBox: "Prijsafspraken op maat (te bespreken)" | "Prijsafspraken op maat, te bespreken." | Leesteken. |
+| "Abonnement formules", "Call to action: Vraag je partnerformule aan" | titel "GroMush-partnerformules.", knop "Vraag je formule aan" | De site verkoopt geen abonnementen (er is geen betaling of automatische levering); de formule spreek je met Anthony af. |
+| Kanaal 2 "Persoonlijke levering (wekelijks / maandelijks)" | "maandelijkse afspraken en persoonlijke levering, wekelijks of maandelijks" | In één zin. |
+
+**Chefs, blok 4.** Je stuk over het maandelijks abonnement staat nu bij "Wat kosten ze en hoe kan ik bestellen?", met de knop "Meer over vaste afname" naar Horeca:
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Met een maandelijks abonnement geniet je van extra zekerheid én voorrang. Abonnees krijgen als eerste toegang ..." | "Met een vaste afname via onze ChefBox-formule geniet je van extra zekerheid én voorrang. Partners krijgen als eerste toegang ..." | Op de site heet het een partnerformule met vaste afname, zoals op je pagina Horeca; een abonnement kan de site niet afsluiten. |
+| CTA "MAANDELIJKS" | "Meer over vaste afname", naar Horeca | De pagina heet Horeca (je antwoord op vraag 4). |
+
+Vraag bij deze pagina:
+- **Prijzen op de pagina Horeca.** Er staan geen prijzen op (voorwaarden op aanvraag). Op de pagina voor chefs staan je prijzen per kilo excl. btw wel. Wil je ze ook op Horeca, als vertrekpunt?
+
 ## Nog niet op de site (komt later)
 
 Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwijst bestaat, of wanneer je vraag beantwoord is.
 
 **Chefs**
-- Blok 4: het stuk over het maandelijks abonnement met voorrang voor abonnees, met de knop Maandelijks: komt met de pagina Horeca (de pre-order staat er al).
 - De tekeningen "Zo werkt bestellen bij GroMush" en die bij 04 ("Transparante prijzen", "Bevestiging van je bestelling"): komen met de pre-order, aangepast aan punt 2.1.
 - De tekening "Tussen 1–4 °C · 7 dagen max": zie de vraag hierboven.
 

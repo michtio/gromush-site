@@ -201,6 +201,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 - **R ids:** R8, R14, R6 (excl. label)
 - **Blocked by:** nothing.
 - **Verification gate:** standard gate on `/bestel/horeca/`. A func probe checks the form mailto has formula, business, rhythm, volume and contact. AC17 as a lint rule over the whole build (no "% korting", "winkelmarge", "vanaf 20 kg").
+- **As built (17 Dec):** `pages/bestel/horeca.html` with `css/horeca.css`, form `forms.json` "horeca", probe `tools/func_horeca.js` (run on `/bestel/horeca/?formule=BistroBox`), lint rule `R8-terms` in `tools/lint_rules.json`, tests `src/gen/tests/test_horeca.py`. The S9 vaste-afname links and the S10 homepage link switched by themselves (`has_page`); Chefs block 4 links here.
 - **Size:** M. **Builder:** Opus builder agent.
 
 ### S13: Verkooppunten

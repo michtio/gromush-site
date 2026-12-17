@@ -168,7 +168,7 @@ class Built(unittest.TestCase):
             self.assertIn("Ons seizoensaanbod", main)
         chefs = self.main("/voor-wie/chefs/")
         self.assertIn('href="/bestel/#formulier"', chefs)
-        self.assertNotIn('href="/bestel/horeca/"', chefs)  # S12 not built: the contact form instead
+        self.assertIn('href="/bestel/horeca/"', chefs)  # S12: vaste afname links to Horeca
 
 
 if __name__ == "__main__":

@@ -1,0 +1,147 @@
+{% extends "layouts/base.html" %}
+{# /bestel/horeca/ (v2 S12; PRD R14, R8, R6; AC17). Vaste afname for horeca partners, was "Maandelijks". Copy: Anthony's
+   "Maandelijks pagina" (mail of 24 Nov: partnerformules ChefBox, BistroBox, ProBox, what every partner can expect,
+   how it works) and his answers A2 (kanaal 2, vaste afname, 10 Dec), A5 ("Voorwaarden op aanvraag, volume korting
+   mogelijk") and OQ21 (the three formulas stay, 17 Dec). Left out per R8 and listed in edits-anthony.md: "Tot 15%
+   korting vanaf 20 kg / maand", "Winkelmarge van 30%" and "prijzen zijn exclusief btw" under a discount. No price on
+   this page: terms are on request. One "Vraag je formule aan" form (forms.json "horeca"); each formula card links to it
+   with ?formule=<name>. Nothing is agreed online (P3): Anthony answers personally. Styles: css/bestel.css (shared with
+   the pre-order) and css/horeca.css. #}
+{% block title %}Horeca: vaste afname en partnerformules · {{ site.name }}{% endblock %}
+{% block description %}Vaste afname bij {{ site.name }}: ChefBox voor restaurants, BistroBox voor speciaalwinkels en ProBox voor grootkeukens, hotels en catering. Afgesproken hoeveelheden, levering op jouw ritme, voorwaarden op aanvraag.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url('/css/bestel.css') }}">
+<link rel="stylesheet" href="{{ url('/css/horeca.css') }}">
+{% endblock %}
+{% block main %}
+{% set formulas = [
+  {"name": "ChefBox", "audience": "Voor restaurants & bistro’s", "line": "Voor chefs die graag vernieuwen.", "points": ["Maandelijks afname-engagement", "Wekelijkse, tweewekelijkse of maandelijkse levering", "Voorrang bij nieuwe en bijzondere soorten", "Persoonlijke levering"], "terms": "Voorwaarden op aanvraag."},
+  {"name": "BistroBox", "audience": "Voor speciaalwinkels & delicatessen", "line": "Voor winkels die zich willen onderscheiden.", "points": ["Maandelijks afname-engagement", "Wekelijkse of tweewekelijkse levering", "Toegang tot het " + site.name + "-assortiment", "Voorrang bij nieuwe soorten", "Eerste keuze bij beperkte oogsten", "Persoonlijke levering", "Productinformatie en inspiratie voor jouw klanten"], "terms": "Voorwaarden op aanvraag."},
+  {"name": "ProBox", "audience": "Voor grootkeukens, hotels & catering", "line": "Voor professionele keukens met behoefte aan continuïteit.", "points": ["Maandelijks afname-engagement", "Wekelijkse, tweewekelijkse of maandelijkse levering", "Afgesproken assortiment en volumes", "Leveringsplanning op maat", "Persoonlijk contact en opvolging", "Mogelijkheid tot vaste jaarafspraken"], "terms": "Prijsafspraken op maat, te bespreken."}
+] %}
+<section class="section po-hero hr-hero" data-section="hero" aria-labelledby="horeca-title">
+  <div class="wrap po-hero-grid">
+    <div class="po-hero-text">
+      <p class="overline">Horeca · vaste afname</p>
+      <h1 id="horeca-title">{{ site.name }}-partnerformules.</h1>
+      <p class="hr-sub">Meer dan een leverancier. Een vaste partner in jouw keuken, winkel of grootkeuken.</p>
+      <p class="lede">Verse, ambachtelijk gekweekte paddenstoelen, op jouw ritme geleverd. Met toegang tot nieuwe soorten, voorrang bij beperkte oogsten en persoonlijke service rechtstreeks van de kweker.</p>
+      <div class="po-actions">
+{% include "partials/button.html" with {"label": "Vraag je formule aan", "path": "/bestel/horeca/#formulier"} %}
+{% include "partials/button.html" with {"label": "Bekijk de formules", "path": "/bestel/horeca/#formules", "kind": "link"} %}
+      </div>
+    </div>
+    <div class="po-hero-art">{{ picture("cutout-blauwe", sizes="(min-width: 900px) 360px, 60vw", loading="eager", decorative=True) }}</div>
+  </div>
+</section>
+
+<section class="section hr-afname" data-section="vaste-afname" aria-labelledby="afname-title">
+  <div class="wrap hr-afname-grid">
+    <div>
+      <h2 id="afname-title">Vaste afname: samen plannen.</h2>
+      <p class="lede">Voor restaurants en zaken die structureel met {{ site.name }} willen samenwerken: maandelijkse afspraken en persoonlijke levering, wekelijks of maandelijks.</p>
+      <ul class="po-ticks">
+        <li>Persoonlijk contact met de kweker.</li>
+        <li>Afgesproken hoeveelheden.</li>
+        <li>Individuele prijsafspraken.</li>
+        <li>Gereserveerde productiecapaciteit.</li>
+        <li>Vaste lever­momenten in onderling overleg.</li>
+      </ul>
+    </div>
+    <div class="paper-note grid-paper hr-terms">
+      <span class="tape tape--l" aria-hidden="true"></span>
+      <span class="tape tape--r" aria-hidden="true"></span>
+      <h3>Voorwaarden op aanvraag.</h3>
+      <p>Volumekorting is mogelijk. Je prijzen en voorwaarden spreken we persoonlijk met je af; ze staan niet op de site. Prijzen voor horeca en speciaalzaken zijn exclusief btw.</p>
+      <p class="hr-terms-alt">Bestel je liever af en toe? <a href="{{ url('/bestel/') }}">Dan is de pre-order iets voor jou</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section grid-paper hr-formulas" id="formules" data-section="formules" aria-labelledby="formules-title">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "formules-title", "title": "Onze partnerformules.", "lede": "Drie formules, afgestemd op jouw sector, met een maandelijks afname-engagement en flexibele levering."} %}
+    <ul class="hr-formula-list">
+{% for f in formulas %}
+      <li class="hr-formula">
+        <h3 id="formule-{{ f["name"].lower() }}">{{ f["name"] }}</h3>
+        <p class="hr-for">{{ f["audience"] }}</p>
+        <p class="hr-line">{{ f["line"] }}</p>
+        <ul class="po-ticks">
+{% for point in f["points"] %}
+          <li>{{ point }}</li>
+{% endfor %}
+        </ul>
+        <p class="hr-formula-terms">{{ f["terms"] }}</p>
+        <a class="btn-second" href="{{ url('/bestel/horeca/') }}?formule={{ f["name"] }}#formulier">Vraag de {{ f["name"] }} aan</a>
+      </li>
+{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section hr-expect" data-section="verwachten" aria-labelledby="verwachten-title">
+  <div class="wrap hr-expect-grid">
+    <div>
+      <h2 id="verwachten-title">Wat elke partner mag verwachten.</h2>
+      <ul class="po-ticks">
+        <li>Maandelijks engagement.</li>
+        <li>Levering op jouw ritme: wekelijks, tweewekelijks of maandelijks.</li>
+        <li>Voorrang op nieuwe soorten.</li>
+        <li>Eerste keuze bij beperkte oogsten.</li>
+        <li>Persoonlijke levering en advies.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 id="hoe-title">Hoe werkt het?</h2>
+      <ol class="zw-steps hr-steps">
+        <li><h3><span>01</span> Kies je formule</h3><p>ChefBox, BistroBox of ProBox.</p></li>
+        <li><h3><span>02</span> Bepaal je leveringsritme</h3><p>Wekelijks, tweewekelijks of maandelijks.</p></li>
+        <li><h3><span>03</span> Stem je assortiment af</h3><p>Nieuwe soorten, seizoensaanbod en gewenste volumes.</p></li>
+        <li><h3><span>04</span> Ontvang je levering</h3><p>Vers, lokaal en persoonlijk bij jou geleverd.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section grid-paper po-form" id="formulier" data-section="formulier" aria-labelledby="formulier-title">
+  <div class="wrap">
+    <div class="knip" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-scissors"/></svg></div>
+    <div class="proefbox-grid po-form-grid">
+      <div class="pb-form-col">
+        <h2 id="formulier-title">Vraag je formule aan.</h2>
+        <p class="lede">Vertel ons welke formule bij je zaak past, hoe vaak je geleverd wil worden en ongeveer hoeveel. Anthony neemt persoonlijk contact met je op.</p>
+{% include "partials/form.html" with {"key": "horeca"} %}
+      </div>
+      <aside class="pb-aside" aria-label="Goed om te weten">
+        <div class="pb-who">
+          <h2>Goed om te weten</h2>
+          <ul class="po-ticks">
+            <li>Je aanvraag legt nog niets vast: voorwaarden, prijzen en lever­momenten spreken we samen af.</li>
+            <li>Anthony neemt persoonlijk contact met je op.</li>
+            <li>Online betaal je niets.</li>
+          </ul>
+        </div>
+        <div class="pb-who">
+          <h2>Eerst proeven?</h2>
+          <p>Met een ProefBox leer je onze soorten kennen voor je een formule kiest.</p>
+{% include "partials/button.html" with {"label": "Naar de ProefBox", "path": "/proefbox/", "kind": "link"} %}
+        </div>
+        <div class="pb-contact">
+          <h2>Liever mailen of bellen?</h2>
+          <ul>
+            <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+{% if flags.phone_published %}
+            <li><a href="tel:{{ site.phone.tel }}">{{ site.phone.display }}</a></li>
+            <li><a href="{{ site.whatsapp }}" rel="noopener">WhatsApp</a></li>
+{% endif %}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url('/js/forms.js') }}" defer></script>
+{% endblock %}

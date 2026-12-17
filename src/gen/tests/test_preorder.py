@@ -101,10 +101,10 @@ class BestelPage(unittest.TestCase):
         self.assertIn("Vaste afname", main)
         self.assertIn(f'href="{self.data.site.whatsapp}"', main)
         self.assertIn(f'href="{self.data.site.lekker_van_hier.url}"', main)
-        # Horeca is S12: until it exists the vaste-afname channel goes to the contact form, never to a 404
-        self.assertFalse((self.out / "bestel" / "horeca").exists())
-        self.assertIn('href="/contact/?reden=chef-restaurant#formulier"', main)
-        self.assertNotIn('href="/bestel/horeca/"', main)
+        # AC18: the vaste-afname channel links to Horeca (S12)
+        self.assertTrue((self.out / "bestel" / "horeca" / "index.html").exists())
+        self.assertIn('href="/bestel/horeca/"', main)
+        self.assertNotIn('href="/contact/?reden=chef-restaurant#formulier"', main)
 
     def test_vaste_afname_links_to_horeca_once_it_exists(self):  # AC18, R1: has_page()
         tpl = self.tmp / "templates"
