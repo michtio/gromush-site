@@ -44,7 +44,7 @@ SITE_JSON = os.path.join(HERE, "..", "src", "data", "site.json")
 IMAGES_JSON = os.path.join(HERE, "..", "src", "data", "images.json")
 ALLOWED_SCHEMES = {"mailto", "tel", "data"}
 ALLOWED_HOSTS = ("wa.me", "instagram.com", "facebook.com", "gegevensbeschermingsautoriteit.be",
-                 "lekkervanhier.be",  # v2 S9 (R9): the Lekker van Hier platform, linked from Bestel
+                 "lekkervanhier.be",  # v2 S9 (R9): the Lekker van Hier platform and its webshop (shop.), linked from Bestel and Verkooppunten
                  "cloudflare.com")  # 17 Dec: the web host's privacy policy, linked from /privacy/ (v2 R20)
 URL_ATTRS = {"href", "src", "action", "poster", "formaction", "data"}
 SRCSET_ATTRS = {"srcset", "imagesrcset"}

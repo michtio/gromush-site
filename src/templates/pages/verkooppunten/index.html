@@ -26,7 +26,7 @@
       <p class="lede">Bij {{ site.name }} geloven we in korte ketens, lokale samenwerking en verse producten. Daarom werken we samen met lokale partners die onze ambachtelijk gekweekte paddenstoelen dichter bij de consument brengen.</p>
       <p>Of je nu rechtstreeks bestelt of je bestelling ophaalt bij een lokaal afhaalpunt: er is steeds een manier om van onze verse paddenstoelen te genieten.</p>
       <div class="po-actions vp-actions">
-{% include "partials/button.html" with {"label": "Bekijk onze afhaalpunten", "path": "/verkooppunten/#punten"} %}
+{% include "partials/button.html" with {"label": "Bekijk waar je afhaalt", "path": "/verkooppunten/#punten"} %}
 {% include "partials/button.html" with {"label": "Word verkooppunt of afhaalpunt", "path": "/verkooppunten/#word-verkooppunt", "kind": "link"} %}
       </div>
     </div>
@@ -46,10 +46,10 @@
         <p>{{ para }}</p>
 {% endfor %}
 {% if pt.get("link") %}
-        <a class="link-action" href="{{ site[pt.link].url }}" rel="noopener"><span>Naar {{ site[pt.link].name }}</span> <svg class="icon" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+        <a class="link-action" href="{{ site[pt.link].url }}" rel="noopener"><span>Bestel via {{ site[pt.link].name }}</span> <svg class="icon" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
 {% endif %}
 {% if pt.get("pickup_label") %}
-        <p class="vp-pickup">Bestel je via onze pre-order, dan kies je “{{ pt.pickup_label }}” als afhaalpunt. <a href="{{ url('/bestel/#formulier') }}">Naar de pre-order</a></p>
+        <p class="vp-pickup">In onze pre-order kies je “{{ pt.pickup_label }}”. <a href="{{ url('/bestel/#formulier') }}">Naar de pre-order</a></p>
 {% endif %}
       </li>
 {% endfor %}
@@ -63,8 +63,8 @@
     <ol class="zw-steps vp-steps">
       <li><h3><span>01</span> Ontdek ons aanbod</h3><p>Bekijk de beschikbare paddenstoelensoorten.</p></li>
       <li><h3><span>02</span> Plaats je bestelling</h3><p>Geef je bestelling door tijdens een bestelronde: om de 15 dagen in onze pre-order, of in de maandelijkse bestelronde van {{ site.lekker_van_hier.name }}.</p></li>
-      <li><h3><span>03</span> Kies je afhaalpunt</h3><p>Laat je bestelling leveren bij een deelnemend afhaalpunt in jouw regio.</p></li>
-      <li><h3><span>04</span> Geniet van verse paddenstoelen</h3><p>Haal je bestelling op en ontdek de smaak van lokaal gekweekte paddenstoelen.</p></li>
+      <li><h3><span>03</span> Afhalen of laten leveren</h3><p>Particulieren halen af bij Polderveld, zelfstandigen en zaken krijgen een persoonlijke levering. Via {{ site.lekker_van_hier.name }} haal je af aan een van hun afhaalpunten.</p></li>
+      <li><h3><span>04</span> Geniet van verse paddenstoelen</h3><p>Zodra je oogst klaar is, krijg je een bericht. Haal je bestelling op en ontdek de smaak van lokaal gekweekte paddenstoelen.</p></li>
     </ol>
     <div class="po-actions">
 {% include "partials/button.html" with {"label": "Naar de pre-order", "path": "/bestel/"} %}

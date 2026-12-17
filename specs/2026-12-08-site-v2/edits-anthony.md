@@ -162,15 +162,15 @@ De pagina volgt je ontwerp "Pre-order" (mail van 24 november) en je antwoord ove
 | Knop "Bestelling vooruitbestellen" | "Plaats mijn pre-order" | "Vooruitbestellen" zegt twee keer hetzelfde. |
 | Kanaal 1: "Levering via verkooppunten (maandelijks)" | "Reguliere verkoop om de 15 dagen, levering via onze verkooppunten." | "Maandelijks" naast "om de 15 dagen" was verwarrend; zie de vraag hieronder. |
 
-Kanaal 2 (vaste afname) staat er in jouw woorden, met een knop naar de pagina Horeca. Lekker van Hier staat er als apart blok met een link naar lekkervanhier.be: daar bestelt de klant op hun platform, in hun eigen ronde.
+Kanaal 2 (vaste afname) staat er in jouw woorden, met een knop naar de pagina Horeca. Lekker van Hier staat er als apart blok met een link naar jouw producten in hun webshop: daar bestelt de klant op hun platform, in hun eigen ronde.
 
 Adopteer staat nu onder Bestel (`/bestel/adopteer/`); het oude adres stuurt automatisch door. Het menu Bestel toont Pre-order, Horeca, ProefBox en Adopteer.
 
-Vragen bij deze pagina:
-- **Afhaalpunten.** In het formulier kies je nu "Polderveld" of "Een afhaalpunt van Lekker van Hier" (dezelfde lijst als op de pagina Verkooppunten). De vragen daarover staan bij Verkooppunten.
-- **Levering na een ronde.** Krijgt een afhaalpunt na elke ronde een levering, of één keer per maand (je schreef "levering via verkooppunten (maandelijks)")?
-- **Hoeveelheid.** De keuzes zijn 250 g, 500 g, 1 kg en "Grotere hoeveelheid" (zoals op het contactformulier). Wil je andere stappen?
-- **Lekker van Hier.** We linken naar lekkervanhier.be. Is dat het juiste adres, of heb je een link naar jouw pagina op hun platform?
+Je antwoorden van 17 december staan op de site:
+- **Afhalen of levering.** Particulieren halen af bij Polderveld; zelfstandigen en zaken krijgen een persoonlijke levering. In het formulier heet de keuze nu "Afhalen of levering", met "Afhalen bij Polderveld (particulieren)" en "Persoonlijke levering (zelfstandigen en zaken)". "Een afhaalpunt van Lekker van Hier" is geen keuze meer: wie via Lekker van Hier bestelt, doet dat op hun platform en haalt af aan hun afhaalpunten.
+- **Levering.** We leveren zodra de oogst klaar is, en de klant krijgt dan een bericht. Dat staat bij de aftelklok, bij "Hoe bestel je" en in "Goed om te weten"; nergens staat nog een levering die aan het sluiten van een ronde vastzit.
+- **Minimale bestelling 500 gram.** De keuzes zijn nu 500 g, 1 kg en "Grotere hoeveelheid" (ook in het contactformulier), en de pagina zegt "Minimale bestelling: 500 gram".
+- **Lekker van Hier.** De knop gaat naar jouw producten in hun webshop (shop.lekkervanhier.be, gefilterd op GroMush). Bij een eerste bezoek vraagt hun webshop eerst een keuze (afhaalpunt of levering); dat is hun eigen stap.
 
 ## Homepage, Zwammen, Chefs en Speciaalzaken: prijzen en aanbod (december)
 
@@ -260,20 +260,21 @@ De pagina volgt je pdf "Verkooppunten": bovenaan "Vind of word een GroMush-verko
 |---|---|---|
 | "Of je nu rechtstreeks bestelt, je bestelling ophaalt bij een lokaal afhaalpunt of kiest voor een maandelijks abonnement" | zonder "of kiest voor een maandelijks abonnement" | Blok 4 (abonnement) staat nog niet op de site; zie de vraag hieronder. |
 | "Polderveld – lokale samenwerking" | "Polderveld: lokale samenwerking" | Dubbele punt in plaats van streepje, zoals op de rest van de site. |
+| "kan je er ook terecht als afhaalpunt voor je bestelling" | "Polderveld is ook ons afhaalpunt voor particulieren: bestel je als particulier via onze pre-order, dan haal je je bestelling hier op." | Je antwoord van 17 december. |
 | "Naast onze samenwerking rond de buitenkweek van paddenstoelen, kan je er ook terecht als afhaalpunt voor je bestelling." | "We werken er samen rond de buitenkweek van paddenstoelen. Je kunt er ook terecht als afhaalpunt voor je bestelling." | Twee kortere zinnen. |
 | "Locatie: Polderveld" | weggelaten | Zonder adres zegt de regel niets; zie de vraag hieronder. |
 | "onder andere in de regio Knokke-Sluis-Damme-Brugge-Blankenberge" | "onder andere in de regio Knokke-Heist, Sluis, Damme, Brugge en Blankenberge" | Namen van de gemeenten. |
-| "Je bestelt via de maandelijkse bestelronde en haalt je bestelling op bij een gekozen afhaalpunt." | "Je bestelt via de maandelijkse bestelronde van Lekker van Hier en haalt je bestelling op bij een afhaalpunt dat je zelf kiest." | Onze eigen pre-order loopt om de 15 dagen; de maandelijkse ronde is die van Lekker van Hier. |
+| "Via onze samenwerking met Lekker van Hier bouwen we aan een ruimer distributienetwerk." en "Je bestelt via de maandelijkse bestelronde en haalt je bestelling op bij een gekozen afhaalpunt." | "Lekker van Hier helpt ons met leveringen en transport." en "GroMush heeft een eigen pagina op hun platform. Wie via Lekker van Hier bestelt, bestelt in hun bestelronde en haalt af aan een afhaalpunt van Lekker van Hier." | Je antwoord van 17 december; onze eigen pre-order loopt om de 15 dagen. |
 | Blok 3: "We werken met een maandelijkse bestelronde." en stap 2 "Geef je bestelling door tijdens de maandelijkse bestelronde." | "We werken met bestelrondes." en "Geef je bestelling door tijdens een bestelronde: om de 15 dagen in onze pre-order, of in de maandelijkse bestelronde van Lekker van Hier." | Zelfde reden (je antwoord op vraag 2: pre-order om de 15 dagen). |
 | Stap 1 "Bekijk de beschikbare paddenstoelensoorten en het aanbod van de maand." | "Bekijk de beschikbare paddenstoelensoorten." | Een maandaanbod staat niet op de site (punt 2.2). |
+| Stap 3 "Kies je afhaalpunt: Laat je bestelling leveren bij een deelnemend afhaalpunt in jouw regio." en stap 4 "Haal je bestelling op ..." | "Afhalen of laten leveren: Particulieren halen af bij Polderveld, zelfstandigen en zaken krijgen een persoonlijke levering. Via Lekker van Hier haal je af aan een van hun afhaalpunten." en "Zodra je oogst klaar is, krijg je een bericht. Haal je bestelling op ..." | Je antwoorden van 17 december. |
 | Kaart, Westkapelle: "Kweek & vertrekpunt. Kook je thuis? Dan haal je hier af." | "Kweek & vertrekpunt." | De afhaalpunten zijn nu Polderveld en Lekker van Hier, zoals in het formulier van de pre-order. Zie de vraag hieronder. |
 | Blok 6 en 7 "Samen maken we lokaal sterker.", "CTA - CONTACT" | boven het formulier, met de knop "Verstuur mijn aanvraag" | Het formulier staat op de pagina zelf, zodat je aanvraag meteen de juiste gegevens bevat. |
 
 Vragen bij deze pagina:
 - **Polderveld.** Wat mogen we tonen: het adres, de openingsuren, een link naar hun site of sociale media, en een foto of logo (je stuurde het pompoenlogo)? En wat kan een klant er doen: GroMush-paddenstoelen kopen in de winkel, een pre-order ophalen, of allebei? Op welke dagen?
-- **Lekker van Hier.** Welke afhaalpunten in de regio leveren GroMush, en kan een klant die via onze site bestelt ook daar ophalen, of alleen wie via hun platform bestelt? Is lekkervanhier.be de juiste link, of heb je een link naar jouw pagina op hun platform?
 - **Blok 4, abonnement via Lekker van Hier.** Bestaat dat abonnement al, en waar moet de knop "Abonnement" naartoe (een pagina op het platform van Lekker van Hier)? Tot je antwoord staat het blok niet op de site.
-- **Afhalen bij jou.** Kan een klant ook bij jou in Westkapelle afhalen? Dan zetten we het erbij, als afhaalpunt en in het formulier.
+- **Afhalen bij jou.** Je schreef dat Polderveld het afhaalpunt voor particulieren is; daarom noemt de site Westkapelle niet als afhaalpunt. Klopt dat?
 - **De logo's** van Polderveld en Lekker van Hier (fietsblad) uit je mail: mogen we die gebruiken? We tonen ze pas met hun toestemming.
 
 ## Nog niet op de site (komt later)

@@ -211,6 +211,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 - **Blocked by:** point details (PRD content dependencies). A2 is answered.
 - **Verification gate:** standard gate on `/verkooppunten/`. A test asserts the Bestel select options equal `points.json`. `check_links.py` allowlist gains the partners' domains only if they are linked.
 - **As built (17 Dec):** `src/data/points.json` (validated by `validate_points` in `src/gen/build.py`), `pages/verkooppunten/index.html` rewritten around it (the v1 map is the "Regio's" block, `#regios`), nav `{"from": "points"}` (anchors `/verkooppunten/#<slug>`), forms.json "verkooppunt" and the preorder pick-up select `options_from: points`. Tests: `src/gen/tests/test_points.py`. Lekker van Hier was already linked (S9), so `check_links.py` needed no change.
+- **Amended (17 Dec, Anthony's answers):** the Bestel field is "levering" (Afhalen of levering): the points.json pick-up labels (Polderveld only) plus "Persoonlijke levering (zelfstandigen en zaken)"; Lekker van Hier has no pick-up label (delivery partner, own pick-up points). Quantities start at 500 g. `site.json` `lekker_van_hier.url` is the GroMush filter of their webshop. Delivery copy in `partials/countdown.html`, `partials/how_to_order.html`, Bestel and Verkooppunten: when the harvest is ready, with a notification.
 - **Size:** M. **Builder:** Opus builder agent.
 
 ### S14: New content pages and the Inspiratie hub

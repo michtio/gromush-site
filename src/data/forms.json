@@ -1,5 +1,5 @@
 {
-  "_note": "Form definitions (plan AD7). Every form hands off to site.form_recipient by mailto (partials/form.html, js/forms.js). Options marked options_from are built from that data file (in-range varieties, towns), never copied here; extra_options are added after them. label: the visible label; mail_label: the label in the mail body when it differs; error: the inline message when the field is empty or invalid. ui: the strings the form engine shows around every form. contact (S6): reasons select (R32) first, a mode per reason (\"afhalen\" for bestelling-thuis, R42) whose strings live under modes; fields with mode_only/mode_not/optional_in follow it in js/forms.js. grootkeuken (S13): the needs helper is the first fieldset (group_start/group_end, radios), its four answers are ordinary fields of the form, so they are in the mail body; no kilogram figure, price or formula (R20). Forms with an empty fields list are defined in their own slice: speciaalzaak S14, adoptie S16, interesse-buitenkweek S17. proefbox (v2 S17, R13, AD28): \"boxes\" describes the paid discovery boxes (slug, name, price_excl_vat, grams, varieties = how many varieties it holds); price_note follows every price. A \"box_choice\" field is one radio per box (its value is the mail line, built in src/gen/build.py proefbox_boxes); a \"box_varieties\" field is one checkbox per variety on offer (build.py on_offer) and js/forms.js lets the visitor pick exactly as many as the chosen box holds ({box}, {n}, {chosen}, {missing}, {extra} in its strings). Without JS the browser requires a box and the intro states the count. settlement: Anthony's rule (17 Dec, OQ20), shown on /proefbox/ and added to the mail under settlement_label. adoptie (v2 S6, R15): a field with \"flag\" renders only when that flags.json flag is true, \"flag_not\" only when it is false; \"with_flag\" overrides subject, subject_field and submit when its flag is true (adopt_logs: the log option, PRD OQ7). preorder (v2 S9, R9, R10, R12): the Bestel pre-order. A \"preorder_varieties\" field is one fieldset with a group per tier (Classic, Select, Exclusive) of one checkbox per variety on offer (build.py offer_by_tier; a tier with nothing on offer says so with empty_tier), each with its price incl. btw and a link to its product page; js/preorder.js keeps the ticks in localStorage (AD22). \"required_group\" on a checkbox fieldset: js/forms.js asks for at least one tick (error under the group). horeca (v2 S12, R14): the partner formula request of /bestel/horeca/. The pick-up points come from points.json (options_from \"points\": every point with a pickup_label; v2 S13, R15a). The round close is added to the mail by js/preorder.js (data-note).",
+  "_note": "Form definitions (plan AD7). Every form hands off to site.form_recipient by mailto (partials/form.html, js/forms.js). Options marked options_from are built from that data file (in-range varieties, towns), never copied here; extra_options are added after them. label: the visible label; mail_label: the label in the mail body when it differs; error: the inline message when the field is empty or invalid. ui: the strings the form engine shows around every form. contact (S6): reasons select (R32) first, a mode per reason (\"afhalen\" for bestelling-thuis, R42) whose strings live under modes; fields with mode_only/mode_not/optional_in follow it in js/forms.js. grootkeuken (S13): the needs helper is the first fieldset (group_start/group_end, radios), its four answers are ordinary fields of the form, so they are in the mail body; no kilogram figure, price or formula (R20). Forms with an empty fields list are defined in their own slice: speciaalzaak S14, adoptie S16, interesse-buitenkweek S17. proefbox (v2 S17, R13, AD28): \"boxes\" describes the paid discovery boxes (slug, name, price_excl_vat, grams, varieties = how many varieties it holds); price_note follows every price. A \"box_choice\" field is one radio per box (its value is the mail line, built in src/gen/build.py proefbox_boxes); a \"box_varieties\" field is one checkbox per variety on offer (build.py on_offer) and js/forms.js lets the visitor pick exactly as many as the chosen box holds ({box}, {n}, {chosen}, {missing}, {extra} in its strings). Without JS the browser requires a box and the intro states the count. settlement: Anthony's rule (17 Dec, OQ20), shown on /proefbox/ and added to the mail under settlement_label. adoptie (v2 S6, R15): a field with \"flag\" renders only when that flags.json flag is true, \"flag_not\" only when it is false; \"with_flag\" overrides subject, subject_field and submit when its flag is true (adopt_logs: the log option, PRD OQ7). preorder (v2 S9, R9, R10, R12): the Bestel pre-order. A \"preorder_varieties\" field is one fieldset with a group per tier (Classic, Select, Exclusive) of one checkbox per variety on offer (build.py offer_by_tier; a tier with nothing on offer says so with empty_tier), each with its price incl. btw and a link to its product page; js/preorder.js keeps the ticks in localStorage (AD22). \"required_group\" on a checkbox fieldset: js/forms.js asks for at least one tick (error under the group). horeca (v2 S12, R14): the partner formula request of /bestel/horeca/. The delivery choice (\"levering\") lists the pick-up points of points.json (options_from \"points\"; v2 S13, R15a: Polderveld for private customers), then personal delivery for businesses (Anthony, 17 Dec). Minimum order 500 g (Anthony, 17 Dec). The round close is added to the mail by js/preorder.js (data-note).",
   "reasons": [
     {
       "key": "chef-restaurant",
@@ -178,24 +178,27 @@
           "required": true,
           "placeholder": "Kies een hoeveelheid",
           "options": [
-            "250 g",
             "500 g",
             "1 kg",
             "Grotere hoeveelheid"
           ],
-          "hint": "De exacte verdeling van je bestelling bespreken we na afloop van de bestelronde, per e-mail.",
+          "hint": "Minimale bestelling: 500 gram. De exacte verdeling van je bestelling bespreken we na afloop van de bestelronde, per e-mail.",
           "mail_label": "Hoeveelheid",
           "error": "Kies je gewenste hoeveelheid."
         },
         {
-          "name": "afhaalpunt",
-          "label": "Afhaalpunt",
+          "name": "levering",
+          "label": "Afhalen of levering",
           "type": "select",
           "required": true,
-          "placeholder": "Kies een afhaalpunt",
-          "hint": "Anthony spreekt het afhaalmoment en de plaats persoonlijk met je af.",
-          "error": "Kies je afhaalpunt.",
-          "options_from": "points"
+          "placeholder": "Kies hoe je je bestelling ontvangt",
+          "options_from": "points",
+          "extra_options": [
+            "Persoonlijke levering (zelfstandigen en zaken)"
+          ],
+          "hint": "Particulieren halen af bij Polderveld; zelfstandigen en zaken krijgen een persoonlijke levering. We leveren zodra je oogst klaar is: je krijgt dan een bericht.",
+          "mail_label": "Afhalen of levering",
+          "error": "Kies hoe je je bestelling ontvangt."
         },
         {
           "name": "naam",
@@ -475,12 +478,11 @@
           "required": false,
           "placeholder": "Kies een hoeveelheid",
           "options": [
-            "250 g",
             "500 g",
             "1 kg",
             "Grotere hoeveelheid"
           ],
-          "hint": "De verpakking ligt nog niet vast; Anthony bevestigt de hoeveelheid.",
+          "hint": "Minimale bestelling: 500 gram. De verpakking ligt nog niet vast; Anthony bevestigt de hoeveelheid.",
           "mode_only": "afhalen",
           "mail_label": "Hoeveelheid"
         },

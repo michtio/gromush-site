@@ -32,12 +32,16 @@ class Points(unittest.TestCase):
     def main(self, path):
         return self.page(path).split('<main id="inhoud">', 1)[1].split("</main>", 1)[0]
 
-    def test_r9_bestel_pickup_select_equals_points(self):  # the plan's S13 gate
+    def test_r9_bestel_pickup_select_equals_points(self):  # the plan's S13 gate (pick-up options from points.json)
         form = self.main("/bestel/").split('id="form-preorder"', 1)[1].split("</form>", 1)[0]
-        select = form.split('id="f-afhaalpunt"', 1)[1].split("</select>", 1)[0]
+        select = form.split('id="f-levering"', 1)[1].split("</select>", 1)[0]
         options = [o for o in re.findall(r'<option value="([^"]*)"', select) if o]
-        self.assertEqual(options, [p["pickup_label"] for p in self.points if "pickup_label" in p])
-        self.assertEqual(options, ["Polderveld", "Een afhaalpunt van Lekker van Hier"])
+        forms = json.loads((b.DATA / "forms.json").read_text(encoding="utf-8"))
+        field = next(f for f in forms["forms"]["preorder"]["fields"] if f.get("name") == "levering")
+        self.assertEqual(options, [p["pickup_label"] for p in self.points if "pickup_label" in p] + field["extra_options"])
+        # Anthony, 17 Dec: private customers pick up at Polderveld, businesses get personal delivery; Lekker van Hier
+        # is a delivery partner with its own pick-up points (orders on its platform), not a pick-up point of ours
+        self.assertEqual(options, ["Afhalen bij Polderveld (particulieren)", "Persoonlijke levering (zelfstandigen en zaken)"])
 
     def test_r15a_hub_lists_every_point_and_the_regions(self):
         main = self.main("/verkooppunten/")

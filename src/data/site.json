@@ -14,9 +14,9 @@
   },
   "whatsapp": "https://wa.me/32499242359",
   "lekker_van_hier": {
-    "_note": "v2 R9 (A2): Lekker van Hier, the local distribution platform of the Brugs Transitie Platform, with its own order round and pick-up points; it handles its own orders and deliveries, the site only links to it. URL checked 17 Dec 2026 (lekkervanhier.be); to confirm with Anthony.",
+    "_note": "v2 R9 (A2): Lekker van Hier helps GroMush with delivery and transport and has its own pick-up points; it handles orders on its platform, the site only links to it. url: its webshop filtered on GroMush products (Anthony, 17 Dec: https://shop.lekkervanhier.be/webshop?CID[]=5329), brackets percent-encoded. A first visit lands on the shop's own 'webshop-choice' step (checked 17 Dec, raw and encoded form alike). The one place this link is set.",
     "name": "Lekker van Hier",
-    "url": "https://lekkervanhier.be/"
+    "url": "https://shop.lekkervanhier.be/webshop?CID%5B%5D=5329"
   },
   "locality": "Westkapelle",
   "municipality": "Knokke-Heist",
