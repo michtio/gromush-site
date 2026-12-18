@@ -22,6 +22,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 2
 BASE="${QA_BASE:-/}"
 OUT="${QA_OUT:-$(mktemp -d "${TMPDIR:-/tmp}/gromush-qa.XXXXXX")}"
+OWN_OUT=$([ -z "${QA_OUT:-}" ] && echo 1)  # only a temp dir we made gets removed
 mkdir -p "$OUT"
 FAILS=0
 RESULTS=""
@@ -122,5 +123,7 @@ echo "Lighthouse (chrome-devtools MCP only, not run here): serve with 'tools/ser
 echo "lighthouse_audit (mobile) on each page above; bar: all four scores >= 90, LCP < 2.5 s, CLS < 0.1."
 echo "Manual: glance at $OUT/*-font32-320*.png (200 % text at 320 px); textfit.js does not see overlaps or dialogs."
 echo
-if [ "$FAILS" -eq 0 ]; then echo "qa: all steps passed"; else echo "qa: $FAILS step(s) failed"; fi
+# A passing run removes its own screenshots (2000 runs filled the disk); keep them with QA_KEEP=1 or QA_OUT=<dir>.
+if [ "$FAILS" -eq 0 ] && [ -n "$OWN_OUT" ] && [ -z "${QA_KEEP:-}" ]; then rm -rf "$OUT"; echo "(screenshots removed; QA_KEEP=1 keeps them)"; fi
+if [ "$FAILS" -eq 0 ]; then echo "qa: all steps passed"; else echo "qa: $FAILS step(s) failed; screenshots in $OUT"; fi
 [ "$FAILS" -eq 0 ]
