@@ -28,7 +28,7 @@
             ],
             [
               "Teelt & seizoen",
-              "Bij GroMush voorzien we uitsluitend buitenkweek. De soort behoort tot de houtafbrekende zwammen en groeit op geschikt hout. De exacte natuurlijke vruchtvormingsperiode is voor deze soort onvoldoende gedocumenteerd om een vast oogstseizoen te garanderen."
+              "Binnen is de teelt het meest betrouwbaar en kan ze het hele jaar door, bij 20–29 °C. Buiten lukt de vruchtvorming in ons klimaat vooral in de warmste zomermaanden, of in een beschaduwde serre."
             ],
             [
               "Smaak & textuur",
@@ -47,10 +47,19 @@
       "title": "Beschikbaarheid",
       "blocks": [
         {
-          "big": "Geen vast seizoen"
+          "big": "Binnenkweek — jaarrond"
         },
         {
-          "p": "Black Reishi is een tropische soort en groeit bij constante warme temperaturen."
+          "p": "Binnen houden we de groeiomstandigheden stabiel. Black Reishi heeft warmte nodig, doorgaans 20–29 °C, en is gevoeliger voor koude dan rode reishi: onder 20 °C vertraagt of stopt de groei. Een hoge luchtvochtigheid van 80–95 % en weinig of indirect licht doen de rest."
+        },
+        {
+          "p": "Weinig verse lucht geeft lange, gewei-achtige vormen (*antlers*); regelmatig verse lucht geeft platte, waaiervormige vruchtlichamen (*conks*)."
+        },
+        {
+          "big": "Buitenkweek — warmste zomermaanden"
+        },
+        {
+          "p": "Buiten groeit Black Reishi op geënte hardhouten stammen of ingegraven vruchtblokken, op een beschutte, schaduwrijke plek. In ons koelere kustklimaat lukt de vruchtvorming vooral in de warmste zomermaanden."
         },
         {
           "p": "Omdat deze zwam erg traag groeit, kijk je niet alleen naar de kalender, maar vooral naar de visuele signalen."

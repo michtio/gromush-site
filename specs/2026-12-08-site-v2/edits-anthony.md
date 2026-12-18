@@ -130,7 +130,7 @@ Elke soort uit je Classic-pdf (november) en je Select- en Exclusive-documenten (
 | Blue Brat, Solar | "Een mooie kans voor GroMush: ... past uitstekend in een ... buitenkweekproject." | weggelaten | Advies aan jou, geen tekst voor klanten. |
 | Solar | "Voor de commerciële stam van jouw leverancier is een eigen testbatch daarom verstandig." | weggelaten | Advies aan jou. |
 | Azure, Blue Brat | "Voor (jouw GroMush-seizoensindeling past) ... vooral jouw winterseizoen ..." | weggelaten | Notitie aan jou. |
-| Lion | het blok "Voor wie" stopt bij "MushLove Community: Voor iedereen die meer wil ontdekken over" | dat onvolledige punt weggelaten | Je document stopt daar. Volgens jou staat de volledige tekst op p. 69–72 van de pdf "productpagina select soorten"; die pdf hebben we nog niet ontvangen. Kan je hem doorsturen? |
+| Lion | het blok "Voor wie" stopt bij "MushLove Community: Voor iedereen die meer wil ontdekken over" | dat onvolledige punt weggelaten | Ook je mail van 18 december stopt bij die zin. Bestellen, Bewaren en Schoonmaken nemen we over van je andere Select-soorten ("overal hetzelfde"), zonder de zin over de steel. Wil je de MushLove-zin nog afmaken? |
 | Nuty | "Nut y Mush" | "Nuty Mush" | Tikfout. |
 | Nuty | "<Cite refs={[\"turn559070search9\", ...]}/>" (na "... houtsoort, stamdiameter en omstandigheden.") | weggelaten | Restje van een bronverwijzing. |
 | Smokey | "Mokey Mush", "dennenswavelkop" | "Smokey Mush", "dennenzwavelkop" | Tikfouten. |
@@ -144,7 +144,7 @@ Elke soort uit je Classic-pdf (november) en je Select- en Exclusive-documenten (
 
 - **Houdbaarheid (beantwoord 17 dec):** alle soorten maximaal 4 à 5 dagen op koelkasttemperatuur. Staat zo op elke productpagina.
 - **Turkey Mush (beantwoord 17 dec):** seizoen herfst, late winter en vroege voorjaar.
-- **Black Reishi (beantwoord 17 dec):** tropische soort, groeit bij constante warme temperaturen; we tonen "geen vast seizoen" en je tekst over de witte rand als rijpheidssignaal. Je document zegt nog "uitsluitend buitenkweek" in het voedselbos: klopt dat voor een tropische soort, of is het binnenkweek?
+- **Black Reishi (beantwoord 18 dec):** binnenkweek jaarrond bij 20–29 °C (de betrouwbaarste manier), buitenkweek in de warmste zomermaanden; je uitleg over temperatuur, vocht, licht en vorm staat in het blok Beschikbaarheid.
 - **Forrest Mush (beantwoord 17 dec):** Forêt de Soignes-oesterzwam (oesterzwam uit het Zoniënwoud).
 - **Prijzen Select en Exclusive:** je documenten van 10 december geven geen prijzen; we gebruiken die van je novemberoverzicht (Lion Mush = de vroegere Royal Mush € 29, Shiitake = Tasty € 25, Zwarte Parel = Black Pearl € 27, excl. btw).
 
@@ -373,7 +373,6 @@ Je blok 4 "Ontdek het voedselbos" staat er nu, met de foto van de hangende booms
 
 Vragen bij deze pagina's:
 - **Voedingswaarden van je eigen soorten.** Heb je cijfers met een bron (labo-analyse, leverancier) voor je soorten, bijvoorbeeld de gele oesterzwam, shiitake of shimeji? Dan komen ze op Lekker gezond, in dezelfde vorm.
-- **Black Reishi buiten?** Je noemt hem tropisch (17 december) maar je document zegt "uitsluitend buitenkweek"; daarom staat hij nu bij de buitenkweeksoorten. Klopt dat?
 - **Wijnrode stropharia en pioppino** stonden bij "Soorten voor later" maar niet in je catalogus. Horen ze erbij?
 
 ## Nog niet op de site (komt later)
@@ -395,3 +394,6 @@ Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwi
 **Homepage**
 - Blok 1, de productvoorstelling met links een selectie binnenkweek (roze oesterzwam, koningsoesterzwam, gele oesterzwam) en rechts een selectie buitenkweek (pruikzwam, beukenzwam, chestnut), met de CTA's: komt met de catalogus (vraag 1 en 10). De buitenkweeksoorten komen pas als iets wat je nu levert wanneer vraag 7 beantwoord is. Tot dan opent de homepage met onze zes oesterzwammen.
 - Blok 9, je lijst soorten voor de ProefBox (witte, Ardense, Mustang, Florida, koningsoesterzwam, Italiaanse, zilver): de ProefBox-bouwer met 100 gram per soort tot 500 gram staat er al, maar met onze zes oesterzwammen. Je lijst komt met de catalogus (vraag 10 en 13).
+
+
+**Houdbaarheid lakzwammen en Elfenbankje (18 dec).** Reishi, Red Reishi, Black Reishi, Lingzhi en Turkey tonen nu "Als gedroogd poeder 1 à 3 jaar houdbaar in de ongeopende verpakking. Bewaar koel, droog en donker (15–25 °C)." Weggelaten uit je mail: "behoud van de optimale werkzaamheid" (werkzaamheid is een gezondheidsclaim, punt 2.2) en de uitleg over capsules, tincturen en extracten (die verkoop je niet op de site).
