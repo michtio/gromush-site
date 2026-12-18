@@ -345,7 +345,6 @@
 .kweek-part--buiten{margin-top:clamp(3.5rem,7vw,5rem);padding-top:clamp(2rem,4vw,3rem);border-top:var(--cut)}
 .kweek-kind{margin-bottom:-.2rem}
 .kweek-part .subhead{margin-top:0}
-.kweek-status{font-weight:600;margin:0 0 .5rem}
 .tafels h2{margin-bottom:clamp(2rem,4vw,3rem);max-width:20ch}
 .versions-close{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.12;margin-top:clamp(2.5rem,5vw,3.5rem);text-wrap:balance}
 
