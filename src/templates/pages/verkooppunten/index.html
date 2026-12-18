@@ -49,7 +49,7 @@
         <a class="link-action" href="{{ site[pt.link].url }}" rel="noopener"><span>Bestel via {{ site[pt.link].name }}</span> <svg class="icon" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
 {% endif %}
 {% if pt.get("pickup_label") %}
-        <p class="vp-pickup">In onze pre-order kies je “{{ pt.pickup_label }}”. <a href="{{ url('/bestel/#formulier') }}">Naar de pre-order</a></p>
+        <p class="vp-pickup">In onze pre-order kies je: {{ pt.pickup_label }}. <a href="{{ url('/bestel/#formulier') }}">Naar de pre-order</a></p>
 {% endif %}
       </li>
 {% endfor %}
