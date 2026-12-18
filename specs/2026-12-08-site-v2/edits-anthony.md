@@ -277,6 +277,105 @@ Vragen bij deze pagina:
 - **Afhalen bij jou.** Je schreef dat Polderveld het afhaalpunt voor particulieren is; daarom noemt de site Westkapelle niet als afhaalpunt. Klopt dat?
 - **De logo's** van Polderveld en Lekker van Hier (fietsblad) uit je mail: mogen we die gebruiken? We tonen ze pas met hun toestemming.
 
+## Inspiratie (`/inspiratie/`, december)
+
+De Inspiratiepagina staat er nu met je tekst (pdf "Inspiratie"): bovenaan "Een wereld vol smaak en ontdekking.", dan zes onderwerpen, elk met een knop naar de eigen pagina: Lekker gezond, In de keuken, Onze soorten (met de prijsvork per reeks), Het verborgen leven (de pagina De paddenstoel), Voedselbos en Community. Onderaan "Zin gekregen om te proeven?" met de negen soorten uit je pdf, elk met prijs incl. btw, horecaprijs excl. btw en de knop "Zet op mijn pre-order". In het menu staan onder Inspiratie: Alle inspiratie, In de keuken, Lekker gezond en De paddenstoel. Het adres `/inspiratie/` stuurde tot nu door naar In de keuken; nu staat de pagina er zelf.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| Nummering 01, 02, 04, 05, 06 (en Community zonder nummer) | 01 tot 06 | Er ontbrak een 03. |
+| "01 — VOEDING & GEZONDHEID", "Wat maakt paddenstoelen zo interessant voor onze voeding? Ontdek vitamines, mineralen, voedingsvezels, antioxidanten en bioactieve stoffen." | "01 Voeding", "Wat zit er in een paddenstoel? Ontdek wat een oesterzwam bevat, per 100 gram en met de bron erbij." | "Antioxidanten" en "bioactieve stoffen" zijn gezondheidsclaims zonder goedkeuring (EU-verordening 1924/2006, punt 2.8). "Interessant voor onze voeding" belooft een voordeel. |
+| Je drie tabellen (gele oesterzwam, shiitake, shimeji) | weggelaten; de knop gaat naar Lekker gezond, waar één tabel met bron staat | De tabellen hadden geen bron en mengden eenheden (zie Lekker gezond). Shiitake en shimeji zijn nog niet te koop. |
+| "Tijdens workshops, kooksessies en ontmoetingen met MushLove ..." | "Tijdens ontmoetingen met MushLove ..." | Zoals op de Communitypagina: geen workshops of kooksessies op de site zolang je ze niet aanbiedt. |
+| "ROYAL MUSH (Pruikzwam) Pleurotus columbinus" | Lion Mush, pruikzwam, *Hericium erinaceus* | Royal Mush en Lion Mush zijn dezelfde soort (je antwoord op vraag 10 en 22); de pruikzwam heet *Hericium erinaceus*. |
+| Prijzen "23€/KG", "25€/KG", ... en de vorken "21€ - 25€/kg" | prijs incl. btw, daaronder de horecaprijs excl. btw; de vorken rekent de site uit | Zoals op de rest van de site (consumentenprijs eerst). |
+| CTA "GERECHTEN", "ONTDEK HET GROMUSH AANBOD" | "Ontdek onze gerechten", "Ontdek het GroMush-aanbod" | Schrijfwijze. |
+
+## Lekker gezond (`/inspiratie/lekker-gezond/`, december)
+
+De pagina volgt je pdf "Lekker gezond": "Minder vlees. Meer smaak. Meer ontdekken.", je blok over paddenstoelen als ingrediënt, een tabel "Wat zit er in een oesterzwam?", "Waarom vaker paddenstoelen eten?" met de knop naar In de keuken, en "Ontdek de smaak van iedere soort" met de drie reeksen. Een gezondheidsclaim mag alleen als ze door de EU is goedgekeurd (verordening 1924/2006), ook op een pagina voor particulieren. Daarom beschrijft de pagina wat een paddenstoel is en hoe hij smaakt, en belooft ze geen effect. Wat we daarvoor weglieten of herschreven:
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Ze combineren een rijke, hartige smaak met een interessante voedingswaarde en een enorme veelzijdigheid in de keuken." | "Ze combineren een rijke, hartige smaak met een enorme veelzijdigheid in de keuken." | "Interessante voedingswaarde" is een algemene voedingsclaim. |
+| "Ze bevatten verschillende vitamines, mineralen, voedingsvezels en bioactieve stoffen die een waardevolle aanvulling kunnen vormen op een gevarieerd voedingspatroon." | weggelaten | Voedings- en gezondheidsclaim ("bioactieve stoffen", "waardevolle aanvulling"). |
+| "1. Kleine ingrediënten, interessante voedingswaarde", "... maar bevatten daarnaast verschillende voedingsstoffen. Afhankelijk van de soort vind je onder andere: B-vitamines, Mineralen, Voedingsvezels, Plantaardige eiwitten" | "Wat zit er in een oesterzwam?", "Paddenstoelen bestaan voor een groot deel uit water. Wat er verder in zit, verschilt per soort." en de tabel | "Bron van ..." is een voedingsclaim die alleen mag als de hoeveelheid hoog genoeg is; een tabel met cijfers is geen claim. "Plantaardig" klopt niet: paddenstoelen zijn geen planten. |
+| Tabel "GELE OESTERZWAM PER 100G": 29 kcal, vet 0,4 g, koolhydraten 1 gr, eiwit 3 g, vitamine B6 0,11 mg, vezels 4,8 mg, calcium 3 mg, natrium 18 mg, kalium 1,2 mg, magnesium 18 mg | Tabel "Oesterzwam: per 100 gram, rauw" met energie, eiwit, vet, koolhydraten, voedingsvezel, vitamine B6, calcium, natrium, kalium, ijzer en magnesium, elk met zijn eenheid, en eronder de bron: USDA FoodData Central (FDC 168580) | Je tabel had geen bron, en de eenheden klopten niet: vezels in mg (in je Inspiratie-pdf 4.8 g), kalium 1,2 mg (in je Inspiratie-pdf 410 mg). De databank kent de gele oesterzwam niet apart, wel de oesterzwam. Dezelfde cijfers staan op de homepage naast vlees. Heb je cijfers met bron voor je eigen soorten (bijvoorbeeld een labo-analyse), dan zetten we die erbij. |
+| "Waarom vaker paddenstoelen eten? ... Ze zijn verrassend veelzijdig, bevatten waardevolle voedingsstoffen en brengen ..." | "... Ze zijn verrassend veelzijdig en brengen ..." | Voedingsclaim. |
+| "Voedzaam: ze leveren onder andere B-vitamines, mineralen en voedingsvezels." | weggelaten | Voedingsclaim (zie hierboven). |
+| "Meer plantaardig: een lekkere manier om minder vlees en vis te eten." | "Meer variatie: een lekkere manier om minder vlees en vis te eten." | Paddenstoelen zijn geen planten; "Meer variatie" komt uit je eigen slotzin. |
+| "... dat plantaardig eten niet draait om wat je weglaat, ..." | "... dat minder vlees eten niet draait om wat je weglaat, ..." | Zelfde reden. |
+| "GroMush – Ambachtelijk gekweekt. Natuurlijk verrassend." | "GroMush: ambachtelijk gekweekt. Natuurlijk verrassend." | Dubbele punt in plaats van streepje, zoals op de rest van de site. |
+| Vorken "21€ - 25€/kg" enz. | de drie reeksen met hun soorten en de vork incl. btw (en excl. btw voor horeca) | De site rekent de vorken uit; Exclusive toont "Binnenkort". |
+| CTA "IN DE KEUKEN" | "In de keuken", naar de pagina In de keuken | |
+
+De slotzin "Lekker gezond begint bij ontdekken, variëren en genieten." staat er zoals jij hem schreef: hij gaat over afwisseling, niet over een effect van paddenstoelen.
+
+## De paddenstoel (`/inspiratie/de-paddenstoel/`, december)
+
+Je pdf "De natuur achter de paddenstoel" staat er in jouw volgorde: Het verborgen leven van paddenstoelen, Wat je ziet is slechts het begin, De stille werkers van het bos (drie kaders), Een wereld vol vormen en kleuren, Van spore tot paddenstoel met Van bos tot kweekruimte, De paddenstoel brengt ons samen, Een wereld die het ontdekken waard is.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| Blok 3: Chicken Mush, Royal Mush "(Pruikzwam) Pleurotus columbinus (binnenkweek)", Vin Blanc Mush "(Witte Wijnhoed)", Salmon Mush | Chicken Mush, Lion Mush (pruikzwam, *Hericium erinaceus*), Vin Blanc Mush (zomeroesterzwam), Salmon Mush, elk met foto, status en een link naar de eigen pagina | Namen uit je productdocumenten (vraag 10 en 22): Royal is Lion; "witte wijnhoed" is in je Exclusive-document Elm Mush, Vin Blanc de zomeroesterzwam. |
+| "Van bijzondere soorten en teelttechnieken tot recepten, workshops en inspirerende ontmoetingen." | "... tot recepten en inspirerende ontmoetingen." | Geen workshops op de site zolang je ze niet aanbiedt. |
+| "MushLove – samen groeien ..." | "MushLove: samen groeien ..." | Leesteken. |
+| CTA "BUITENKWEEK - BINNENKWEEK", "ONTDEK ONZE COMMUNITY", "COMMUNITY MUSHLOVE" | "Buitenkweek", "Binnenkweek", "Ontdek onze community", "Community MushLove" | |
+
+Foto's: de nameko's in het mos bovenaan, de kwekerij in mist bij "Van bos tot kweekruimte" en de gespikkelde paddenstoelen op een stam bij "De paddenstoel brengt ons samen". De foto's van de workshop gebruiken we niet (geen workshops op de site).
+
+## Voedselbos (`/kwekerij/voedselbos/`, december)
+
+Je pdf "Voedselbos pagina" staat er in jouw volgorde, met je foto's (bosrand, gestapelde en hangende stammen, het paddenstoelenbed, de bemoste stronk). Tussen blok 4 en 5 staat je animatie: onder de grond groeien de wortels van een boom en het mycelium van een paddenstoel naar elkaar toe, één keer, wanneer je ernaartoe scrolt. Wie "minder beweging" instelt, of de pagina zonder JavaScript opent, ziet de tekening meteen volledig. In het menu staat Voedselbos onder Kwekerij (De kweker, Binnenkweek, Buitenkweek, Voedselbos).
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "verbinden met een bestaande voedselbos omgeving" | "verbinden met een bestaande voedselbosomgeving" | Spelling. |
+| Blok 6: "Ontdek onze buitenkweek soorten. Beschikbaar vanaf 2027" met de prijzen per soort ("33€/KG", "45€/KG", ...) | "Ontdek onze buitenkweeksoorten." en de soorten die alleen buiten groeien, elk met "Binnenkort" en een link naar hun pagina, zonder prijs | Een prijs voor iets wat je nog niet kunt kopen, mag niet (misleidend aanbod). De status komt uit je statuslijst; zet je een soort op "beschikbaar", dan verdwijnt ze hier en krijgt ze een prijs op haar eigen pagina. Je lijst noemde Vin Blanc drie keer, en ook Mai Take en Smokey, die volgens je catalogus ook binnen groeien. We tonen elke soort die volgens je catalogus alleen buiten groeit één keer; daardoor staan ook Shiitake en Vin Rouge erbij, en Mai Take en Smokey niet. |
+| CTA "ONTDEK DE PADDENSTOEL", "ONTDEK ONZE BUITENKWEEK", "LEKKER GEZOND", "ONTDEK ONZE FAVORIETE BAKWIJZE" | dezelfde knoppen, naar De paddenstoel, Buitenkweek, Lekker gezond en de bakmethodes op In de keuken | |
+| — | onder je Polderveld-tekst een knop "Polderveld als verkooppunt"; onderaan "Ambachtelijk gekweekt. Geïnspireerd door de natuur." met "Ontdek onze zwammen" en "Of adopteer een boomstam" | Je slotzin als afsluiter; de boomstam-adoptie bestaat (je antwoord op vraag 7). |
+| Foto "Gezellige kookworkshop met paddenstoelen" | niet gebruikt | Geen workshops op de site. |
+
+## Buitenkweek (`/kwekerij/buitenkweek/`, december)
+
+Je document van 10 december is gevolgd: blok 1 heeft nu je foto "Hangende boomstammen met oesterzwammen" in plaats van de schets; blok 2 (Wat is een voedselbos?) en blok 3 (de zes stappen) blijven zoals ze waren; daarna je nieuwe blok "Van binnenkweek naar buitenleven." met twee foto's (het paddenstoelenbed en de gestapelde stammen), "Soorten voor later" en "Hou me op de hoogte". Je antwoord op vraag 7 (de buitenkweek, de samenwerking met Polderveld en de geënte stammen bestaan nu) betekent dat de pagina niet meer zegt dat de buitenkweek een plan is.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| Titel "Buitenkweek op boomstammen, gepland voor 2027." | "Buitenkweek op boomstammen." | Je antwoord op vraag 7. |
+| "Naast onze binnenkweek willen we ook buiten kweken" en "Vandaag is dit een plan, nog geen kwekerij." | "Naast onze binnenkweek kweken we ook buiten" en "Samen met Polderveld, in een voedselbos." | Zelfde reden. |
+| "Zes stappen, van stam tot paddenstoel. Zo gaat het in het algemeen; bij ons is het nog een plan." | "Zes stappen, van stam tot paddenstoel." | Zelfde reden. |
+| Blok 4 "Soorten voor later": acht soorten (morieltje, shiitake, paarse ridderzwam, judasoor, wijnrode stropharia, reishi, nameko, pioppino) met een eigen zinnetje | de soorten uit je catalogus die alleen buiten groeien en nog niet te koop zijn, elk met foto, "Binnenkort" en een link naar hun pagina; erboven "Ze zijn er nog niet: de meeste boomstammen worden in het voorjaar van 2027 geënt." | Eén lijst voor de hele site, uit je statuslijst. De zin over het enten komt uit je antwoord op vraag 7. Wijnrode stropharia en pioppino staan niet in je catalogus; stuur ze als ze erbij moeten. |
+| "Puur natuur, biologisch en regeneratief." (je briefing) | "Puur natuur, langzaam en regeneratief." (zoals voorheen) | "Biologisch" mag alleen met een bio-certificaat (punt 2.2). |
+| — | in de kolom naast het formulier: "Adopteer een boomstam" | De boomstam-adoptie bestaat. |
+
+## Homepage, Zwammen en De kweker: buitenkweek (december)
+
+Je antwoord op vraag 7 maakt de buitenkweek een feit. De zinnen die ze als plan voorstelden, zijn weg, en je eigen tekst staat er weer:
+
+| Pagina | Was (onze tekst) | Nu | |
+|---|---|---|---|
+| Homepage, blok 7 | "In voorbereiding, gepland voor 2027." en "Later kweken we ook buiten, op hout, ... Zo gaan we het aanpakken, in vier stappen." | "Buiten kweken we op hout, met het ritme van de seizoenen. Zo gaat het, in vier stappen." | |
+| Homepage, blok 7 | "Met een kettingzaag gaan we de boomstammen verzagen tot stukken van 100 cm.", "Een zaagsnede van 2 cm vullen we dan met paddenstoelenbroed." | "Met een kettingzaag verzagen we de boomstammen tot 1 meter.", "Een zaagsnede van 2 cm vullen we met paddenstoelenbroed." | Je eigen zinnen, met de spellingverbeteringen van november. |
+| Homepage, blok 7 en Zwammen | "Volg onze buitenkweek" | "Ontdek onze buitenkweek" | Je eigen knoptekst. |
+| Homepage, blok 3 | knop "Meer inspiratie" naar In de keuken | naar de Inspiratiepagina | Zoals je vroeg; die pagina bestaat nu. |
+| Zwammen | "Vandaag kweken we binnen, in een gecontroleerd klimaat; buitenkweek op hout is gepland voor 2027. We kiezen bewust voor korte ketens, lokale levering ..." | "Van gecontroleerde binnenkweek tot natuurlijke buitenkweek: we kiezen bewust voor lokale productie, korte ketens en respect voor de natuurlijke groeicyclus." | Je eigen zin (vraag 7 en 13 zijn beantwoord). |
+| Zwammen | bijschrift "Buitenkweek op hout: gepland voor 2027." | "Buitenkweek op hout." | |
+| De kweker | "Buitenkweek op boomstammen, gepland voor 2027. Nu nog een plan." | "Buitenkweek op boomstammen, samen met Polderveld." en een vierde link "Voedselbos: Waar paddenstoelen, bomen en natuur samen groeien." | |
+
+## Thuis & MushLove (`/voor-wie/thuis/`, december)
+
+Je blok 4 "Ontdek het voedselbos" staat er nu, met de foto van de hangende boomstammen en een knop naar de pagina Voedselbos, en je notitie bovenaan heeft er een punt bij. Bij blok 1 staat je knop "Paddenstoelen" als "Ontdek de paddenstoel".
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Tijdens natuuractiviteiten en kennismakingsmomenten laten we zien hoe natuurlijke paddenstoelenteelt werkt." | weggelaten | Zoals bij de kooksessies: de site biedt niets te boeken aan zolang er niets te boeken is. Bestaan die activiteiten, en hoe schrijft iemand zich in? |
+
+Vragen bij deze pagina's:
+- **Voedingswaarden van je eigen soorten.** Heb je cijfers met een bron (labo-analyse, leverancier) voor je soorten, bijvoorbeeld de gele oesterzwam, shiitake of shimeji? Dan komen ze op Lekker gezond, in dezelfde vorm.
+- **Black Reishi buiten?** Je noemt hem tropisch (17 december) maar je document zegt "uitsluitend buitenkweek"; daarom staat hij nu bij de buitenkweeksoorten. Klopt dat?
+- **Wijnrode stropharia en pioppino** stonden bij "Soorten voor later" maar niet in je catalogus. Horen ze erbij?
+
 ## Nog niet op de site (komt later)
 
 Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwijst bestaat, of wanneer je vraag beantwoord is.
@@ -290,8 +389,7 @@ Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwi
 
 **Thuis & MushLove**
 - Blok 3 "Leer zelf paddenstoelen kweken" (workshops) en de kooksessies uit blok 2: zie de vraag hierboven.
-- Blok 4 "Ontdek het voedselbos", met de foto van de hangende boomstammen: komt met de pagina Voedselbos (vraag 7).
-- De knoppen Paddenstoelen, Community en Voedselbos: die pagina's bestaan nog niet.
+- De knop Community bij blok 3: hoort bij de workshops (zie hierboven).
 - TikTok: geen account bekend.
 
 **Homepage**
