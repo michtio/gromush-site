@@ -1,5 +1,5 @@
 {
-  "_note": "Form definitions (plan AD7). Every form hands off to site.form_recipient by mailto (partials/form.html, js/forms.js). Options marked options_from are built from that data file (in-range varieties, towns), never copied here; extra_options are added after them. label: the visible label; mail_label: the label in the mail body when it differs; error: the inline message when the field is empty or invalid. ui: the strings the form engine shows around every form. contact (S6): reasons select (R32) first, a mode per reason (\"afhalen\" for bestelling-thuis, R42) whose strings live under modes; fields with mode_only/mode_not/optional_in follow it in js/forms.js. grootkeuken (S13): the needs helper is the first fieldset (group_start/group_end, radios), its four answers are ordinary fields of the form, so they are in the mail body; no kilogram figure, price or formula (R20). Forms with an empty fields list are defined in their own slice: speciaalzaak S14, adoptie S16, interesse-buitenkweek S17. proefbox (v2 S17, R13, AD28): \"boxes\" describes the paid discovery boxes (slug, name, price_excl_vat, grams, varieties = how many varieties it holds); price_note follows every price. A \"box_choice\" field is one radio per box (its value is the mail line, built in src/gen/build.py proefbox_boxes); a \"box_varieties\" field is one checkbox per variety on offer (build.py on_offer) and js/forms.js lets the visitor pick exactly as many as the chosen box holds ({box}, {n}, {chosen}, {missing}, {extra} in its strings). Without JS the browser requires a box and the intro states the count. settlement: Anthony's rule (17 Dec, OQ20), shown on /proefbox/ and added to the mail under settlement_label. adoptie (v2 S6, R15): a field with \"flag\" renders only when that flags.json flag is true, \"flag_not\" only when it is false; \"with_flag\" overrides subject, subject_field and submit when its flag is true (adopt_logs: the log option, PRD OQ7). preorder (v2 S9, R9, R10, R12): the Bestel pre-order. A \"preorder_varieties\" field is one fieldset with a group per tier (Classic, Select, Exclusive) of one checkbox per variety on offer (build.py offer_by_tier; a tier with nothing on offer says so with empty_tier), each with its price incl. btw and a link to its product page; js/preorder.js keeps the ticks in localStorage (AD22). \"required_group\" on a checkbox fieldset: js/forms.js asks for at least one tick (error under the group). The pick-up points are typed here until S13 moves them to points.json (R15a). The round close is added to the mail by js/preorder.js (data-note).",
+  "_note": "Form definitions (plan AD7). Every form hands off to site.form_recipient by mailto (partials/form.html, js/forms.js). Options marked options_from are built from that data file (in-range varieties, towns), never copied here; extra_options are added after them. label: the visible label; mail_label: the label in the mail body when it differs; error: the inline message when the field is empty or invalid. ui: the strings the form engine shows around every form. contact (S6): reasons select (R32) first, a mode per reason (\"afhalen\" for bestelling-thuis, R42) whose strings live under modes; fields with mode_only/mode_not/optional_in follow it in js/forms.js. grootkeuken (S13): the needs helper is the first fieldset (group_start/group_end, radios), its four answers are ordinary fields of the form, so they are in the mail body; no kilogram figure, price or formula (R20). Forms with an empty fields list are defined in their own slice: speciaalzaak S14, adoptie S16, interesse-buitenkweek S17. proefbox (v2 S17, R13, AD28): \"boxes\" describes the paid discovery boxes (slug, name, price_excl_vat, grams, varieties = how many varieties it holds); price_note follows every price. A \"box_choice\" field is one radio per box (its value is the mail line, built in src/gen/build.py proefbox_boxes); a \"box_varieties\" field is one checkbox per variety on offer (build.py on_offer) and js/forms.js lets the visitor pick exactly as many as the chosen box holds ({box}, {n}, {chosen}, {missing}, {extra} in its strings). Without JS the browser requires a box and the intro states the count. settlement: Anthony's rule (17 Dec, OQ20), shown on /proefbox/ and added to the mail under settlement_label. adoptie (v2 S6, R15): a field with \"flag\" renders only when that flags.json flag is true, \"flag_not\" only when it is false; \"with_flag\" overrides subject, subject_field and submit when its flag is true (adopt_logs: the log option, PRD OQ7). preorder (v2 S9, R9, R10, R12): the Bestel pre-order. A \"preorder_varieties\" field is one fieldset with a group per tier (Classic, Select, Exclusive) of one checkbox per variety on offer (build.py offer_by_tier; a tier with nothing on offer says so with empty_tier), each with its price incl. btw and a link to its product page; js/preorder.js keeps the ticks in localStorage (AD22). \"required_group\" on a checkbox fieldset: js/forms.js asks for at least one tick (error under the group). horeca (v2 S12, R14): the partner formula request of /bestel/horeca/. The delivery choice (\"levering\") lists the pick-up points of points.json (options_from \"points\"; v2 S13, R15a: Polderveld for private customers), then personal delivery for businesses (Anthony, 17 Dec). Minimum order 500 g (Anthony, 17 Dec). The round close is added to the mail by js/preorder.js (data-note).",
   "reasons": [
     {
       "key": "chef-restaurant",
@@ -178,27 +178,27 @@
           "required": true,
           "placeholder": "Kies een hoeveelheid",
           "options": [
-            "250 g",
             "500 g",
             "1 kg",
             "Grotere hoeveelheid"
           ],
-          "hint": "De exacte verdeling van je bestelling bespreken we na afloop van de bestelronde, per e-mail.",
+          "hint": "Minimale bestelling: 500 gram. De exacte verdeling van je bestelling bespreken we na afloop van de bestelronde, per e-mail.",
           "mail_label": "Hoeveelheid",
           "error": "Kies je gewenste hoeveelheid."
         },
         {
-          "name": "afhaalpunt",
-          "label": "Afhaalpunt",
+          "name": "levering",
+          "label": "Afhalen of levering",
           "type": "select",
           "required": true,
-          "placeholder": "Kies een afhaalpunt",
-          "options": [
-            "Polderveld",
-            "Een afhaalpunt van Lekker van Hier"
+          "placeholder": "Kies hoe je je bestelling ontvangt",
+          "options_from": "points",
+          "extra_options": [
+            "Persoonlijke levering (zelfstandigen en zaken)"
           ],
-          "hint": "Anthony spreekt het afhaalmoment en de plaats persoonlijk met je af.",
-          "error": "Kies je afhaalpunt."
+          "hint": "Particulieren halen af bij Polderveld; zelfstandigen en zaken krijgen een persoonlijke levering. We leveren zodra je oogst klaar is: je krijgt dan een bericht.",
+          "mail_label": "Afhalen of levering",
+          "error": "Kies hoe je je bestelling ontvangt."
         },
         {
           "name": "naam",
@@ -234,6 +234,189 @@
       "round_label": "Bestelronde",
       "round_text": "sluit op {date} om {time}",
       "submit": "Plaats mijn pre-order"
+    },
+    "horeca": {
+      "subject": "Aanvraag partnerformule",
+      "subject_field": "formule",
+      "_note": "v2 S12 (R14, R8): the 'Vraag je formule aan' form on /bestel/horeca/: formula, business, rhythm, approximate volume and contact details. ?formule=ChefBox (or BistroBox, ProBox) preselects the formula. No terms, prices or discounts: Anthony agrees them personally (A5).",
+      "fields": [
+        {
+          "name": "formule",
+          "label": "Welke formule past bij jouw zaak?",
+          "type": "select",
+          "required": true,
+          "placeholder": "Kies een formule",
+          "options": [
+            "ChefBox",
+            "BistroBox",
+            "ProBox",
+            "Weet ik nog niet"
+          ],
+          "hint": "ChefBox: restaurants en bistro's. BistroBox: speciaalwinkels en delicatessen. ProBox: grootkeukens, hotels en catering.",
+          "mail_label": "Formule",
+          "error": "Kies een formule, of kies 'Weet ik nog niet'."
+        },
+        {
+          "name": "zaak",
+          "label": "Naam van je zaak",
+          "type": "text",
+          "required": true,
+          "autocomplete": "organization",
+          "mail_label": "Zaak",
+          "error": "Vul de naam van je zaak in."
+        },
+        {
+          "name": "ritme",
+          "label": "Gewenst leveringsritme",
+          "type": "select",
+          "required": true,
+          "placeholder": "Kies een ritme",
+          "options": [
+            "Wekelijks",
+            "Tweewekelijks",
+            "Maandelijks"
+          ],
+          "mail_label": "Leveringsritme",
+          "error": "Kies je gewenste leveringsritme."
+        },
+        {
+          "name": "volume",
+          "label": "Geschat volume",
+          "type": "text",
+          "required": true,
+          "hint": "Een ruwe schatting volstaat, bijvoorbeeld 3 kg per week. We stemmen het samen af.",
+          "mail_label": "Geschat volume",
+          "error": "Geef een ruwe schatting van het volume, bijvoorbeeld 3 kg per week."
+        },
+        {
+          "name": "naam",
+          "label": "Naam",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name",
+          "error": "Vul je naam in."
+        },
+        {
+          "name": "email",
+          "label": "E-mail",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email",
+          "error": "Vul een geldig e-mailadres in, bijvoorbeeld naam@zaak.be."
+        },
+        {
+          "name": "tel",
+          "label": "Telefoon",
+          "type": "tel",
+          "required": false,
+          "autocomplete": "tel",
+          "error": "Vul een geldig telefoonnummer in, of laat dit veld leeg."
+        },
+        {
+          "name": "gemeente",
+          "label": "Gemeente van je zaak",
+          "type": "select",
+          "required": false,
+          "placeholder": "Kies je gemeente",
+          "options_from": "towns",
+          "extra_options": [
+            "Andere"
+          ],
+          "mail_label": "Gemeente"
+        },
+        {
+          "name": "bericht",
+          "label": "Bericht",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "submit": "Vraag je formule aan"
+    },
+    "verkooppunt": {
+      "subject": "Word verkooppunt of afhaalpunt",
+      "subject_field": "samenwerking",
+      "_note": "v2 S13 (R15a): the 'Word verkooppunt of afhaalpunt' request on /verkooppunten/, after Anthony's block 5 (verkooppunt, afhaalpunt or both; a shop, farm shop, neighbourhood business or other local business).",
+      "fields": [
+        {
+          "name": "samenwerking",
+          "label": "Hoe wil je samenwerken?",
+          "type": "select",
+          "required": true,
+          "placeholder": "Kies een vorm",
+          "options": [
+            "Als verkooppunt",
+            "Als afhaalpunt",
+            "Allebei"
+          ],
+          "mail_label": "Samenwerking",
+          "error": "Kies hoe je wil samenwerken."
+        },
+        {
+          "name": "zaak",
+          "label": "Naam van je zaak",
+          "type": "text",
+          "required": true,
+          "autocomplete": "organization",
+          "mail_label": "Zaak",
+          "error": "Vul de naam van je zaak in."
+        },
+        {
+          "name": "type",
+          "label": "Soort zaak",
+          "type": "select",
+          "required": false,
+          "placeholder": "Kies een soort",
+          "options": [
+            "Winkel",
+            "Hoevewinkel",
+            "Buurtzaak",
+            "Andere lokale onderneming"
+          ],
+          "mail_label": "Soort zaak"
+        },
+        {
+          "name": "gemeente",
+          "label": "Gemeente van je zaak",
+          "type": "text",
+          "required": true,
+          "autocomplete": "address-level2",
+          "mail_label": "Gemeente",
+          "error": "Vul de gemeente van je zaak in."
+        },
+        {
+          "name": "naam",
+          "label": "Naam",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name",
+          "error": "Vul je naam in."
+        },
+        {
+          "name": "email",
+          "label": "E-mail",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email",
+          "error": "Vul een geldig e-mailadres in, bijvoorbeeld naam@zaak.be."
+        },
+        {
+          "name": "tel",
+          "label": "Telefoon",
+          "type": "tel",
+          "required": false,
+          "autocomplete": "tel",
+          "error": "Vul een geldig telefoonnummer in, of laat dit veld leeg."
+        },
+        {
+          "name": "bericht",
+          "label": "Vertel ons over je zaak en je mogelijkheden",
+          "type": "textarea",
+          "required": false,
+          "mail_label": "Bericht"
+        }
+      ],
+      "submit": "Verstuur mijn aanvraag"
     },
     "contact": {
       "subject": "Contactaanvraag",
@@ -295,12 +478,11 @@
           "required": false,
           "placeholder": "Kies een hoeveelheid",
           "options": [
-            "250 g",
             "500 g",
             "1 kg",
             "Grotere hoeveelheid"
           ],
-          "hint": "De verpakking ligt nog niet vast; Anthony bevestigt de hoeveelheid.",
+          "hint": "Minimale bestelling: 500 gram. De verpakking ligt nog niet vast; Anthony bevestigt de hoeveelheid.",
           "mode_only": "afhalen",
           "mail_label": "Hoeveelheid"
         },
@@ -608,7 +790,7 @@
     },
     "adoptie": {
       "subject": "Adoptie emmer",
-      "_note": "S16 (R24, AC23), v2 S6 (R15): a request for a bucket adoption, with the number of buckets (the discounts in the hint). With flags.adopt_logs the log option appears: a \"traject\" select (bucket or log) that also names the mail subject. No online payment; Anthony confirms every adoption personally.",
+      "_note": "S16 (R24, AC23), v2 S6 (R15): a request for a bucket adoption, with the number of buckets (the discounts in the hint). With flags.adopt_logs the log option appears: a \"traject\" select (bucket or log) that also names the mail subject. No online payment; Anthony confirms every adoption personally. Extra fix of 17 Dec (v2 R15, AC11, OQ19): prices incl. btw, bucket discount 15% for 3 to 5 and 30% for more than 5 (private customers), none on logs; adopt_logs is on (A7).",
       "fields": [
         {
           "name": "naam",
@@ -653,8 +835,8 @@
           "flag": "adopt_logs",
           "placeholder": "Kies een kweekemmer of een boomstam",
           "options": [
-            "Kweekemmer (€ 79 / emmer)",
-            "Boomstam (€ 89 / boomstam)"
+            "Kweekemmer (€ 79 / emmer, incl. btw)",
+            "Boomstam (€ 89 / boomstam, incl. btw)"
           ],
           "mail_label": "Traject",
           "error": "Kies een kweekemmer of een boomstam."
@@ -698,9 +880,11 @@
             "1",
             "2",
             "3",
-            "Meer dan 3"
+            "4",
+            "5",
+            "Meer dan 5"
           ],
-          "hint": "2 emmers: 10% korting. 3 of meer: 20% korting.",
+          "hint": "Voor particulieren: 3 tot 5 emmers 15% korting, meer dan 5 emmers 30% korting.",
           "mail_label": "Aantal emmers",
           "error": "Kies hoeveel emmers je wil adopteren."
         },
@@ -714,9 +898,11 @@
             "1",
             "2",
             "3",
-            "Meer dan 3"
+            "4",
+            "5",
+            "Meer dan 5"
           ],
-          "hint": "2 stuks: 10% korting. 3 of meer: 20% korting.",
+          "hint": "Voor particulieren: 3 tot 5 emmers 15% korting, meer dan 5 emmers 30% korting. Op boomstammen geldt geen volumekorting.",
           "mail_label": "Aantal",
           "error": "Kies hoeveel je wil adopteren.",
           "flag": "adopt_logs"

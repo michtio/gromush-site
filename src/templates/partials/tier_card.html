@@ -1,0 +1,32 @@
+{# Variety card on a tier page (v2 S11; PRD R4, R6, R10; AC3). with: variety (any variety of varieties.json).
+   Photo, sales name (the link to its product page), common and Latin name, status, growing method and harvest season.
+   Orderable (beschikbaar, beperkt): price per kg incl. btw first and excl. btw for horeca second (R6: the page is read
+   by both) and the "Zet op mijn pre-order" toggle (js/preorder.js, R10; hidden without JS). binnenkort: the status
+   label with its status_note, no price and no toggle (R4, AC3), and a link to the product page's notify request
+   (R12a). No price is typed here: price_incl / price_excl come from the build (R6, R7). #}
+{% set v = variety %}
+{% set cat = site.catalogue %}
+{% set ok = orderable(v) %}
+<li class="rk-card rk-card--{{ v.status }}" data-variety="{{ v.slug }}" data-status="{{ v.status }}">
+  <div class="rk-card-photo">{{ picture(v.image, cls="rk-img", sizes="(min-width: 1100px) 300px, (min-width: 640px) 45vw, 92vw", loading="lazy", decorative=True) }}</div>
+  <div class="rk-card-body">
+    <h3 class="rk-name"><a href="{{ url('/zwammen/' + v.slug + '/') }}">{{ v.sales_name }}</a></h3>
+    <p class="rk-names">{{ v.common_name }} · <em lang="la">{{ v.latin }}</em></p>
+    <p class="rk-status rk-status--{{ v.status }}">{{ cat.statuses[v.status] }}{% if v.get("status_note") %} · {{ v.status_note }}{% endif %}</p>
+    <dl class="rk-facts">
+{% for g in ("binnen", "buiten") %}
+{% if g in v.growing and v.season.get(g) %}
+      <div><dt>{{ cat.growing[g] }}</dt><dd>{{ v.season[g] }}</dd></div>
+{% endif %}
+{% endfor %}
+    </dl>
+{% if ok %}
+    <p class="rk-price"><strong>{{ price_incl(v) }}</strong> per kg incl. btw</p>
+    <p class="rk-price-pro">Horeca: {{ price_excl(v) }} per kg excl. btw</p>
+    <button class="rk-toggle" type="button" data-preorder-toggle data-slug="{{ v.slug }}" data-state="rk-state-{{ v.slug }}" data-label-off="Zet op mijn pre-order" data-label-on="Haal van mijn pre-order" hidden>Zet op mijn pre-order</button>
+    <p class="rk-state" id="rk-state-{{ v.slug }}" role="status"><span data-state-body hidden>Staat op je pre-order. <a href="{{ url('/bestel/#formulier') }}">Bekijk je pre-order</a></span></p>
+{% else %}
+    <a class="rk-notify" href="{{ url('/zwammen/' + v.slug + '/#bestellen') }}">Laat me weten wanneer {{ v.sales_name }} er is</a>
+{% endif %}
+  </div>
+</li>

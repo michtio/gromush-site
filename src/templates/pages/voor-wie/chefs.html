@@ -5,7 +5,8 @@
    question links to its section by id, so the pen strike (v2 R17) follows the copy.
    v2 S10 (R6, R7, R22): 01 shows his seasonal offer (block 2) and tier ranges (block 5) through
    partials/offer_tiers.html, excl. btw (a professional-only page, R6); 04 sends the chef to the pre-order and to vaste
-   afname (Horeca once S12 builds it). Still held back: the monthly subscription paragraph of block 4 (S12, R14).
+   afname (Horeca once S12 builds it). v2 S12 (R14): block 4's monthly subscription paragraph, as vaste afname with
+   the ChefBox formula (the site has no subscription; edits-anthony.md), linking to /bestel/horeca/.
    "Lokaal gekweekt" becomes "Lokaal geleverd" (v2 R16c fallback). No health language (v1 R2a). #}
 {% block title %}Voor chefs: verse oesterzwammen uit Knokke-Heist · {{ site.name }}{% endblock %}
 {% block description %}Zes oesterzwammen met karakter, ambachtelijk gekweekt in {{ site.locality }} en persoonlijk geleverd aan restaurants in de regio. Vraag een ProefBox aan.{% endblock %}
@@ -37,7 +38,8 @@
     <div class="aud-answer-text">
       <h2 id="bestellen-title">Wat kosten ze en hoe kan ik bestellen?</h2>
       <p>Je vindt bij GroMush een transparant aanbod met duidelijke prijzen per soort: ze staan hierboven bij ons seizoensaanbod, per kilo excl. btw. Bestellen kan eenvoudig via onze pre-order: twee keer per maand geef je je soorten en gewenste hoeveelheden door, en Anthony bevestigt je bestelling persoonlijk.</p>
-      <p>Wil je structureel samenwerken, met afgesproken hoeveelheden en vaste levermomenten? Dan spreken we een vaste afname af.</p>
+      <p>Liever verzekerd zijn van jouw favoriete soorten? Met een vaste afname via onze ChefBox-formule geniet je van extra zekerheid én voorrang. Partners krijgen als eerste toegang tot nieuwe soorten en genieten van prioriteit wanneer de beschikbaarheid beperkt is.</p>
+      <p>Jij plant vooruit, wij kweken met aandacht. Samen maken we van verse, lokale paddenstoelen een vaste waarde in jouw keuken.</p>
       <div class="aud-actions">
 {% include "partials/button.html" with {"label": "Plaats je pre-order", "path": "/bestel/#formulier"} %}
 {% include "partials/button.html" with {"label": "Meer over vaste afname" if has_page("/bestel/horeca/") else "Vraag naar vaste afname", "path": "/bestel/horeca/" if has_page("/bestel/horeca/") else "/contact/?reden=chef-restaurant#formulier", "kind": "second"} %}

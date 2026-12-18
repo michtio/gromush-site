@@ -6,7 +6,7 @@ Scripts terminate it in a finally block; if headless Chromes ever pile up, clean
 pkill -f 'remote-debugging-port.*gromush-qa-'
 Env: CHROME (path to the Chrome binary), FONT_SIZE (real default font size, 32 = 200 % text).
 """
-import base64, json, os, re, socket, struct, subprocess, tempfile, time, urllib.request
+import atexit, base64, json, os, re, shutil, socket, struct, subprocess, tempfile, time, urllib.request
 
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
@@ -72,6 +72,17 @@ def free_port():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
 
 
+def _cleanup(proc, profile):
+    """Stop Chrome and delete its throwaway profile when the tool exits."""
+    if proc.poll() is None:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+    shutil.rmtree(profile, ignore_errors=True)
+
+
 def launch(reduced_motion=False, extra_args=()):
     """Start headless Chrome; returns (process, websocket) on the first page tab."""
     port = free_port()
@@ -89,6 +100,7 @@ def launch(reduced_motion=False, extra_args=()):
     if reduced_motion:
         args.insert(3, "--force-prefers-reduced-motion")
     proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    atexit.register(_cleanup, proc, profile)  # 2000 leftover profiles filled the disk (Dec 2026)
     for _ in range(75):
         try:
             tabs = json.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/json"))

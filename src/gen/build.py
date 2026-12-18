@@ -27,7 +27,8 @@ BRAND = re.compile(r"(?i)\bgro[\s_-]?mush")
 PAGE_PATH = re.compile(r"^/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*$")  # R8 + AD5: lowercase slugs, trailing slash
 DEV_PREFIX = "/_dev/"  # internal reference pages (components page): noindex, never in nav or sitemap
 DATA_FILES = ("site", "flags", "varieties", "towns", "audiences", "recipes", "future_species", "forms", "images", "nav", "wip",
-              "redirects")
+              "redirects", "points")
+POINT_KEYS = ("slug", "name", "kind", "title", "text")  # v2 S13, R15a: a sales or pick-up point in points.json
 NAV_MAX_ITEMS = 7                      # v2 R1 (was v1 R6: six): at most seven items plus the ProefBox CTA
 NAV_CTA_LABEL = "ProefBox"             # R5: the header CTA, word for word (v2 S17, R13: the box is paid, never "free")
 CHEFBOX = re.compile(r"(?i)chef[\s_-]*box")  # R5/AC7: never labels the ProefBox
@@ -119,6 +120,7 @@ def validate(data):
         if not PAGE_PATH.match(f"/{t.slug}/"):
             problems.append(f"towns.json: slug {t.slug!r} is not a lowercase slug (R8)")
     problems += validate_nav(data.nav)
+    problems += validate_points(data)
     if "promo" in data.site and CHEFBOX.search(" ".join(_strings(data.site.promo))):
         problems.append("site.json: the ProefBox promo must not say ChefBox (R5)")
     if "promo" in data.site and FREE.search(" ".join(_strings(data.site.promo))):
@@ -192,6 +194,35 @@ def validate_varieties(data):
     return problems
 
 
+def validate_points(data):
+    """v2 S13 (R15a, R9): points.json: every field present, unique lowercase slugs (they are the anchors on
+    /verkooppunten/), unique pick-up labels (the Bestel select), a known images.json id and a known site.json link,
+    and at least one pick-up point (R9: the pre-order needs one)."""
+    problems, slugs, labels = [], set(), set()
+    images = {img.id for img in data.images.images}
+    for pt in data.points.get("points", []):
+        missing = [k for k in POINT_KEYS if k not in pt]
+        if missing:
+            problems.append(f"points.json: {pt.get('slug', '?')} misses {', '.join(missing)} (v2 S13)")
+            continue
+        if not PAGE_PATH.match(f"/{pt.slug}/") or pt.slug in slugs:
+            problems.append(f"points.json: slug {pt.slug!r} is not a unique lowercase slug")
+        slugs.add(pt.slug)
+        if not isinstance(pt.text, list) or not all(isinstance(x, str) and x.strip() for x in pt.text):
+            problems.append(f"points.json: {pt.slug} text must be a list of paragraphs")
+        if "pickup_label" in pt:
+            if pt.pickup_label in labels:
+                problems.append(f"points.json: pick-up label {pt.pickup_label!r} twice")
+            labels.add(pt.pickup_label)
+        if "image" in pt and pt.image not in images:
+            problems.append(f"points.json: {pt.slug} image {pt.image!r} is not in images.json")
+        if "link" in pt and not ("url" in data.site.get(pt.link, {}) and "name" in data.site.get(pt.link, {})):
+            problems.append(f"points.json: {pt.slug} link {pt.link!r} is not a site.json entry with name and url")
+    if not labels:
+        problems.append("points.json: no pick-up point (pickup_label) for the Bestel pre-order (v2 R9)")
+    return problems
+
+
 def validate_boxes(data):
     """v2 R13, AD28: the ProefBox boxes in forms.json "proefbox" "boxes": every field present, a positive price,
     grams and variety count, unique slugs, and no box that holds more varieties than are on offer."""
@@ -256,8 +287,8 @@ def validate_nav(nav):
         links += [col] + list(col.get("links", []))
     for link in links:
         if "from" in link:
-            if link["from"] not in ("varieties", "towns"):
-                problems.append(f"nav.json: unknown list {link['from']!r} (varieties or towns)")
+            if link["from"] not in ("varieties", "towns", "points"):
+                problems.append(f"nav.json: unknown list {link['from']!r} (varieties, towns or points)")
             continue
         label = link.get("label", link.get("title", ""))
         if CHEFBOX.search(label):
@@ -267,8 +298,9 @@ def validate_nav(nav):
     return problems
 
 
-def resolve_nav(nav, varieties, towns):
-    """nav.json with every {"from": ...} expanded into links: varieties in range in nav order, towns in nav order."""
+def resolve_nav(nav, varieties, towns, points=()):
+    """nav.json with every {"from": ...} expanded into links: varieties in range in nav order, towns in nav order,
+    sales and pick-up points in points.json order (v2 S13: /verkooppunten/#<slug>)."""
     def expand(links):
         out = []
         for link in links:
@@ -277,6 +309,8 @@ def resolve_nav(nav, varieties, towns):
             elif link.get("from") == "towns":
                 out += [AttrDict(label=t.name, path=f"/verkooppunten/{t.slug}/")
                         for t in sorted(towns, key=lambda t: t.nav_order)]
+            elif link.get("from") == "points":
+                out += [AttrDict(label=p.name, path=f"/verkooppunten/#{p.slug}") for p in points]
             else:
                 out.append(link)
         return out
@@ -764,7 +798,7 @@ def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, stat
     built_paths = {p for _, _, p in page_routes}
     env = Environment(templates, {
         **helpers, "site": data.site, "flags": data.flags, "data": data,
-        "varieties": varieties, "base": base, "nav": resolve_nav(data.nav, varieties, data.towns.towns),
+        "varieties": varieties, "base": base, "nav": resolve_nav(data.nav, varieties, data.towns.towns, data.points.points),
         **seo_helpers(data, helpers["abs_url"], static),
         **home_helpers(varieties, data.towns),
         "offer_varieties": on_offer(data.varieties),

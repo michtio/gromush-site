@@ -185,40 +185,56 @@ class AdoptPage(unittest.TestCase):
     def form(self, html):
         return re.search(r'<form [^>]*data-form="adoptie".*?</form>', html, re.S).group(0)
 
-    def test_ac11_logs_flag_off_shows_only_the_bucket(self):  # AC11
+    def test_ac11_both_options_incl_btw_and_the_bucket_discount(self):  # AC11 (v2 R15, OQ19, A16; extra fix 17 Dec)
+        flags = json.loads((b.DATA / "flags.json").read_text(encoding="utf-8"))
+        self.assertTrue(flags["adopt_logs"])  # A7: the logs exist
+        html = self.page(True)
+        self.assertEqual(re.findall(r'data-option="([a-z]+)"', html), ["emmer", "boomstam"])
+        self.assertIn('€ 79</strong> / emmer <span class="pf-vat">incl. btw</span>', html)
+        self.assertIn('€ 89</strong> / boomstam <span class="pf-vat">incl. btw</span>', html)
+        self.assertIn("<strong>3 tot 5 emmers:</strong> 15% korting", html)
+        self.assertIn("<strong>Meer dan 5 emmers:</strong> 30% korting", html)
+        self.assertIn("Op boomstammen geldt geen volumekorting.", html)
+        self.assertNotRegex(html, r"10% korting|20% korting|boomstammen:</strong>")
+        self.assertNotIn("gepland voor 2027", html)
+        form = self.form(html)
+        self.assertRegex(form, r'<select id="f-traject" name="traject" required')
+        self.assertIn('<option value="Kweekemmer (€ 79 / emmer, incl. btw)">', form)
+        self.assertIn('<option value="Boomstam (€ 89 / boomstam, incl. btw)">', form)
+        self.assertIn('data-subject-field="traject"', form)
+        self.assertIn('action="mailto:info@gromush.be?subject=Adoptie"', form)
+        self.assertIn("Aantal emmers of boomstammen", form)
+        self.assertIn("3 tot 5 emmers 15% korting, meer dan 5 emmers 30% korting. Op boomstammen geldt geen volumekorting.", form)
+        self.assertEqual(form.count('name="aantal"'), 1)
+        self.assertEqual(form.count('name="soort"'), 1)
+
+    def test_logs_flag_off_shows_only_the_bucket(self):  # the flag still works, should logs go off sale
         html = self.page(False)
         self.assertEqual(re.findall(r'data-option="([a-z]+)"', html), ["emmer"])
-        self.assertIn("€ 79</strong> / emmer", html)
-        self.assertIn("Indicatieve oogst: ongeveer 3 kg per maand.", html)
-        self.assertIn("<strong>2 emmers:</strong> 10% korting", html)
-        self.assertIn("<strong>3 of meer:</strong> 20% korting", html)
+        self.assertIn("<strong>3 tot 5 emmers:</strong> 15% korting", html)
         self.assertNotRegex(html.lower(), r"boomstam|€ 89|loofhout")
         form = self.form(html)
         self.assertNotIn('name="traject"', form)
         self.assertIn('action="mailto:info@gromush.be?subject=Adoptie%20emmer"', form)
-        self.assertRegex(form, r'<select id="f-aantal" name="aantal" required')
-        self.assertIn("2 emmers: 10% korting. 3 of meer: 20% korting.", form)
-        self.assertNotIn("btw", html.lower())  # VAT wording waits for Anthony's answer
-
-    def test_logs_flag_on_adds_the_log_option(self):
-        html = self.page(True)
-        self.assertEqual(re.findall(r'data-option="([a-z]+)"', html), ["emmer", "boomstam"])
-        self.assertIn("€ 89</strong> / boomstam", html)
-        self.assertIn("<strong>2 boomstammen:</strong> 10% korting", html)
-        form = self.form(html)
-        self.assertRegex(form, r'<select id="f-traject" name="traject" required')
-        self.assertIn('<option value="Boomstam (€ 89 / boomstam)">', form)
-        self.assertIn('data-subject-field="traject"', form)
-        self.assertIn('action="mailto:info@gromush.be?subject=Adoptie"', form)
-        self.assertIn("Aantal emmers of boomstammen", form)
-        self.assertEqual(form.count('name="aantal"'), 1)
-        self.assertEqual(form.count('name="soort"'), 1)
+        self.assertIn("Voor particulieren: 3 tot 5 emmers 15% korting, meer dan 5 emmers 30% korting.", form)
 
     def test_privacy_names_the_new_fields(self):  # v2 R20 (form part)
         self.page(False)
         privacy = (self.out / "privacy" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Bij een ProefBox staat erin welke box en welke soorten je kiest", privacy)
         self.assertIn("bij een adoptie wat je kiest en hoeveel", privacy)
+        self.assertIn("het leveringsritme en het geschatte volume", privacy)  # Horeca (S12)
+        self.assertIn("hoe je wil samenwerken", privacy)  # Verkooppunt (S13)
+
+    def test_privacy_names_the_real_host(self):  # extra fix 17 Dec: Cloudflare, not GitHub Pages
+        self.page(True)
+        privacy = (self.out / "privacy" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("GitHub", privacy)
+        self.assertIn("De site staat bij Cloudflare (Cloudflare, Inc.)", privacy)
+        self.assertIn("de site zelf zet geen cookies", privacy)
+        self.assertIn("IP-adres", privacy)
+        self.assertNotIn("[e-mailprovider]", privacy)
+        self.assertNotIn("[hosting", privacy)
 
 
 if __name__ == "__main__":

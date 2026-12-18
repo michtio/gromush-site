@@ -21,7 +21,7 @@
     </div>
     <button class="po-pause" type="button" data-cd-pause aria-pressed="false" hidden>Klok stilzetten</button>
   </div>
-  <p class="po-clock-rule">{{ round_rule_text }} De levering volgt de beschikbare oogst.</p>
+  <p class="po-clock-rule">{{ round_rule_text }} De levering volgt de beschikbare oogst: zodra je oogst klaar is, krijg je een bericht.</p>
 {% if opt("rounds", True) %}
   <dl class="po-rounds">
     <div class="po-round is-now"><dt>Nu bestellen tot</dt><dd data-cd-round="0">{{ rounds[0].short }}</dd></div>

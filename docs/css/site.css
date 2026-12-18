@@ -1274,6 +1274,7 @@ html.js form[data-mode-field]:not([data-mode-ready]) [data-mode-only]{display:no
 .ot-tier{border:1px solid var(--ink);background:var(--paper-card);padding:1.3rem 1.4rem;min-width:0;border-top:6px solid var(--tier,var(--ink))}
 .ot-tier--classic{--tier:var(--kraft)}.ot-tier--select{--tier:var(--blauwe)}.ot-tier--exclusive{--tier:var(--rust)}
 .ot-name{font-family:var(--font-display);font-weight:400;font-size:1.6rem;line-height:1.12;margin:0 0 .4rem}
+.ot-name a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
 .ot-range{margin:0;font-family:var(--font-display);font-size:1.25rem}
 .ot-range span{font-family:var(--font-text);font-size:.85rem;color:var(--ink-soft)}
 .ot-range-pro{margin:.2rem 0 0;font-size:.85rem;color:var(--ink-soft)}

@@ -50,13 +50,16 @@ Geen nieuwe tekst. Je drie foto's stonden al op de site: de kok met kratten (bov
 |---|---|---|
 | "Echt, puur en boordevol goede eigenschappen." | "Echt, puur en met zorg gekweekt." | "Boordevol goede eigenschappen" is een algemene gezondheidsclaim zonder goedgekeurde claim erbij (punt 2.8). |
 
-## Adopteer (`/kwekerij/adopteer/`)
+## Adopteer (`/bestel/adopteer/`)
 
 | Origineel | Nieuw | Waarom |
 |---|---|---|
 | "Binnenkweek – Wij kweken voor jou" | "Binnenkweek: wij kweken voor jou" | Op de site gebruiken we een dubbele punt in plaats van een streepje. "Buitenkweek – …" krijgt dezelfde schrijfwijze zodra de boomstammen op de site komen. |
-| "Vanaf 2 emmers: 10% korting" / "Meer dan 2 emmers: 20% korting" | "2 emmers: 10% korting" / "3 of meer: 20% korting" | De twee regels overlapten (vraag 16). |
-| Stap 1 "Kweekemmer of boomstam." | "Kies je oesterzwam en het aantal emmers." | De boomstammen staan nog niet op de site zolang vraag 7 open is. |
+| "Vanaf 2 emmers: 10% korting" / "Meer dan 2 emmers: 20% korting" | "Voor particulieren: 3 tot 5 emmers: 15% korting" / "Meer dan 5 emmers: 30% korting" | Je antwoord van 17 december. |
+| "Vanaf 2 boomstammen: 10% korting" / "Meer dan 2 boomstammen: 20% korting" | "Op boomstammen geldt geen volumekorting." | Je antwoord van 17 december: geen korting op boomstammen. |
+| "€ 79 / emmer", "€ 89 / boomstam" | "€ 79 / emmer incl. btw", "€ 89 / boomstam incl. btw" | Je antwoord op vraag 16: de prijzen zijn inclusief btw; voor particulieren zetten we dat erbij. |
+| Stap 1 "Kweekemmer of boomstam." | staat er zo | De boomstammen staan sinds december op de site (je antwoord op vraag 7). |
+| "De buitenkweek is gepland voor 2027." (naast het formulier) | "Wil je op de hoogte blijven van onze buitenkweek?" | Je verkoopt nu al boomstammen; "gepland voor 2027" klopt niet meer. De pagina Buitenkweek zelf krijgt je nieuwe tekst later. |
 
 ## Homepage (`/`)
 
@@ -74,7 +77,7 @@ Je blokken 3, 6, 7 en 8 staan op de homepage, en de mycelium-animatie speelt nu 
 | "De paddenstoelen hebben minsten 1 groei jaar nodig om te vruchten." (Vruchten) | "De paddenstoelen hebben minstens één groeijaar nodig om te vruchten." | Spelling. |
 | Foto 4 in je pdf: paddenstoelen op een bemoste stronk | De foto "Oesterzwammen op bemoste boomstammen" uit je zip | De foto uit de pdf zat niet in de zip; deze wel, en ze toont oesterzwammen. |
 | CTA "link naar buitenkweek pagina" | "Volg onze buitenkweek", naar de pagina Buitenkweek | Dezelfde knoptekst als elders op de site. De nieuwe tekst voor die pagina komt zodra we je pdf hebben (vraag 12). |
-| Blok 5: "met een CTA naar verkooppunten" | "Ontdek onze verkooppunten", onder de kaart | De pagina Verkooppunten toont voorlopig nog de leveringsregio; je nieuwe tekst komt met die pagina. |
+| Blok 5: "met een CTA naar verkooppunten" | "Ontdek onze verkooppunten", onder de kaart | Naar de pagina Verkooppunten, met je tekst van november (december). |
 
 ## Zwammen (`/zwammen/`)
 
@@ -159,15 +162,15 @@ De pagina volgt je ontwerp "Pre-order" (mail van 24 november) en je antwoord ove
 | Knop "Bestelling vooruitbestellen" | "Plaats mijn pre-order" | "Vooruitbestellen" zegt twee keer hetzelfde. |
 | Kanaal 1: "Levering via verkooppunten (maandelijks)" | "Reguliere verkoop om de 15 dagen, levering via onze verkooppunten." | "Maandelijks" naast "om de 15 dagen" was verwarrend; zie de vraag hieronder. |
 
-Kanaal 2 (vaste afname) staat er in jouw woorden. De knop gaat voorlopig naar het contactformulier; zodra de pagina Horeca er is, gaat hij daarheen. Lekker van Hier staat er als apart blok met een link naar lekkervanhier.be: daar bestelt de klant op hun platform, in hun eigen ronde.
+Kanaal 2 (vaste afname) staat er in jouw woorden, met een knop naar de pagina Horeca. Lekker van Hier staat er als apart blok met een link naar jouw producten in hun webshop: daar bestelt de klant op hun platform, in hun eigen ronde.
 
-Adopteer staat nu onder Bestel (`/bestel/adopteer/`); het oude adres stuurt automatisch door. Het menu Bestel toont Pre-order, ProefBox en Adopteer; Horeca komt erbij zodra die pagina er is.
+Adopteer staat nu onder Bestel (`/bestel/adopteer/`); het oude adres stuurt automatisch door. Het menu Bestel toont Pre-order, Horeca, ProefBox en Adopteer.
 
-Vragen bij deze pagina:
-- **Afhaalpunten.** In het formulier kies je nu "Polderveld" of "Een afhaalpunt van Lekker van Hier". Klopt dat zo? Kan een klant die via de site bestelt, ophalen bij een afhaalpunt van Lekker van Hier, of alleen wie via hun platform bestelt? Zijn er andere afhaalpunten (bijvoorbeeld bij jou in Westkapelle)?
-- **Levering na een ronde.** Krijgt een afhaalpunt na elke ronde een levering, of één keer per maand (je schreef "levering via verkooppunten (maandelijks)")?
-- **Hoeveelheid.** De keuzes zijn 250 g, 500 g, 1 kg en "Grotere hoeveelheid" (zoals op het contactformulier). Wil je andere stappen?
-- **Lekker van Hier.** We linken naar lekkervanhier.be. Is dat het juiste adres, of heb je een link naar jouw pagina op hun platform?
+Je antwoorden van 17 december staan op de site:
+- **Afhalen of levering.** Particulieren halen af bij Polderveld; zelfstandigen en zaken krijgen een persoonlijke levering. In het formulier heet de keuze nu "Afhalen of levering", met "Afhalen bij Polderveld (particulieren)" en "Persoonlijke levering (zelfstandigen en zaken)". "Een afhaalpunt van Lekker van Hier" is geen keuze meer: wie via Lekker van Hier bestelt, doet dat op hun platform en haalt af aan hun afhaalpunten.
+- **Levering.** We leveren zodra de oogst klaar is, en de klant krijgt dan een bericht. Dat staat bij de aftelklok, bij "Hoe bestel je" en in "Goed om te weten"; nergens staat nog een levering die aan het sluiten van een ronde vastzit.
+- **Minimale bestelling 500 gram.** De keuzes zijn nu 500 g, 1 kg en "Grotere hoeveelheid" (ook in het contactformulier), en de pagina zegt "Minimale bestelling: 500 gram".
+- **Lekker van Hier.** De knop gaat naar jouw producten in hun webshop (shop.lekkervanhier.be, gefilterd op GroMush). Bij een eerste bezoek vraagt hun webshop eerst een keuze (afhaalpunt of levering); dat is hun eigen stap.
 
 ## Homepage, Zwammen, Chefs en Speciaalzaken: prijzen en aanbod (december)
 
@@ -187,7 +190,7 @@ Vragen bij deze pagina:
 | "Classic 21€ - 25€/kg", "Prijs per kilo exclusief btw" | "€ 22,26 – € 26,50 per kg incl. btw", met daaronder "Horeca: € 21 – € 25 per kg excl. btw" | Eerst de prijs voor particulieren, dan die voor horeca. De vorken rekent de site zelf uit de prijzen per soort, zodat ze altijd kloppen. |
 | "Exclusive 29€ - 75€/kg" | "Binnenkort", zonder prijs | Geen enkele Exclusive-soort is nu te bestellen; een prijs tonen voor iets wat je niet kunt kopen, mag niet (misleidend aanbod). Zodra een soort beschikbaar is, verschijnt de vork vanzelf. |
 | Kaarten die je omdraait voor extra uitleg | de uitleg staat meteen op de kaart | Korte tekst, dus geen omdraaien nodig. |
-| "CTA - ONTDEK" | "Ontdek Classic" enz., naar de reeks op de pagina Zwammen | De aparte pagina's Classic, Select en Exclusive komen later; dan gaat de knop daarheen. |
+| "CTA - ONTDEK" | "Ontdek Classic" enz., naar de pagina van de reeks | Sinds december hebben Classic, Select en Exclusive elk een eigen pagina. |
 
 **Homepage, blok 5.** Tijdens het scrollen over de routekaart komen paddenstoelen uit de kwekerij tevoorschijn en verspreiden ze zich over de kaart. Wie in zijn toestel "minder beweging" aanzet, ziet de kaart zonder animatie.
 
@@ -210,19 +213,79 @@ Vragen bij deze pagina:
 | "Bestellen kan eenvoudig via ons bestelsysteem. Je ontdekt het maandaanbod, geeft je gewenste hoeveelheden door en ontvangt een bevestiging van je bestelling." | "Bestellen kan eenvoudig via onze pre-order: twee keer per maand geef je je soorten en gewenste hoeveelheden door, en Anthony bevestigt je bestelling persoonlijk." | Twee rondes per maand (je antwoord van 17 december); geen automatische bevestiging. |
 | Blok 4 "Tussen de 1ste en 15de van elke maand ..." | weggelaten; de knoppen "Plaats je pre-order" en "Vraag naar vaste afname" staan bij 04 | De rondes sluiten op de 15de en de 30ste. Het stuk over het maandelijks abonnement (voorrang voor abonnees) komt met de pagina Horeca. |
 
-**Speciaalzaken.** "Ons seizoensaanbod" staat bij "Maak je assortiment bijzonder", met prijzen excl. btw, en de knop "Plaats je pre-order". De knoppen Verkooppunt en Verkooppartner komen met de pagina Verkooppunten.
+**Speciaalzaken.** "Ons seizoensaanbod" staat bij "Maak je assortiment bijzonder", met prijzen excl. btw, en de knop "Plaats je pre-order". De knop Verkooppunt (blok 3) gaat sinds de pagina Verkooppunten naar "Word GroMush-verkooppunt of afhaalpunt"; Verkooppartner (blok 7) is het formulier op de pagina zelf.
+
+## Classic, Select en Exclusive (`/zwammen/classic/`, `/zwammen/select/`, `/zwammen/exclusive/`, december)
+
+Elke reeks heeft nu een eigen pagina, met je tekst uit je pdf's Classic en Select (blok 1), al haar soorten (foto, merknaam, gewone en Latijnse naam, binnen- en buitenkweek met seizoen, en de prijs per kilo incl. btw en voor horeca excl. btw), je blok "Hoe bestel je bij GroMush?" met de aftelklok en je blok "Elk seizoen z'n eigen paddenstoel". Soorten die nog niet te bestellen zijn, staan erbij als "Binnenkort", zonder prijs, met een link naar "Laat me weten wanneer ze er is" op hun productpagina. Je boodschappenlijstje wordt doorstreept zoals op de pagina's voor chefs. In het menu staan onder Zwammen nu Alle zwammen, Classic, Select en Exclusive; de knoppen "Ontdek Classic" enz. op de homepage gaan naar deze pagina's.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "CLASSIC FORMULE", "SELECT FORMULE", "De Select-formule brengt ..." | "Classic", "Select", "De Select-reeks brengt ..." | Op de site heten Classic, Select en Exclusive "reeksen"; "formule" gebruiken we voor ChefBox, BistroBox en ProBox. |
+| Boodschappenlijstje Select: "Een toegankelijk assortiment voor dagelijks gebruik." | weggelaten | Die regel staat ook bij Classic en past niet bij "een stap verder dan de klassiekers". Wil je een eigen vierde regel voor Select? |
+| De prijs per soort ("21€/KG") | "€ 22,26 per kg incl. btw", daaronder "Horeca: € 21 per kg excl. btw" | Deze pagina wordt ook door particulieren gelezen: eerst de prijs met btw. |
+| Blokken 2 tot 4 (ambachtelijk, vers en lokaal, koken) | staan op de pagina Zwammen, niet nog eens op elke reekspagina | Drie keer dezelfde tekst op de site helpt de bezoeker niet en Google ziet het als dubbele inhoud. |
+| Blok 5 "Ontdek de wereld van GroMush" met de prijsvorken | onderaan "Ontdek ook" met de twee andere reeksen | De vorken rekent de site zelf uit (zie Zwammen). |
+
+Vraag bij deze pagina's:
+- **Tekst voor Exclusive.** Je pdf "Exclusive" bevat de tekst van Select (titel "SELECT FORMULE", koningsoesterzwammen, shiitake). Op de Exclusive-pagina staat daarom voorlopig alleen je zin van de homepage: "Exclusieve en minder courante paddenstoelensoorten: bijzondere smaken, kleuren en structuren, voor gastronomische toepassingen." Stuur je een eigen intro en boodschappenlijstje voor Exclusive?
+
+## Horeca, vaste afname (`/bestel/horeca/`, december)
+
+Je pagina "Maandelijks" heet nu Horeca en staat in het menu onder Bestel (Pre-order, Horeca, ProefBox, Adopteer). Ze toont je kanaal 2 (vaste afname) in jouw woorden, "Voorwaarden op aanvraag. Volumekorting is mogelijk." (je antwoord op vraag 5), je drie partnerformules ChefBox, BistroBox en ProBox met hun doelgroep en punten, "Wat elke partner mag verwachten", "Hoe werkt het?" en één formulier "Vraag je formule aan" (formule, naam van je zaak, leveringsritme, geschat volume, contactgegevens). Elke formule heeft een knop die het formulier met die formule invult. De knoppen "Meer over vaste afname" op de homepage, op Bestel en op de pagina voor chefs gaan nu hierheen.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| ChefBox: "Tot 15% korting vanaf 20 kg / maand op alle soorten", "prijzen zijn exclusief btw" | "Voorwaarden op aanvraag." | Je antwoord op vraag 5: geen publieke partnervoorwaarden. Dat prijzen voor horeca exclusief btw zijn, staat bij "Voorwaarden op aanvraag". |
+| BistroBox: "Winkelmarge van 30% op alle soorten" | "Voorwaarden op aanvraag." | Zelfde reden. |
+| ProBox: "Prijsafspraken op maat (te bespreken)" | "Prijsafspraken op maat, te bespreken." | Leesteken. |
+| "Abonnement formules", "Call to action: Vraag je partnerformule aan" | titel "GroMush-partnerformules.", knop "Vraag je formule aan" | De site verkoopt geen abonnementen (er is geen betaling of automatische levering); de formule spreek je met Anthony af. |
+| Kanaal 2 "Persoonlijke levering (wekelijks / maandelijks)" | "maandelijkse afspraken en persoonlijke levering, wekelijks of maandelijks" | In één zin. |
+
+**Chefs, blok 4.** Je stuk over het maandelijks abonnement staat nu bij "Wat kosten ze en hoe kan ik bestellen?", met de knop "Meer over vaste afname" naar Horeca:
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Met een maandelijks abonnement geniet je van extra zekerheid én voorrang. Abonnees krijgen als eerste toegang ..." | "Met een vaste afname via onze ChefBox-formule geniet je van extra zekerheid én voorrang. Partners krijgen als eerste toegang ..." | Op de site heet het een partnerformule met vaste afname, zoals op je pagina Horeca; een abonnement kan de site niet afsluiten. |
+| CTA "MAANDELIJKS" | "Meer over vaste afname", naar Horeca | De pagina heet Horeca (je antwoord op vraag 4). |
+
+Vraag bij deze pagina:
+- **Prijzen op de pagina Horeca.** Er staan geen prijzen op (voorwaarden op aanvraag). Op de pagina voor chefs staan je prijzen per kilo excl. btw wel. Wil je ze ook op Horeca, als vertrekpunt?
+
+## Verkooppunten (`/verkooppunten/`, december)
+
+De pagina volgt je pdf "Verkooppunten": bovenaan "Vind of word een GroMush-verkooppunt bij jou in de buurt", dan je verkooppunten en afhaalpunten (Polderveld en Lekker van Hier, met een link naar hun platform), "Hoe werkt bestellen?", onze regio's (de kaart met Knokke-Heist, Damme, Sluis, Brugge en Blankenberge, elk met hun eigen pagina), "Word GroMush-verkooppunt of afhaalpunt" met je twee lijstjes en een formulier (verkooppunt, afhaalpunt of allebei, naam van je zaak, gemeente, contactgegevens). In het menu staan onder Verkooppunten: Alle verkooppunten, Polderveld, Lekker van Hier en Regio's. Het formulier van de pre-order (Bestel) haalt zijn afhaalpunten uit dezelfde lijst. Op de pagina Speciaalzaken gaat de knop "Word verkooppunt" (blok 3) naar dit formulier.
+
+| Origineel | Nieuw | Waarom |
+|---|---|---|
+| "Of je nu rechtstreeks bestelt, je bestelling ophaalt bij een lokaal afhaalpunt of kiest voor een maandelijks abonnement" | zonder "of kiest voor een maandelijks abonnement" | Blok 4 (abonnement) staat nog niet op de site; zie de vraag hieronder. |
+| "Polderveld – lokale samenwerking" | "Polderveld: lokale samenwerking" | Dubbele punt in plaats van streepje, zoals op de rest van de site. |
+| "kan je er ook terecht als afhaalpunt voor je bestelling" | "Polderveld is ook ons afhaalpunt voor particulieren: bestel je als particulier via onze pre-order, dan haal je je bestelling hier op." | Je antwoord van 17 december. |
+| "Naast onze samenwerking rond de buitenkweek van paddenstoelen, kan je er ook terecht als afhaalpunt voor je bestelling." | "We werken er samen rond de buitenkweek van paddenstoelen. Je kunt er ook terecht als afhaalpunt voor je bestelling." | Twee kortere zinnen. |
+| "Locatie: Polderveld" | weggelaten | Zonder adres zegt de regel niets; zie de vraag hieronder. |
+| "onder andere in de regio Knokke-Sluis-Damme-Brugge-Blankenberge" | "onder andere in de regio Knokke-Heist, Sluis, Damme, Brugge en Blankenberge" | Namen van de gemeenten. |
+| "Via onze samenwerking met Lekker van Hier bouwen we aan een ruimer distributienetwerk." en "Je bestelt via de maandelijkse bestelronde en haalt je bestelling op bij een gekozen afhaalpunt." | "Lekker van Hier helpt ons met leveringen en transport." en "GroMush heeft een eigen pagina op hun platform. Wie via Lekker van Hier bestelt, bestelt in hun bestelronde en haalt af aan een afhaalpunt van Lekker van Hier." | Je antwoord van 17 december; onze eigen pre-order loopt om de 15 dagen. |
+| Blok 3: "We werken met een maandelijkse bestelronde." en stap 2 "Geef je bestelling door tijdens de maandelijkse bestelronde." | "We werken met bestelrondes." en "Geef je bestelling door tijdens een bestelronde: om de 15 dagen in onze pre-order, of in de maandelijkse bestelronde van Lekker van Hier." | Zelfde reden (je antwoord op vraag 2: pre-order om de 15 dagen). |
+| Stap 1 "Bekijk de beschikbare paddenstoelensoorten en het aanbod van de maand." | "Bekijk de beschikbare paddenstoelensoorten." | Een maandaanbod staat niet op de site (punt 2.2). |
+| Stap 3 "Kies je afhaalpunt: Laat je bestelling leveren bij een deelnemend afhaalpunt in jouw regio." en stap 4 "Haal je bestelling op ..." | "Afhalen of laten leveren: Particulieren halen af bij Polderveld, zelfstandigen en zaken krijgen een persoonlijke levering. Via Lekker van Hier haal je af aan een van hun afhaalpunten." en "Zodra je oogst klaar is, krijg je een bericht. Haal je bestelling op ..." | Je antwoorden van 17 december. |
+| Kaart, Westkapelle: "Kweek & vertrekpunt. Kook je thuis? Dan haal je hier af." | "Kweek & vertrekpunt." | De afhaalpunten zijn nu Polderveld en Lekker van Hier, zoals in het formulier van de pre-order. Zie de vraag hieronder. |
+| Blok 6 en 7 "Samen maken we lokaal sterker.", "CTA - CONTACT" | boven het formulier, met de knop "Verstuur mijn aanvraag" | Het formulier staat op de pagina zelf, zodat je aanvraag meteen de juiste gegevens bevat. |
+
+Vragen bij deze pagina:
+- **Polderveld.** Wat mogen we tonen: het adres, de openingsuren, een link naar hun site of sociale media, en een foto of logo (je stuurde het pompoenlogo)? En wat kan een klant er doen: GroMush-paddenstoelen kopen in de winkel, een pre-order ophalen, of allebei? Op welke dagen?
+- **Blok 4, abonnement via Lekker van Hier.** Bestaat dat abonnement al, en waar moet de knop "Abonnement" naartoe (een pagina op het platform van Lekker van Hier)? Tot je antwoord staat het blok niet op de site.
+- **Afhalen bij jou.** Je schreef dat Polderveld het afhaalpunt voor particulieren is; daarom noemt de site Westkapelle niet als afhaalpunt. Klopt dat?
+- **De logo's** van Polderveld en Lekker van Hier (fietsblad) uit je mail: mogen we die gebruiken? We tonen ze pas met hun toestemming.
 
 ## Nog niet op de site (komt later)
 
 Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwijst bestaat, of wanneer je vraag beantwoord is.
 
 **Chefs**
-- Blok 4: het stuk over het maandelijks abonnement met voorrang voor abonnees, met de knop Maandelijks: komt met de pagina Horeca (de pre-order staat er al).
 - De tekeningen "Zo werkt bestellen bij GroMush" en die bij 04 ("Transparante prijzen", "Bevestiging van je bestelling"): komen met de pre-order, aangepast aan punt 2.1.
 - De tekening "Tussen 1–4 °C · 7 dagen max": zie de vraag hierboven.
 
 **Speciaalzaken**
-- De knoppen Verkooppunt en Verkooppartner: komen met de pagina Verkooppunten (Pre-order staat er al).
 - Blok 8 "Proefbox formulier": tot nu bieden we winkels geen gratis proef aan. Komt zodra je vraag 8 beantwoordt (gratis of betalend, en voor wie).
 
 **Thuis & MushLove**
@@ -234,6 +297,3 @@ Dit staat in je pdf's, maar komt pas online wanneer de pagina waarnaar het verwi
 **Homepage**
 - Blok 1, de productvoorstelling met links een selectie binnenkweek (roze oesterzwam, koningsoesterzwam, gele oesterzwam) en rechts een selectie buitenkweek (pruikzwam, beukenzwam, chestnut), met de CTA's: komt met de catalogus (vraag 1 en 10). De buitenkweeksoorten komen pas als iets wat je nu levert wanneer vraag 7 beantwoord is. Tot dan opent de homepage met onze zes oesterzwammen.
 - Blok 9, je lijst soorten voor de ProefBox (witte, Ardense, Mustang, Florida, koningsoesterzwam, Italiaanse, zilver): de ProefBox-bouwer met 100 gram per soort tot 500 gram staat er al, maar met onze zes oesterzwammen. Je lijst komt met de catalogus (vraag 10 en 13).
-
-**Zwammen**
-- De Classic-lijst met de negen soorten en hun prijs per kilo, met het boodschappenlijstje ("Vers en lokaal geproduceerd" wacht op vraag 13): komt met de prijzen en de pagina Classic (vraag 1, 10 en 13).

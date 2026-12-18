@@ -1,0 +1,20 @@
+/* Horeca, vaste afname (v2 S12, pages/bestel/horeca.html). Hero, ticks, form grid and aside come from css/bestel.css;
+   the steps reuse .zw-steps of site.css. */
+.hr-sub{font-family:var(--font-display);font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.25;margin:0 0 1rem;max-width:32ch}
+.hr-afname-grid,.hr-expect-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.hr-afname h2,.hr-expect h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:1rem}
+.hr-terms{max-width:30rem;transform:rotate(1deg)}
+.hr-terms h3{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:.6rem}
+.hr-terms p{margin:0 0 .7rem}
+.hr-terms-alt a{display:inline-flex;align-items:center;min-height:44px}
+.hr-formula-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.hr-formula{display:flex;flex-direction:column;align-items:flex-start;min-width:0;border:1px solid var(--ink);background:var(--paper-card);padding:1.4rem 1.5rem}
+.hr-formula h3{font-size:1.9rem;margin:0 0 .2rem}
+.hr-for{font-weight:600;margin:0 0 .3rem}
+.hr-line{margin:0 0 .9rem;color:var(--ink-soft)}
+.hr-formula .po-ticks{margin:0 0 1rem}
+.hr-formula-terms{margin:auto 0 1rem;padding-top:.6rem;border-top:1px solid rgb(var(--ink-rgb) / .3);width:100%;font-weight:600}
+.hr-hero h1{max-width:none}
+.hr-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:519px){.hr-steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:899px){.hr-afname-grid,.hr-expect-grid,.hr-formula-list{grid-template-columns:minmax(0,1fr)}}

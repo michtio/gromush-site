@@ -192,6 +192,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 - **Layers:** new tier template, routes, nav children under Zwammen
 - **Blocked by:** S7, A11 (Exclusive now or later), A14 (Exclusive intro)
 - **Verification gate:** standard gate on the three pages. AC3 asserted by test on the Exclusive page.
+- **As built (17 Dec):** `pages/zwammen/{classic,select,exclusive}.html` extend `layouts/tier.html` (tier from the page path; copy in `site.json` `catalogue.tier_pages`), cards in `partials/tier_card.html`, styles in `css/reeks.css`. `vanaf:` cards are `binnenkort` cards (S7, A11). "Hoe bestel je" and seizoen are `partials/how_to_order.html` and `partials/season_note.html`, shared with Zwammen. Nav: Zwammen children are the tier pages. Tests: `src/gen/tests/test_tiers.py`.
 - **Size:** M. **Builder:** Opus builder agent.
 
 ### S12: Horeca (vaste afname)
@@ -200,6 +201,7 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 - **R ids:** R8, R14, R6 (excl. label)
 - **Blocked by:** nothing.
 - **Verification gate:** standard gate on `/bestel/horeca/`. A func probe checks the form mailto has formula, business, rhythm, volume and contact. AC17 as a lint rule over the whole build (no "% korting", "winkelmarge", "vanaf 20 kg").
+- **As built (17 Dec):** `pages/bestel/horeca.html` with `css/horeca.css`, form `forms.json` "horeca", probe `tools/func_horeca.js` (run on `/bestel/horeca/?formule=BistroBox`), lint rule `R8-terms` in `tools/lint_rules.json`, tests `src/gen/tests/test_horeca.py`. The S9 vaste-afname links and the S10 homepage link switched by themselves (`has_page`); Chefs block 4 links here.
 - **Size:** M. **Builder:** Opus builder agent.
 
 ### S13: Verkooppunten
@@ -208,6 +210,8 @@ As v1 ("Standard gate and per-page bar"), unchanged: build with both bases, unit
 - **R ids:** R15a, R9 (pick-up list source)
 - **Blocked by:** point details (PRD content dependencies). A2 is answered.
 - **Verification gate:** standard gate on `/verkooppunten/`. A test asserts the Bestel select options equal `points.json`. `check_links.py` allowlist gains the partners' domains only if they are linked.
+- **As built (17 Dec):** `src/data/points.json` (validated by `validate_points` in `src/gen/build.py`), `pages/verkooppunten/index.html` rewritten around it (the v1 map is the "Regio's" block, `#regios`), nav `{"from": "points"}` (anchors `/verkooppunten/#<slug>`), forms.json "verkooppunt" and the preorder pick-up select `options_from: points`. Tests: `src/gen/tests/test_points.py`. Lekker van Hier was already linked (S9), so `check_links.py` needed no change.
+- **Amended (17 Dec, Anthony's answers):** the Bestel field is "levering" (Afhalen of levering): the points.json pick-up labels (Polderveld only) plus "Persoonlijke levering (zelfstandigen en zaken)"; Lekker van Hier has no pick-up label (delivery partner, own pick-up points). Quantities start at 500 g. `site.json` `lekker_van_hier.url` is the GroMush filter of their webshop. Delivery copy in `partials/countdown.html`, `partials/how_to_order.html`, Bestel and Verkooppunten: when the harvest is ready, with a notification.
 - **Size:** M. **Builder:** Opus builder agent.
 
 ### S14: New content pages and the Inspiratie hub

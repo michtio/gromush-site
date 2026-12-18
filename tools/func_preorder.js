@@ -35,7 +35,7 @@ if(phase==='bestel'){
   // AC18, R9a
   ok(/Kanaal 1/.test(main)&&/Pre-order/.test(main)&&/Kanaal 2/.test(main)&&/Vaste afname/.test(main),'AC18: both channels not shown');
   ok(!!$('main a[href="https://wa.me/32499242359"]'),'AC18: no WhatsApp link to site.json whatsapp');
-  ok(!!$('main a[href^="https://lekkervanhier.be"]'),'AC18: no Lekker van Hier link');
+  ok(!!$('main a[href^="https://shop.lekkervanhier.be/webshop"]'),'AC18: no Lekker van Hier link');
   const va=[...document.querySelectorAll('.po-channel')].find(a=>/Vaste afname/.test(a.textContent));
   ok(va&&va.querySelector('a[href="/bestel/horeca/"], a[href^="/contact/?reden=chef-restaurant"]'),'AC18: vaste afname does not link to Horeca (or, until S12, the contact form)');
   // R12
@@ -58,10 +58,10 @@ if(phase==='bestel'){
   pickBox('blanco-mush').click();await w(30);
   ok($('#err-soorten').textContent.trim()==='','the varieties error stays after a tick');
   // AC6
-  pickBox('azure-mush').click();await w(30);
-  ok(JSON.stringify(P.list())==='["blanco-mush","azure-mush"]','R10: the list is '+JSON.stringify(P.list()));
+  pickBox('azurri-mush').click();await w(30);
+  ok(JSON.stringify(P.list())==='["blanco-mush","azurri-mush"]','R10: the list is '+JSON.stringify(P.list()));
   ok(badgeN()==='2','badge after two ticks: '+badgeN());
-  set('#f-hoeveelheid','1 kg');set('#f-afhaalpunt','Polderveld');
+  set('#f-hoeveelheid','1 kg');set('#f-levering','Afhalen bij Polderveld (particulieren)');
   set('#f-naam','An Peeters');set('#f-email','an@voorbeeld.be');set('#f-tel','0470 12 34 56');set('#f-bericht','Graag rond de middag.');
   btn.click();await w(80);
   ok(urls.length===1,'AC6: expected one mailto, got '+urls.length);
@@ -69,7 +69,7 @@ if(phase==='bestel'){
     const u=urls[0];const o=q(u);const body=o.body||'';
     ok(u.startsWith('mailto:info@gromush.be?'),'AC6: recipient '+u.slice(0,40));
     ok(o.subject==='Pre-order','AC6: subject '+o.subject);
-    for(const line of ['Soorten: Blanco Mush, Azure Mush','Hoeveelheid: 1 kg','Afhaalpunt: Polderveld','Naam: An Peeters','E-mail: an@voorbeeld.be','Telefoon: 0470 12 34 56','Graag rond de middag.'])ok(body.includes(line),'AC6: body misses '+JSON.stringify(line));
+    for(const line of ['Soorten: Blanco Mush, Azurri Mush','Hoeveelheid: 1 kg','Afhalen of levering: Afhalen bij Polderveld (particulieren)','Naam: An Peeters','E-mail: an@voorbeeld.be','Telefoon: 0470 12 34 56','Graag rond de middag.'])ok(body.includes(line),'AC6: body misses '+JSON.stringify(line));
     ok(/Bestelronde: sluit op \S+ \d+ \S+ \d{4} om 23:59/.test(body),'AC6: body has no round close line: '+JSON.stringify(body.slice(-120)));
   }
   ok(P.list().length===0,'R10: the list is not emptied after sending');

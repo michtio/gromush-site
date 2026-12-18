@@ -101,10 +101,10 @@ class BestelPage(unittest.TestCase):
         self.assertIn("Vaste afname", main)
         self.assertIn(f'href="{self.data.site.whatsapp}"', main)
         self.assertIn(f'href="{self.data.site.lekker_van_hier.url}"', main)
-        # Horeca is S12: until it exists the vaste-afname channel goes to the contact form, never to a 404
-        self.assertFalse((self.out / "bestel" / "horeca").exists())
-        self.assertIn('href="/contact/?reden=chef-restaurant#formulier"', main)
-        self.assertNotIn('href="/bestel/horeca/"', main)
+        # AC18: the vaste-afname channel links to Horeca (S12)
+        self.assertTrue((self.out / "bestel" / "horeca" / "index.html").exists())
+        self.assertIn('href="/bestel/horeca/"', main)
+        self.assertNotIn('href="/contact/?reden=chef-restaurant#formulier"', main)
 
     def test_vaste_afname_links_to_horeca_once_it_exists(self):  # AC18, R1: has_page()
         tpl = self.tmp / "templates"
@@ -130,12 +130,16 @@ class BestelPage(unittest.TestCase):
         form = main.split('<form class="req-form" id="form-preorder"', 1)[1].split("</form>", 1)[0]
         self.assertIn('action="mailto:info@gromush.be?subject=Pre-order"', form)
         self.assertIn('enctype="text/plain"', form)
-        for name, required in (("hoeveelheid", True), ("afhaalpunt", True), ("naam", True), ("email", True),
+        for name, required in (("hoeveelheid", True), ("levering", True), ("naam", True), ("email", True),
                                ("tel", False), ("bericht", False)):
             tag = re.search(rf'<(?:input|select|textarea) id="f-{name}"[^>]*>', form).group(0)
             self.assertEqual(" required" in tag, required, name)
-        self.assertIn(">Polderveld</option>", form)
-        self.assertIn(">Een afhaalpunt van Lekker van Hier</option>", form)
+        self.assertIn(">Afhalen bij Polderveld (particulieren)</option>", form)  # Anthony, 17 Dec
+        self.assertIn(">Persoonlijke levering (zelfstandigen en zaken)</option>", form)
+        self.assertNotIn("Een afhaalpunt van Lekker van Hier", form)
+        hoeveelheid = form.split('id="f-hoeveelheid"', 1)[1].split("</select>", 1)[0]
+        self.assertEqual(re.findall(r'<option value="([^"]+)"', hoeveelheid), ["500 g", "1 kg", "Grotere hoeveelheid"])
+        self.assertIn("Minimale bestelling: 500 gram.", self.text(main))
         self.assertIn('data-note-label="Bestelronde"', form)
         self.assertIn('data-note="sluit op woensdag 30 december 2026 om 23:59"', form)
 
@@ -206,7 +210,8 @@ class BestelPage(unittest.TestCase):
             self.assertIn("gromush.preorder.v1", text, path)
             self.assertIn("localStorage", text, path)
             self.assertIn("Wis mijn keuze", text, path)  # how to clear
-        self.assertIn("pre-order je soorten, de gewenste hoeveelheid, je afhaalpunt", self.text(self.read("/privacy/")))
+        self.assertIn("pre-order je soorten, de gewenste hoeveelheid, of je afhaalt of geleverd wordt",
+                      self.text(self.read("/privacy/")))
 
 
 if __name__ == "__main__":

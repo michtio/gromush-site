@@ -110,6 +110,9 @@ figure.pf-snap{margin:0;width:100%;max-width:23rem;justify-self:center}
 .pf-discount{border-top:1px dotted color-mix(in srgb,var(--ink) 50%,transparent);padding-top:1rem}
 .pf-discount h4{font-family:var(--font-display);font-weight:400;font-size:1.25rem;line-height:1.2;margin:0 0 .5rem}
 .pf-discount ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+.pf-vat{font-size:.95rem}
+.pf-discount-for{margin:0 0 .4rem;font-size:.95rem;color:var(--ink-soft)}
+.pf-discount-none{border-top:1px dotted color-mix(in srgb,var(--ink) 50%,transparent);padding-top:1rem;margin:0;color:var(--ink-soft)}
 @media (max-width:899px){.pf-options-grid--one{grid-template-columns:minmax(0,1fr)}.pf-options-grid--one .pf-options-head{display:contents}.pf-options-grid--one .pf-options-cta{order:2}}
 @media (max-width:767px){.pf-option-list{grid-template-columns:minmax(0,1fr)}}
 .pf-benefit-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr));gap:clamp(1.2rem,2.4vw,2rem)}

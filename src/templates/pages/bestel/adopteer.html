@@ -3,7 +3,10 @@
    v2 S6 (v2 PRD R15, the Q4 reversal): the "Kies je traject" section shows Anthony's adoption options with his price
    and volume discounts (copy: his Adopteer-pagina mail of 2026-11-22; dashes and "Vanaf 2 / Meer dan 2" made
    unambiguous: 2 = 10%, 3 or more = 20%). The log card, and every mention of logs, renders only with flags.adopt_logs
-   (OQ7); off, the bucket is the only option (AC11). No "incl./excl. btw" until Anthony answers that. The v1 notes
+   (OQ7); off, the bucket is the only option. Extra fix of 17 Dec (v2 R15, AC11; A7, A16, OQ19): logs exist, so
+   flags.adopt_logs is on and both options show, each "incl. btw"; the bucket discount for private customers is 15% for
+   3 to 5 buckets and 30% for more than 5; logs have no volume discount. The aside no longer says "De buitenkweek is
+   gepland voor 2027", which the log option for sale contradicts (A7: the inoculated logs exist now). The v1 notes
    below on what was left out (prices) no longer hold for the price and the indicative harvest; the rest stands.
    Copy: the Adoptie brief's bucket card and the Community brief's "Adopteer een emmer" block (content-inventory 2.21,
    2.22), lightly edited. Left out on purpose (R23, R24, Q4): every price (the brief's per-cycle amount), the log-set card,
@@ -44,7 +47,7 @@
       <li class="pf-option" data-option="emmer">
         <p class="overline">01 · Kweekemmer</p>
         <h3>Binnenkweek: wij kweken voor jou</h3>
-        <p class="pf-price"><strong>€ 79</strong> / emmer</p>
+        <p class="pf-price"><strong>€ 79</strong> / emmer <span class="pf-vat">incl. btw</span></p>
         <p class="pf-yield">Indicatieve oogst: ongeveer 3 kg per maand.</p>
         <ul class="pf-points">
           <li>Oesterzwammen, professioneel gekweekt</li>
@@ -54,9 +57,10 @@
         </ul>
         <div class="pf-discount">
           <h4>Meer emmers, meer voordeel</h4>
+          <p class="pf-discount-for">Voor particulieren:</p>
           <ul>
-            <li><strong>2 emmers:</strong> 10% korting</li>
-            <li><strong>3 of meer:</strong> 20% korting</li>
+            <li><strong>3 tot 5 emmers:</strong> 15% korting</li>
+            <li><strong>Meer dan 5 emmers:</strong> 30% korting</li>
           </ul>
         </div>
       </li>
@@ -64,7 +68,7 @@
       <li class="pf-option" data-option="boomstam">
         <p class="overline">02 · Boomstam</p>
         <h3>Buitenkweek: wij kweken voor jou</h3>
-        <p class="pf-price"><strong>€ 89</strong> / boomstam</p>
+        <p class="pf-price"><strong>€ 89</strong> / boomstam <span class="pf-vat">incl. btw</span></p>
         <p class="pf-yield">Goed voor 2 à 3 jaar oogst.</p>
         <ul class="pf-points">
           <li>Oesterzwammen op loofhout</li>
@@ -72,13 +76,7 @@
           <li>Regelmatige updates (foto's &amp; video's)</li>
           <li>Oogst gedurende 2 tot 3 jaar</li>
         </ul>
-        <div class="pf-discount">
-          <h4>Meer boomstammen, meer voordeel</h4>
-          <ul>
-            <li><strong>2 boomstammen:</strong> 10% korting</li>
-            <li><strong>3 of meer:</strong> 20% korting</li>
-          </ul>
-        </div>
+        <p class="pf-discount-none">Op boomstammen geldt geen volumekorting.</p>
       </li>
 {% endif %}
     </ul>
@@ -162,7 +160,7 @@
         </div>
         <div class="pf-aside-next">
           <h2>Buitenkweek</h2>
-          <p>De buitenkweek is gepland voor 2027. Wil je daarover op de hoogte blijven?</p>
+          <p>Wil je op de hoogte blijven van onze buitenkweek?</p>
 {% include "partials/button.html" with {"label": "Schrijf je in voor nieuws", "path": "/kwekerij/buitenkweek/#interesse", "kind": "link"} %}
         </div>
       </aside>

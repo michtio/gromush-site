@@ -161,19 +161,21 @@ class FullBuild(unittest.TestCase):
         top = re.findall(r'<a class="nav-link" href="[^"]*"[^>]*>([^<]+)(?:<span class="nav-count".*?</span></span>)?</a>', header)
         self.assertEqual(top, ["Zwammen", "Voor wie", "Inspiratie", "Bestel", "Kwekerij", "Verkooppunten", "Contact"])
         for label in ("Alle zwammen", "Thuis &amp; MushLove", "In de keuken", "ProefBox", "De kweker",
-                      "Binnenkweek", "Buitenkweek", "Adopteer", "Brugge", "Italiaanse oesterzwam"):
+                      "Binnenkweek", "Buitenkweek", "Adopteer", "Polderveld", "Regio’s"):
             self.assertIn(f">{label}</a>", header)
         self.assertIn('href="/gromush-site/bestel/">Bestel<span class="nav-count" data-preorder-count', header)  # v2 S9
-        bestel = header.split('>Bestel<span', 1)[1].split("</ul>", 1)[0]  # v2 S9, R1: Pre-order, ProefBox, Adopteer
+        bestel = header.split('>Bestel<span', 1)[1].split("</ul>", 1)[0]  # v2 S9, S12, R1: Pre-order, Horeca, ProefBox, Adopteer
         self.assertEqual(re.findall(r'<li><a href="([^"]+)"', bestel),
-                         ["/gromush-site/bestel/", "/gromush-site/proefbox/", "/gromush-site/bestel/adopteer/"])
+                         ["/gromush-site/bestel/", "/gromush-site/bestel/horeca/", "/gromush-site/proefbox/",
+                          "/gromush-site/bestel/adopteer/"])
         self.assertNotIn("/kwekerij/adopteer/", header)
         self.assertIn('<a class="btn-cta" href="/gromush-site/proefbox/">ProefBox</a>', header)
         self.assertEqual(header.count('class="nav-item'), 7)
         self.assertEqual(header.count('class="sub-toggle"'), 6)
-        self.assertIn('href="/gromush-site/zwammen/prince-mush/">Grijze oesterzwam</a>', header)
-        self.edit("varieties", lambda vs: [v.update(in_range=False) for v in vs if v.get("key") == "grijze"])
-        self.assertNotIn(">Grijze oesterzwam</a>", self.run_build())  # header and footer follow the range (R17)
+        zwammen = header.split('>Zwammen</a>', 1)[1].split("</ul>", 1)[0]  # v2 S11, R5: the tier pages
+        self.assertEqual(re.findall(r'<li><a href="([^"]+)"', zwammen),
+                         ["/gromush-site/zwammen/", "/gromush-site/zwammen/classic/", "/gromush-site/zwammen/select/",
+                          "/gromush-site/zwammen/exclusive/"])
 
     def test_nav_rules(self):  # R5, R6; v2 R1: at most seven items
         self.edit("nav", lambda n: n["main"].append({"label": "X", "path": "/x/"}))
