@@ -1,0 +1,108 @@
+{% extends "layouts/process.html" %}
+{# /inspiratie/de-paddenstoel/ (v2 S14; PRD R3, R16a, R22). Anthony's "De natuur achter de paddenstoel" (Drive
+   paddenstoelen.pdf, 22 Nov), in his block order: 1 Het verborgen leven van paddenstoelen, 2 Wat je ziet, is slechts
+   het begin and De stille werkers van het bos, 3 Een wereld vol vormen en kleuren (his four varieties from
+   varieties.json, partials/later_species.html with slugs), 4 Van spore tot paddenstoel and Van bos tot kweekruimte,
+   5 De paddenstoel brengt ons samen, 6 Een wereld die het ontdekken waard is. R16a: his card "Royal Mush (Pruikzwam)
+   Pleurotus columbinus" is Lion Mush, Hericium erinaceus (OQ22, decisions log 17 Dec); the names come from
+   varieties.json. "workshops" is left out of block 5 (none on the site, v1 Q9). The page shows no price. #}
+{% block title %}Het verborgen leven van paddenstoelen · {{ site.name }}{% endblock %}
+{% block description %}Mycelium, sporen en de stille werkers van het bos: ontdek hoe paddenstoelen leven, groeien en het bos in evenwicht houden, en hoe {{ site.name }} die kennis in de kweek gebruikt.{% endblock %}
+{% block page_head %}{{{ og_image('nameko-mos') }}}
+<link rel="stylesheet" href="{{ url('/css/natuur.css') }}">{% endblock %}
+{% block overline %}De natuur achter de paddenstoel{% endblock %}
+{% block heading %}Het verborgen leven van paddenstoelen.{% endblock %}
+{% block hero_text %}
+      <p class="lede">Een fascinerende wereld onder onze voeten. Ontdek hoe paddenstoelen leven, groeien en het bos in evenwicht houden.</p>
+      <div class="pf-actions">
+{% include "partials/button.html" with {"label": "Wat je ziet, is slechts het begin", "path": "/inspiratie/de-paddenstoel/#mycelium", "kind": "link"} %}
+      </div>
+{% endblock %}
+{% block hero_aside %}
+    <figure class="snap pf-snap nt-hero-snap">
+      <span class="tape tape--l" aria-hidden="true"></span>
+      <span class="tape tape--r" aria-hidden="true"></span>
+      <span class="snap-photo">{{ picture('nameko-mos', sizes="(min-width: 1100px) 368px, (min-width: 900px) 34vw, min(86vw, 23rem)", loading="eager") }}</span>
+      <figcaption><strong>Tussen het mos.</strong> <span>Wat boven de grond verschijnt, is maar een deel.</span></figcaption>
+    </figure>
+{% endblock %}
+{% block sections %}
+<section class="section nt-block" id="mycelium" data-section="mycelium" aria-labelledby="mycelium-title">
+  <div class="wrap nt-text-only">
+    <h2 id="mycelium-title">Wat je ziet, is slechts het begin.</h2>
+    <p class="lede">Een paddenstoel lijkt misschien een klein organisme, maar onder de grond bevindt zich een uitgebreid netwerk van fijne schimmeldraden. Dit netwerk noemen we het mycelium. Het vormt het eigenlijke lichaam van de schimmel.</p>
+  </div>
+</section>
+
+<section class="section grid-paper nt-block" id="werkers" data-section="werkers" aria-labelledby="werkers-title">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "werkers-title", "title": "De stille werkers van het bos.", "lede": "Paddenstoelen vervullen verschillende functies in het bosecosysteem. Ze ruimen op, werken samen met bomen en helpen voedingsstoffen opnieuw beschikbaar te maken."} %}
+    <ul class="nt-trio">
+      <li>
+        <h3>De opruimers van dood hout</h3>
+        <p>Afgevallen stammen en takken vormen een voedingsbron voor houtbewonende schimmels. Ze breken houtbestanddelen af en geven het bos een tweede leven.</p>
+      </li>
+      <li>
+        <h3>De samenwerking met bomen</h3>
+        <p>Via mycorrhiza werken bepaalde schimmels samen met boomwortels. De schimmel helpt bij de opname van water en mineralen en ontvangt suikers van de boom.</p>
+      </li>
+      <li>
+        <h3>De kringloop van bladeren</h3>
+        <p>Op de bosbodem helpen schimmels afgevallen bladeren en ander organisch materiaal afbreken. Zo blijven voedingsstoffen deel uitmaken van de natuurlijke kringloop.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section bk-species nt-block" id="vormen" data-section="vormen" aria-labelledby="vormen-title">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "vormen-title", "title": "Een wereld vol vormen en kleuren.", "lede": "Van kleine tere bosbewoners tot indrukwekkende zwammen op oude boomstammen. Iedere soort heeft haar eigen vorm, groeiplaats en strategie."} %}
+{% include "partials/later_species.html" with {"slugs": ["chicken-mush", "lion-mush", "vin-blanc-mush", "salmon-mush"]} %}
+  </div>
+</section>
+
+<section class="section grid-paper nt-block" id="sporen" data-section="sporen" aria-labelledby="sporen-title">
+  <div class="wrap nt-split">
+    <div class="nt-split-text">
+      <h2 id="sporen-title">Van spore tot paddenstoel.</h2>
+      <p class="lede">Onder de hoed bevinden zich vaak plaatjes of buisjes waar sporen worden gevormd. Deze microscopisch kleine voortplantingscellen verspreiden zich en kunnen onder geschikte omstandigheden een nieuw schimmelnetwerk vormen.</p>
+      <h3 class="nt-subhead">Van bos tot kweekruimte</h3>
+      <p>Bij {{ site.name }} laten we ons inspireren door de natuurlijke levenswijze van paddenstoelen. We bestuderen hoe schimmels groeien, hoe ze organisch materiaal afbreken en hoe ze samenwerken met hun omgeving. Die kennis vertalen we naar onze eigen ambachtelijke kweekmethodes.</p>
+      <div class="nt-links">
+{% include "partials/button.html" with {"label": "Buitenkweek", "path": "/kwekerij/buitenkweek/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Binnenkweek", "path": "/kwekerij/binnenkweek/", "kind": "link"} %}
+      </div>
+    </div>
+{% include "partials/coupon.html" with {"image": "zw-binnenkweek", "sizes": "(min-width: 1100px) 460px, (min-width: 900px) 40vw, calc(100vw - 2.5rem)"} %}
+  </div>
+</section>
+
+<section class="section nt-block" id="samen" data-section="samen" aria-labelledby="samen-title">
+  <div class="wrap nt-split nt-split--rev">
+    <div class="nt-split-text">
+      <h2 id="samen-title">De paddenstoel brengt ons samen.</h2>
+      <p class="lede">Een kleine wereld met eindeloos veel te ontdekken.</p>
+      <p>Van een verborgen netwerk onder de grond tot een prachtige paddenstoel op je bord. Paddenstoelen zijn bijzonder, verrassend en zitten vol verhalen. Ze verbinden natuur, voeding, creativiteit en mensen.</p>
+      <p>Maar bij {{ site.name }} stopt het niet bij kweken en oogsten. We willen onze fascinatie delen, kennis uitwisselen en samen nieuwe dingen ontdekken. Van bijzondere soorten en teelttechnieken tot recepten en inspirerende ontmoetingen.</p>
+      <h3 class="nt-subhead">Word deel van MushLove!</h3>
+      <p>Onze community is er voor nieuwsgierige ontdekkers, hobbykwekers, natuurliefhebbers, chefs en iedereen met een zwak voor paddenstoelen.</p>
+      <p>Ontdek, proef, leer en deel mee. Want hoe meer we over paddenstoelen ontdekken, hoe groter de wereld wordt.</p>
+      <p class="nt-kicker">MushLove: samen groeien vanuit een passie voor paddenstoelen.</p>
+{% include "partials/button.html" with {"label": "Ontdek onze community", "path": "/voor-wie/thuis/", "kind": "link"} %}
+    </div>
+{% include "partials/coupon.html" with {"image": "zw-buitenkweek", "sizes": "(min-width: 1100px) 460px, (min-width: 900px) 40vw, calc(100vw - 2.5rem)"} %}
+  </div>
+</section>
+
+<section class="section grid-paper nt-block" id="ontdekken" data-section="ontdekken" aria-labelledby="ontdekken-title">
+  <div class="wrap nt-text-only">
+    <h2 id="ontdekken-title">Een wereld die het ontdekken waard is.</h2>
+    <p class="lede">Wie eenmaal aandacht krijgt voor paddenstoelen, kijkt anders naar een bos.</p>
+    <p>Een omgevallen boomstam wordt een levend laboratorium. Een hoop bladeren wordt een wereld vol activiteit. En een kleine paddenstoel tussen het mos vertelt een verhaal over een organisme dat misschien al maanden of jaren onder de oppervlakte aanwezig is.</p>
+    <p>Bij {{ site.name }} geloven we dat paddenstoelen veel meer verdienen dan alleen een plaats op ons bord.</p>
+    <p>Ze herinneren ons eraan hoe bijzonder de natuur werkt: door samenwerking, afbraak, vernieuwing en voortdurende kringlopen.</p>
+    <p class="nt-kicker">Want wat boven de grond verschijnt, is slechts het zichtbare begin van een veel groter verhaal.</p>
+{% include "partials/button.html" with {"label": "Community MushLove", "path": "/voor-wie/thuis/", "kind": "link"} %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{# Nutrition table (v2 R16, S14): one table of src/data/nutrition.json through the nutrition() global, so every table on
+   the site has one unit per nutrient (in its row header) and a source line naming each food's FDC record. No value is
+   typed in a template. with: key (the table in nutrition.json), id (the caption id), cls (class prefix of the page's
+   styles, default "nt": <cls>-compare, -title, -scroll, -table, -source). The nutri-* classes mark it for the R16 test. #}
+{% set t = nutrition(key) %}
+{% set c = opt("cls", "nt") %}
+    <figure class="{{ c }}-compare nutri">
+      <p class="{{ c }}-title" id="{{ id }}">{{ t.caption }}</p>
+      <div class="{{ c }}-scroll" tabindex="0" role="region" aria-labelledby="{{ id }}">
+        <table class="{{ c }}-table nutri-table" aria-labelledby="{{ id }}">
+          <thead><tr><th scope="col"><span class="sr-only">Per 100 gram</span></th>{% for name in t.foods %}<th scope="col">{{ name }}</th>{% endfor %}</tr></thead>
+          <tbody>
+{% for label, cells in t.rows %}
+            <tr><th scope="row">{{ label }}</th>{% for cell in cells %}<td>{{ cell }}</td>{% endfor %}</tr>
+{% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <figcaption class="{{ c }}-source nutri-source">{{ t.source }}</figcaption>
+    </figure>

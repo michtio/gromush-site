@@ -8,8 +8,8 @@ Seeded lint hits (13), one per marked line `<!-- seed: ... -->` (10 and 11 are v
 5. voor-wie/grootkeukens/: R3 "Vanaf € 12"
 6. proefbox/: R5 "gratis ChefBox"
 7. voor-wie/speciaalzaken/: R21 "gratis proeflevering" in main (the header CTA "ProefBox" is outside main)
-8. kwekerij/buitenkweek/: R23 "ons voedselbos"
-9. kwekerij/buitenkweek/: R23 month "september"
+8. kwekerij/buitenkweek/: R23 "mede-eigenaar" (v2 S14: "ons voedselbos" and outdoor months pass, A7)
+9. kwekerij/buitenkweek/: A7-outdoor-now "gepland voor 2027" (v2 S14; was R23-timing)
 10. voor-wie/chefs/: v2 R16 "superfood" (same line as 3)
 11. voor-wie/thuis/: v2 R16 "superfood" (banned on consumer pages too since v2)
 12. proefbox/: v2 R13 "gratis" on the ProefBox page (same line as 6)

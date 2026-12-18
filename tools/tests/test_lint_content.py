@@ -42,7 +42,7 @@ class TestFixtures(LintTestCase):
         self.assertEqual(lines[-1], "13 hits")
         ids = sorted(line.split("[")[1].split("]")[0] for line in lines[:-1])
         self.assertEqual(ids, sorted(["R1-brand", "R2-organic", "R2a-health", "R2a-medical", "R3-price",
-                                      "R5-chefbox-free", "R21-speciaalzaken", "R23-ours", "R23-timing",
+                                      "R5-chefbox-free", "R21-speciaalzaken", "R23-ours", "A7-outdoor-now",
                                       "R16-claims", "R16-claims",  # v2 R16: "superfood" on chefs and on thuis
                                       "R13-proefbox-page", "R13-proefbox-free"]))  # v2 R13: the ProefBox is paid
 
@@ -172,26 +172,22 @@ class TestR21(LintTestCase):
 
 
 class TestR23(LintTestCase):
-    def test_allowed_plan_line_passes(self):
-        self.assertEqual(self.hits(page("<main><h1>Buitenkweek op boomstammen, gepland voor 2027</h1></main>"), "/kwekerij/buitenkweek/"), [])
-        self.assertEqual(self.hits(page("<p>Een voedselbos is een bos dat voedsel geeft.</p>")), [])
+    """v2 S14 (A7, 10 Dec): outdoor growing exists now. R23-timing and R23-offer are retired; R23-ours keeps out what
+    GroMush does not sell (co-ownership, log sets, harvest packages); A7-outdoor-now keeps the "plan" wording out."""
+    def test_outdoor_facts_pass(self):
+        for ok in ("Welkom in ons voedselbos.", "Adopteer een boomstam.", "De buitenkweek loopt van september tot december.",
+                   "Een voedselbos is een bos dat voedsel geeft.", "Adopteer een emmer en volg de groei."):
+            self.assertEqual(self.hits(page(f"<p>{ok}</p>")), [], ok)
 
-    def test_existing_forest_and_offers_hit(self):
-        self.assertEqual(self.hits(page("<p>Welkom in ons voedselbos.</p>")), ["R23-ours"])
+    def test_co_ownership_and_log_sets_hit(self):
         self.assertEqual(self.hits(page("<p>Word mede-eigenaar.</p>")), ["R23-ours"])
-        self.assertEqual(self.hits(page("<p>Adopteer een boomstam.</p>")), ["R23-offer"])
-        self.assertEqual(self.hits(page("<p>Bezoek het voedselbos.</p>")), ["R23-offer"])
+        self.assertEqual(self.hits(page("<p>Koop een stammenset met oogstgarantie.</p>")), ["R23-ours"])
 
-    def test_timing_near_outdoor_terms(self):
-        self.assertEqual(self.hits(page("<p>De buitenkweek start in januari 2027.</p>")), ["R23-timing"])
-        self.assertEqual(self.hits(page("<p>Buitenkweek: voorjaar 2027.</p>")), ["R23-timing"])
-        self.assertEqual(self.hits(page("<p>Levering op maandag. Opgericht in 2025.</p>")), [])
-
-    def test_any_timing_in_main_of_buitenkweek_page(self):
-        self.assertEqual(self.hits(page("<main><p>Start in maart.</p></main>"), "/kwekerij/buitenkweek/"), ["R23-timing"])
-
-    def test_bucket_adoption_passes(self):
-        self.assertEqual(self.hits(page("<p>Adopteer een emmer en volg de groei.</p>")), [])
+    def test_outdoor_growing_as_a_plan_hits(self):
+        for bad in ("Buitenkweek op boomstammen, gepland voor 2027.", "In voorbereiding: de buitenkweek.",
+                    "De buitenkweek is nog een plan."):
+            self.assertEqual(self.hits(page(f"<main><p>{bad}</p></main>"), "/kwekerij/buitenkweek/"), ["A7-outdoor-now"], bad)
+        self.assertEqual(self.hits(page("<p>De nieuwe pagina is in voorbereiding.</p>")), [])
 
 
 class TestR30Town(LintTestCase):

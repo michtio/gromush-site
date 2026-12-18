@@ -10,8 +10,8 @@
   "text_attributes": ["alt", "title", "aria-label", "placeholder", "value"],
   "_text_attributes_note": "alt, title and aria-label as briefed. placeholder (visible in empty fields) and value (only on input type submit/button/reset, where it is the button label) are added as the stricter reading: both are text a visitor reads.",
   "meta_content": ["description", "og:*", "twitter:*", "application-name", "apple-mobile-web-app-title"],
-  "consumer_paths": ["/voor-wie/thuis/", "/in-de-keuken/", "/kwekerij/", "/zwammen/*/"],
-  "_consumer_paths_note": "R2a names three consumer pages: Thuis & MushLove (/voor-wie/thuis/), In de keuken (/in-de-keuken/, v1 Inspiratie, moved in v2 S3) and De kweker (/kwekerij/, v1 Ons verhaal, the Over Anthony page). Stricter reading: only those exact pages, not the Kwekerij sub-pages (binnenkweek, buitenkweek, adopteer). Health language anywhere else is a hit. v2 S8: the product pages (/zwammen/*/, an fnmatch pattern) are consumer pages too (v2 R6: they show the consumer price incl. VAT); Anthony's nutrition sections are left out there (R16), and R16-claims and R2a-medical still apply.",
+  "consumer_paths": ["/voor-wie/thuis/", "/in-de-keuken/", "/kwekerij/", "/zwammen/*/", "/inspiratie/", "/inspiratie/*/"],
+  "_consumer_paths_note": "R2a names three consumer pages: Thuis & MushLove (/voor-wie/thuis/), In de keuken (/in-de-keuken/, v1 Inspiratie, moved in v2 S3) and De kweker (/kwekerij/, v1 Ons verhaal, the Over Anthony page). Stricter reading: only those exact pages, not the Kwekerij sub-pages (binnenkweek, buitenkweek, adopteer). Health language anywhere else is a hit. v2 S8: the product pages (/zwammen/*/, an fnmatch pattern) are consumer pages too (v2 R6: they show the consumer price incl. VAT); Anthony's nutrition sections are left out there (R16), and R16-claims and R2a-medical still apply. v2 S14 (R3): the Inspiratie hub and its pages (/inspiratie/, /inspiratie/*/: Lekker gezond, De paddenstoel) are consumer pages; Lekker gezond carries the sourced nutrition table (R16), and R16-claims and R2a-medical still apply there.",
   "rules": [
     {
       "id": "R1-brand",
@@ -36,7 +36,8 @@
       "ac": "AC3a",
       "except_paths_from": "consumer_paths",
       "terms": ["superfood\\w*", "super food", "gezond\\w*", "immuun\\w*", "immuniteit", "weerstand", "cholesterol\\w*", "bloeddruk", "antioxidant\\w*", "ontstekingsremmend\\w*", "vitamine\\w*", "mineralen", "eiwitrijk\\w*", "vezelrijk\\w*", "voedzaam\\w*", "voedingswaarde\\w*", "goed voor (?:je|jouw|uw|het|de) (?:lichaam|hart|darmen|darm|weerstand|gezondheid|immuunsysteem)"],
-      "note": "Health and superfood language only on the consumer pages (consumer_paths); a hit anywhere else (AC3a names Chefs, Grootkeukens, Speciaalzaken; R2a 'MAY appear only on consumer pages' makes it every other page). Nutrition words (vitamine, eiwitrijk, voedingswaarde) count as health language: stricter reading."
+      "note": "Health and superfood language only on the consumer pages (consumer_paths); a hit anywhere else (AC3a names Chefs, Grootkeukens, Speciaalzaken; R2a 'MAY appear only on consumer pages' makes it every other page). Nutrition words (vitamine, eiwitrijk, voedingswaarde) count as health language: stricter reading. v2 S14: 'Lekker gezond' is stripped before matching: it is the name of Anthony's page (PRD R3), shown in the navigation and in links on every page, not a claim; any other 'gezond' still hits off the consumer pages.",
+      "strip": ["lekker gezond"]
     },
     {
       "id": "R2a-medical",
@@ -50,9 +51,9 @@
       "id": "R3-price",
       "req": "R3",
       "ac": "AC4",
-      "except_paths": ["/bestel/adopteer/", "/bestel/", "/proefbox/", "/zwammen/*/", "/", "/zwammen/", "/voor-wie/chefs/", "/voor-wie/speciaalzaken/", "/bestel/horeca/"],
+      "except_paths": ["/bestel/adopteer/", "/bestel/", "/proefbox/", "/zwammen/*/", "/", "/zwammen/", "/voor-wie/chefs/", "/voor-wie/speciaalzaken/", "/bestel/horeca/", "/inspiratie/", "/inspiratie/lekker-gezond/"],
       "pattern": "€|(?<![\\w])(?:eur|euro|euros)(?![\\w])|[$£]|\\d+\\s*,-|(?<![\\w])vanaf\\s+(?:€\\s*)?\\d[\\d.,]*|(?<![\\w%])-\\s?\\d+(?:[.,]\\d+)?\\s?%|(?<![\\w])korting\\w*|(?<![\\w])(?:prijs|prijzen)\\s*:?\\s*\\d|\\d+(?:[.,]\\d+)?\\s?%\\s*(?:korting|goedkoper|minder|reductie|voordeel|off)(?![\\w])|(?<![\\w])(?:actieprijs|promoprijs|introductieprijs|kortingscode|volumekorting|staffelprijs\\w*)",
-      "note": "No price at all (Q4): a currency sign or word (€, EUR, euro, $, £), a '12,-' price, 'vanaf' followed by a number (a 'vanaf' figure or volume tier), a discount percentage (-20%, 20% korting), 'korting' in any form, or 'prijs: 12'. A plain percentage that is not a discount (100% natuurlijk) is not a price; R2 catches '100% biologisch'. v2 S6 (v2 PRD R15, the accepted Q4 reversal): /kwekerij/adopteer/ shows Anthony's adoption price and volume discounts and is exempt; every other page still has no price until v2 S7 adds the catalogue prices and their own rules (R6 to R8). v2 S17 (v2 PRD R13, R6): /proefbox/ addresses horeca only and shows the two ProefBox prices 'excl. btw · richtprijs' and Anthony's settlement rule ('zonder korting'), so it is exempt too; the homepage teaser shows no price (R6: it is read by consumers too). v2 S8 (v2 R6, R7): every product page (/zwammen/*/) shows the build-derived price per kg incl. VAT and, for horeca, excl. VAT, and is exempt; src/gen/tests/test_products.py checks that every euro amount there carries 'incl. btw' or 'excl. btw' (AC4), and the build refuses a price range typed in a template (AC5). v2 S9 (R1, R2): Adopteer moved to /bestel/adopteer/. v2 S9 (R9, R6): the Bestel pre-order (/bestel/) lists the varieties on offer with their price per kg incl. btw; src/gen/tests/test_preorder.py checks that every euro amount there says 'incl. btw'. v2 S10 (R6, R7, R24): the homepage (seasonal offer, tier cards: incl. btw first, horeca excl. btw second), Zwammen (tier overview, both) and the professional-only Chefs and Speciaalzaken pages (seasonal offer excl. btw) show build-derived prices; src/gen/tests/test_home_offer.py checks every euro amount there is labelled per R6. v2 S12 (R8, R14): Horeca (/bestel/horeca/) says 'Volumekorting is mogelijk' in Anthony's words (A5) and shows no price; it is exempt, src/gen/tests/test_horeca.py checks it carries no euro amount, and R8-terms (AC17) still applies there."
+      "note": "No price at all (Q4): a currency sign or word (€, EUR, euro, $, £), a '12,-' price, 'vanaf' followed by a number (a 'vanaf' figure or volume tier), a discount percentage (-20%, 20% korting), 'korting' in any form, or 'prijs: 12'. A plain percentage that is not a discount (100% natuurlijk) is not a price; R2 catches '100% biologisch'. v2 S6 (v2 PRD R15, the accepted Q4 reversal): /kwekerij/adopteer/ shows Anthony's adoption price and volume discounts and is exempt; every other page still has no price until v2 S7 adds the catalogue prices and their own rules (R6 to R8). v2 S17 (v2 PRD R13, R6): /proefbox/ addresses horeca only and shows the two ProefBox prices 'excl. btw · richtprijs' and Anthony's settlement rule ('zonder korting'), so it is exempt too; the homepage teaser shows no price (R6: it is read by consumers too). v2 S8 (v2 R6, R7): every product page (/zwammen/*/) shows the build-derived price per kg incl. VAT and, for horeca, excl. VAT, and is exempt; src/gen/tests/test_products.py checks that every euro amount there carries 'incl. btw' or 'excl. btw' (AC4), and the build refuses a price range typed in a template (AC5). v2 S9 (R1, R2): Adopteer moved to /bestel/adopteer/. v2 S9 (R9, R6): the Bestel pre-order (/bestel/) lists the varieties on offer with their price per kg incl. btw; src/gen/tests/test_preorder.py checks that every euro amount there says 'incl. btw'. v2 S10 (R6, R7, R24): the homepage (seasonal offer, tier cards: incl. btw first, horeca excl. btw second), Zwammen (tier overview, both) and the professional-only Chefs and Speciaalzaken pages (seasonal offer excl. btw) show build-derived prices; src/gen/tests/test_home_offer.py checks every euro amount there is labelled per R6. v2 S12 (R8, R14): Horeca (/bestel/horeca/) says 'Volumekorting is mogelijk' in Anthony's words (A5) and shows no price; it is exempt, src/gen/tests/test_horeca.py checks it carries no euro amount, and R8-terms (AC17) still applies there. v2 S14 (R6, R7): the Inspiratie hub (his nine varieties as tier cards and the tier ranges) and Lekker gezond (the tier ranges) show derived prices, consumer price first."
     },
     {
       "id": "R8-terms",
@@ -125,29 +126,16 @@
       "id": "R23-ours",
       "req": "R23",
       "ac": "AC22",
-      "terms": ["(?:ons|onze|het gromush|gromush|gromush's)[\\s-]+(?:voedselbos\\w*|boomgaard|bos|buitenkwekerij\\w*|stammen|boomstammen|perceel)", "mede-?eigenaar\\w*", "stammenset\\w*", "boomstamset\\w*", "stamset\\w*", "log-?sets?", "oogstpakket\\w*", "oogstabonnement\\w*", "oogstgarantie\\w*"],
-      "except_paths": ["/zwammen/*/"],
-      "note": "Outdoor growing never described as existing or owned: 'ons voedselbos' (and onze/GroMush variants with bos, stammen, perceel), co-ownership, log sets, harvest packages or subscriptions anywhere on the site. v2 S8: not on the product pages (/zwammen/*/). The v2 PRD reverses the v1 outdoor rule there (reversal row Q16/Q17, A7: the Polderveld partnership and the inoculated logs exist now) and Anthony's product copy names outdoor seasons for every variety; the rule stays on the other pages until S14 rewrites Buitenkweek and Voedselbos."
+      "terms": ["mede-?eigenaar\\w*", "stammenset\\w*", "boomstamset\\w*", "stamset\\w*", "log-?sets?", "oogstpakket\\w*", "oogstabonnement\\w*", "oogstgarantie\\w*"],
+      "note": "v2 S14 (A7, 10 Dec: the outdoor growing, the Polderveld partnership and the inoculated logs exist now; the forest may be shown as GroMush's; log adoption is for sale, PRD R15): 'ons voedselbos' and its variants are allowed. What stays out is what GroMush does not sell: co-ownership of logs, log sets, harvest packages, harvest subscriptions or guarantees (his Buitenkweek PDF's 'mede-eigenaar van hun eigen set biologische boomstammen'), on every page."
     },
     {
-      "id": "R23-timing",
-      "req": "R23",
-      "ac": "AC22",
-      "strip": ["gepland voor 2027"],
-      "terms": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december", "jan\\.", "feb\\.", "mrt\\.", "apr\\.", "aug\\.", "sept?\\.", "okt\\.", "nov\\.", "dec\\.", "lente", "voorjaar", "zomer", "najaar", "herfst", "winter", "(?:19|20)\\d\\d", "q[1-4]", "kwartaal", "seizoen\\w*", "binnen (?:enkele|een paar|\\d+) (?:weken|maanden)"],
-      "near": ["buitenkweek\\w*", "buitenteelt\\w*", "buiten gekweekt\\w*", "voedselbos\\w*", "boomstam\\w*", "houtstam\\w*", "stammen", "stam", "logs?"],
-      "near_or_paths": ["/kwekerij/buitenkweek/"],
-      "except_paths": ["/zwammen/*/"],
-      "note": "The only timing allowed for outdoor growing is 'gepland voor 2027' (stripped before matching). Any month, season, year, quarter or 'binnen x maanden' in a sentence about outdoor growing is a hit (indoor harvest wording such as 'volgens oogst en seizoen' is R3 content, not R23); on the Buitenkweek page every such timing word is a hit, outdoor term or not. Seasons and years are the stricter reading of 'names a start month or harvest date'. v2 S8: not on the product pages (/zwammen/*/). The v2 PRD reverses the v1 outdoor rule there (reversal row Q16/Q17, A7: the Polderveld partnership and the inoculated logs exist now) and Anthony's product copy names outdoor seasons for every variety; the rule stays on the other pages until S14 rewrites Buitenkweek and Voedselbos."
-    },
-    {
-      "id": "R23-offer",
-      "req": "R23",
-      "ac": "AC22",
-      "terms": ["adopt\\w*", "adoptie\\w*", "eigenaar\\w*", "eigendom\\w*", "sponsor\\w*", "peter", "meter", "huur\\w*", "beschikbaar", "verkrijgbaar", "te koop", "bestel\\w*", "reserveer\\w*", "reserveren", "boek(?:en|t)?", "bezoek\\w*", "rondleiding\\w*", "(?:jouw|je|uw|eigen) oogst", "deel van de oogst"],
-      "near": ["voedselbos\\w*", "boomstam\\w*", "houtstam\\w*", "stammen", "stam", "logs?", "buitenkweek\\w*", "buitenteelt\\w*"],
-      "except_paths": ["/zwammen/*/"],
-      "note": "Outdoor growing never offered: a sentence that pairs an outdoor term (voedselbos, boomstam, stammen, buitenkweek) with adoption, ownership, renting, ordering, booking, visiting or 'jouw oogst' is a hit. Bucket adoption ('Adopteer een emmer') has no outdoor term and passes; keep a link to Buitenkweek out of the same sentence as 'adopteer'. v2 S8: not on the product pages (/zwammen/*/). The v2 PRD reverses the v1 outdoor rule there (reversal row Q16/Q17, A7: the Polderveld partnership and the inoculated logs exist now) and Anthony's product copy names outdoor seasons for every variety; the rule stays on the other pages until S14 rewrites Buitenkweek and Voedselbos."
+      "id": "A7-outdoor-now",
+      "req": "v2 R22",
+      "ac": "v2 AC16",
+      "terms": ["gepland voor 2027", "in voorbereiding", "nog een plan", "nog geen kwekerij", "(?:is|blijft) een plan"],
+      "near": ["buitenkweek\\w*", "buitenteelt\\w*", "buiten gekweekt\\w*", "voedselbos\\w*", "boomstam\\w*", "stammen", "op hout"],
+      "note": "v2 S14: A7 (10 Dec) says the outdoor growing and the logs exist today, so no page may present the outdoor growing as a plan ('gepland voor 2027', 'in voorbereiding', 'nog een plan'). Replaces R23-timing and R23-offer, retired with it: outdoor seasons, log adoption and 'ons voedselbos' are facts now."
     },
     {
       "id": "Q9-bookable-thuis",

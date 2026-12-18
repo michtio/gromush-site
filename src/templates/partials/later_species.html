@@ -1,0 +1,26 @@
+{# A row of varieties as round photos (v2 S14; PRD R4, R12a). Styles: css/process.css (.bk-species-list).
+   Default list, "Soorten voor later" (Anthony's 10 Dec Buitenkweek doc; his Voedselbos block 6): every variety of
+   varieties.json that grows outdoors only and is not orderable yet, in catalogue order. It replaces future_species.json
+   (plan AD21) and follows his statuses (R23) by itself: a variety that becomes orderable drops out.
+   with: slugs (optional: these varieties instead, in this order; De paddenstoel, block 3), level (heading level of
+   the names, default 3).
+   Each item: photo (decorative: the name follows), sales name linking to its product page (where a binnenkort variety
+   carries the R12a notify request), status label, growing method, common and Latin name. No price (R4; content pages). #}
+{% set cat = site.catalogue %}
+{% set level = opt("level", 3) %}
+{% if opt("slugs") %}
+{% set by_slug = dict([(v.slug, v) for v in catalogue]) %}
+{% set items = [by_slug[s] for s in slugs] %}
+{% else %}
+{% set items = [v for v in catalogue if list(v.growing) == ["buiten"] and not orderable(v)] %}
+{% endif %}
+    <ul class="bk-species-list">
+{% for v in items %}
+      <li class="bk-soort">
+        <span class="bk-soort-photo">{{ picture(v.image, sizes="(min-width: 1100px) 184px, (min-width: 600px) 22vw, 46vw", loading="lazy", decorative=True) }}</span>
+        <h{{ level }}><a href="{{ url('/zwammen/' + v.slug + '/') }}">{{ v.sales_name }}</a></h{{ level }}>
+        <p class="bk-soon">{{ cat.statuses[v.status] }}{% if v.get("status_note") %} · {{ v.status_note }}{% endif %}</p>
+        <p>{{ v.common_name }} · <em lang="la">{{ v.latin }}</em> · {{ " en ".join([cat.growing[g].lower() for g in v.growing]) }}</p>
+      </li>
+{% endfor %}
+    </ul>

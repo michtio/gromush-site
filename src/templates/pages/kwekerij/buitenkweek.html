@@ -1,35 +1,35 @@
 {% extends "layouts/process.html" %}
-{# /kwekerij/buitenkweek/ (S17, template F as a plan page; PRD R2, R23, R33, R34, R43, R44, R45). Nothing outdoors
-   exists yet (Q17): the page explains the plan and collects interest, it promises nothing. Order (R43, AC39):
-   hero, voedselbos, methode, soorten, interesse. Copy: Anthony's Buitenkweek brief (content-inventory 2.15) as reworded
-   in the PRD table "Buitenkweek: what stays and what goes": no "biologisch" (R2), no "ons voedselbos", no month, season
-   or harvest date (only "gepland voor 2027"), no log ownership section, no six-benefit bar, no "Meer over ons voedselbos".
-   The six steps are written as method, not as a report.
-   Images (R44): no photo stands for GroMush outdoors. hero-buitenkweek.jpeg, voedselbos.jpeg and the five numbered
-   third-party technique screenshots are not used; the hero sketch, the food-forest diagram and the six steps are ink
-   drawings (partials/ink_drawing.html). The species row uses the 8 images of the Extra Blok zip.
-   The species row (R45) shows only while flags.show_future_species is true; switched off, the section, its heading and
-   its id disappear and nothing else changes (AC41): nothing on the page links to #soorten. Its items are plain list
-   items, no links or focus stops (AC42). #}
-{% block title %}Buitenkweek op boomstammen, gepland voor 2027 · {{ site.name }}{% endblock %}
-{% block description %}{{ site.name }} plant een buitenkweek van paddenstoelen op hardhouten boomstammen, gepland voor 2027. Lees hoe kweken op boomstammen werkt en blijf op de hoogte.{% endblock %}
+{# /kwekerij/buitenkweek/ (S17, template F; v2 S14: PRD R22, R4, R12a; A7, OQ24). Anthony's 10 Dec "Buitenkweek pagina"
+   doc on the v1 page: block 1 gets the photo "Hangende boomstammen met oesterzwammen" (OQ24) instead of the ink
+   sketch; blocks 2 (voedselbos) and 3 (the six method steps) stay as they were ("GOED"); block 4 is his new text "Van
+   binnenkweek naar buitenleven." with two of his Voedselbos photos (substrate bed, stacked logs); then "Soorten voor
+   later" (partials/later_species.html: the outdoor-only varieties not orderable yet, from varieties.json; replaces
+   future_species.json) and "Hou me op de hoogte" (the v1 mailto interest form). A7 (10 Dec): the outdoor growing, the
+   Polderveld partnership and the inoculated logs exist now, so the v1 "gepland voor 2027" and "nog een plan" lines are
+   gone; his own fact "De meeste boomstammen worden in het voorjaar geënt in 2027" explains why the later species are
+   not there yet. Still out (v1 R2, EU 2018/848): "biologisch" from his PDF tagline. Order (AC39, check_sections.py):
+   hero, voedselbos, methode, kringloop, soorten, interesse. The species row shows while flags.show_future_species is
+   true (AC41). #}
+{% block title %}Buitenkweek op boomstammen · {{ site.name }}{% endblock %}
+{% block description %}Naast de binnenkweek kweekt {{ site.name }} paddenstoelen buiten, op hardhouten boomstammen, samen met Polderveld. Lees hoe kweken op boomstammen werkt en welke soorten eraan komen.{% endblock %}
+{% block page_head %}{{{ og_image('hangende-stammen') }}}{% endblock %}
 {% block overline %}Buitenkweek{% endblock %}
-{% block heading %}Buitenkweek op boomstammen, gepland voor 2027.{% endblock %}
+{% block heading %}Buitenkweek op boomstammen.{% endblock %}
 {% block hero_text %}
       <p class="bk-tagline">Puur natuur, langzaam en regeneratief.</p>
-      <p class="lede">Sommige smaken kan alleen de natuur maken. Naast onze binnenkweek willen we ook buiten kweken: langzaam, op hardhouten stammen, op het ritme van de natuur.</p>
-      <p class="pf-hero-note">Vandaag is dit een plan, nog geen kwekerij. Op deze pagina lees je hoe het werkt.</p>
+      <p class="lede">Sommige smaken kan alleen de natuur maken. Naast onze binnenkweek kweken we ook buiten: langzaam, op hardhouten stammen, op het ritme van de natuur.</p>
+      <p class="pf-hero-note">Samen met Polderveld, in een voedselbos. Op deze pagina lees je hoe het werkt.</p>
       <div class="pf-actions">
 {% include "partials/button.html" with {"label": "Hou me op de hoogte", "path": "/kwekerij/buitenkweek/#interesse"} %}
 {% include "partials/button.html" with {"label": "Zo werkt het", "path": "/kwekerij/buitenkweek/#methode", "kind": "link"} %}
       </div>
 {% endblock %}
 {% block hero_aside %}
-    <figure class="paper-note grid-paper bk-sketch">
+    <figure class="snap pf-snap bk-hero-snap">
       <span class="tape tape--l" aria-hidden="true"></span>
       <span class="tape tape--r" aria-hidden="true"></span>
-{% include "partials/ink_drawing.html" with {"name": "plan"} %}
-      <figcaption>Schets van het plan: gestapelde stammen met paddenstoelen, mycelium in de bodem. Een tekening, geen foto.</figcaption>
+      <span class="snap-photo">{{ picture('hangende-stammen', sizes="(min-width: 1100px) 368px, (min-width: 900px) 34vw, min(86vw, 23rem)", loading="eager") }}</span>
+      <figcaption><strong>Hangende stammen.</strong> <span>Oesterzwammen op boomstammen, verticaal opgehangen.</span></figcaption>
     </figure>
 {% endblock %}
 {% block sections %}
@@ -50,7 +50,7 @@
 
 <section class="section bk-method grid-paper" id="methode" data-section="methode" aria-labelledby="methode-title">
   <div class="wrap">
-{% include "partials/section_head.html" with {"id": "methode-title", "title": "Zo werkt kweken op boomstammen.", "lede": "Zes stappen, van stam tot paddenstoel. Zo gaat het in het algemeen; bij ons is het nog een plan."} %}
+{% include "partials/section_head.html" with {"id": "methode-title", "title": "Zo werkt kweken op boomstammen.", "lede": "Zes stappen, van stam tot paddenstoel."} %}
     <ol class="bk-steps">
       <li class="bk-step">
 {% include "partials/ink_drawing.html" with {"name": "log-select"} %}
@@ -85,21 +85,26 @@
     </ol>
   </div>
 </section>
+<section class="section bk-cycle" id="kringloop" data-section="kringloop" aria-labelledby="kringloop-title">
+  <div class="wrap bk-cycle-grid">
+    <div class="bk-cycle-text">
+      <h2 id="kringloop-title">Van binnenkweek naar buitenleven.</h2>
+      <p class="lede">Samen met Polderveld geven we onze gebruikte emmers met stro-substraat een tweede leven. Wat binnen begon als voedingsbodem voor onze oesterzwammen, krijgt buiten een nieuw hoofdstuk. We vormen het resterende substraat om tot paddenstoelenbedden en bouwen zo verder aan een natuurlijke kringloop.</p>
+      <p>Daarnaast experimenteren we met de buitenkweek op verschillende houtsoorten. Beuk, eik, berk, wilg en populier vormen de basis voor nieuwe teeltmogelijkheden op boomstammen.</p>
+      <p class="bk-cycle-kicker">Van emmer naar paddenstoelenbed. Van boomstam naar voedselbos. Samen bouwen we aan een levend ecosysteem.</p>
+{% include "partials/button.html" with {"label": "Ontdek het voedselbos", "path": "/kwekerij/voedselbos/", "kind": "link"} %}
+    </div>
+    <div class="bk-cycle-pair">
+{% include "partials/coupon.html" with {"image": "mulchbed", "sizes": "(min-width: 1440px) 300px, (min-width: 900px) 22vw, calc(50vw - 2rem)", "caption": "Van emmer naar paddenstoelenbed."} %}
+{% include "partials/coupon.html" with {"image": "houtblokken", "sizes": "(min-width: 1440px) 300px, (min-width: 900px) 22vw, calc(50vw - 2rem)", "caption": "Stammen van verschillende houtsoorten."} %}
+    </div>
+  </div>
+</section>
 {% if flags.show_future_species %}
-{% set fs = data.future_species %}
 <section class="section bk-species" id="soorten" data-section="soorten" aria-labelledby="soorten-title">
   <div class="wrap">
-{% include "partials/section_head.html" with {"id": "soorten-title", "title": "Soorten voor later.", "lede": "Deze acht soorten willen we op termijn buiten kweken. Vandaag zijn ze er nog niet."} %}
-    <ul class="bk-species-list">
-{% for s in fs.species %}
-      <li class="bk-soort">
-        <span class="bk-soort-photo">{{ picture(s.image, sizes="(min-width: 1100px) 220px, (min-width: 600px) 22vw, 40vw") }}</span>
-        <h3>{{ s.name }}</h3>
-        <p class="bk-soon">{{ fs.status_label }}</p>
-        <p>{{ s.line }}</p>
-      </li>
-{% endfor %}
-    </ul>
+{% include "partials/section_head.html" with {"id": "soorten-title", "title": "Soorten voor later.", "lede": "Deze soorten kweken we buiten, op hout. Ze zijn er nog niet: de meeste boomstammen worden in het voorjaar van 2027 geënt. Op de pagina van elke soort vraag je een bericht aan zodra ze er is."} %}
+{% include "partials/later_species.html" %}
   </div>
 </section>
 {% endif %}
@@ -111,7 +116,7 @@
       <p class="bk-hand">De natuur groeit op haar eigen tempo.</p>
       <h2 id="interesse-title">Hou me op de hoogte.</h2>
       <p>Wil je weten hoe de buitenkweek vordert? Laat je naam en e-mailadres achter, dan krijg je een bericht als er nieuws is.</p>
-      <p class="bk-note-small">Je schrijft je alleen in voor nieuws: er wordt niets verkocht of gereserveerd.</p>
+      <p class="bk-note-small">Met dit formulier vraag je alleen nieuws: er wordt niets verkocht of gereserveerd.</p>
 {% include "partials/form.html" with {"key": "interesse-buitenkweek"} %}
     </div>
     <aside class="pf-aside" aria-label="Contact">
@@ -127,9 +132,10 @@
       </div>
       <div class="pf-aside-next">
         <h2>Vandaag al proeven?</h2>
-        <p>Onze oesterzwammen kweken we nu al binnen, in {{ site.municipality }}.</p>
+        <p>Onze oesterzwammen kweken we binnen, in {{ site.municipality }}.</p>
 {% include "partials/button.html" with {"label": "Ontdek onze zwammen", "path": "/zwammen/", "kind": "link"} %}
 {% include "partials/button.html" with {"label": "Ons kweekproces", "path": "/kwekerij/binnenkweek/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Adopteer een boomstam", "path": "/bestel/adopteer/", "kind": "link"} %}
       </div>
     </aside>
   </div>

@@ -1,0 +1,129 @@
+{% extends "layouts/process.html" %}
+{# /kwekerij/voedselbos/ (v2 S14; PRD R18 roots, R22, R4, R1; A7). Anthony's "Voedselbos pagina" (Drive voedselbos.pdf,
+   22 Nov) in his block order: 1 Het GroMush Voedselbos and Samen groeien met Polderveld, 2 Paddenstoelen op boomstammen
+   (gestapeld, hangend), 3 Van kweekemmer naar paddenstoelenbed, 4 Een levend ecosysteem, then his animated graphic of
+   roots growing towards each other (partials/roots.html, js/roots.js; R18, P8), 5 Van voedselbos naar jouw keuken, 6 De
+   toekomst groeit buiten with his outdoor varieties (partials/later_species.html, from varieties.json: status, no price,
+   R4). A7 (10 Dec): the Polderveld partnership, the outdoor growing and the inoculated logs exist now, and the forest
+   photos may be shown as GroMush's (images.json, his voedselbos mail). Edits (edits-anthony.md): his block 6 price list
+   ("33€/KG" ...) and "Beschikbaar vanaf 2027" give way to the status of each variety (R4: no price for what cannot be
+   ordered); his CTAs keep their targets; the workshop photo is not used (no workshops on the site, v1 Q9).
+   Styles: css/process.css (hero, species row) and css/natuur.css (nt-*, roots). #}
+{% block title %}Het voedselbos: paddenstoelen, bomen en natuur · {{ site.name }}{% endblock %}
+{% block description %}In het voedselbos van Polderveld kweekt {{ site.name }} paddenstoelen buiten: op gestapelde en hangende boomstammen en in paddenstoelenbedden van gebruikt substraat.{% endblock %}
+{% block page_head %}{{{ og_image('bosrand') }}}
+<link rel="stylesheet" href="{{ url('/css/natuur.css') }}">{% endblock %}
+{% block overline %}Voedselbos{% endblock %}
+{% block heading %}Het {{ site.name }} Voedselbos.{% endblock %}
+{% block hero_text %}
+      <p class="bk-tagline">Waar paddenstoelen, bomen en natuur samen groeien.</p>
+      <div class="pf-actions">
+{% include "partials/button.html" with {"label": "Paddenstoelen op boomstammen", "path": "/kwekerij/voedselbos/#stammen", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Ontdek onze buitenkweek", "path": "/kwekerij/buitenkweek/", "kind": "link"} %}
+      </div>
+{% endblock %}
+{% block hero_aside %}
+    <figure class="snap pf-snap nt-hero-snap">
+      <span class="tape tape--l" aria-hidden="true"></span>
+      <span class="tape tape--r" aria-hidden="true"></span>
+      <span class="snap-photo">{{ picture('bosrand', sizes="(min-width: 1100px) 368px, (min-width: 900px) 34vw, min(86vw, 23rem)", loading="eager") }}</span>
+      <figcaption><strong>Het voedselbos.</strong> <span>Samen met Polderveld.</span></figcaption>
+    </figure>
+{% endblock %}
+{% block sections %}
+<section class="section nt-block" id="polderveld" data-section="polderveld" aria-labelledby="polderveld-title">
+  <div class="wrap nt-text-only">
+    <h2 id="polderveld-title">Samen groeien met Polderveld.</h2>
+    <p class="lede">Voor de ontwikkeling van onze buitenkweek werken we samen met Polderveld.</p>
+    <p>Deze samenwerking biedt ons de mogelijkheid om natuurlijke teeltmethodes te onderzoeken en de paddenstoelenteelt te verbinden met een bestaande voedselbosomgeving.</p>
+    <p>Samen bouwen we aan een plek waar lokale voedselproductie, biodiversiteit en kennisdeling elkaar versterken.</p>
+    <p>Het voedselbos wordt zo een aanvulling op onze binnenkweek én een omgeving waarin we nieuwe mogelijkheden voor de toekomst kunnen ontdekken.</p>
+{% include "partials/button.html" with {"label": "Polderveld als verkooppunt", "path": "/verkooppunten/#polderveld", "kind": "link"} %}
+  </div>
+</section>
+
+<section class="section grid-paper nt-block" id="stammen" data-section="stammen" aria-labelledby="stammen-title">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "stammen-title", "title": "Paddenstoelen op boomstammen.", "lede": "Een van onze belangrijkste teeltmethodes is de stamcultuur."} %}
+    <p class="nt-measure">Hiervoor gebruiken we geschikte boomstammen waarin we paddenstoelenbroed introduceren. Het mycelium groeit geleidelijk door het hout en koloniseert de stam. Wanneer de omstandigheden gunstig zijn, verschijnen de eerste vruchtlichamen.</p>
+    <p class="nt-measure">We werken met twee verschillende opstellingen:</p>
+    <ul class="nt-pair">
+      <li class="nt-card">
+{% include "partials/coupon.html" with {"image": "houtblokken", "sizes": "(min-width: 1100px) 520px, (min-width: 700px) 44vw, calc(100vw - 3rem)"} %}
+        <h3>Gestapelde boomstammen</h3>
+        <p>De stammen worden in lagen op elkaar geplaatst. Deze methode maakt efficiënt gebruik van de beschikbare ruimte en creëert een natuurlijke, beschutte omgeving waarin het mycelium zich kan ontwikkelen.</p>
+{% include "partials/button.html" with {"label": "Ontdek de paddenstoel", "path": "/inspiratie/de-paddenstoel/", "kind": "link"} %}
+      </li>
+      <li class="nt-card">
+{% include "partials/coupon.html" with {"image": "hangende-stammen", "sizes": "(min-width: 1100px) 520px, (min-width: 700px) 44vw, calc(100vw - 3rem)"} %}
+        <h3>Hangende boomstammen</h3>
+        <p>Daarnaast experimenteren we met hangende stammen. Hierbij worden de stammen verticaal opgehangen, waardoor we de beschikbare hoogte benutten en verschillende teeltopstellingen kunnen vergelijken.</p>
+      </li>
+    </ul>
+    <p class="nt-kicker">Beide methodes bieden mogelijkheden om verschillende soorten en houtsoorten uit te testen.</p>
+  </div>
+</section>
+
+<section class="section nt-block" id="bedden" data-section="bedden" aria-labelledby="bedden-title">
+  <div class="wrap nt-split">
+    <div class="nt-split-text">
+      <h2 id="bedden-title">Van kweekemmer naar paddenstoelenbed.</h2>
+      <p class="lede">Bij {{ site.name }} kijken we ook naar wat er gebeurt nadat een kweekemmer zijn belangrijkste oogst heeft geleverd.</p>
+      <p>Het substraat in onze emmers bestaat uit organisch materiaal dat door het mycelium werd gekoloniseerd. Na de binnenkweek is het niet noodzakelijk waardeloos geworden.</p>
+      <p>Daarom onderzoeken we hoe we de resterende substraten opnieuw kunnen inzetten in het voedselbos.</p>
+      <p>We verwerken het materiaal in speciale paddenstoelenbedden, waar het resterende mycelium onder geschikte omstandigheden verder kan groeien.</p>
+{% include "partials/button.html" with {"label": "Ontdek onze buitenkweek", "path": "/kwekerij/buitenkweek/", "kind": "link"} %}
+    </div>
+{% include "partials/coupon.html" with {"image": "mulchbed", "sizes": "(min-width: 1100px) 460px, (min-width: 900px) 40vw, calc(100vw - 2.5rem)"} %}
+  </div>
+</section>
+
+<section class="section grid-paper nt-block" id="ecosysteem" data-section="ecosysteem" aria-labelledby="ecosysteem-title">
+  <div class="wrap nt-split nt-split--rev">
+    <div class="nt-split-text">
+      <h2 id="ecosysteem-title">Een levend ecosysteem.</h2>
+      <p class="lede">Een voedselbos is meer dan een verzameling bomen en planten. Het is een samenspel van verschillende organismen die elkaar beïnvloeden.</p>
+      <p>Paddenstoelen spelen hierin een bijzondere rol. Hun mycelium groeit door hout en organisch materiaal en helpt bij de natuurlijke afbraak ervan.</p>
+      <p>Door paddenstoelenteelt te integreren in het voedselbos, brengen we productie en natuur dichter bij elkaar.</p>
+      <p>We willen niet alleen paddenstoelen oogsten, maar ook leren begrijpen hoe schimmels zich ontwikkelen in een natuurlijke omgeving.</p>
+      <p>Daarom krijgt experimenteren een belangrijke plaats binnen dit project.</p>
+{% include "partials/button.html" with {"label": "Lekker gezond", "path": "/inspiratie/lekker-gezond/", "kind": "link"} %}
+    </div>
+{% include "partials/coupon.html" with {"image": "mosstronk", "sizes": "(min-width: 1100px) 460px, (min-width: 900px) 40vw, calc(100vw - 2.5rem)"} %}
+  </div>
+</section>
+
+<section class="section nt-roots" id="wortels" data-section="wortels" aria-labelledby="wortels-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="wortels-title">Wortels en mycelium</h2>
+{% include "partials/roots.html" %}
+  </div>
+</section>
+
+<section class="section nt-block" id="keuken" data-section="keuken" aria-labelledby="keuken-title">
+  <div class="wrap nt-text-only">
+    <h2 id="keuken-title">Van voedselbos naar jouw keuken.</h2>
+    <p class="lede">Paddenstoelen zijn niet alleen fascinerende organismen. Ze zijn ook bijzonder veelzijdige ingrediënten.</p>
+    <p>Van een eenvoudige bereiding in de pan tot verfijnde gastronomische gerechten: iedere soort heeft haar eigen textuur, aroma en karakter.</p>
+    <p>Bij {{ site.name }} willen we je niet alleen laten kennismaken met onze paddenstoelen, maar ook inspireren om ermee aan de slag te gaan.</p>
+    <p>Leer onze verschillende soorten kennen, ontdek hun eigenschappen en vind jouw favoriete paddenstoel.</p>
+{% include "partials/button.html" with {"label": "Ontdek onze favoriete bakwijze", "path": "/in-de-keuken/#bakmethodes", "kind": "link"} %}
+  </div>
+</section>
+
+<section class="section grid-paper bk-species nt-block" id="toekomst" data-section="toekomst" aria-labelledby="toekomst-title">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "toekomst-title", "title": "De toekomst groeit buiten.", "lede": "Het " + site.name + " Voedselbos is een project in ontwikkeling."} %}
+    <p class="nt-measure">We testen, leren en ontdekken welke soorten het best aansluiten bij de natuurlijke omstandigheden. De komende jaren willen we de buitenkweek verder uitbreiden en nieuwe teeltmethodes ontwikkelen.</p>
+    <p class="nt-measure">Van de eerste gekoloniseerde boomstam tot de uiteindelijke oogst: iedere stap brengt ons dichter bij een productie die natuur, vakmanschap en lokale voedselvoorziening samenbrengt.</p>
+    <h3 class="nt-subhead">Ontdek onze buitenkweeksoorten.</h3>
+{% include "partials/later_species.html" with {"level": 4} %}
+  </div>
+</section>
+{% endblock %}
+{% block closing %}
+{% include "partials/closing_banner.html" with {"id": "nt-slot-title", "section": "slot", "title": "Ambachtelijk gekweekt. Geïnspireerd door de natuur.", "action": {"label": "Ontdek onze zwammen", "path": "/zwammen/"}, "link": {"label": "Of adopteer een boomstam", "path": "/bestel/adopteer/"}} %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url('/js/roots.js') }}" defer></script>
+{% endblock %}
