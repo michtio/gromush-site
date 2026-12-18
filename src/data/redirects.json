@@ -1,5 +1,5 @@
 {
-  "_note": "v2 PRD R2, plan AD25 (S3): v1 URLs that moved. The build renders a forward page at every 'from' (layouts/forward.html: noindex, meta refresh 0 and a canonical to 'to', one visible link labelled 'label'); never in the sitemap. 'to' must be a page this build renders. The build fails when a page template still renders a 'from' path. /inspiratie/ forwards until S14 builds the Inspiratie hub; then remove its entry. v2 S9 (R1, R2): Adopteer moved from /kwekerij/adopteer/ to /bestel/adopteer/; the v1 /ons-verhaal/adopteer/ points straight at the new page (no chain).",
+  "_note": "v2 PRD R2, plan AD25 (S3): v1 URLs that moved. The build renders a forward page at every 'from' (layouts/forward.html: noindex, meta refresh 0 and a canonical to 'to', one visible link labelled 'label'); never in the sitemap. 'to' must be a page this build renders. The build fails when a page template still renders a 'from' path. v2 S14 (R3): /inspiratie/ is the Inspiratie hub again, so its S3 forward to /in-de-keuken/ is gone. v2 S9 (R1, R2): Adopteer moved from /kwekerij/adopteer/ to /bestel/adopteer/; the v1 /ons-verhaal/adopteer/ points straight at the new page (no chain).",
   "redirects": [
     {
       "from": "/ons-verhaal/",
@@ -55,11 +55,6 @@
       "from": "/leveringsregio/blankenberge/",
       "to": "/verkooppunten/blankenberge/",
       "label": "Verkooppunten Blankenberge"
-    },
-    {
-      "from": "/inspiratie/",
-      "to": "/in-de-keuken/",
-      "label": "In de keuken"
     }
   ]
 }

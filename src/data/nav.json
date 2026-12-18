@@ -1,5 +1,5 @@
 {
-  "_note": "Primary navigation and footer columns (v1 plan AD19; v2 PRD R1, plan S3/AD26). 'from' fills a list from data: 'varieties' (in range, nav order, name), 'towns' (nav order, name) or 'points' (points.json order, name, /verkooppunten/#<slug>; v2 S13, R1). 'main' is the primary navigation; R1: at most seven items plus the ProefBox CTA; the build checks it. A path may carry a query and fragment. \"preorder_count\": true marks the item that shows the pre-order counter badge (v2 S9, AD22: js/preorder.js). Zwammen (v2 S11, R5): Alle zwammen and the three tier pages, in header and footer. Bestel (v2 S9, S12, R1): Pre-order, Horeca, ProefBox, Adopteer. Submenu items for pages that do not exist yet are left out.",
+  "_note": "Primary navigation and footer columns (v1 plan AD19; v2 PRD R1, plan S3/AD26). 'from' fills a list from data: 'varieties' (in range, nav order, name), 'towns' (nav order, name) or 'points' (points.json order, name, /verkooppunten/#<slug>; v2 S13, R1). 'main' is the primary navigation; R1: at most seven items plus the ProefBox CTA; the build checks it. A path may carry a query and fragment. \"preorder_count\": true marks the item that shows the pre-order counter badge (v2 S9, AD22: js/preorder.js). Zwammen (v2 S11, R5): Alle zwammen and the three tier pages, in header and footer. Bestel (v2 S9, S12, R1): Pre-order, Horeca, ProefBox, Adopteer. Submenu items for pages that do not exist yet are left out. Inspiratie (v2 S14, R3): the hub /inspiratie/ with In de keuken, Lekker gezond and De paddenstoel (Onze soorten, Voedselbos and Community, the hub's other links, live under Zwammen, Kwekerij and Voor wie). Kwekerij (R1, A4): De kweker, Binnenkweek, Buitenkweek, Voedselbos.",
   "label": "Hoofdnavigatie",
   "main": [
     {
@@ -48,11 +48,23 @@
     },
     {
       "label": "Inspiratie",
-      "path": "/in-de-keuken/",
+      "path": "/inspiratie/",
       "children": [
+        {
+          "label": "Alle inspiratie",
+          "path": "/inspiratie/"
+        },
         {
           "label": "In de keuken",
           "path": "/in-de-keuken/"
+        },
+        {
+          "label": "Lekker gezond",
+          "path": "/inspiratie/lekker-gezond/"
+        },
+        {
+          "label": "De paddenstoel",
+          "path": "/inspiratie/de-paddenstoel/"
         }
       ]
     },
@@ -94,6 +106,10 @@
         {
           "label": "Buitenkweek",
           "path": "/kwekerij/buitenkweek/"
+        },
+        {
+          "label": "Voedselbos",
+          "path": "/kwekerij/voedselbos/"
         }
       ]
     },
@@ -205,6 +221,10 @@
         {
           "label": "Buitenkweek",
           "path": "/kwekerij/buitenkweek/"
+        },
+        {
+          "label": "Voedselbos",
+          "path": "/kwekerij/voedselbos/"
         }
       ]
     },

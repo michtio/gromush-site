@@ -7,13 +7,17 @@
    Held back (v2 R22, edits-anthony.md "Nog niet op de site"): block 3 "Leer zelf paddenstoelen kweken" (workshops) and
    the cooking-session lines of block 2, because nothing is bookable yet (v1 Q9, lint Q9-bookable-thuis) until Anthony
    says they run and how to join; block 4 "Ontdek het voedselbos" (page not built, A7 open, v1 R23); TikTok (no account);
-   CTAs to Paddenstoelen, Community and Voedselbos (pages not built). Consumer page: no health claims (v1 R2a, v2 R16). #}
+   CTAs to Paddenstoelen, Community and Voedselbos (pages not built). Consumer page: no health claims (v1 R2a, v2 R16).
+   v2 S14 (R22): the pages exist now, so block 4 "Ontdek het voedselbos" is here (with his hanging-logs photo and the
+   note item that links to it) without its sentence on "natuuractiviteiten en kennismakingsmomenten" (nothing bookable,
+   Q9), and block 1 gets his CTA "Paddenstoelen" as "Ontdek de paddenstoel". Block 3 (workshops) stays out. #}
 {% block title %}Thuis &amp; MushLove: verse oesterzwammen om zelf mee te koken · {{ site.name }}{% endblock %}
 {% block description %}MushLove, de community van GroMush: ontdek de wereld van paddenstoelen, kook mee, adopteer een emmer, of bestel verse oesterzwammen uit onze kwekerij in Westkapelle.{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{{ url('/css/voor-wie-s14.css') }}">
 {% endblock %}
 {% block offer %}
+    <p class="aud-more">{% include "partials/button.html" with {"label": "Ontdek de paddenstoel", "path": "/inspiratie/de-paddenstoel/", "kind": "second"} %}</p>
     <figure class="aud-photo aud-offer-photo">
       <span class="tape tape--r" aria-hidden="true"></span>
       {{ picture("oesters-verweerd-hout", sizes="(min-width: 1100px) 40vw, (min-width: 600px) 70vw, calc(100vw - 2.5rem)") }}
@@ -35,7 +39,23 @@
     </figure>
   </div>
 </section>
-<section class="section aud-answer" id="adopteer" data-section="adopteer" aria-labelledby="adopteer-title">
+<section class="section aud-answer" id="voedselbos" data-section="voedselbos" aria-labelledby="voedselbos-title">
+  <div class="wrap aud-answer-grid aud-answer-grid--photo">
+    <div class="aud-answer-text">
+      <h2 id="voedselbos-title">Ontdek het voedselbos</h2>
+      <p class="lede">Paddenstoelen en natuur zijn onlosmakelijk met elkaar verbonden.</p>
+      <p>Samen met onze partners ontdekken we hoe paddenstoelen ook buiten kunnen groeien, tussen bomen, op boomstammen en in een voedselbos.</p>
+      <p>We ontdekken de relatie tussen bomen en schimmels, leren verschillende groeiplaatsen kennen en bekijken hoe we reststromen opnieuw kunnen inzetten.</p>
+      <p>Het voedselbos wordt een plek om te leren, te experimenteren en de natuur met andere ogen te bekijken.</p>
+      <p class="aud-more">{% include "partials/button.html" with {"label": "Naar het voedselbos", "path": "/kwekerij/voedselbos/", "kind": "second"} %}</p>
+    </div>
+    <figure class="aud-photo aud-answer-photo">
+      <span class="tape tape--l" aria-hidden="true"></span>
+      {{ picture("hangende-stammen", sizes="(min-width: 900px) 34vw, calc(100vw - 2.5rem)") }}
+    </figure>
+  </div>
+</section>
+<section class="section aud-answer grid-paper" id="adopteer" data-section="adopteer" aria-labelledby="adopteer-title">
   <div class="wrap aud-answer-grid aud-answer-grid--photo">
     <div class="aud-answer-text">
       <h2 id="adopteer-title">Adopteer je eigen paddenstoelenemmer</h2>
@@ -53,7 +73,7 @@
     </figure>
   </div>
 </section>
-<section class="section aud-answer grid-paper" id="community" data-section="community" aria-labelledby="community-title">
+<section class="section aud-answer" id="community" data-section="community" aria-labelledby="community-title">
   <div class="wrap aud-answer-grid">
     <div class="aud-answer-text">
       <h2 id="community-title">Samen bouwen aan een lokale community</h2>

@@ -101,15 +101,10 @@ class Homepage(unittest.TestCase):
         for needle in ('data-variety="grijze"', 'data-v="grijze"', 'data-card="grijze"', "Grijze oesterzwam", "grijze-oesterzwam"):
             self.assertNotIn(needle, main)
 
-    def test_outdoor_note_is_a_plan(self):  # R23, AC22
+    def test_outdoor_growing_is_today(self):  # v2 S14: A7 (10 Dec) reverses v1 R23: outdoor growing exists now
         main = self.render()
-        # v2 S10: the seasonal offer cards show each variety's harvest season from varieties.json (Anthony's block 2;
-        # the reversal row on Q16/Q17 and A7 make outdoor growing a fact); the rest of the page keeps the v1 rule
-        offer = main[main.index('data-scene="assortiment"'):main.index('data-scene="wist-je-dat"')]
-        main = main.replace(offer, "")
-        self.assertIn("gepland voor 2027", main)
-        for word in ("januari", "voorjaar", "2028", "oogst verwacht"):
-            self.assertNotIn(word, main)
+        for line in ("gepland voor 2027", "In voorbereiding", "nog een plan"):
+            self.assertNotIn(line, main)
 
     def test_grower_photo_is_the_approved_krat(self):  # R44: AI-styled, approved by Michael 2026-11-05
         self.assertIn("anthony-krat", self.render())
@@ -129,12 +124,14 @@ class Homepage(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<tr><th scope="row">', block)), 4)
         for claim in ("eiwitrijk", "gezond", "hartvriendelijk", "bioactie", "superfood", "voedingswaarde", "cholesterol"):
             self.assertNotIn(claim, block.lower())
-        self.assertIn('href="/gromush-site/in-de-keuken/"', block)
+        self.assertIn('href="/gromush-site/inspiratie/"', block)  # v2 S14: "Meer inspiratie" goes to the hub (R3)
 
-    def test_outdoor_series_is_the_plan(self):  # v2 S5: R22, R23
+    def test_outdoor_series(self):  # v2 S5: R22; v2 S14: his present-tense captions and CTA (A7)
         main = self.render()
         part = main[main.index('kweek-part--buiten'):main.index('data-scene="tafels"')]
-        self.assertIn("gepland voor 2027", part)
+        self.assertNotIn("gepland voor 2027", part)
+        self.assertIn("Met een kettingzaag verzagen we de boomstammen tot 1\u00a0meter.", part)
+        self.assertIn("Ontdek onze buitenkweek", part)
         self.assertEqual(re.findall(r'buiten-(zagen|broed|tape|vruchten)-400\.avif', part), ["zagen", "broed", "tape", "vruchten"])
         self.assertIn('href="/gromush-site/kwekerij/buitenkweek/"', part)
 

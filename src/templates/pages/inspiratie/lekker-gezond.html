@@ -1,0 +1,85 @@
+{% extends "layouts/process.html" %}
+{# /inspiratie/lekker-gezond/ (v2 S14; PRD R16, R3, R6, R7, R22). Anthony's "Lekker gezond" (Drive lekker-gezond.pdf,
+   22 Nov): block 1 "Minder vlees. Meer smaak. Meer ontdekken.", 1 his nutrition block, 4 "Waarom vaker paddenstoelen
+   eten?", 6 "Ontdek de smaak van iedere soort" with the three tiers. EU 1924/2006 (R16): the page describes, it never
+   promises an effect. Left out and listed in edits-anthony.md: "een interessante voedingswaarde", "Ze bevatten
+   verschillende vitamines, mineralen, voedingsvezels en bioactieve stoffen die een waardevolle aanvulling kunnen vormen
+   ...", his "Afhankelijk van de soort vind je ..." list (B-vitamines, mineralen, voedingsvezels, plantaardige eiwitten),
+   the bullet "Voedzaam: ...", "bevatten waardevolle voedingsstoffen"; "Meer plantaardig" and "plantaardig eten" are
+   reworded (paddenstoelen zijn geen planten, as on the homepage). His table "Gele oesterzwam per 100g" (no source, mixed
+   units: vezels 4,8 mg, kalium 1,2 mg) is replaced by the USDA table for the oyster mushroom from nutrition.json
+   (partials/nutrition_table.html: one unit per row, source line). His hand-typed tier ranges are offer_tiers (R7). #}
+{% block title %}Lekker gezond: minder vlees, meer smaak · {{ site.name }}{% endblock %}
+{% block description %}Minder vlees, meer smaak: paddenstoelen als alternatief voor vlees en vis. Wat er in 100 gram oesterzwam zit, met de bron erbij, en de smaak van elke soort bij {{ site.name }}.{% endblock %}
+{% block page_head %}{{{ og_image('pasta-oesterzwammen') }}}
+<link rel="stylesheet" href="{{ url('/css/natuur.css') }}">{% endblock %}
+{% block overline %}Lekker gezond{% endblock %}
+{% block heading %}Minder vlees. Meer smaak. Meer ontdekken.{% endblock %}
+{% block hero_text %}
+      <p class="lede">Je hoeft niet volledig vegetarisch te eten om anders te kiezen. Soms begint het gewoon met één maaltijd, één ingrediënt of een nieuwe smaakervaring.</p>
+      <p>Paddenstoelen bieden een verrassend alternatief voor vlees én vis. Van de stevige, sappige beet van een koningsoesterzwam tot de zachte structuur van een pruikzwam en de rijke umamismaak van shiitake. Elke soort heeft een eigen karakter en opent nieuwe mogelijkheden in de keuken.</p>
+      <p class="nt-tagline">{{ site.name }}: ambachtelijk gekweekt. Natuurlijk verrassend.</p>
+{% endblock %}
+{% block hero_aside %}
+    <figure class="snap pf-snap nt-hero-snap">
+      <span class="tape tape--l" aria-hidden="true"></span>
+      <span class="tape tape--r" aria-hidden="true"></span>
+      <span class="snap-photo">{{ picture('pasta-oesterzwammen', sizes="(min-width: 1100px) 368px, (min-width: 900px) 34vw, min(86vw, 23rem)", loading="eager") }}</span>
+      <figcaption><strong>Meer paddenstoelen op je bord.</strong> <span>Meer smaak in je keuken.</span></figcaption>
+    </figure>
+{% endblock %}
+{% block sections %}
+<section class="section nt-block" id="ingredient" data-section="ingredient" aria-labelledby="ingredient-title">
+  <div class="wrap nt-text-only">
+    <h2 id="ingredient-title">Paddenstoelen zijn bijzondere ingrediënten.</h2>
+    <p class="lede">Ze combineren een rijke, hartige smaak met een enorme veelzijdigheid in de keuken.</p>
+    <p>Van oesterzwammen en shiitake tot pruikzwammen: iedere soort heeft haar eigen textuur, aroma en samenstelling.</p>
+    <p>Bij {{ site.name }} willen we je laten ontdekken dat paddenstoelen veel meer zijn dan een lekker bijgerecht. Ze verdienen een vaste plaats op ons bord.</p>
+  </div>
+</section>
+
+<section class="section grid-paper nt-block" id="voeding" data-section="voeding" aria-labelledby="voeding-title">
+  <div class="wrap nt-split">
+    <div class="nt-split-text">
+      <h2 id="voeding-title">Wat zit er in een oesterzwam?</h2>
+      <p class="lede">Paddenstoelen bestaan voor een groot deel uit water. Wat er verder in zit, verschilt per soort.</p>
+      <p>De cijfers voor 100 gram rauwe oesterzwam komen uit de openbare voedingsdatabank van het Amerikaanse ministerie van landbouw (USDA).</p>
+    </div>
+{% include "partials/nutrition_table.html" with {"key": "lekker-gezond", "id": "nt-voeding-caption"} %}
+  </div>
+</section>
+
+<section class="section nt-block" id="waarom" data-section="waarom" aria-labelledby="waarom-title">
+  <div class="wrap nt-split nt-split--rev">
+    <div class="nt-split-text">
+      <h2 id="waarom-title">Waarom vaker paddenstoelen eten?</h2>
+      <p class="lede">Klein van formaat, groots in mogelijkheden.</p>
+      <p>Paddenstoelen verdienen een vaste plaats op ons bord. Ze zijn verrassend veelzijdig en brengen een unieke combinatie van smaken en texturen.</p>
+      <p>Van zacht en verfijnd tot stevig, vlezig en uitgesproken hartig: elke paddenstoel heeft zijn eigen karakter. Ze passen perfect in dagelijkse maaltijden, maar schitteren evengoed in gastronomische gerechten.</p>
+      <h3 class="nt-subhead">Waarom ze vaker op het menu zetten?</h3>
+      <ul class="po-ticks nt-ticks">
+        <li><strong>Veelzijdig:</strong> heerlijk als hoofdgerecht, bijgerecht of smaakmaker.</li>
+        <li><strong>Vol van smaak:</strong> hun natuurlijke umami geeft gerechten extra diepgang.</li>
+        <li><strong>Meer variatie:</strong> een lekkere manier om minder vlees en vis te eten.</li>
+        <li><strong>Bewust kiezen:</strong> lokaal gekweekte paddenstoelen bieden kansen voor korte ketens en circulaire productie.</li>
+      </ul>
+      <p>Bij {{ site.name }} willen we je laten ontdekken dat minder vlees eten niet draait om wat je weglaat, maar om alles wat je erbij krijgt.</p>
+      <p class="nt-kicker">Meer variatie op je bord. Meer smaak in je keuken. Meer ruimte voor paddenstoelen.</p>
+{% include "partials/button.html" with {"label": "In de keuken", "path": "/in-de-keuken/", "kind": "link"} %}
+    </div>
+{% include "partials/coupon.html" with {"image": "pan-koningsoester", "sizes": "(min-width: 1100px) 460px, (min-width: 900px) 40vw, calc(100vw - 2.5rem)"} %}
+  </div>
+</section>
+
+<section class="section grid-paper nt-block" id="soorten" data-section="soorten" aria-labelledby="soorten-title">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "soorten-title", "title": "Ontdek de smaak van iedere soort.", "lede": "Elke paddenstoel heeft een eigen karakter. Sommige zijn zacht en subtiel, andere hebben een uitgesproken hartige smaak of een stevige, bijna vleesachtige structuur."} %}
+    <p class="nt-measure">Bij {{ site.name }} kweken we verschillende soorten met elk hun eigen culinaire mogelijkheden.</p>
+    <p class="nt-measure">Ontdek welke paddenstoel het best bij jouw keuken past en laat je inspireren door nieuwe smaken, combinaties en bereidingen.</p>
+{% include "partials/offer_tiers.html" with {"vat": "both", "level": 3, "id_prefix": "lg-reeks"} %}
+  </div>
+</section>
+{% endblock %}
+{% block closing %}
+{% include "partials/closing_banner.html" with {"id": "nt-slot-title", "section": "slot", "title": "Lekker gezond begint bij ontdekken, variëren en genieten.", "text": site.name + ": ambachtelijk gekweekt.", "action": {"label": "Ontdek onze zwammen", "path": "/zwammen/"}} %}
+{% endblock %}

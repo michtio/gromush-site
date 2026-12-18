@@ -1,0 +1,105 @@
+/* v2 S14 content pages on layouts/process.html: the Inspiratie hub, Lekker gezond, De paddenstoel and Voedselbos.
+   Built from the shared components (polaroid .snap, .coupon, .paper-note, .grid-paper, section heads, link actions in
+   site.css; hero and the round species row in process.css); only what these pages add lives here.
+   nt-*    blocks, split text and photo, the hub list, the Lekker gezond nutrition table (partials/nutrition_table.html)
+   roots-* the Voedselbos roots graphic (partials/roots.html, js/roots.js; PRD R18): drawn with stroke-dashoffset over a
+           pathLength of 1, hidden at the start only under html.js with motion allowed. */
+
+/* ---------- hero ---------- */
+figure.nt-hero-snap{transform:rotate(1.4deg)}
+.nt-tagline{font-family:var(--font-display);font-size:clamp(1.15rem,1.9vw,1.45rem);line-height:1.3;margin:1.2rem 0 0;max-width:34ch}
+
+/* ---------- blocks ---------- */
+.nt-block h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:1rem;max-width:22ch}
+.nt-text-only{max-width:calc(52rem + 2 * clamp(1.1rem,4vw,4rem))}
+.nt-text-only > p:not(.lede),.nt-measure{max-width:64ch}
+.nt-text-only .lede{margin-bottom:1.1rem}
+.nt-text-only .link-action,.nt-split-text .link-action{margin-top:.6rem}
+.nt-kicker{font-family:var(--font-display);font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.3;margin:1.2rem 0;max-width:40ch}
+.nt-subhead{font-size:clamp(1.3rem,2.2vw,1.7rem);margin:1.6rem 0 .7rem}
+.nt-links{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem}
+
+.nt-split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.nt-split--rev > .nt-split-text{order:2}
+.nt-split-text{min-width:0}
+.nt-split-text > p:not(.lede):not(.nt-kicker){max-width:62ch}
+.nt-split > .coupon{transform:rotate(1.2deg)}
+.nt-split--rev > .coupon{transform:rotate(-1.2deg)}
+
+.nt-pair{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.6rem,4vw,3rem)}
+.nt-card{min-width:0}
+.nt-card .coupon{margin-bottom:1.2rem}
+.nt-card .coupon img{aspect-ratio:4/3}
+.nt-card h3{font-size:clamp(1.4rem,2.4vw,1.8rem);margin-bottom:.5rem}
+.nt-card p{color:var(--ink-soft);max-width:56ch}
+
+.nt-trio{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.nt-trio li{min-width:0;border-top:2px solid var(--ink);padding-top:.9rem}
+.nt-trio h3{font-size:1.35rem;margin-bottom:.5rem}
+.nt-trio p{margin:0;color:var(--ink-soft)}
+
+.nt-ticks{max-width:62ch}
+.nt-ticks strong{font-weight:600}
+
+/* ---------- Inspiratie hub: numbered topics, text and photo ---------- */
+.nt-hub{list-style:none;margin:0;padding:0;display:grid}
+.nt-hub-item{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(1.6rem,5vw,4rem);align-items:center;padding-block:clamp(2rem,4vw,3rem)}
+.nt-hub-item + .nt-hub-item{border-top:var(--cut)}
+.nt-hub-item:nth-child(even) > .nt-hub-text{order:2}
+.nt-hub-item:nth-child(even) > .coupon{transform:rotate(-1.2deg)}
+.nt-hub-item:nth-child(odd) > .coupon{transform:rotate(1.2deg)}
+.nt-hub-item--wide{grid-template-columns:minmax(0,1fr)}
+.nt-hub-item--wide > .nt-hub-text{order:0}
+.nt-hub-text{min-width:0}
+.nt-hub-text h3{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:.8rem}
+.nt-hub-text > p:not(.overline):not(.nt-kicker){max-width:60ch}
+.nt-hub-num{font-family:var(--font-mono);font-weight:700;margin-right:.3rem}
+.nt-more{margin-top:2rem}
+
+/* ---------- nutrition table (Lekker gezond; the homepage keeps its wjd-* styles in home.css) ---------- */
+.nt-compare{margin:0;min-width:0;border:var(--cut);background:var(--paper-card);padding:clamp(1rem,2.5vw,1.6rem)}
+.nt-scroll{overflow-x:auto}
+.nt-scroll:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+.nt-title{font-family:var(--font-display);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.2;margin:0 0 .8rem;text-wrap:balance}
+.nt-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.nt-table th,.nt-table td{padding:.5rem .7rem;border-bottom:1px solid rgb(var(--ink-rgb) / .25);text-align:right;vertical-align:bottom;hyphens:auto;overflow-wrap:normal;word-break:normal}
+.nt-table thead th{font-weight:600;font-size:.95rem;border-bottom:2px solid var(--ink)}
+.nt-table tbody th{text-align:left;font-weight:500}
+.nt-table tbody tr:last-child th,.nt-table tbody tr:last-child td{border-bottom:0}
+.nt-table th:first-child{padding-left:0}
+.nt-source{font-size:.8rem;line-height:1.5;color:var(--ink-soft);margin-top:.9rem;overflow-wrap:anywhere}
+
+/* ---------- Voedselbos roots (R18) ---------- */
+.nt-roots{padding-block:clamp(1.5rem,4vw,3rem)}
+.roots{margin:0 auto;max-width:62rem}
+.roots-svg{display:block;width:100%;height:auto;overflow:visible}
+.roots-svg path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.roots-above path{stroke-width:2.4}
+.roots-above .roots-ground{stroke-width:2;stroke-dasharray:2 7;opacity:.7}
+.roots-above .roots-cap{fill:var(--paper-card)}
+.roots-above .roots-trunk{fill:var(--paper-card);stroke-width:2.2}
+.roots-root{stroke-width:var(--w);stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset var(--t,2.6s) cubic-bezier(.3,.1,.5,1) var(--d,0s)}
+.roots-hypha{stroke-width:var(--w);stroke-opacity:.75;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset var(--t,2.6s) cubic-bezier(.3,.1,.5,1) var(--d,0s)}
+.roots-meet circle{fill:var(--moss);transition:opacity .6s ease 3s}
+.roots-caption{font-family:var(--font-hand);font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.35;color:var(--ink-soft);text-align:center;max-width:46ch;margin:1rem auto 0}
+@media (prefers-reduced-motion:no-preference){
+  .js .roots:not(.is-grown) .roots-root,.js .roots:not(.is-grown) .roots-hypha{stroke-dashoffset:1}
+  .js .roots:not(.is-grown) .roots-meet circle{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .roots-root,.roots-hypha,.roots-meet circle{transition:none}
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:899px){
+  .nt-split,.nt-hub-item{grid-template-columns:minmax(0,1fr)}
+  .nt-split--rev > .nt-split-text,.nt-hub-item:nth-child(even) > .nt-hub-text{order:0}
+  .nt-split > .coupon,.nt-hub-item > .coupon{max-width:34rem}
+  .nt-trio{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:599px){
+  .nt-pair{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:479px){.nt-table th,.nt-table td{padding:.45rem .4rem;font-size:.92rem}}
+/* the hub's nine tasting cards: three by three on wide screens (reeks.css fills four columns) */
+@media (min-width:1100px){#proeven .rk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

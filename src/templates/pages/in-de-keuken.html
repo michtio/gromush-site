@@ -1,5 +1,5 @@
 {% extends "layouts/base.html" %}
-{# /in-de-keuken/ (v2 S3: moved from /inspiratie/, which forwards here until S14 builds the Inspiratie hub; v1 S18, template G; PRD R2a, R5, R26, R27, R37, R38, R40; plan AD14, AD18).
+{# /in-de-keuken/ (v2 S3: moved from /inspiratie/, which is the Inspiratie hub again since v2 S14 (R3); v1 S18, template G; PRD R2a, R5, R26, R27, R37, R38, R40; plan AD14, AD18).
    Copy: Anthony's Inspiratie brief (content-inventory 2.25), lightly edited: no fixed recipe count ("zes" dropped,
    R27); the brief's "ChefBox" promo is the ProefBox here (R5: ChefBox only names the paid order); the
    bereidingsformule shows once, as the process line, and the dark tip block carries the four tips.
@@ -20,7 +20,7 @@
     <div class="in-hero-text">
       <nav class="crumbs" aria-label="Kruimelpad">
         <ol>
-          <li>Inspiratie</li>
+          <li><a href="{{ url('/inspiratie/') }}">Inspiratie</a></li>
           <li><span aria-current="page">In de keuken</span></li>
         </ol>
       </nav>

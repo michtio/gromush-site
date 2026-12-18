@@ -47,7 +47,9 @@
 {% include "partials/how_to_order.html" with {"id": "zwammen-bestel"} %}
 
 {# ---------- v2 S5: Anthony's Zwammen blocks 2 to 4 (Drive zwammen.pdf), edited for R16c and R23 (edits-anthony.md).
-   The tier overview and "Hoe bestel je" are above (v2 S10); the Classic list with its shopping list is the tier page (S11). ---------- #}
+   The tier overview and "Hoe bestel je" are above (v2 S10); the Classic list with its shopping list is the tier page (S11).
+   v2 S14 (A7: outdoor growing exists now; A13: he grows every variety): his own line "Van gecontroleerde binnenkweek tot
+   natuurlijke buitenkweek ... lokale productie ..." and his CTA "Ontdek onze buitenkweek" are back. ---------- #}
 {% set towns = sorted(data.towns.towns, key=lambda t: t.nav_order) %}
 {% set town_names = [t.name for t in towns] %}
 <section class="section zw-craft" aria-labelledby="zwammen-ambacht">
@@ -55,16 +57,16 @@
     <div class="zw-text">
       <h2 id="zwammen-ambacht">Ambachtelijk gekweekt. Met respect voor de natuur.</h2>
       <p>Elke paddenstoel van {{ site.name }} begint bij zorg, kennis en geduld. We combineren ambachtelijke teelttechnieken met een vernieuwende kijk op voedselproductie.</p>
-      <p>Vandaag kweken we binnen, in een gecontroleerd klimaat; buitenkweek op hout is gepland voor 2027. We kiezen bewust voor korte ketens, lokale levering en respect voor de natuurlijke groeicyclus.</p>
+      <p>Van gecontroleerde binnenkweek tot natuurlijke buitenkweek: we kiezen bewust voor lokale productie, korte ketens en respect voor de natuurlijke groeicyclus.</p>
       <p class="zw-kicker">Ontdek hoe onze paddenstoelen groeien.</p>
       <div class="zw-links">
 {% include "partials/button.html" with {"label": "Ontdek onze binnenkweek", "path": "/kwekerij/binnenkweek/", "kind": "link"} %}
-{% include "partials/button.html" with {"label": "Volg onze buitenkweek", "path": "/kwekerij/buitenkweek/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Ontdek onze buitenkweek", "path": "/kwekerij/buitenkweek/", "kind": "link"} %}
       </div>
     </div>
     <div class="zw-pair">
 {% include "partials/coupon.html" with {"image": "zw-binnenkweek", "sizes": "(min-width: 1440px) 340px, (min-width: 900px) 24vw, calc(50vw - 2rem)", "caption": "Binnenkweek in emmers."} %}
-{% include "partials/coupon.html" with {"image": "zw-buitenkweek", "sizes": "(min-width: 1440px) 340px, (min-width: 900px) 24vw, calc(50vw - 2rem)", "caption": "Buitenkweek op hout: gepland voor 2027."} %}
+{% include "partials/coupon.html" with {"image": "zw-buitenkweek", "sizes": "(min-width: 1440px) 340px, (min-width: 900px) 24vw, calc(50vw - 2rem)", "caption": "Buitenkweek op hout."} %}
     </div>
   </div>
 </section>

@@ -1,0 +1,80 @@
+{% extends "layouts/process.html" %}
+{# /inspiratie/ (v2 S14; PRD R3, R16, R16a, R6, R7). The Inspiratie hub, Anthony's "Inspiratie pagina" (Drive
+   inspiratie.pdf, 22 Nov): block 1, then his numbered blocks, each a link to its page: Lekker gezond, In de keuken,
+   Onze soorten (/zwammen/, with the tier ranges from offer_tiers, R7), Het verborgen leven (De paddenstoel), Voedselbos,
+   Community (Thuis & MushLove), and "Zin gekregen om te proeven?" with the nine varieties he listed, as tier cards
+   (price incl. btw first, horeca excl. btw second, R6; a variety that is not orderable shows its status, R4). It
+   replaces the S3 forward from /inspiratie/ to /in-de-keuken/ (redirects.json).
+   Edits (edits-anthony.md): his numbering 01, 02, 04, 05, 06 runs 01 to 06; "Voeding & gezondheid" and "Wat maakt
+   paddenstoelen zo interessant voor onze voeding? Ontdek vitamines, mineralen, voedingsvezels, antioxidanten en
+   bioactieve stoffen." become a plain question (R16); his three nutrition tables (gele oesterzwam, shiitake, shimeji: no
+   source, mixed units) are left out here, Lekker gezond has the sourced table; "workshops, kooksessies" are left out
+   (none on the site, v1 Q9); "Royal Mush (Pruikzwam) Pleurotus columbinus" is Lion Mush (R16a); his prices are
+   derived (R6, R7). Styles: css/process.css, css/natuur.css (nt-hub), css/reeks.css (tier cards). #}
+{% block title %}Inspiratie: smaak, natuur en kennis · {{ site.name }}{% endblock %}
+{% block description %}Paddenstoelen zijn meer dan een ingrediënt: lekker gezond, in de keuken, onze soorten, het verborgen leven van paddenstoelen, het voedselbos en de MushLove-community.{% endblock %}
+{% block page_head %}{{{ og_image('paddenstoelen-mos') }}}
+<link rel="stylesheet" href="{{ url('/css/natuur.css') }}">
+<link rel="stylesheet" href="{{ url('/css/reeks.css') }}">{% endblock %}
+{% block overline %}Inspiratie{% endblock %}
+{% block heading %}Een wereld vol smaak en ontdekking.{% endblock %}
+{% block hero_text %}
+      <p class="lede">Paddenstoelen zijn zoveel meer dan een ingrediënt. Ontdek hun wereld, leer hun eigenschappen kennen en laat je inspireren in de keuken.</p>
+      <div class="pf-actions">
+{% include "partials/button.html" with {"label": "Ontdek de wereld van de paddenstoel", "path": "/inspiratie/de-paddenstoel/", "kind": "link"} %}
+      </div>
+{% endblock %}
+{% block hero_aside %}
+    <figure class="snap pf-snap nt-hero-snap">
+      <span class="tape tape--l" aria-hidden="true"></span>
+      <span class="tape tape--r" aria-hidden="true"></span>
+      <span class="snap-photo">{{ picture('paddenstoelen-mos', sizes="(min-width: 1100px) 368px, (min-width: 900px) 34vw, min(86vw, 23rem)", loading="eager") }}</span>
+      <figcaption><strong>Elke soort een eigen verhaal.</strong> <span>Kleur, vorm, smaak en groeiplaats.</span></figcaption>
+    </figure>
+{% endblock %}
+{% block sections %}
+{% set blocks = [
+  {"id": "lekker-gezond", "label": "Voeding", "title": "Lekker gezond", "text": "Wat zit er in een paddenstoel? Ontdek wat een oesterzwam bevat, per 100 gram en met de bron erbij.", "kicker": "Ontdek wat paddenstoelen bevatten.", "cta": "Ontdek Lekker gezond", "path": "/inspiratie/lekker-gezond/", "image": "pasta-oesterzwammen"},
+  {"id": "keuken", "label": "In de keuken", "title": "Van pan tot bord", "text": "Leer hoe je paddenstoelen het best bereidt. Van droog bakken en grillen tot kruiden, karamelliseren en combineren met andere ingrediënten.", "kicker": "Ontdek onze bereidingstechnieken.", "cta": "Ontdek onze gerechten", "path": "/in-de-keuken/", "image": "pan-tijm"},
+  {"id": "soorten", "label": "Onze soorten", "title": "Elke soort een eigen verhaal", "text": "Ontdek de verschillen tussen blauwe, gele, roze en witte oesterzwammen, shiitake en pruikzwam. Leer hun smaak, textuur en culinaire mogelijkheden kennen.", "kicker": "Welke paddenstoel past bij jou?", "cta": "Ontdek onze paddenstoelen", "path": "/zwammen/", "image": None},
+  {"id": "verborgen-leven", "label": "Natuur & kennis", "title": "Het verborgen leven", "text": "Duik in de fascinerende wereld van mycelium, sporen, boomwortels en de natuurlijke kringloop. Ontdek welke rol paddenstoelen spelen in onze bossen.", "kicker": "Ontdek wat er onder de grond gebeurt.", "cta": "Ontdek de natuur", "path": "/inspiratie/de-paddenstoel/", "image": "nameko-mos"},
+  {"id": "voedselbos", "label": "Buitenkweek", "title": "Van voedselbos tot oogst", "text": "Ontdek hoe we bij " + site.name + " experimenteren met natuurlijke paddenstoelenteelt op boomstammen en met hergebruik van onze kweeksubstraten.", "kicker": "Ontdek onze natuurlijke kweekwereld.", "cta": "Ontdek het voedselbos", "path": "/kwekerij/voedselbos/", "image": "hangende-stammen"},
+  {"id": "community", "label": "Community", "title": "Samen ontdekken, samen genieten", "text": "Paddenstoelen brengen mensen samen. Tijdens ontmoetingen met MushLove ontdek je hoe bijzonder deze wereld kan zijn.", "kicker": "Word deel van MushLove.", "cta": "Ontdek onze community", "path": "/voor-wie/thuis/", "image": "doelgroep-mushlove"}
+] %}
+<section class="section nt-block" data-section="onderwerpen" aria-labelledby="onderwerpen-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="onderwerpen-title">Onderwerpen</h2>
+    <ol class="nt-hub">
+{% for b in blocks %}
+      <li class="nt-hub-item{% if not b['image'] %} nt-hub-item--wide{% endif %}" id="{{ b['id'] }}">
+        <div class="nt-hub-text">
+          <p class="overline"><span class="nt-hub-num">{{ "%02d" % loop.index }}</span> {{ b["label"] }}</p>
+          <h3>{{ b["title"] }}</h3>
+          <p>{{ b["text"] }}</p>
+          <p class="nt-kicker">{{ b["kicker"] }}</p>
+{% include "partials/button.html" with {"label": b["cta"], "path": b["path"], "kind": "link"} %}
+        </div>
+{% if b["image"] %}
+{% include "partials/coupon.html" with {"image": b["image"], "sizes": "(min-width: 1100px) 400px, (min-width: 900px) 36vw, calc(100vw - 2.5rem)"} %}
+{% else %}
+{% include "partials/offer_tiers.html" with {"vat": "both", "level": 4, "id_prefix": "hub-reeks"} %}
+{% endif %}
+      </li>
+{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section grid-paper rk-varieties" id="proeven" data-section="proeven" aria-labelledby="proeven-title">
+  <div class="wrap">
+{% include "partials/section_head.html" with {"id": "proeven-title", "title": "Zin gekregen om te proeven?", "lede": "Ontdek ons assortiment ambachtelijk gekweekte paddenstoelen en breng inspiratie naar je eigen keuken."} %}
+{% set by_slug = dict([(v.slug, v) for v in catalogue]) %}
+    <ul class="rk-grid">
+{% for slug in ["alba-mush", "blue-brat-mush", "lion-mush", "mustang-mush", "forrest-mush", "blanco-mush", "zwarte-parel-mush", "king-mush", "florida-mush"] %}
+{% include "partials/tier_card.html" with {"variety": by_slug[slug]} %}
+{% endfor %}
+    </ul>
+    <p class="nt-more">{% include "partials/button.html" with {"label": "Ontdek het " + site.name + "-aanbod", "path": "/zwammen/"} %}</p>
+  </div>
+</section>
+{% endblock %}

@@ -301,9 +301,9 @@ class FullBuild(unittest.TestCase):
             self.assertIn(origin + target, sitemap, f"{path} forwards to {target}, not a v2 sitemap page")
             self.assertNotIn(origin + path, sitemap, path)
             self.assertNotIn('http-equiv="refresh"', (self.out / target.lstrip("/") / "index.html").read_text(encoding="utf-8"))
-        self.assertEqual(forwards, 11)  # ons-verhaal (4), leveringsregio (6), inspiratie
+        self.assertEqual(forwards, 10)  # ons-verhaal (4), leveringsregio (6); v2 S14: /inspiratie/ is the hub again (R3)
         self.assertEqual(moved, 6)  # the six v1 product pages (v2 S8: /zwammen/<sales-name>/)
-        self.assertFalse([u for u in sitemap if re.search(r"/(?:ons-verhaal|leveringsregio|inspiratie)/", u)])
+        self.assertFalse([u for u in sitemap if re.search(r"/(?:ons-verhaal|leveringsregio)/", u)])
 
     def test_audience_checklist_strike_hooks(self):  # v2 R17, AD24 (S1)
         """Every question on the four audience notes links to an element of the same page (the pen strike watches its

@@ -109,7 +109,9 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
 
 {# ---------- did you know (v2 S5, Anthony's homepage block 3; v2 R16): his copy, edited where it implied nutritional
    benefits (edits-anthony.md), and the comparison he asked for as plain numbers per 100 g with their source. No claim
-   beyond the numbers: no "eiwitrijk", "gezonder", "hartvriendelijk" (EU 1924/2006; lint R2a-health, R16-claims). ---------- #}
+   beyond the numbers: no "eiwitrijk", "gezonder", "hartvriendelijk" (EU 1924/2006; lint R2a-health, R16-claims). v2 S14:
+   the table comes from nutrition.json (partials/nutrition_table.html), shared with Lekker gezond; "Meer inspiratie"
+   goes to the Inspiratie hub, as his CTA "meer inspiratie" asked. ---------- #}
 <section class="section wjd" id="wist-je-dat" data-scene="wist-je-dat" aria-labelledby="wjd-title">
   <div class="wrap wjd-grid">
     <div class="wjd-copy">
@@ -117,26 +119,12 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
       <h2 id="wjd-title">De kracht van paddenstoelen</h2>
       <p class="lede"><strong>Meer dan alleen smaak.</strong> Ontdek hoe een oesterzwam zich verhoudt tot vlees.</p>
       <p class="measure">Daarmee verkoopt {{ site.name }} niet zomaar een paddenstoel. We vertellen een verhaal over voeding, gastronomie en de toekomst van voedsel.</p>
-{% include "partials/button.html" with {"label": "Meer inspiratie", "path": "/in-de-keuken/", "kind": "link"} %}
+{% include "partials/button.html" with {"label": "Meer inspiratie", "path": "/inspiratie/", "kind": "link"} %}
     </div>
 {% include "partials/coupon.html" with {"image": "pan-koningsoester", "sizes": "(min-width: 1440px) 600px, (min-width: 900px) 44vw, calc(100vw - 2.5rem)"} %}
   </div>
   <div class="wrap">
-    <figure class="wjd-compare">
-      <p class="wjd-title" id="wjd-caption">Oesterzwam naast vlees: per 100 gram, rauw</p>
-      <div class="wjd-scroll" tabindex="0" role="region" aria-labelledby="wjd-caption">
-        <table class="wjd-table" aria-labelledby="wjd-caption">
-          <thead><tr><th scope="col"><span class="sr-only">Per 100 gram</span></th><th scope="col">Oesterzwam</th><th scope="col">Gehakt (rund)</th><th scope="col">Kipfilet</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Energie (kcal)</th><td>33</td><td>254</td><td>120</td></tr>
-            <tr><th scope="row">Eiwit (g)</th><td>3,3</td><td>17,2</td><td>22,5</td></tr>
-            <tr><th scope="row">Vet (g)</th><td>0,4</td><td>20,0</td><td>2,6</td></tr>
-            <tr><th scope="row">Voedingsvezel (g)</th><td>2,3</td><td>0</td><td>0</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <figcaption class="wjd-source">Bron: USDA FoodData Central, SR Legacy (2019): Mushrooms, oyster, raw (FDC 168580); Beef, ground, 80% lean meat / 20% fat, raw (FDC 174036); Chicken, broilers or fryers, breast, skinless, boneless, meat only, raw (FDC 171077). Afgerond op één decimaal.</figcaption>
-    </figure>
+{% include "partials/nutrition_table.html" with {"key": "home", "id": "wjd-caption", "cls": "wjd"} %}
   </div>
 </section>
 
@@ -229,8 +217,9 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
 </section>
 
 {# ---------- growing (Anthony's homepage block 7): binnenkweek, the existing four phases; buitenkweek, his four-step
-   photo series, framed as the plan it is (R23: "gepland voor 2027" is the only timing; no forest, logs or harvest
-   presented as GroMush's own; flagged images, images.json). ---------- #}
+   photo series. v2 S14 (A7, 10 Dec: the outdoor growing, the Polderveld partnership and the inoculated logs exist now):
+   his own present-tense captions are back, with the S5 spelling fixes, and "In voorbereiding, gepland voor 2027" is
+   gone; "Ontdek onze buitenkweek" is his CTA (edits-anthony.md). ---------- #}
 <section class="section" id="kweek" data-scene="kweek" aria-labelledby="kweek-title">
   <div class="wrap">
     <h2 id="kweek-title">Van gecontroleerde groei tot de kracht van de natuur</h2>
@@ -254,16 +243,15 @@ if(matchMedia('(min-width:68.75em)').matches&&!matchMedia('(prefers-reduced-moti
     <div class="kweek-part kweek-part--buiten">
       <p class="kweek-kind hand">Buitenkweek</p>
       <h3 class="subhead">Buiten gekweekt: groeien met het ritme van de natuur.</h3>
-      <p class="kweek-status">In voorbereiding, gepland voor 2027.</p>
-      <p class="measure">Later kweken we ook buiten, op hout, met het ritme van de seizoenen. Zo gaan we het aanpakken, in vier stappen.</p>
-      <p><a class="hit" href="{{ url('/kwekerij/buitenkweek/') }}">Volg onze buitenkweek</a></p>
+      <p class="measure">Buiten kweken we op hout, met het ritme van de seizoenen. Zo gaat het, in vier stappen.</p>
+      <p><a class="hit" href="{{ url('/kwekerij/buitenkweek/') }}">Ontdek onze buitenkweek</a></p>
       <div class="snaps-wrap">
         <svg class="phase-line" viewBox="0 0 1100 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path vector-effect="non-scaling-stroke" d="M0 32C150 46,300 18,450 32C600 46,750 18,900 32C990 42,1050 22,1100 32"/>
         </svg>
-        <ol class="snaps snaps--plan">
-{% include "partials/polaroid.html" with {"image": "buiten-zagen", "number": 1, "title": "Boomstammen.", "text": "Met een kettingzaag gaan we de boomstammen verzagen tot stukken van 100 cm."} %}
-{% include "partials/polaroid.html" with {"image": "buiten-broed", "number": 2, "title": "Broedplaats.", "text": "Een zaagsnede van 2 cm vullen we dan met paddenstoelenbroed."} %}
+        <ol class="snaps">
+{% include "partials/polaroid.html" with {"image": "buiten-zagen", "number": 1, "title": "Boomstammen.", "text": "Met een kettingzaag verzagen we de boomstammen tot 1 meter."} %}
+{% include "partials/polaroid.html" with {"image": "buiten-broed", "number": 2, "title": "Broedplaats.", "text": "Een zaagsnede van 2 cm vullen we met paddenstoelenbroed."} %}
 {% include "partials/polaroid.html" with {"image": "buiten-tape", "number": 3, "title": "Beschermen.", "text": "Daarna kleven we het broed af met tape, zodat er van buitenaf geen insecten bij kunnen."} %}
 {% include "partials/polaroid.html" with {"image": "buiten-vruchten", "number": 4, "title": "Vruchten.", "text": "De paddenstoelen hebben minstens één groeijaar nodig om te vruchten."} %}
         </ol>

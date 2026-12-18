@@ -26,8 +26,8 @@ STATIC = ROOT / "src" / "static"
 BRAND = re.compile(r"(?i)\bgro[\s_-]?mush")
 PAGE_PATH = re.compile(r"^/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*$")  # R8 + AD5: lowercase slugs, trailing slash
 DEV_PREFIX = "/_dev/"  # internal reference pages (components page): noindex, never in nav or sitemap
-DATA_FILES = ("site", "flags", "varieties", "towns", "audiences", "recipes", "future_species", "forms", "images", "nav", "wip",
-              "redirects", "points")
+DATA_FILES = ("site", "flags", "varieties", "towns", "audiences", "recipes", "forms", "images", "nav", "wip",
+              "redirects", "points", "nutrition")
 POINT_KEYS = ("slug", "name", "kind", "title", "text")  # v2 S13, R15a: a sales or pick-up point in points.json
 NAV_MAX_ITEMS = 7                      # v2 R1 (was v1 R6: six): at most seven items plus the ProefBox CTA
 NAV_CTA_LABEL = "ProefBox"             # R5: the header CTA, word for word (v2 S17, R13: the box is paid, never "free")
@@ -121,6 +121,7 @@ def validate(data):
             problems.append(f"towns.json: slug {t.slug!r} is not a lowercase slug (R8)")
     problems += validate_nav(data.nav)
     problems += validate_points(data)
+    problems += validate_nutrition(data.nutrition)
     if "promo" in data.site and CHEFBOX.search(" ".join(_strings(data.site.promo))):
         problems.append("site.json: the ProefBox promo must not say ChefBox (R5)")
     if "promo" in data.site and FREE.search(" ".join(_strings(data.site.promo))):
@@ -221,6 +222,62 @@ def validate_points(data):
     if not labels:
         problems.append("points.json: no pick-up point (pickup_label) for the Bestel pre-order (v2 R9)")
     return problems
+
+
+def validate_nutrition(nutrition):
+    """v2 R16 (S14): nutrition.json: one allowed unit per nutrient, every food with its source record (FDC id and
+    description) and numeric values, every table a caption, a rounding line and known foods and nutrients, and a value
+    for every cell. The one source of every nutrition table on the site (partials/nutrition_table.html)."""
+    problems = []
+    if not str(nutrition.get("source", "")).strip():
+        problems.append("nutrition.json: missing source (v2 R16)")
+    units = nutrition.get("units", [])
+    nutrients, foods = nutrition.get("nutrients", {}), nutrition.get("foods", {})
+    for key, n in nutrients.items():
+        if n.get("unit") not in units or not str(n.get("label", "")).strip():
+            problems.append(f"nutrition.json: nutrient {key} needs a label and one of the units {', '.join(units)} (v2 R16)")
+    for key, f in foods.items():
+        if not isinstance(f.get("fdc"), int) or not str(f.get("fdc_name", "")).strip() or not str(f.get("name", "")).strip():
+            problems.append(f"nutrition.json: food {key} needs a name, an fdc id and an fdc_name (its source, v2 R16)")
+        for nk, value in f.get("values", {}).items():
+            if nk not in nutrients:
+                problems.append(f"nutrition.json: food {key} has a value for unknown nutrient {nk}")
+            if not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0:
+                problems.append(f"nutrition.json: food {key} {nk} must be a number of 0 or more")
+    for key, t in nutrition.get("tables", {}).items():
+        if not str(t.get("caption", "")).strip() or not str(t.get("rounding", "")).strip():
+            problems.append(f"nutrition.json: table {key} needs a caption and a rounding line")
+        for fk in t.get("foods", []):
+            if fk not in foods:
+                problems.append(f"nutrition.json: table {key} names unknown food {fk}")
+                continue
+            for nk in t.get("nutrients", []):
+                if nk not in nutrients:
+                    problems.append(f"nutrition.json: table {key} names unknown nutrient {nk}")
+                elif nk not in foods[fk].get("values", {}):
+                    problems.append(f"nutrition.json: table {key}: {fk} has no value for {nk}")
+        if not t.get("foods") or not t.get("nutrients"):
+            problems.append(f"nutrition.json: table {key} needs foods and nutrients")
+    return problems
+
+
+def nl_number(value):
+    """A nutrition value in Belgian notation as written in nutrition.json: 3.3 -> '3,3', 20.0 -> '20,0', 33 -> '33'."""
+    return str(value).replace(".", ",")
+
+
+def nutrition_helper(nutrition):
+    """Template global nutrition('home'): one table of nutrition.json ready to render (v2 R16): caption, the food
+    names (columns), rows of (label with unit, [values]) and the source line naming every food's FDC record."""
+    def table(key):
+        t = nutrition.tables[key]
+        foods = [nutrition.foods[f] for f in t.foods]
+        rows = [(f"{nutrition.nutrients[n].label} ({nutrition.nutrients[n].unit})", [nl_number(f["values"][n]) for f in foods])
+                for n in t.nutrients]
+        refs = "; ".join(f"{f.fdc_name} (FDC {f.fdc})" for f in foods)
+        return AttrDict(caption=t.caption, foods=[f.name for f in foods], rows=rows,
+                        source=f"Bron: {nutrition.source}: {refs}. {t.rounding}")
+    return table
 
 
 def validate_boxes(data):
@@ -810,6 +867,7 @@ def build(base=None, out=ROOT / "docs", data_dir=DATA, templates=TEMPLATES, stat
         "featured_home": featured_for_home(data.varieties),  # v2 R24, S10: the homepage's six (or fewer)
         # v2 R1, R22: a link to a page a later slice builds (Horeca, S12) is only rendered once that page exists
         "has_page": lambda path: path in built_paths,
+        "nutrition": nutrition_helper(data.nutrition),  # v2 R16 (S14): every nutrition table, from nutrition.json
     })
     rendered = []
     for name, target, page_path in page_routes:
