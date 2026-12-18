@@ -212,6 +212,39 @@
           ]
         }
       ]
+    },
+    {
+      "role": "order",
+      "title": "Beschikbaarheid en bestelling",
+      "blocks": [
+        {
+          "ul": [
+            "**Verpakking:** vanaf 500 g",
+            "**Teelt:** binnenkweek en buitenkweek",
+            "**Levering horeca:** op afspraak",
+            "**Particulieren:** afhaling via verkooppunt",
+            "**Beschikbaarheid:** afhankelijk van de oogst"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "storage",
+      "title": "Bewaren",
+      "blocks": [
+        {
+          "p": "Bewaar Lion Mush gekoeld in de koelkast, bij voorkeur in een ademende verpakking. Vermijd condens en afgesloten plastic zakken. Reinig de paddenstoel pas vlak voor gebruik."
+        }
+      ]
+    },
+    {
+      "role": "cleaning",
+      "title": "Schoonmaken",
+      "blocks": [
+        {
+          "p": "Verwijder eventuele resten substraat met een zacht borsteltje of keukenpapier. Indien nodig kan je de zwam kort afspoelen. Laat hem niet weken in water."
+        }
+      ]
     }
   ]
 }
